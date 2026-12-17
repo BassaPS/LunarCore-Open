@@ -34,7 +34,7 @@ public class GameServerPacketHandler {
     }
 
     public void registerHandlers() {
-        Reflections reflections = new Reflections(LunarCore.class.getPackageName());
+        Reflections reflections = LunarCore.getStartupReflections();
         Set<?> handlerClasses = reflections.getSubTypesOf(PacketHandler.class);
 
         for (Object obj : handlerClasses) {
@@ -84,6 +84,7 @@ public class GameServerPacketHandler {
         }
 
         if (handler == null) {
+            if (NativeRogueUnavailable4752.tryHandleMissing(session, cmdId)) return;
             try {
                 // Explicit tutorial compatibility dispatch also works on a live
                 // server without mutating its handler registry from another thread.

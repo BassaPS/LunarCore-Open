@@ -1,0 +1,664 @@
+{
+  "policyId": "m7h_planar_immersion_v1",
+  "sourcePolicy": "March7thHoney MappingInfoExcel.GenerateRelicDrops/GetRelicCountByWorldLevel; rate1; uniform configured planar pool; same 25 percent extra-count rolls",
+  "m7hCommit": "b32d5480c7e649ebf93d9609e76d8a4fbdb81a65",
+  "fallbackPolicy": "First-difficulty areas without a WorldLevel unlock use World3=1, World4=2, World5..9=3; all candidate rarities must occur in primary ChestDisplayItemList. This is private compatibility policy, not claimed official rates.",
+  "staminaCost": 40,
+  "keyItemId": 33,
+  "keyCost": 1,
+  "maxRunClaims": 4,
+  "roomCapacity": {
+    "6": 1,
+    "7": 2
+  },
+  "luckyPercent": 25,
+  "rarityCounts": {
+    "1": {
+      "2": [
+        6,
+        0
+      ],
+      "3": [
+        3,
+        0
+      ],
+      "4": [
+        1,
+        0
+      ]
+    },
+    "2": {
+      "2": [
+        2,
+        0
+      ],
+      "3": [
+        4,
+        0
+      ],
+      "4": [
+        2,
+        1
+      ]
+    },
+    "3": {
+      "3": [
+        4,
+        0
+      ],
+      "4": [
+        2,
+        0
+      ],
+      "5": [
+        1,
+        0
+      ]
+    },
+    "4": {
+      "3": [
+        3,
+        0
+      ],
+      "4": [
+        2,
+        1
+      ],
+      "5": [
+        1,
+        1
+      ]
+    },
+    "5": {
+      "3": [
+        1,
+        1
+      ],
+      "4": [
+        3,
+        0
+      ],
+      "5": [
+        2,
+        0
+      ]
+    },
+    "6": {
+      "4": [
+        5,
+        0
+      ],
+      "5": [
+        2,
+        1
+      ]
+    }
+  },
+  "primaryPins": {
+    "RogueAreaConfig": "8af3b20b0795ac4b38461fd1dc373a2eb81ba60f985e6d5b62d68e2ae4e3ba6d",
+    "RogueUnlockConfig": "6fde048b229df4d3b971706a6b91002f23a858f9af70ac726e01ce1921af4154",
+    "FinishWayRogue": "ed8789559af82b97b47a76dccf33166d417fdcbf2100ca78b72918ef53a369bf",
+    "ItemConfig": "695614b20cbdbe4ddb13141466e37da56f07278d2192db3bc5f0be8cf3578891",
+    "ItemConfigRelic": "695614b20cbdbe4ddb13141466e37da56f07278d2192db3bc5f0be8cf3578891",
+    "RelicConfig": "472762bcda324e7cbf7f4cfca3077bdc5a8076be299dc96b0c9184951c7a7c66",
+    "ConstValueRogue": "eb6cc364c514589e127c0b55a51ca65c6e42f44f5aae019e88a0a7b22f24fb01"
+  },
+  "areas": [
+    {
+      "areaId": 130,
+      "worldLevel": 1,
+      "firstDifficultyCompatibilityFallback": true,
+      "unlockId": 12003,
+      "trailblazeExp": 200,
+      "sets": {
+        "301": [
+          2,
+          3,
+          4
+        ],
+        "302": [
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "areaId": 131,
+      "worldLevel": 3,
+      "firstDifficultyCompatibilityFallback": false,
+      "unlockId": 12033,
+      "trailblazeExp": 200,
+      "sets": {
+        "301": [
+          3,
+          4,
+          5
+        ],
+        "302": [
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "areaId": 132,
+      "worldLevel": 4,
+      "firstDifficultyCompatibilityFallback": false,
+      "unlockId": 12034,
+      "trailblazeExp": 200,
+      "sets": {
+        "301": [
+          3,
+          4,
+          5
+        ],
+        "302": [
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "areaId": 133,
+      "worldLevel": 5,
+      "firstDifficultyCompatibilityFallback": false,
+      "unlockId": 12035,
+      "trailblazeExp": 200,
+      "sets": {
+        "301": [
+          3,
+          4,
+          5
+        ],
+        "302": [
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "areaId": 134,
+      "worldLevel": 6,
+      "firstDifficultyCompatibilityFallback": false,
+      "unlockId": 12036,
+      "trailblazeExp": 200,
+      "sets": {
+        "301": [
+          4,
+          5
+        ],
+        "302": [
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "areaId": 140,
+      "worldLevel": 2,
+      "firstDifficultyCompatibilityFallback": true,
+      "unlockId": 12004,
+      "trailblazeExp": 200,
+      "sets": {
+        "307": [
+          2,
+          3,
+          4
+        ],
+        "308": [
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "areaId": 141,
+      "worldLevel": 3,
+      "firstDifficultyCompatibilityFallback": false,
+      "unlockId": 12011,
+      "trailblazeExp": 200,
+      "sets": {
+        "307": [
+          3,
+          4,
+          5
+        ],
+        "308": [
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "areaId": 142,
+      "worldLevel": 4,
+      "firstDifficultyCompatibilityFallback": false,
+      "unlockId": 12012,
+      "trailblazeExp": 200,
+      "sets": {
+        "307": [
+          3,
+          4,
+          5
+        ],
+        "308": [
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "areaId": 143,
+      "worldLevel": 5,
+      "firstDifficultyCompatibilityFallback": false,
+      "unlockId": 12013,
+      "trailblazeExp": 200,
+      "sets": {
+        "307": [
+          3,
+          4,
+          5
+        ],
+        "308": [
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "areaId": 144,
+      "worldLevel": 6,
+      "firstDifficultyCompatibilityFallback": false,
+      "unlockId": 12014,
+      "trailblazeExp": 200,
+      "sets": {
+        "307": [
+          4,
+          5
+        ],
+        "308": [
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "areaId": 150,
+      "worldLevel": 3,
+      "firstDifficultyCompatibilityFallback": true,
+      "unlockId": 12005,
+      "trailblazeExp": 200,
+      "sets": {
+        "303": [
+          3,
+          4,
+          5
+        ],
+        "305": [
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "areaId": 151,
+      "worldLevel": 4,
+      "firstDifficultyCompatibilityFallback": false,
+      "unlockId": 12015,
+      "trailblazeExp": 200,
+      "sets": {
+        "303": [
+          3,
+          4,
+          5
+        ],
+        "305": [
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "areaId": 152,
+      "worldLevel": 5,
+      "firstDifficultyCompatibilityFallback": false,
+      "unlockId": 12016,
+      "trailblazeExp": 200,
+      "sets": {
+        "303": [
+          3,
+          4,
+          5
+        ],
+        "305": [
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "areaId": 153,
+      "worldLevel": 6,
+      "firstDifficultyCompatibilityFallback": false,
+      "unlockId": 12017,
+      "trailblazeExp": 200,
+      "sets": {
+        "303": [
+          4,
+          5
+        ],
+        "305": [
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "areaId": 160,
+      "worldLevel": 3,
+      "firstDifficultyCompatibilityFallback": true,
+      "unlockId": 12006,
+      "trailblazeExp": 200,
+      "sets": {
+        "304": [
+          3,
+          4,
+          5
+        ],
+        "306": [
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "areaId": 161,
+      "worldLevel": 4,
+      "firstDifficultyCompatibilityFallback": false,
+      "unlockId": 12018,
+      "trailblazeExp": 200,
+      "sets": {
+        "304": [
+          3,
+          4,
+          5
+        ],
+        "306": [
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "areaId": 162,
+      "worldLevel": 5,
+      "firstDifficultyCompatibilityFallback": false,
+      "unlockId": 12019,
+      "trailblazeExp": 200,
+      "sets": {
+        "304": [
+          3,
+          4,
+          5
+        ],
+        "306": [
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "areaId": 163,
+      "worldLevel": 6,
+      "firstDifficultyCompatibilityFallback": false,
+      "unlockId": 12020,
+      "trailblazeExp": 200,
+      "sets": {
+        "304": [
+          4,
+          5
+        ],
+        "306": [
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "areaId": 170,
+      "worldLevel": 3,
+      "firstDifficultyCompatibilityFallback": true,
+      "unlockId": 12021,
+      "trailblazeExp": 200,
+      "sets": {
+        "309": [
+          3,
+          4,
+          5
+        ],
+        "310": [
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "areaId": 171,
+      "worldLevel": 4,
+      "firstDifficultyCompatibilityFallback": false,
+      "unlockId": 12022,
+      "trailblazeExp": 200,
+      "sets": {
+        "309": [
+          3,
+          4,
+          5
+        ],
+        "310": [
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "areaId": 172,
+      "worldLevel": 5,
+      "firstDifficultyCompatibilityFallback": false,
+      "unlockId": 12023,
+      "trailblazeExp": 200,
+      "sets": {
+        "309": [
+          3,
+          4,
+          5
+        ],
+        "310": [
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "areaId": 173,
+      "worldLevel": 6,
+      "firstDifficultyCompatibilityFallback": false,
+      "unlockId": 12024,
+      "trailblazeExp": 200,
+      "sets": {
+        "309": [
+          4,
+          5
+        ],
+        "310": [
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "areaId": 180,
+      "worldLevel": 3,
+      "firstDifficultyCompatibilityFallback": true,
+      "unlockId": 12025,
+      "trailblazeExp": 200,
+      "sets": {
+        "311": [
+          3,
+          4,
+          5
+        ],
+        "312": [
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "areaId": 181,
+      "worldLevel": 4,
+      "firstDifficultyCompatibilityFallback": false,
+      "unlockId": 12026,
+      "trailblazeExp": 200,
+      "sets": {
+        "311": [
+          3,
+          4,
+          5
+        ],
+        "312": [
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "areaId": 182,
+      "worldLevel": 5,
+      "firstDifficultyCompatibilityFallback": false,
+      "unlockId": 12027,
+      "trailblazeExp": 200,
+      "sets": {
+        "311": [
+          3,
+          4,
+          5
+        ],
+        "312": [
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "areaId": 183,
+      "worldLevel": 6,
+      "firstDifficultyCompatibilityFallback": false,
+      "unlockId": 12028,
+      "trailblazeExp": 200,
+      "sets": {
+        "311": [
+          4,
+          5
+        ],
+        "312": [
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "areaId": 190,
+      "worldLevel": 3,
+      "firstDifficultyCompatibilityFallback": true,
+      "unlockId": 12029,
+      "trailblazeExp": 200,
+      "sets": {
+        "313": [
+          3,
+          4,
+          5
+        ],
+        "314": [
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "areaId": 191,
+      "worldLevel": 4,
+      "firstDifficultyCompatibilityFallback": false,
+      "unlockId": 12030,
+      "trailblazeExp": 200,
+      "sets": {
+        "313": [
+          3,
+          4,
+          5
+        ],
+        "314": [
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "areaId": 192,
+      "worldLevel": 5,
+      "firstDifficultyCompatibilityFallback": false,
+      "unlockId": 12031,
+      "trailblazeExp": 200,
+      "sets": {
+        "313": [
+          3,
+          4,
+          5
+        ],
+        "314": [
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "areaId": 193,
+      "worldLevel": 6,
+      "firstDifficultyCompatibilityFallback": false,
+      "unlockId": 12032,
+      "trailblazeExp": 200,
+      "sets": {
+        "313": [
+          4,
+          5
+        ],
+        "314": [
+          4,
+          5
+        ]
+      }
+    }
+  ]
+}

@@ -77,6 +77,12 @@ public class GameServer extends KcpServer {
         }
     }
 
+    public List<Player> getOnlinePlayers() {
+        synchronized (this.players) {
+            return new ArrayList<>(this.players.values());
+        }
+    }
+
     public void registerPlayer(Player player) {
         synchronized (this.players) {
             this.players.put(player.getUid(), player);

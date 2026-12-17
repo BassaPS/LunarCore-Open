@@ -6,6 +6,8 @@ import emu.lunarcore.util.Utils;
 import org.bson.codecs.configuration.CodecRegistries;
 import org.reflections.Reflections;
 
+import com.mongodb.ConnectionString;
+import com.mongodb.MongoClientSettings;
 import com.mongodb.MongoCommandException;
 import com.mongodb.client.MongoClient;
 import com.mongodb.client.MongoClients;
@@ -60,8 +62,12 @@ public final class DatabaseManager {
             }
         }
 
-        // Initialize
-        MongoClient mongoClient = MongoClients.create(connectionString);
+        // Initialize with compact connection pool suited for low-RAM servers
+        MongoClientSettings mongoSettings = MongoClientSettings.builder()
+                .applyConnectionString(new ConnectionString(connectionString))
+                .applyToConnectionPoolSettings(builder -> builder.maxSize(16).minSize(0))
+                .build();
+        MongoClient mongoClient = MongoClients.create(mongoSettings);
         
         // Add our custom fastutil codecs
         var codecProvider = CodecRegistries.fromCodecs(
@@ -79,7 +85,7 @@ public final class DatabaseManager {
         datastore = Morphia.createDatastore(mongoClient, info.getCollection(), mapperOptions);
 
         // Map classes
-        var entities = new Reflections(LunarCore.class.getPackageName())
+        var entities = LunarCore.getStartupReflections()
                 .getTypesAnnotatedWith(Entity.class)
                 .stream()
                 .filter(cls -> {

@@ -1,0 +1,16 @@
+{
+  "policyId":"lunarcore_1fbe5308_classic_enhance_v1",
+  "authority":"Explicit private-server compatibility policy from pinned LunarCore; not an official economic formula.",
+  "sourceRevision":"1fbe5308",
+  "sources":[
+    {"path":"src/main/java/emu/lunarcore/game/rogue/RogueInstance.java","sha256":"f2a7e2adba72c22ba22a602325d32818fbbb427665ef23513978a485049b5fb7"},
+    {"path":"src/main/java/emu/lunarcore/server/packet/send/PacketGetRogueBuffEnhanceInfoScRsp.java","sha256":"f3c1e6b76e2fb95b2b20725ba37a25aab885cde95af5e3353fb7b0a385fd2f98"}
+  ],
+  "currencyItemId":31,
+  "baseCost":100,
+  "rarityStepCost":30,
+  "maxLevel":2,
+  "rarities":{"Common":1,"Rare":2,"Legendary":3},
+  "mappingAuthority":"Primary data.json RPG.GameCore.RogueBuffCategory and RogueBuffRarity share Common1/Rare2/Legendary3. Generic MazeBuff.BuffRarity is not used.",
+  "scope":"Only owned normal Classic RogueVersion1 level1 blessings with a current native level2 row. Debit the active run.coin wallet, never ordinary inventory31; no missing-fragment rewards are fabricated. Unported discount/miracle modifiers are not applied."
+}

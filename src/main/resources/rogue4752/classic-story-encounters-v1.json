@@ -1,0 +1,66 @@
+{
+  "policyId": "pinned_classic_story_104_v1",
+  "authority": "Current 4.7.52 NPC104/Act403050080 and six explicitly pinned NPC104 room groups; missing EventRoom graph from turnbasedgamedata commit2c8a218502ebfccaf6e01675b0bdf6948d723bbb. Event101 is neutral in the pinned Danheng3.1 DialogueEvent reference. No battle or reward is fabricated.",
+  "eventSourceSha256": "ca3f6c222c5e16d18b28264393aac96e5c2e0028a15c4398e51bb4473173e11d",
+  "neutralEvent": {
+    "EventID": 101,
+    "RogueEffectParamList": [],
+    "CostParamList": [],
+    "ConditionIDList": []
+  },
+  "graphResource": "/rogue4752/classic-eventroom-graph-v1.json",
+  "graphSha256": "ab054d5b6e4c07a69c5c6bcae9ae4f6ff699d2ebff929d82f23fcb0d0e5b2ed7",
+  "roomType": 4,
+  "visualNpcId": 3013,
+  "instId": 400001,
+  "npcConfigId": 104,
+  "progress": 0,
+  "npcPath": "Config/Level/Rogue/RogueNPC/RogueNPC104.json",
+  "npcSha256": "e02036e6041f7cbd4c488091e56a21b44d3036a62801d7c51b91c996ccfed619",
+  "actPath": "Config/Level/RogueDialogue/RogueNpcDialogEvent/Act/Act403050080.json",
+  "actSha256": "21d583c707873abdc97b913066d8d43f73d4ab68e3bfc2302983a99c3e75ac8b",
+  "routes": [
+    {
+      "roomId": 200412,
+      "mapEntrance": 8100201,
+      "groupId": 74,
+      "groupPath": "Config/LevelOutput/SharedRuntimeGroup/Groups_P81002_F81002001/LevelGroup_P81002_F81002001_G74.json",
+      "groupSha256": "70c1b2d9672b81974b4eec23bfdc21b38e099a30a923cade213c53ced8918616"
+    },
+    {
+      "roomId": 200422,
+      "mapEntrance": 8100201,
+      "groupId": 76,
+      "groupPath": "Config/LevelOutput/SharedRuntimeGroup/Groups_P81002_F81002001/LevelGroup_P81002_F81002001_G76.json",
+      "groupSha256": "eac476c5eabcc467ac7283a93eee2619ac051def6471d98a28722f5aec72f9f2"
+    },
+    {
+      "roomId": 200432,
+      "mapEntrance": 8100201,
+      "groupId": 77,
+      "groupPath": "Config/LevelOutput/SharedRuntimeGroup/Groups_P81002_F81002001/LevelGroup_P81002_F81002001_G77.json",
+      "groupSha256": "678eb7798994d1faac49c1c48550daebe6711d5ee9ed8142ce6e849cbeb4d3c7"
+    },
+    {
+      "roomId": 300412,
+      "mapEntrance": 8100301,
+      "groupId": 79,
+      "groupPath": "Config/LevelOutput/SharedRuntimeGroup/Groups_P81003_F81003001/LevelGroup_P81003_F81003001_G79.json",
+      "groupSha256": "9f55d5e7efa5973774fcc136f004a13d78f652b256abfe43b18dce8a74cdf8dd"
+    },
+    {
+      "roomId": 300422,
+      "mapEntrance": 8100301,
+      "groupId": 81,
+      "groupPath": "Config/LevelOutput/SharedRuntimeGroup/Groups_P81003_F81003001/LevelGroup_P81003_F81003001_G81.json",
+      "groupSha256": "6ed4fc179deabd611905520b50d81ab4764f1df0285f88da967022efa5235a28"
+    },
+    {
+      "roomId": 300432,
+      "mapEntrance": 8100301,
+      "groupId": 82,
+      "groupPath": "Config/LevelOutput/SharedRuntimeGroup/Groups_P81003_F81003001/LevelGroup_P81003_F81003001_G82.json",
+      "groupSha256": "62191897edeecee0c2ce3c50f25e8515f1127d33ce0fc0ff3c36bc40b73ca02d"
+    }
+  ]
+}

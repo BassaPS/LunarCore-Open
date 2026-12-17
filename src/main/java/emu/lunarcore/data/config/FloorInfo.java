@@ -128,11 +128,10 @@ public class FloorInfo {
                     } else if (json.contains("Common_Console")) {
                         prop.setCommonConsole(true);
                     }
-                    
-                    // Clear for garbage collection
-                    prop.setValueSource(null);
-                    prop.setInitLevelGraph(null);
                 }
+                // Always clear unused Gson ValueSource / InitLevelGraph DOM trees for GC
+                prop.setValueSource(null);
+                prop.setInitLevelGraph(null);
             }
         }
         

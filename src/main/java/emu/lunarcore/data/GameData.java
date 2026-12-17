@@ -3,8 +3,11 @@ package emu.lunarcore.data;
 import java.lang.reflect.Field;
 
 import java.util.Arrays;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.ArrayList;
+import java.util.Map;
+import java.util.Set;
 
 import java.util.stream.Collectors;
 
@@ -105,8 +108,56 @@ public class GameData {
     @Getter private static ExcelMap<TutorialGuideExcel> tutorialGuideExcelMap = new ExcelMap<>();
 
     // Configs (Bin)
+    public static final int DEFAULT_FLOOR_CACHE_LIMIT = 48;
     @Getter private static Object2ObjectMap<String, FloorInfo> floorInfos = new Object2ObjectOpenHashMap<>();
     @Getter private static Object2ObjectMap<Integer, MissionInfo> missionInfos = new Object2ObjectOpenHashMap<>();
+    private static volatile Set<String> indexedFloorKeys = Set.of();
+    private static volatile int floorCacheLimit = Integer.getInteger("lunarcore.floorCacheSize", DEFAULT_FLOOR_CACHE_LIMIT);
+    private static final Map<String, FloorInfo> lazyFloorCache = new LinkedHashMap<>(64, 0.75f, true) {
+        @Override
+        protected boolean removeEldestEntry(Map.Entry<String, FloorInfo> eldest) {
+            int limit = floorCacheLimit;
+            return limit > 0 && size() > limit;
+        }
+    };
+
+    public static int getFloorCacheLimit() {
+        return floorCacheLimit;
+    }
+
+    public static void setFloorCacheLimit(int limit) {
+        floorCacheLimit = limit;
+        synchronized (lazyFloorCache) {
+            if (limit > 0) {
+                while (lazyFloorCache.size() > limit) {
+                    var it = lazyFloorCache.entrySet().iterator();
+                    if (!it.hasNext()) break;
+                    it.next();
+                    it.remove();
+                }
+            }
+        }
+    }
+
+    public static void setIndexedFloorKeys(Set<String> keys) {
+        indexedFloorKeys = keys == null ? Set.of() : Set.copyOf(keys);
+    }
+
+    public static Set<String> getIndexedFloorKeys() {
+        return indexedFloorKeys;
+    }
+
+    public static int getCachedFloorCount() {
+        synchronized (lazyFloorCache) {
+            return floorInfos.size() + lazyFloorCache.size();
+        }
+    }
+
+    public static void clearLazyFloorCache() {
+        synchronized (lazyFloorCache) {
+            lazyFloorCache.clear();
+        }
+    }
     
     public static AvatarSkillTreeExcel getAvatarSkilltree(int avatarId, int enhanceId, int anchorPointId, int level) {
         long key = ((long) avatarId << 48) + ((long) enhanceId << 32) + ((long) anchorPointId << 16) + (long) level;
@@ -191,7 +242,38 @@ public class GameData {
     }
     
     public static FloorInfo getFloorInfo(int planeId, int floorId) {
-        return floorInfos.get("P" + planeId + "_F" + floorId);
+        String key = "P" + planeId + "_F" + floorId;
+        FloorInfo eager = floorInfos.get(key);
+        if (eager != null) {
+            return eager;
+        }
+        synchronized (lazyFloorCache) {
+            FloorInfo cached = lazyFloorCache.get(key);
+            if (cached != null) {
+                return cached;
+            }
+        }
+        if (!indexedFloorKeys.isEmpty() && !indexedFloorKeys.contains(key)) {
+            return null;
+        }
+        FloorInfo loaded = ResourceLoader.loadSingleFloorInfo(key);
+        if (loaded == null) {
+            return null;
+        }
+        synchronized (lazyFloorCache) {
+            FloorInfo existing = lazyFloorCache.get(key);
+            if (existing != null) {
+                return existing;
+            }
+            if (floorCacheLimit > 0) {
+                lazyFloorCache.put(key, loaded);
+            } else {
+                synchronized (floorInfos) {
+                    floorInfos.put(key, loaded);
+                }
+            }
+        }
+        return loaded;
     }
 
     public static MissionInfo getMainMissionInfos(int mainMissionID) {

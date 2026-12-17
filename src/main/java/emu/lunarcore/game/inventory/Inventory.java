@@ -119,6 +119,39 @@ public class Inventory extends BasePlayerManager {
 
         return null;
     }
+
+    /** Persist before publishing. A fixed BSON identity makes a partially saved batch recoverable. */
+    public synchronized GameItem persistImmersionRelic(emu.lunarcore.game.rogue.RogueProgress.ImmersionRelic plan) {
+        var id = new org.bson.types.ObjectId(plan.objectId);
+        for (var item : getItems().values()) if (id.equals(item.getId())) {
+            if (item.getItemId() != plan.itemId) throw new IllegalStateException("Immersion identity conflict");
+            return item;
+        }
+        var stored = LunarCore.getGameDatabase().getObjectByField(GameItem.class, "_id", id);
+        if (stored != null) {
+            if (stored.getOwnerUid() != getPlayer().getUid() || stored.getItemId() != plan.itemId)
+                throw new IllegalStateException("Immersion identity conflict");
+            stored.setExcel(GameData.getItemExcelMap().get(stored.getItemId())); stored.setOwner(getPlayer()); return stored;
+        }
+        var item = GameItem.immersionRelic(plan); item.setOwner(getPlayer());
+        try { item.save(); }
+        catch (RuntimeException failure) {
+            try {
+                stored = LunarCore.getGameDatabase().getObjectByField(GameItem.class, "_id", id);
+                if (stored != null && stored.getOwnerUid() == getPlayer().getUid() && stored.getItemId() == plan.itemId) {
+                    stored.setExcel(item.getExcel()); stored.setOwner(getPlayer()); return stored;
+                }
+            } catch (RuntimeException readFailure) { failure.addSuppressed(readFailure); }
+            throw failure;
+        }
+        return item;
+    }
+
+    public synchronized GameItem installImmersionRelic(GameItem item) {
+        for (var current : getItems().values()) if (item.getId().equals(current.getId())) return current;
+        if (item.getInternalUid() == 0) item.setOwner(getPlayer());
+        getItems().put(item.getInternalUid(), item); getTab(InventoryTabType.RELIC).onAddItem(item); return item;
+    }
     
     // Add/Remove items
 

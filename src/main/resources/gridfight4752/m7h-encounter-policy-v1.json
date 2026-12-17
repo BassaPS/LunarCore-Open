@@ -1,0 +1,14 @@
+{
+  "policyId":"m7h_445ac346_supported_encounters_v1",
+  "authority":"Private server compatibility policy; amounts are M7H estimates, not official primary formulas.",
+  "sourceCommit":"445ac346d0232a1cf3c94988d6a50877fb6c16cd",
+  "sourcePath":"GameServer/Game/GridFight/GridFightEncounterRewards.cs",
+  "sourceSha256":"bd2ffc47ddea7ee8390d0136c3920ce2b404c958b1780bb2aabee9e27de8d412",
+  "tiers":{
+    "1":[{"kind":"Coin","chapterMultiplier":1,"amount":1},{"kind":"Exp","amount":2},{"kind":"Refresh","amount":2}],
+    "2":[{"kind":"Coin","chapterMultiplier":1,"amount":3},{"kind":"Exp","amount":4},{"kind":"Refresh","amount":4},{"kind":"Equipment","category":"Basic","amount":1}],
+    "3":[{"kind":"Coin","chapterMultiplier":2,"amount":4},{"kind":"Exp","amount":6},{"kind":"Refresh","amount":6},{"kind":"Equipment","category":"Basic","amount":2},{"kind":"Equipment","category":"Craftable","amount":1}],
+    "4":[{"kind":"Equipment","itemId":350701,"amount":1},{"kind":"Forge","itemId":99998,"amount":1,"disabled":true,"reason":"Forge box use is not ported."},{"kind":"Forge","itemId":99997,"amount":1,"disabled":true,"reason":"Forge box use is not ported."}]
+  },
+  "scope":"Same pinned amounts for enabled recipes. Unsupported Forge recipes are explicitly excluded from selection, not converted into empty rewards. Reward is selected once with the encounter preview and paid only on qualifying actual battle completion."
+}

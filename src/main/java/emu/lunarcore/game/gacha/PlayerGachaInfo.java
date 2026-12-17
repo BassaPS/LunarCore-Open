@@ -27,6 +27,12 @@ public class PlayerGachaInfo {
     @Setter private boolean newbieFiveStarClaimed;
     /** Custom 7-character non-featured 5-star loss pool (星縁の誘い / Celestial Invitation). */
     @Setter private List<Integer> customLossPool;
+    /** Optional per-player custom 5-star Avatar pickup ID (works on Standard 1001 & AvatarUp 2001/2002). */
+    @Setter private int customPickupAvatarId;
+    /** Optional per-player custom 5-star Light Cone pickup ID (works on Standard 1001 & WeaponUp 3001/3002). */
+    @Setter private int customPickupWeaponId;
+    /** Custom pickup rate (1-100, default 50). Stored as 0 on legacy records and treated as 50. */
+    private int customPickupRate;
 
     public PlayerGachaInfo() {
         this.standardBanner = new PlayerGachaBannerInfo();
@@ -43,6 +49,32 @@ public class PlayerGachaInfo {
 
     public void addNewbiePulls(int amount) {
         this.newbiePulls = Math.min(this.newbiePulls + amount, 50);
+    }
+
+    public int getEffectiveCustomPickupRate() {
+        return (this.customPickupRate >= 1 && this.customPickupRate <= 100) ? this.customPickupRate : 50;
+    }
+
+    public void setCustomPickupRate(int rate) {
+        this.customPickupRate = Math.max(1, Math.min(100, rate));
+    }
+
+    public void clearCustomPickup() {
+        this.customPickupAvatarId = 0;
+        this.customPickupWeaponId = 0;
+    }
+
+    public void resetNewbieAndPity() {
+        this.newbiePulls = 0;
+        this.newbieFiveStarClaimed = false;
+        for (GachaType type : GachaType.values()) {
+            PlayerGachaBannerInfo info = getBannerInfo(type);
+            if (info != null) {
+                info.setPity5(0);
+                info.setPity4(0);
+                info.setFailedFeaturedItemPulls(0);
+            }
+        }
     }
 
     public List<Integer> getCustomLossPool() {

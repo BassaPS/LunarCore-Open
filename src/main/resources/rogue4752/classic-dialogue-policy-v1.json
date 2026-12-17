@@ -1,0 +1,11 @@
+{
+  "policyId":"pinned_classic_event_projection_v1",
+  "authority":"Pinned LunarCore visual3013 classic-event config range and current native client graph projection; server economic effects remain unresolved.",
+  "visualNpcId":3013,
+  "configIdMin":10000,
+  "configIdMax":19999,
+  "dialogueType":"Event",
+  "selection":"lowest_valid_config_id",
+  "economicOptionsEnabled":false,
+  "finishCompletesRoom":false
+}

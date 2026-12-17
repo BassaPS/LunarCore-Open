@@ -5,6 +5,7 @@ import java.util.*;
 import java.text.SimpleDateFormat;
 
 import emu.lunarcore.plugin.PluginManager;
+import org.reflections.Reflections;
 import org.jline.reader.EndOfFileException;
 import org.jline.reader.LineReaderBuilder;
 import org.jline.reader.UserInterruptException;
@@ -46,8 +47,30 @@ public class LunarCore {
 
     private static LineReaderImpl reader;
     @Getter private static boolean usingDumbTerminal;
+    private static volatile Reflections startupReflections;
     
     private static long timeOffset = 0;
+
+    /** Shared Reflections scan used during server startup to avoid scanning the JAR 5 separate times. */
+    public static synchronized Reflections getStartupReflections() {
+        if (startupReflections == null) {
+            startupReflections = new Reflections(LunarCore.class.getPackage().getName());
+        }
+        return startupReflections;
+    }
+
+    /** Releases the Reflections metadata store once startup registration finishes. */
+    public static synchronized void clearStartupReflections() {
+        startupReflections = null;
+    }
+
+    /** Configures compact Netty allocator defaults before Netty / KCP / embedded Mongo initializes. */
+    public static void configureLowMemoryNettyDefaults() {
+        System.setProperty("io.netty.allocator.numDirectArenas", System.getProperty("io.netty.allocator.numDirectArenas", "2"));
+        System.setProperty("io.netty.allocator.numHeapArenas", System.getProperty("io.netty.allocator.numHeapArenas", "2"));
+        System.setProperty("io.netty.allocator.maxOrder", System.getProperty("io.netty.allocator.maxOrder", "8"));
+        System.setProperty("io.netty.allocator.useCacheForAllThreads", System.getProperty("io.netty.allocator.useCacheForAllThreads", "false"));
+    }
     
     static {
         // Setup console reader
@@ -67,6 +90,9 @@ public class LunarCore {
     }
 
     public static void main(String[] args) {
+        // Apply compact Netty direct/heap arena defaults before any networking library initializes
+        configureLowMemoryNettyDefaults();
+
         // Start Server
         LunarCore.getLogger().info("Starting Lunar Core " + getJarVersion());
         LunarCore.getLogger().info("Git hash: " + getGitHash());
@@ -150,6 +176,10 @@ public class LunarCore {
 
         // Enable plugins
         LunarCore.getPluginManager().enablePlugins();
+
+        // Release startup-only Reflections metadata and encourage JVM to reclaim startup garbage
+        clearStartupReflections();
+        System.gc();
 
         // Start console
         LunarCore.startConsole();

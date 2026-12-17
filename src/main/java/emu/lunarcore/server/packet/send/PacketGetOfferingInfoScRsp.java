@@ -27,6 +27,8 @@ public class PacketGetOfferingInfoScRsp extends BasePacket {
         super(CmdId.GetOfferingInfoScRsp);
 
         var data = GetOfferingInfoScRsp.newInstance();
+        var grid = player == null ? null : emu.lunarcore.game.gridfight.GridFightCatalog.get();
+        boolean requestedGrid = false;
         List<MiscSystemsManager.OfferingSnapshot> customOfferings = new ArrayList<>();
 
         for (int id : list) {
@@ -37,6 +39,10 @@ public class PacketGetOfferingInfoScRsp extends BasePacket {
                 data.setRetcode(1);
                 this.setData(NativeInitialization4752.encode(data));
                 return;
+            }
+            if (grid != null && id == grid.offeringId) {
+                requestedGrid = true;
+                continue;
             }
             if (player != null && player.getMiscSystemsProgress().getOfferingProgressMap() != null
                     && player.getMiscSystemsProgress().getOfferingProgressMap().containsKey(id)) {
@@ -56,7 +62,9 @@ public class PacketGetOfferingInfoScRsp extends BasePacket {
         if (!customOfferings.isEmpty()) {
             encoded = appendCustomOfferings(encoded, customOfferings);
         }
-        this.setData(encoded);
+        this.setData(requestedGrid
+                ? emu.lunarcore.game.gridfight.GridFightOffering.appendResponse(encoded, player.getGridFightProgress(), grid)
+                : encoded);
     }
 
     private static byte[] appendCustomOfferings(byte[] existing, List<MiscSystemsManager.OfferingSnapshot> snapshots) {

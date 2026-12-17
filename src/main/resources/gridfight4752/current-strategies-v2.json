@@ -1,0 +1,5127 @@
+{
+  "policyId": "current4752_extended_strategies_v2",
+  "strategies": {
+    "211501": {
+      "selection": [
+        {
+          "kind": "Item",
+          "count": {
+            "param": 1
+          },
+          "params": [
+            {
+              "param": 0
+            }
+          ]
+        },
+        {
+          "kind": "SpecificAvatar",
+          "count": {
+            "param": 3
+          },
+          "params": [
+            {
+              "param": 2
+            },
+            1
+          ]
+        }
+      ],
+      "triggers": [],
+      "name": "仙舟艦隊のスターエンブレム",
+      "description": "「<gridfightinfo type=item id=355100102>」を#2個と「<gridfightinfo type=role id=1210 color=rarity><name></gridfightinfo>」を#4個獲得する。"
+    },
+    "211601": {
+      "selection": [
+        {
+          "kind": "Item",
+          "count": {
+            "param": 1
+          },
+          "params": [
+            {
+              "param": 0
+            }
+          ]
+        },
+        {
+          "kind": "SpecificAvatar",
+          "count": {
+            "param": 3
+          },
+          "params": [
+            {
+              "param": 2
+            },
+            1
+          ]
+        }
+      ],
+      "triggers": [],
+      "name": "奇獣の花園のスターエンブレム",
+      "description": "「<gridfightinfo type=item id=355100202>」を#2個と「<gridfightinfo type=role id=1405 color=rarity><name></gridfightinfo>」を#4個獲得する。"
+    },
+    "211701": {
+      "selection": [
+        {
+          "kind": "Item",
+          "count": {
+            "param": 1
+          },
+          "params": [
+            {
+              "param": 0
+            }
+          ]
+        },
+        {
+          "kind": "SpecificAvatar",
+          "count": {
+            "param": 3
+          },
+          "params": [
+            {
+              "param": 2
+            },
+            1
+          ]
+        }
+      ],
+      "triggers": [],
+      "name": "幻月遊儀のスターエンブレム",
+      "description": "「<gridfightinfo type=item id=355100302>」を#2個と「<gridfightinfo type=role id=1501 color=rarity><name></gridfightinfo>」を#4個獲得する。"
+    },
+    "211801": {
+      "selection": [
+        {
+          "kind": "Item",
+          "count": {
+            "param": 1
+          },
+          "params": [
+            {
+              "param": 0
+            }
+          ]
+        },
+        {
+          "kind": "SpecificAvatar",
+          "count": {
+            "param": 3
+          },
+          "params": [
+            {
+              "param": 2
+            },
+            1
+          ]
+        }
+      ],
+      "triggers": [],
+      "name": "星の旅人のスターエンブレム",
+      "description": "「<gridfightinfo type=item id=355100402>」を#2個と「<gridfightinfo type=role id=1225 color=rarity><name></gridfightinfo>」を#4個獲得する。"
+    },
+    "211901": {
+      "selection": [
+        {
+          "kind": "Item",
+          "count": {
+            "param": 1
+          },
+          "params": [
+            {
+              "param": 0
+            }
+          ]
+        },
+        {
+          "kind": "SpecificAvatar",
+          "count": {
+            "param": 3
+          },
+          "params": [
+            {
+              "param": 2
+            },
+            1
+          ]
+        }
+      ],
+      "triggers": [],
+      "name": "開拓のレールのスターエンブレム",
+      "description": "「<gridfightinfo type=item id=355100502>」を#2個と「<gridfightinfo type=role id=1004 color=rarity><name></gridfightinfo>」を#4個獲得する。"
+    },
+    "212101": {
+      "selection": [
+        {
+          "kind": "Item",
+          "count": {
+            "param": 1
+          },
+          "params": [
+            {
+              "param": 0
+            }
+          ]
+        },
+        {
+          "kind": "SpecificAvatar",
+          "count": {
+            "param": 3
+          },
+          "params": [
+            {
+              "param": 2
+            },
+            1
+          ]
+        }
+      ],
+      "triggers": [],
+      "name": "星核ハンターのスターエンブレム",
+      "description": "「<gridfightinfo type=item id=355100802>」を#2個と「<gridfightinfo type=role id=1310 color=rarity><name></gridfightinfo>」を#4個獲得する。"
+    },
+    "212201": {
+      "selection": [
+        {
+          "kind": "Item",
+          "count": {
+            "param": 1
+          },
+          "params": [
+            {
+              "param": 0
+            }
+          ]
+        },
+        {
+          "kind": "SpecificAvatar",
+          "count": {
+            "param": 3
+          },
+          "params": [
+            {
+              "param": 2
+            },
+            1
+          ]
+        }
+      ],
+      "triggers": [],
+      "name": "小さな巨人のスターエンブレム",
+      "description": "「<gridfightinfo type=item id=355100902>」を#2個と「<gridfightinfo type=role id=1412 color=rarity><name></gridfightinfo>」を#4個獲得する。"
+    },
+    "212301": {
+      "selection": [
+        {
+          "kind": "Item",
+          "count": {
+            "param": 1
+          },
+          "params": [
+            {
+              "param": 0
+            }
+          ]
+        },
+        {
+          "kind": "SpecificAvatar",
+          "count": {
+            "param": 3
+          },
+          "params": [
+            {
+              "param": 2
+            },
+            1
+          ]
+        }
+      ],
+      "triggers": [],
+      "name": "織りなす夢境のスターエンブレム",
+      "description": "「<gridfightinfo type=item id=355101002>」を#2個と「<gridfightinfo type=role id=1307 color=rarity><name></gridfightinfo>」を#4個獲得する。"
+    },
+    "212401": {
+      "selection": [
+        {
+          "kind": "Item",
+          "count": {
+            "param": 1
+          },
+          "params": [
+            {
+              "param": 0
+            }
+          ]
+        },
+        {
+          "kind": "SpecificAvatar",
+          "count": {
+            "param": 3
+          },
+          "params": [
+            {
+              "param": 2
+            },
+            1
+          ]
+        }
+      ],
+      "triggers": [],
+      "name": "黄金食堂のスターエンブレム",
+      "description": "「<gridfightinfo type=item id=355101202>」を#2個と「<gridfightinfo type=role id=1404 color=rarity><name></gridfightinfo>」を#4個獲得する。"
+    },
+    "221201": {
+      "selection": [
+        {
+          "kind": "Item",
+          "count": {
+            "param": 1
+          },
+          "params": [
+            {
+              "param": 0
+            }
+          ]
+        },
+        {
+          "kind": "SpecificAvatar",
+          "count": {
+            "param": 3
+          },
+          "params": [
+            {
+              "param": 2
+            },
+            1
+          ]
+        }
+      ],
+      "triggers": [],
+      "name": "追加攻撃タイプのスターエンブレム",
+      "description": "「<gridfightinfo type=item id=355200102>」を#2個と「<gridfightinfo type=role id=1112 color=rarity><name></gridfightinfo>」を#4個獲得する。"
+    },
+    "221301": {
+      "selection": [
+        {
+          "kind": "Item",
+          "count": {
+            "param": 1
+          },
+          "params": [
+            {
+              "param": 0
+            }
+          ]
+        },
+        {
+          "kind": "SpecificAvatar",
+          "count": {
+            "param": 3
+          },
+          "params": [
+            {
+              "param": 2
+            },
+            1
+          ]
+        }
+      ],
+      "triggers": [],
+      "name": "持続ダメージタイプのスターエンブレム",
+      "description": "「<gridfightinfo type=item id=355200202>」を#2個と「<gridfightinfo type=role id=1210 color=rarity><name></gridfightinfo>」を#4個獲得する。"
+    },
+    "221401": {
+      "selection": [
+        {
+          "kind": "Item",
+          "count": {
+            "param": 1
+          },
+          "params": [
+            {
+              "param": 0
+            }
+          ]
+        },
+        {
+          "kind": "SpecificAvatar",
+          "count": {
+            "param": 3
+          },
+          "params": [
+            {
+              "param": 2
+            },
+            1
+          ]
+        }
+      ],
+      "triggers": [],
+      "name": "全体攻撃タイプのスターエンブレム",
+      "description": "「<gridfightinfo type=item id=355200302>」を#2個と「<gridfightinfo type=role id=1004 color=rarity><name></gridfightinfo>」を#4個獲得する。"
+    },
+    "221501": {
+      "selection": [
+        {
+          "kind": "Item",
+          "count": {
+            "param": 1
+          },
+          "params": [
+            {
+              "param": 0
+            }
+          ]
+        },
+        {
+          "kind": "SpecificAvatar",
+          "count": {
+            "param": 3
+          },
+          "params": [
+            {
+              "param": 2
+            },
+            1
+          ]
+        }
+      ],
+      "triggers": [],
+      "name": "連撃のスターエンブレム",
+      "description": "「<gridfightinfo type=item id=355200402>」を#2個と「<gridfightinfo type=role id=1405 color=rarity><name></gridfightinfo>」を#4個獲得する。"
+    },
+    "221601": {
+      "selection": [
+        {
+          "kind": "Item",
+          "count": {
+            "param": 1
+          },
+          "params": [
+            {
+              "param": 0
+            }
+          ]
+        },
+        {
+          "kind": "SpecificAvatar",
+          "count": {
+            "param": 3
+          },
+          "params": [
+            {
+              "param": 2
+            },
+            1
+          ]
+        }
+      ],
+      "triggers": [],
+      "name": "弱点撃破タイプのスターエンブレム",
+      "description": "「<gridfightinfo type=item id=355200502>」を#2個と「<gridfightinfo type=role id=1225 color=rarity><name></gridfightinfo>」を#4個獲得する。"
+    },
+    "221701": {
+      "selection": [
+        {
+          "kind": "Item",
+          "count": {
+            "param": 1
+          },
+          "params": [
+            {
+              "param": 0
+            }
+          ]
+        },
+        {
+          "kind": "SpecificAvatar",
+          "count": {
+            "param": 3
+          },
+          "params": [
+            {
+              "param": 2
+            },
+            1
+          ]
+        }
+      ],
+      "triggers": [],
+      "name": "召喚のスターエンブレム",
+      "description": "「<gridfightinfo type=item id=355200602>」を#2個と「<gridfightinfo type=role id=1204 color=rarity><name></gridfightinfo>」を#4個獲得する。"
+    },
+    "221801": {
+      "selection": [
+        {
+          "kind": "Item",
+          "count": {
+            "param": 1
+          },
+          "params": [
+            {
+              "param": 0
+            }
+          ]
+        },
+        {
+          "kind": "SpecificAvatar",
+          "count": {
+            "param": 3
+          },
+          "params": [
+            {
+              "param": 2
+            },
+            1
+          ]
+        }
+      ],
+      "triggers": [],
+      "name": "愉悦のスターエンブレム",
+      "description": "「<gridfightinfo type=item id=355200702>」を#2個と「<gridfightinfo type=role id=1501 color=rarity><name></gridfightinfo>」を#4個獲得する。"
+    },
+    "221901": {
+      "selection": [
+        {
+          "kind": "Item",
+          "count": {
+            "param": 1
+          },
+          "params": [
+            {
+              "param": 0
+            }
+          ]
+        },
+        {
+          "kind": "SpecificAvatar",
+          "count": {
+            "param": 3
+          },
+          "params": [
+            {
+              "param": 2
+            },
+            1
+          ]
+        }
+      ],
+      "triggers": [],
+      "name": "カウンターのスターエンブレム",
+      "description": "「<gridfightinfo type=item id=355200802>」を#2個と「<gridfightinfo type=role id=1221 color=rarity><name></gridfightinfo>」を#4個獲得する。"
+    },
+    "222001": {
+      "selection": [
+        {
+          "kind": "Item",
+          "count": {
+            "param": 1
+          },
+          "params": [
+            {
+              "param": 0
+            }
+          ]
+        },
+        {
+          "kind": "SpecificAvatar",
+          "count": {
+            "param": 3
+          },
+          "params": [
+            {
+              "param": 2
+            },
+            1
+          ]
+        }
+      ],
+      "triggers": [],
+      "name": "EPタイプのスターエンブレム",
+      "description": "「<gridfightinfo type=item id=355200902>」を#2個と「<gridfightinfo type=role id=1505 color=rarity><name></gridfightinfo>」を#4個獲得する。"
+    },
+    "222101": {
+      "selection": [
+        {
+          "kind": "Item",
+          "count": {
+            "param": 1
+          },
+          "params": [
+            {
+              "param": 0
+            }
+          ]
+        },
+        {
+          "kind": "SpecificAvatar",
+          "count": {
+            "param": 3
+          },
+          "params": [
+            {
+              "param": 2
+            },
+            1
+          ]
+        }
+      ],
+      "triggers": [],
+      "name": "治癒タイプのスターエンブレム",
+      "description": "「<gridfightinfo type=item id=355201002>」を#2個と「<gridfightinfo type=role id=1222 color=rarity><name></gridfightinfo>」を#4個獲得する。"
+    },
+    "222201": {
+      "selection": [
+        {
+          "kind": "Item",
+          "count": {
+            "param": 1
+          },
+          "params": [
+            {
+              "param": 0
+            }
+          ]
+        },
+        {
+          "kind": "SpecificAvatar",
+          "count": {
+            "param": 3
+          },
+          "params": [
+            {
+              "param": 2
+            },
+            1
+          ]
+        }
+      ],
+      "triggers": [],
+      "name": "ガーディアンのスターエンブレム",
+      "description": "「<gridfightinfo type=item id=355201102>」を#2個と「<gridfightinfo type=role id=1503 color=rarity><name></gridfightinfo>」を#4個獲得する。"
+    },
+    "311501": {
+      "selection": [
+        {
+          "kind": "Item",
+          "count": {
+            "param": 1
+          },
+          "params": [
+            {
+              "param": 0
+            }
+          ]
+        },
+        {
+          "kind": "SpecificAvatar",
+          "count": {
+            "param": 3
+          },
+          "params": [
+            {
+              "param": 2
+            },
+            1
+          ]
+        },
+        {
+          "kind": "Item",
+          "count": {
+            "param": 4
+          },
+          "params": [
+            {
+              "param": 5
+            }
+          ]
+        }
+      ],
+      "triggers": [],
+      "name": "仙舟艦隊のスターエンブレムセット",
+      "description": "「<gridfightinfo type=item id=355100102>」を#2個、「<gridfightinfo type=role id=1210 color=rarity><name></gridfightinfo>」を#4個、「<gridfightinfo type=item id=47030108>」を#5個獲得する。"
+    },
+    "311601": {
+      "selection": [
+        {
+          "kind": "Item",
+          "count": {
+            "param": 1
+          },
+          "params": [
+            {
+              "param": 0
+            }
+          ]
+        },
+        {
+          "kind": "SpecificAvatar",
+          "count": {
+            "param": 3
+          },
+          "params": [
+            {
+              "param": 2
+            },
+            1
+          ]
+        },
+        {
+          "kind": "Item",
+          "count": {
+            "param": 4
+          },
+          "params": [
+            {
+              "param": 5
+            }
+          ]
+        }
+      ],
+      "triggers": [],
+      "name": "奇獣の花園のスターエンブレムセット",
+      "description": "「<gridfightinfo type=item id=355100202>」を#2個、「<gridfightinfo type=role id=1405 color=rarity><name></gridfightinfo>」を#4個、「<gridfightinfo type=item id=35030204>」を#5個獲得する。"
+    },
+    "311701": {
+      "selection": [
+        {
+          "kind": "Item",
+          "count": {
+            "param": 1
+          },
+          "params": [
+            {
+              "param": 0
+            }
+          ]
+        },
+        {
+          "kind": "SpecificAvatar",
+          "count": {
+            "param": 3
+          },
+          "params": [
+            {
+              "param": 2
+            },
+            1
+          ]
+        },
+        {
+          "kind": "Item",
+          "count": {
+            "param": 4
+          },
+          "params": [
+            {
+              "param": 5
+            }
+          ]
+        }
+      ],
+      "triggers": [],
+      "name": "幻月遊儀のスターエンブレムセット",
+      "description": "「<gridfightinfo type=item id=355100302>」を#2個、「<gridfightinfo type=role id=1501 color=rarity><name></gridfightinfo>」を#4個、「<gridfightinfo type=item id=35030204>」を#5個獲得する。"
+    },
+    "311801": {
+      "selection": [
+        {
+          "kind": "Item",
+          "count": {
+            "param": 1
+          },
+          "params": [
+            {
+              "param": 0
+            }
+          ]
+        },
+        {
+          "kind": "SpecificAvatar",
+          "count": {
+            "param": 3
+          },
+          "params": [
+            {
+              "param": 2
+            },
+            1
+          ]
+        },
+        {
+          "kind": "Item",
+          "count": {
+            "param": 4
+          },
+          "params": [
+            {
+              "param": 5
+            }
+          ]
+        }
+      ],
+      "triggers": [],
+      "name": "星の旅人のスターエンブレムセット",
+      "description": "「<gridfightinfo type=item id=355100402>」を#2個、「<gridfightinfo type=role id=1225 color=rarity><name></gridfightinfo>」を#4個、「<gridfightinfo type=item id=35030707>」を#5個獲得する。"
+    },
+    "311901": {
+      "selection": [
+        {
+          "kind": "Item",
+          "count": {
+            "param": 1
+          },
+          "params": [
+            {
+              "param": 0
+            }
+          ]
+        },
+        {
+          "kind": "SpecificAvatar",
+          "count": {
+            "param": 3
+          },
+          "params": [
+            {
+              "param": 2
+            },
+            1
+          ]
+        },
+        {
+          "kind": "Item",
+          "count": {
+            "param": 4
+          },
+          "params": [
+            {
+              "param": 5
+            }
+          ]
+        }
+      ],
+      "triggers": [],
+      "name": "開拓のレールのスターエンブレムセット",
+      "description": "「<gridfightinfo type=item id=355100502>」を#2個、「<gridfightinfo type=role id=1004 color=rarity><name></gridfightinfo>」を#4個、「<gridfightinfo type=item id=35030204>」を#5個獲得する。"
+    },
+    "312101": {
+      "selection": [
+        {
+          "kind": "Item",
+          "count": {
+            "param": 1
+          },
+          "params": [
+            {
+              "param": 0
+            }
+          ]
+        },
+        {
+          "kind": "SpecificAvatar",
+          "count": {
+            "param": 3
+          },
+          "params": [
+            {
+              "param": 2
+            },
+            1
+          ]
+        },
+        {
+          "kind": "Item",
+          "count": {
+            "param": 4
+          },
+          "params": [
+            {
+              "param": 5
+            }
+          ]
+        }
+      ],
+      "triggers": [],
+      "name": "星核ハンターのスターエンブレムセット",
+      "description": "「<gridfightinfo type=item id=355100802>」を#2個、「<gridfightinfo type=role id=1310 color=rarity><name></gridfightinfo>」を#4個、「<gridfightinfo type=item id=35030707>」を#5個獲得する。"
+    },
+    "312201": {
+      "selection": [
+        {
+          "kind": "Item",
+          "count": {
+            "param": 1
+          },
+          "params": [
+            {
+              "param": 0
+            }
+          ]
+        },
+        {
+          "kind": "SpecificAvatar",
+          "count": {
+            "param": 3
+          },
+          "params": [
+            {
+              "param": 2
+            },
+            1
+          ]
+        },
+        {
+          "kind": "Item",
+          "count": {
+            "param": 4
+          },
+          "params": [
+            {
+              "param": 5
+            }
+          ]
+        }
+      ],
+      "triggers": [],
+      "name": "小さな巨人のスターエンブレムセット",
+      "description": "「<gridfightinfo type=item id=355100902>」を#2個、「<gridfightinfo type=role id=1412 color=rarity><name></gridfightinfo>」を#4個、「<gridfightinfo type=item id=35030206>」を#5個獲得する。"
+    },
+    "312301": {
+      "selection": [
+        {
+          "kind": "Item",
+          "count": {
+            "param": 1
+          },
+          "params": [
+            {
+              "param": 0
+            }
+          ]
+        },
+        {
+          "kind": "SpecificAvatar",
+          "count": {
+            "param": 3
+          },
+          "params": [
+            {
+              "param": 2
+            },
+            1
+          ]
+        },
+        {
+          "kind": "Item",
+          "count": {
+            "param": 4
+          },
+          "params": [
+            {
+              "param": 5
+            }
+          ]
+        }
+      ],
+      "triggers": [],
+      "name": "織りなす夢境のスターエンブレムセット",
+      "description": "「<gridfightinfo type=item id=355101002>」を#2個、「<gridfightinfo type=role id=1307 color=rarity><name></gridfightinfo>」を#4個、「<gridfightinfo type=item id=35030107>」を#5個獲得する。"
+    },
+    "312401": {
+      "selection": [
+        {
+          "kind": "Item",
+          "count": {
+            "param": 1
+          },
+          "params": [
+            {
+              "param": 0
+            }
+          ]
+        },
+        {
+          "kind": "SpecificAvatar",
+          "count": {
+            "param": 3
+          },
+          "params": [
+            {
+              "param": 2
+            },
+            1
+          ]
+        },
+        {
+          "kind": "Item",
+          "count": {
+            "param": 4
+          },
+          "params": [
+            {
+              "param": 5
+            }
+          ]
+        }
+      ],
+      "triggers": [],
+      "name": "黄金食堂のスターエンブレムセット",
+      "description": "「<gridfightinfo type=item id=355101202>」を#2個、「<gridfightinfo type=role id=1404 color=rarity><name></gridfightinfo>」を#4個、「<gridfightinfo type=item id=47030101>」を#5個獲得する。"
+    },
+    "321201": {
+      "selection": [
+        {
+          "kind": "Item",
+          "count": {
+            "param": 1
+          },
+          "params": [
+            {
+              "param": 0
+            }
+          ]
+        },
+        {
+          "kind": "SpecificAvatar",
+          "count": {
+            "param": 3
+          },
+          "params": [
+            {
+              "param": 2
+            },
+            1
+          ]
+        },
+        {
+          "kind": "Item",
+          "count": {
+            "param": 4
+          },
+          "params": [
+            {
+              "param": 5
+            }
+          ]
+        }
+      ],
+      "triggers": [],
+      "name": "追加攻撃タイプのスターエンブレムセット",
+      "description": "「<gridfightinfo type=item id=355200102>」を#2個、「<gridfightinfo type=role id=1112 color=rarity><name></gridfightinfo>」を#4個、「<gridfightinfo type=item id=35030304>」を#5個獲得する。"
+    },
+    "321301": {
+      "selection": [
+        {
+          "kind": "Item",
+          "count": {
+            "param": 1
+          },
+          "params": [
+            {
+              "param": 0
+            }
+          ]
+        },
+        {
+          "kind": "SpecificAvatar",
+          "count": {
+            "param": 3
+          },
+          "params": [
+            {
+              "param": 2
+            },
+            1
+          ]
+        },
+        {
+          "kind": "Item",
+          "count": {
+            "param": 4
+          },
+          "params": [
+            {
+              "param": 5
+            }
+          ]
+        }
+      ],
+      "triggers": [],
+      "name": "持続ダメージタイプのスターエンブレムセット",
+      "description": "「<gridfightinfo type=item id=355200202>」を#2個、「<gridfightinfo type=role id=1210 color=rarity><name></gridfightinfo>」を#4個、「<gridfightinfo type=item id=47030108>」を#5個獲得する。"
+    },
+    "321401": {
+      "selection": [
+        {
+          "kind": "Item",
+          "count": {
+            "param": 1
+          },
+          "params": [
+            {
+              "param": 0
+            }
+          ]
+        },
+        {
+          "kind": "SpecificAvatar",
+          "count": {
+            "param": 3
+          },
+          "params": [
+            {
+              "param": 2
+            },
+            1
+          ]
+        },
+        {
+          "kind": "Item",
+          "count": {
+            "param": 4
+          },
+          "params": [
+            {
+              "param": 5
+            }
+          ]
+        }
+      ],
+      "triggers": [],
+      "name": "全体攻撃タイプのスターエンブレムセット",
+      "description": "「<gridfightinfo type=item id=355200302>」を#2個、「<gridfightinfo type=role id=1004 color=rarity><name></gridfightinfo>」を#4個、「<gridfightinfo type=item id=35030204>」を#5個獲得する。"
+    },
+    "321501": {
+      "selection": [
+        {
+          "kind": "Item",
+          "count": {
+            "param": 1
+          },
+          "params": [
+            {
+              "param": 0
+            }
+          ]
+        },
+        {
+          "kind": "SpecificAvatar",
+          "count": {
+            "param": 3
+          },
+          "params": [
+            {
+              "param": 2
+            },
+            1
+          ]
+        },
+        {
+          "kind": "Item",
+          "count": {
+            "param": 4
+          },
+          "params": [
+            {
+              "param": 5
+            }
+          ]
+        }
+      ],
+      "triggers": [],
+      "name": "連撃のスターエンブレムセット",
+      "description": "「<gridfightinfo type=item id=355200402>」を#2個、「<gridfightinfo type=role id=1405 color=rarity><name></gridfightinfo>」を#4個、「<gridfightinfo type=item id=35030204>」を#5個獲得する。"
+    },
+    "321601": {
+      "selection": [
+        {
+          "kind": "Item",
+          "count": {
+            "param": 1
+          },
+          "params": [
+            {
+              "param": 0
+            }
+          ]
+        },
+        {
+          "kind": "SpecificAvatar",
+          "count": {
+            "param": 3
+          },
+          "params": [
+            {
+              "param": 2
+            },
+            1
+          ]
+        },
+        {
+          "kind": "Item",
+          "count": {
+            "param": 4
+          },
+          "params": [
+            {
+              "param": 5
+            }
+          ]
+        }
+      ],
+      "triggers": [],
+      "name": "弱点撃破タイプのスターエンブレムセット",
+      "description": "「<gridfightinfo type=item id=355200502>」を#2個、「<gridfightinfo type=role id=1225 color=rarity><name></gridfightinfo>」を#4個、「<gridfightinfo type=item id=35030707>」を#5個獲得する。"
+    },
+    "321701": {
+      "selection": [
+        {
+          "kind": "Item",
+          "count": {
+            "param": 1
+          },
+          "params": [
+            {
+              "param": 0
+            }
+          ]
+        },
+        {
+          "kind": "SpecificAvatar",
+          "count": {
+            "param": 3
+          },
+          "params": [
+            {
+              "param": 2
+            },
+            1
+          ]
+        },
+        {
+          "kind": "Item",
+          "count": {
+            "param": 4
+          },
+          "params": [
+            {
+              "param": 5
+            }
+          ]
+        }
+      ],
+      "triggers": [],
+      "name": "召喚のスターエンブレムセット",
+      "description": "「<gridfightinfo type=item id=355200602>」を#2個、「<gridfightinfo type=role id=1204 color=rarity><name></gridfightinfo>」を#4個、「<gridfightinfo type=item id=35030204>」を#5個獲得する。"
+    },
+    "321801": {
+      "selection": [
+        {
+          "kind": "Item",
+          "count": {
+            "param": 1
+          },
+          "params": [
+            {
+              "param": 0
+            }
+          ]
+        },
+        {
+          "kind": "SpecificAvatar",
+          "count": {
+            "param": 3
+          },
+          "params": [
+            {
+              "param": 2
+            },
+            1
+          ]
+        },
+        {
+          "kind": "Item",
+          "count": {
+            "param": 4
+          },
+          "params": [
+            {
+              "param": 5
+            }
+          ]
+        }
+      ],
+      "triggers": [],
+      "name": "愉悦のスターエンブレムセット",
+      "description": "「<gridfightinfo type=item id=355200702>」を#2個、「<gridfightinfo type=role id=1501 color=rarity><name></gridfightinfo>」を#4個、「<gridfightinfo type=item id=35030204>」を#5個獲得する。"
+    },
+    "321901": {
+      "selection": [
+        {
+          "kind": "Item",
+          "count": {
+            "param": 1
+          },
+          "params": [
+            {
+              "param": 0
+            }
+          ]
+        },
+        {
+          "kind": "SpecificAvatar",
+          "count": {
+            "param": 3
+          },
+          "params": [
+            {
+              "param": 2
+            },
+            1
+          ]
+        },
+        {
+          "kind": "Item",
+          "count": {
+            "param": 4
+          },
+          "params": [
+            {
+              "param": 5
+            }
+          ]
+        }
+      ],
+      "triggers": [],
+      "name": "カウンターのスターエンブレムセット",
+      "description": "「<gridfightinfo type=item id=355200802>」を#2個、「<gridfightinfo type=role id=1221 color=rarity><name></gridfightinfo>」を#4個、「<gridfightinfo type=item id=35030204>」を#5個獲得する。"
+    },
+    "322001": {
+      "selection": [
+        {
+          "kind": "Item",
+          "count": {
+            "param": 1
+          },
+          "params": [
+            {
+              "param": 0
+            }
+          ]
+        },
+        {
+          "kind": "SpecificAvatar",
+          "count": {
+            "param": 3
+          },
+          "params": [
+            {
+              "param": 2
+            },
+            1
+          ]
+        },
+        {
+          "kind": "Item",
+          "count": {
+            "param": 4
+          },
+          "params": [
+            {
+              "param": 5
+            }
+          ]
+        }
+      ],
+      "triggers": [],
+      "name": "EPタイプのスターエンブレムセット",
+      "description": "「<gridfightinfo type=item id=355200902>」を#2個、「<gridfightinfo type=role id=1505 color=rarity><name></gridfightinfo>」を#4個、「<gridfightinfo type=item id=35030808>」を#5個獲得する。"
+    },
+    "322101": {
+      "selection": [
+        {
+          "kind": "Item",
+          "count": {
+            "param": 1
+          },
+          "params": [
+            {
+              "param": 0
+            }
+          ]
+        },
+        {
+          "kind": "SpecificAvatar",
+          "count": {
+            "param": 3
+          },
+          "params": [
+            {
+              "param": 2
+            },
+            1
+          ]
+        },
+        {
+          "kind": "Item",
+          "count": {
+            "param": 4
+          },
+          "params": [
+            {
+              "param": 5
+            }
+          ]
+        }
+      ],
+      "triggers": [],
+      "name": "治癒タイプのスターエンブレムセット",
+      "description": "「<gridfightinfo type=item id=355201002>」を#2個、「<gridfightinfo type=role id=1222 color=rarity><name></gridfightinfo>」を#4個、「<gridfightinfo type=item id=35030505>」を#5個獲得する。"
+    },
+    "322201": {
+      "selection": [
+        {
+          "kind": "Item",
+          "count": {
+            "param": 1
+          },
+          "params": [
+            {
+              "param": 0
+            }
+          ]
+        },
+        {
+          "kind": "SpecificAvatar",
+          "count": {
+            "param": 3
+          },
+          "params": [
+            {
+              "param": 2
+            },
+            1
+          ]
+        },
+        {
+          "kind": "Item",
+          "count": {
+            "param": 4
+          },
+          "params": [
+            {
+              "param": 5
+            }
+          ]
+        }
+      ],
+      "triggers": [],
+      "name": "ガーディアンのスターエンブレムセット",
+      "description": "「<gridfightinfo type=item id=355201102>」を#2個、「<gridfightinfo type=role id=1503 color=rarity><name></gridfightinfo>」を#4個、「<gridfightinfo type=item id=35030505>」を#5個獲得する。"
+    },
+    "100901": {
+      "selection": [
+        {
+          "kind": "WinStreak",
+          "count": {
+            "param": 0
+          },
+          "params": []
+        },
+        {
+          "kind": "Gold",
+          "count": {
+            "param": 1
+          },
+          "params": []
+        }
+      ],
+      "triggers": [],
+      "name": "勝利か、それとも勝利か",
+      "description": "現在の連勝数を#1にする。#2枚のコインを獲得する。"
+    },
+    "100701": {
+      "selection": [],
+      "triggers": [],
+      "name": "人材プールを漁る",
+      "description": "補給フェーズに入るたびに、まだ選ばれていないキャラとその装備をランダムで1つ獲得する。",
+      "economy": {
+        "kind": "UnselectedSupply"
+      }
+    },
+    "100702": {
+      "selection": [
+        {
+          "kind": "RandomEquipByCategory",
+          "count": {
+            "param": 0
+          },
+          "params": [
+            1
+          ]
+        },
+        {
+          "kind": "Gold",
+          "count": {
+            "param": 1
+          },
+          "params": []
+        }
+      ],
+      "triggers": [],
+      "name": "人材プールを漁る+",
+      "description": "補給フェーズに入るたびに、まだ選ばれていないキャラとその装備をランダムで獲得し、ランダムな基本装備を#1個とコイン#2枚を獲得する。",
+      "economy": {
+        "kind": "UnselectedSupply"
+      }
+    },
+    "100501": {
+      "selection": [],
+      "triggers": [
+        {
+          "kind": "NoSpendNode",
+          "nodes": 0,
+          "grants": [
+            {
+              "kind": "Refresh",
+              "count": {
+                "param": 0
+              },
+              "params": []
+            }
+          ]
+        }
+      ],
+      "name": "預金の利息",
+      "description": "新しいパートに入る時、前のパートでコインを使わなかった場合、<unbreak>#1[i]</unbreak>回の無料更新を獲得する。"
+    },
+    "100601": {
+      "selection": [],
+      "triggers": [
+        {
+          "kind": "LastSupply",
+          "nodes": 0,
+          "grants": [
+            {
+              "kind": "Gold",
+              "count": {
+                "param": 0
+              },
+              "params": []
+            }
+          ]
+        }
+      ],
+      "name": "残金の支払い",
+      "description": "最後の補給フェーズに入ると、#1枚のコインを獲得する。"
+    },
+    "102001": {
+      "selection": [],
+      "triggers": [
+        {
+          "kind": "AfterNodes",
+          "nodes": {
+            "param": 0
+          },
+          "grants": [
+            {
+              "kind": "Gold",
+              "count": {
+                "param": 1
+              },
+              "params": []
+            }
+          ]
+        }
+      ],
+      "name": "横たわる",
+      "description": "ショップでキャラの購入と更新ができなくなり、<unbreak>#1[i]</unbreak>パート継続する。その後、コインを<unbreak>#2[i]</unbreak>枚獲得する。",
+      "economy": {
+        "kind": "ShopClosed",
+        "nodes": {
+          "param": 0
+        }
+      }
+    },
+    "102101": {
+      "selection": [
+        {
+          "kind": "Gold",
+          "count": {
+            "param": 0
+          },
+          "params": []
+        }
+      ],
+      "triggers": [],
+      "name": "カンパニーの人材流動",
+      "description": "新しいパートに入るたびに、待機席の右端3枠のキャラが同じコストのランダムなキャラに変化する。コインを#1枚獲得する。",
+      "economy": {
+        "kind": "BenchTransform",
+        "count": 3,
+        "right": true
+      }
+    },
+    "102201": {
+      "selection": [
+        {
+          "kind": "Refresh",
+          "count": {
+            "param": 2
+          },
+          "params": []
+        }
+      ],
+      "triggers": [],
+      "name": "市場介入",
+      "description": "次回と#1回ごとのショップ更新は全て<color=#7196ff>コスト#2のキャラ</color>になり、無料更新を#3回獲得する。",
+      "economy": {
+        "kind": "FixedCostRefresh",
+        "interval": {
+          "param": 0
+        },
+        "cost": {
+          "param": 1
+        }
+      }
+    },
+    "102301": {
+      "selection": [],
+      "triggers": [
+        {
+          "kind": "AfterBoss",
+          "nodes": 0,
+          "grants": [
+            {
+              "kind": "Heal",
+              "count": {
+                "param": 0
+              },
+              "params": []
+            }
+          ]
+        }
+      ],
+      "name": "生気回復",
+      "description": "ボス戦終了時、パーティHPを#1回復する。"
+    },
+    "200201": {
+      "selection": [],
+      "triggers": [],
+      "name": "双子素数",
+      "description": "この投資戦略を獲得後、初めてコスト1/2/3/4/5のキャラを購入すると、<unbreak>#1[i]</unbreak>/<unbreak>#2[i]</unbreak>/<unbreak>#3[i]</unbreak>/<unbreak>#4[i]</unbreak>/<unbreak>#5[i]</unbreak>の経験値を獲得する。",
+      "economy": {
+        "kind": "FirstPurchaseXp"
+      }
+    },
+    "200401": {
+      "selection": [],
+      "triggers": [],
+      "name": "バリュー投資・ゴールド",
+      "description": "ランダムな★2の<color=#b4b4b4>コスト1のキャラ</color>を1体獲得する。新しいパートに入るたびに、同じキャラの★1を1体獲得し、補給後さらに#1体獲得する。この効果は試合終了まで継続する。",
+      "economy": {
+        "kind": "RecurringRole",
+        "cost": 1,
+        "supplyCount": {
+          "param": 0
+        }
+      }
+    },
+    "202401": {
+      "selection": [
+        {
+          "kind": "RandomEquipByCategory",
+          "count": {
+            "param": 0
+          },
+          "params": [
+            1
+          ]
+        }
+      ],
+      "triggers": [],
+      "name": "ノーポジション",
+      "description": "ランダムな基本装備を#1個獲得する。新しいパートに入る時、アイテム欄と待機席に装備がない場合（消耗品を除く）、経験値を#2獲得する。",
+      "economy": {
+        "kind": "EmptyItemsXp",
+        "xp": {
+          "param": 1
+        }
+      }
+    },
+    "202501": {
+      "selection": [],
+      "triggers": [],
+      "name": "通貨の過剰発行",
+      "description": "現在持っているコインをすべて失い、#1パート後に、その金額に#2を加えた枚数のコインを獲得する。",
+      "economy": {
+        "kind": "DeferredCapital",
+        "nodes": {
+          "param": 0
+        },
+        "bonus": {
+          "param": 1
+        }
+      }
+    },
+    "202601": {
+      "selection": [],
+      "triggers": [],
+      "name": "人材の空洞化",
+      "description": "パート開始時、待機席にキャラが#2名以下の場合、経験値を<unbreak>#1[i]</unbreak>獲得する。",
+      "economy": {
+        "kind": "BenchXp",
+        "maximum": {
+          "param": 1
+        },
+        "xp": {
+          "param": 0
+        }
+      }
+    },
+    "202701": {
+      "selection": [],
+      "triggers": [],
+      "name": "人材の宝庫",
+      "description": "パート開始時、待機席にキャラが#2名以上の場合、経験値を<unbreak>#1[i]</unbreak>獲得する。",
+      "economy": {
+        "kind": "BenchXp",
+        "minimum": {
+          "param": 1
+        },
+        "xp": {
+          "param": 0
+        }
+      }
+    },
+    "203601": {
+      "selection": [
+        {
+          "kind": "AllRolesOfCost",
+          "count": 1,
+          "params": [
+            {
+              "param": 0
+            },
+            1
+          ]
+        }
+      ],
+      "triggers": [],
+      "name": "天下の英才ここに集う",
+      "description": "すべての<unbreak>#1[i]</unbreak>コストキャラを1体ずつ獲得する。"
+    },
+    "204701": {
+      "selection": [
+        {
+          "kind": "RandomEquipByCategory",
+          "count": {
+            "param": 0
+          },
+          "params": [
+            3
+          ]
+        }
+      ],
+      "triggers": [],
+      "name": "双星の贈り物",
+      "description": "ランダムな「スターエンブレム」を<unbreak>#1[i]</unbreak>個獲得する。"
+    },
+    "204801": {
+      "selection": [
+        {
+          "kind": "RoleBudget",
+          "count": 12,
+          "params": [
+            3
+          ]
+        }
+      ],
+      "triggers": [],
+      "name": "人材福袋",
+      "description": "<unbreak>12</unbreak>コイン分のキャラを配布し、そのうち必ず<color=#7196ff>コスト3</color>のキャラが1人いる！"
+    },
+    "204802": {
+      "selection": [
+        {
+          "kind": "RoleBudget",
+          "count": 18,
+          "params": [
+            4
+          ]
+        }
+      ],
+      "triggers": [],
+      "name": "人材福袋+",
+      "description": "<unbreak>18</unbreak>コイン分のキャラを配布し、そのうち必ず<color=#927fe7>コスト4</color>のキャラが1人いる！"
+    },
+    "204803": {
+      "selection": [
+        {
+          "kind": "RoleBudget",
+          "count": 26,
+          "params": [
+            5
+          ]
+        }
+      ],
+      "triggers": [],
+      "name": "人材福袋++",
+      "description": "<unbreak>26</unbreak>コイン分のキャラを配布し、そのうち必ず<color=#ffd471>コスト5</color>のキャラが1人いる！"
+    },
+    "240301": {
+      "selection": [],
+      "triggers": [],
+      "name": "幻月集結",
+      "description": "「幻月遊儀」のメンバーの半数を獲得する。新たなパートに<unbreak>#1[i]</unbreak>回入ると、残りのメンバーと「<gridfightinfo type=item id=99999>」を獲得する。",
+      "economy": {
+        "kind": "SplitTrait",
+        "trait": 100302,
+        "nodes": {
+          "param": 0
+        },
+        "item": 99999
+      }
+    },
+    "300401": {
+      "selection": [],
+      "triggers": [],
+      "name": "確率イベント",
+      "description": "更新時に<unbreak>#1[i]%</unbreak>の確率で無料更新が1回獲得できる。",
+      "economy": {
+        "kind": "RefreshChance",
+        "chanceParam": 0
+      }
+    },
+    "300601": {
+      "selection": [],
+      "triggers": [],
+      "name": "不労所得",
+      "description": "新しいパートに進むたびに経験値を獲得し、その値は待機席の一番左にいるキャラの基本コストに等しい。",
+      "economy": {
+        "kind": "LeftBenchXp"
+      }
+    },
+    "300701": {
+      "selection": [
+        {
+          "kind": "RandomAvatar",
+          "count": {
+            "param": 0
+          },
+          "params": [
+            4,
+            2
+          ]
+        },
+        {
+          "kind": "Item",
+          "count": {
+            "param": 1
+          },
+          "params": [
+            350106
+          ]
+        },
+        {
+          "kind": "Refresh",
+          "count": {
+            "param": 2
+          },
+          "params": []
+        }
+      ],
+      "triggers": [],
+      "name": "タイムリーな救い",
+      "description": "ランダムな★2<color=#927fe7>コスト4のキャラ</color>を#1体と「<gridfightinfo type=item id=350106>」を#2個獲得し、無料更新を#3回獲得する。"
+    },
+    "300901": {
+      "selection": [
+        {
+          "kind": "Gold",
+          "count": {
+            "param": 0
+          },
+          "params": []
+        }
+      ],
+      "triggers": [
+        {
+          "kind": "EveryNode",
+          "nodes": 0,
+          "grants": [
+            {
+              "kind": "Exp",
+              "count": {
+                "param": 1
+              },
+              "params": []
+            }
+          ]
+        }
+      ],
+      "name": "買い切り型",
+      "description": "利息を得られなくなり、直ちにコインを#1枚獲得する。新しいパートに入るたびに、経験値を#2獲得する。",
+      "economy": {
+        "kind": "NoInterest"
+      }
+    },
+    "301001": {
+      "selection": [
+        {
+          "kind": "Gold",
+          "count": {
+            "param": 0
+          },
+          "params": []
+        }
+      ],
+      "triggers": [],
+      "name": "十分な元金",
+      "description": "コインを#1枚獲得し、新しいパートに入るたびに、コインを#2枚以上を所持している場合、<unbreak>10</unbreak>枚ごとに1回無料更新を獲得する（最大3回まで）。",
+      "economy": {
+        "kind": "SavingsRefresh",
+        "threshold": {
+          "param": 1
+        }
+      }
+    },
+    "301002": {
+      "selection": [
+        {
+          "kind": "Gold",
+          "count": {
+            "param": 0
+          },
+          "params": []
+        }
+      ],
+      "triggers": [],
+      "name": "十分な元金+",
+      "description": "コインを#1枚獲得し、新しいパートに入るたびに、コインを#2枚以上を所持している場合、<unbreak>10</unbreak>枚ごとに1回無料更新を獲得する（最大3回まで）。",
+      "economy": {
+        "kind": "SavingsRefresh",
+        "threshold": {
+          "param": 1
+        }
+      }
+    },
+    "301101": {
+      "selection": [],
+      "triggers": [],
+      "name": "出世コース爆走",
+      "description": "レベルアップするたびに★2のキャラ1体とコイン#1枚を獲得し、このキャラのコストは自分のレベルから4を引いた値（最小値：コスト1）。",
+      "economy": {
+        "kind": "LevelRole",
+        "gold": {
+          "param": 0
+        }
+      }
+    },
+    "301601": {
+      "selection": [],
+      "triggers": [],
+      "name": "ゴールドハンター",
+      "description": "コインを消費してショップを更新するたびに、#1の経験値を獲得する。",
+      "economy": {
+        "kind": "PaidRefreshXp",
+        "xp": {
+          "param": 0
+        }
+      }
+    },
+    "303501": {
+      "selection": [],
+      "triggers": [
+        {
+          "kind": "NextBoss",
+          "nodes": 0,
+          "grants": [
+            {
+              "kind": "AllBasicEquipment",
+              "count": {
+                "param": 0
+              },
+              "params": []
+            }
+          ]
+        }
+      ],
+      "name": "武器卸売業者",
+      "description": "次のボスパート終了後、全タイプの基本装備を<unbreak>#1[i]</unbreak>個ずつ獲得する。"
+    },
+    "303801": {
+      "selection": [],
+      "triggers": [],
+      "name": "不等価交換",
+      "description": "パーティHPとコインを入れ替える。",
+      "economy": {
+        "kind": "SwapHpGold"
+      }
+    },
+    "330301": {
+      "selection": [
+        {
+          "kind": "DuplicateEmblems",
+          "count": 1,
+          "params": []
+        },
+        {
+          "kind": "Exp",
+          "count": {
+            "param": 0
+          },
+          "params": []
+        }
+      ],
+      "triggers": [],
+      "name": "複製品",
+      "description": "すでに持っているスターエンブレムの複製品を獲得し、経験値を#1獲得する。"
+    },
+    "330501": {
+      "selection": [
+        {
+          "kind": "Item",
+          "count": {
+            "param": 0
+          },
+          "params": [
+            99999
+          ]
+        }
+      ],
+      "triggers": [
+        {
+          "kind": "ForNextNodes",
+          "nodes": {
+            "param": 1
+          },
+          "grants": [
+            {
+              "kind": "Item",
+              "count": {
+                "param": 2
+              },
+              "params": [
+                99999
+              ]
+            }
+          ]
+        }
+      ],
+      "name": "軍需品のサプライチェーン",
+      "description": "「<gridfightinfo type=item id=99999>」を#1個獲得し、次の#2パートの開始時に「<gridfightinfo type=item id=99999>」を#3個獲得する。"
+    },
+    "332501": {
+      "selection": [
+        {
+          "kind": "Item",
+          "count": {
+            "param": 0
+          },
+          "params": [
+            350601
+          ]
+        },
+        {
+          "kind": "RandomEquipByCategory",
+          "count": {
+            "param": 1
+          },
+          "params": [
+            1
+          ]
+        },
+        {
+          "kind": "Gold",
+          "count": {
+            "param": 2
+          },
+          "params": []
+        }
+      ],
+      "triggers": [],
+      "name": "クロスオーバーパック",
+      "description": "「<gridfightinfo type=item id=350601>」<unbreak>#1[i]</unbreak>個、ランダムな基本装備<unbreak>#2[i]</unbreak>個、コイン<unbreak>#3[i]</unbreak>枚を獲得する。"
+    },
+    "340101": {
+      "selection": [
+        {
+          "kind": "RandomEquipByCategory",
+          "count": {
+            "param": 0
+          },
+          "params": [
+            3
+          ]
+        },
+        {
+          "kind": "Gold",
+          "count": {
+            "param": 1
+          },
+          "params": []
+        }
+      ],
+      "triggers": [],
+      "name": "人脈ネットワーク",
+      "description": "ランダムなスターエンブレム<unbreak>#1[i]</unbreak>個とコイン<unbreak>#2[i]</unbreak>枚を獲得する。"
+    },
+    "340102": {
+      "selection": [
+        {
+          "kind": "RandomEquipByCategory",
+          "count": {
+            "param": 0
+          },
+          "params": [
+            3
+          ]
+        },
+        {
+          "kind": "Item",
+          "count": {
+            "param": 1
+          },
+          "params": [
+            350103
+          ]
+        },
+        {
+          "kind": "Gold",
+          "count": {
+            "param": 2
+          },
+          "params": []
+        }
+      ],
+      "triggers": [],
+      "name": "人脈ネットワーク+",
+      "description": "ランダムなスターエンブレム<unbreak>#1[i]</unbreak>個、「<gridfightinfo type=item id=350103>」<unbreak>#2[i]</unbreak>個、コイン<unbreak>#3[i]</unbreak>枚を獲得する。"
+    },
+    "340201": {
+      "selection": [
+        {
+          "kind": "RandomEquipByCategory",
+          "count": {
+            "param": 0
+          },
+          "params": [
+            3
+          ]
+        }
+      ],
+      "triggers": [
+        {
+          "kind": "AfterNodes",
+          "nodes": {
+            "param": 1
+          },
+          "grants": [
+            {
+              "kind": "Item",
+              "count": {
+                "param": 2
+              },
+              "params": [
+                350701
+              ]
+            }
+          ]
+        }
+      ],
+      "name": "増員準備",
+      "description": "ランダムなスターエンブレムを<unbreak>#1[i]</unbreak>個獲得する。新たなパートに<unbreak>#2[i]</unbreak>回入った後、「<gridfightinfo type=item id=350701>」を<unbreak>#3[i]</unbreak>個獲得する。"
+    },
+    "352101": {
+      "selection": [
+        {
+          "kind": "Refresh",
+          "count": {
+            "param": 1
+          },
+          "params": []
+        },
+        {
+          "kind": "Gold",
+          "count": {
+            "param": 2
+          },
+          "params": []
+        }
+      ],
+      "triggers": [],
+      "name": "めちゃくちゃ",
+      "description": "新しいパートに入るたびに、待機席の左端<unbreak>#1[i]</unbreak>スロットのキャラが同じコストのランダムなキャラに変化する。直ちに無料更新を<unbreak>#2[i]</unbreak>回とコイン<unbreak>#3[i]</unbreak>枚を獲得する。",
+      "economy": {
+        "kind": "BenchTransform",
+        "count": {
+          "param": 0
+        },
+        "right": false
+      }
+    },
+    "352102": {
+      "selection": [
+        {
+          "kind": "Refresh",
+          "count": {
+            "param": 1
+          },
+          "params": []
+        },
+        {
+          "kind": "Gold",
+          "count": {
+            "param": 2
+          },
+          "params": []
+        }
+      ],
+      "triggers": [],
+      "name": "めちゃくちゃ+",
+      "description": "新しいパートに入るたびに、待機席の左端<unbreak>#1[i]</unbreak>スロットのキャラが同じコストのランダムなキャラに変化する。直ちに無料更新を<unbreak>#2[i]</unbreak>回とコイン<unbreak>#3[i]</unbreak>枚を獲得する。",
+      "economy": {
+        "kind": "BenchTransform",
+        "count": {
+          "param": 0
+        },
+        "right": false
+      }
+    },
+    "103701": {
+      "selection": [
+        {
+          "kind": "Exp",
+          "count": {
+            "param": 2
+          },
+          "params": []
+        }
+      ],
+      "triggers": [],
+      "name": "成長の喜び",
+      "description": "レベル<unbreak>#1[i]</unbreak>に到達すると、経験値の購入に必要なコインが<unbreak>#2[i]</unbreak>枚減る。即座に経験値を<unbreak>#3[i]</unbreak>獲得する。",
+      "economy": {
+        "kind": "LevelXpDiscount",
+        "level": {
+          "param": 0
+        },
+        "discount": {
+          "param": 1
+        }
+      }
+    },
+    "101101": {
+      "selection": [],
+      "triggers": [],
+      "name": "金先物",
+      "description": "#1パート後、更新不可のゴールド品質の投資戦略を3つから1つ選択する。",
+      "economy": {
+        "kind": "BonusInvestment",
+        "quality": "Gold",
+        "nodes": {
+          "param": 0
+        },
+        "rerolls": 0
+      }
+    },
+    "201101": {
+      "selection": [],
+      "triggers": [],
+      "name": "プリズム先物",
+      "description": "#1パート後、更新不可のプリズム品質の投資戦略を3つの中から1つ選択する。",
+      "economy": {
+        "kind": "BonusInvestment",
+        "quality": "Prismatic",
+        "nodes": {
+          "param": 0
+        },
+        "rerolls": 0
+      }
+    },
+    "203201": {
+      "selection": [],
+      "triggers": [],
+      "name": "白銀投資",
+      "description": "即座にシルバー品質の投資戦略を3つから1つ選ぶ。更新チャンスは#1回。#2パート後、もう1回繰り返す。",
+      "economy": {
+        "kind": "BonusInvestment",
+        "quality": "Silver",
+        "nodes": {
+          "param": 1
+        },
+        "rerolls": {
+          "param": 0
+        },
+        "immediate": true
+      }
+    },
+    "205301": {
+      "selection": [
+        {
+          "kind": "Item",
+          "count": 1,
+          "params": [
+            99999
+          ]
+        }
+      ],
+      "triggers": [],
+      "name": "再審議・ゴールド",
+      "description": "「<gridfightinfo type=item id=99999>」を1個獲得する。新たなパートに<unbreak>#1[i]</unbreak>回入った後、更新できないゴールド投資戦略を1回選択する。",
+      "economy": {
+        "kind": "BonusInvestment",
+        "quality": "Gold",
+        "nodes": {
+          "param": 0
+        },
+        "rerolls": 0
+      }
+    },
+    "305001": {
+      "selection": [
+        {
+          "kind": "Item",
+          "count": 1,
+          "params": [
+            99999
+          ]
+        },
+        {
+          "kind": "Gold",
+          "count": 3,
+          "params": []
+        }
+      ],
+      "triggers": [],
+      "name": "再審議・プリズム",
+      "description": "「<gridfightinfo type=item id=99999>」を1個と、コインを3枚獲得する。新たなパートに4回入った後、更新できないプリズム投資戦略を1回選択する。",
+      "economy": {
+        "kind": "BonusInvestment",
+        "quality": "Prismatic",
+        "nodes": {
+          "param": 0
+        },
+        "rerolls": 0
+      }
+    },
+    "104201": {
+      "selection": [],
+      "triggers": [],
+      "name": "投資アップグレード",
+      "description": "次に獲得する投資戦略のレア度+1。",
+      "economy": {
+        "kind": "UpgradeInvestment"
+      }
+    },
+    "201201": {
+      "selection": [],
+      "triggers": [],
+      "name": "仕入れ担当・ゴールド",
+      "description": "#1回更新するたびに、ショップには待機席の一番左にいるキャラと同じコストのキャラが5体表示される。",
+      "economy": {
+        "kind": "Procurement",
+        "interval": {
+          "param": 0
+        }
+      }
+    },
+    "303101": {
+      "selection": [],
+      "triggers": [],
+      "name": "仕入れ担当・プリズム",
+      "description": "#1回更新するたびに、ショップには待機席の一番左にいるキャラと同じコストのキャラが5体表示される。",
+      "economy": {
+        "kind": "Procurement",
+        "interval": {
+          "param": 0
+        }
+      }
+    },
+    "101102": {
+      "selection": [],
+      "triggers": [],
+      "name": "金先物+",
+      "description": "#1パート後、更新不可のゴールド品質の投資戦略を3つから1つ選択する。",
+      "economy": {
+        "kind": "BonusInvestment",
+        "quality": "Gold",
+        "nodes": {
+          "param": 0
+        },
+        "rerolls": 0
+      }
+    },
+    "201102": {
+      "selection": [],
+      "triggers": [],
+      "name": "プリズム先物+",
+      "description": "#1パート後、更新不可のプリズム投資戦略を3つの中から1つ選択する。",
+      "economy": {
+        "kind": "BonusInvestment",
+        "quality": "Prismatic",
+        "nodes": {
+          "param": 0
+        },
+        "rerolls": 0
+      }
+    },
+    "302201": {
+      "selection": [],
+      "triggers": [],
+      "name": "金の投資",
+      "description": "ゴールド品質の投資戦略を3つから1つ選択し、更新は#1回可能。#2パート後に、もう1つ獲得できる。",
+      "economy": {
+        "kind": "BonusInvestment",
+        "quality": "Gold",
+        "nodes": {
+          "param": 1
+        },
+        "rerolls": {
+          "param": 0
+        },
+        "immediate": true
+      }
+    },
+    "302601": {
+      "selection": [],
+      "triggers": [],
+      "name": "バリュー投資・プリズム",
+      "description": "ランダムな★2の<color=#6cce9f>コスト2のキャラ</color>を1体獲得する。新しいパートに入るたびに、同じキャラの★1を1体獲得し、補給後さらに#1体獲得する。この効果は試合終了まで継続する。",
+      "economy": {
+        "kind": "RecurringRole",
+        "cost": 2,
+        "supplyCount": {
+          "param": 0
+        }
+      }
+    },
+    "202402": {
+      "selection": [
+        {
+          "kind": "RandomEquipByCategory",
+          "count": {
+            "param": 0
+          },
+          "params": [
+            1
+          ]
+        },
+        {
+          "kind": "Exp",
+          "count": {
+            "param": 2
+          },
+          "params": []
+        }
+      ],
+      "triggers": [],
+      "name": "ノーポジション+",
+      "description": "ランダムな基本装備を#1個と#3の経験値を獲得する。新しいパートに入る時、アイテム欄と待機席に装備がない場合（消耗品を除く）、経験値を#2獲得する。",
+      "economy": {
+        "kind": "EmptyItemsXp",
+        "xp": {
+          "param": 1
+        }
+      }
+    },
+    "101202": {
+      "selection": [
+        {
+          "kind": "Gold",
+          "count": {
+            "param": 2
+          },
+          "params": []
+        }
+      ],
+      "triggers": [],
+      "name": "キャッシュバック+",
+      "description": "<color=#ffd471>コスト5のキャラ</color>を#1体購入するごとに、#2枚のコインを獲得し、直ちにコインを#3枚獲得する。",
+      "economy": {
+        "kind": "Rebate",
+        "cost": 5,
+        "purchases": {
+          "param": 0
+        },
+        "gold": {
+          "param": 1
+        }
+      }
+    },
+    "102701": {
+      "selection": [
+        {
+          "kind": "Item",
+          "count": {
+            "param": 0
+          },
+          "params": [
+            350101
+          ]
+        }
+      ],
+      "triggers": [],
+      "name": "全員昇進",
+      "description": "フィールド上の全てのキャラは、自身のコストより1高いランダムなキャラに永続的に進化する（最大コスト5）。「<gridfightinfo type=item id=350101>」を#1個獲得する。",
+      "economy": {
+        "kind": "PromoteField"
+      }
+    },
+    "202101": {
+      "selection": [
+        {
+          "kind": "Refresh",
+          "count": {
+            "param": 0
+          },
+          "params": []
+        }
+      ],
+      "triggers": [],
+      "name": "大量解雇",
+      "description": "フィールドと待機席のキャラを全て売却し、価額の2倍のコインと#1回の無料更新を獲得する。",
+      "economy": {
+        "kind": "SellAll"
+      }
+    },
+    "203101": {
+      "selection": [
+        {
+          "kind": "Item",
+          "count": {
+            "param": 0
+          },
+          "params": [
+            350106
+          ]
+        },
+        {
+          "kind": "Gold",
+          "count": {
+            "param": 1
+          },
+          "params": []
+        }
+      ],
+      "triggers": [],
+      "name": "大規模採用",
+      "description": "全てのコインを消費し、失ったコイン4枚ごとにランダムな<color=#927fe7>コスト4のキャラ</color>を1体獲得する。（最大#3枚まで消費する）。「<gridfightinfo type=item id=350106>」を#1個、コイン#2枚を獲得する。",
+      "economy": {
+        "kind": "Reinvest",
+        "cap": {
+          "param": 2
+        },
+        "cost": 4
+      }
+    },
+    "102901": {
+      "selection": [
+        {
+          "kind": "Refresh",
+          "count": {
+            "param": 1
+          },
+          "params": []
+        }
+      ],
+      "triggers": [],
+      "name": "同類項をまとめる",
+      "description": "無料更新を#2回獲得する。ショップを更新した時、同じキャラが2体出現した場合、コインを#1枚獲得する。",
+      "economy": {
+        "kind": "DuplicateShopGold",
+        "gold": {
+          "param": 0
+        }
+      }
+    },
+    "200801": {
+      "selection": [],
+      "triggers": [],
+      "name": "市場活力",
+      "description": "ショップでは一定の確率で★2のコスト1または<color=#6cce9f>コスト2のキャラ</color>が現れる。レベルが上がるにつれて出現確率がアップする。",
+      "economy": {
+        "kind": "TwoStarShop",
+        "chanceParam": 0,
+        "perLevelParam": 1
+      }
+    },
+    "130901": {
+      "selection": [],
+      "triggers": [
+        {
+          "kind": "AfterNodes",
+          "nodes": {
+            "param": 0
+          },
+          "grants": [
+            {
+              "kind": "Item",
+              "count": {
+                "param": 1
+              },
+              "params": [
+                350107
+              ]
+            }
+          ]
+        }
+      ],
+      "name": "ラッキートークン・シルバー",
+      "description": "#1個のパートに入った後、「<gridfightinfo type=item id=350107>」を#2個獲得する。"
+    },
+    "231201": {
+      "selection": [
+        {
+          "kind": "Item",
+          "count": {
+            "param": 0
+          },
+          "params": [
+            350601
+          ]
+        }
+      ],
+      "triggers": [
+        {
+          "kind": "AfterNodes",
+          "nodes": {
+            "param": 1
+          },
+          "grants": [
+            {
+              "kind": "Item",
+              "count": 1,
+              "params": [
+                99999
+              ]
+            }
+          ]
+        }
+      ],
+      "name": "レッドダイヤモンドの光",
+      "description": "「<gridfightinfo type=item id=350601>」を#1個獲得し、#2パートをクリアすると、「<gridfightinfo type=item id=99999>」を獲得する。"
+    },
+    "231301": {
+      "selection": [
+        {
+          "kind": "Item",
+          "count": {
+            "param": 0
+          },
+          "params": [
+            350602
+          ]
+        }
+      ],
+      "triggers": [
+        {
+          "kind": "AfterNodes",
+          "nodes": {
+            "param": 1
+          },
+          "grants": [
+            {
+              "kind": "Item",
+              "count": 1,
+              "params": [
+                99999
+              ]
+            }
+          ]
+        }
+      ],
+      "name": "ブルーダイヤモンドの光",
+      "description": "「<gridfightinfo type=item id=350602>」を#1個獲得し、#2パートをクリアすると、「<gridfightinfo type=item id=99999>」を獲得する。"
+    },
+    "301901": {
+      "selection": [
+        {
+          "kind": "Item",
+          "count": {
+            "param": 0
+          },
+          "params": [
+            350105
+          ]
+        }
+      ],
+      "triggers": [],
+      "name": "臨時雇用契約",
+      "description": "「<gridfightinfo type=item id=350105>」を#1個獲得する。次のパートに進むと、未使用の「<gridfightinfo type=item id=350105>」はすべて消える。",
+      "economy": {
+        "kind": "TemporaryItem",
+        "item": 350105
+      }
+    },
+    "301801": {
+      "selection": [],
+      "triggers": [],
+      "name": "奮闘協定",
+      "description": "経験値の購入にコインの代わりに、パーティHPを#1消費する。ボス戦闘終了時にパーティHPを#2回復する。",
+      "economy": {
+        "kind": "HpXpPurchase",
+        "hp": {
+          "param": 0
+        },
+        "bossHeal": {
+          "param": 1
+        }
+      }
+    },
+    "302901": {
+      "selection": [
+        {
+          "kind": "Item",
+          "count": 1,
+          "params": [
+            350701
+          ]
+        },
+        {
+          "kind": "Gold",
+          "count": {
+            "param": 1
+          },
+          "params": []
+        }
+      ],
+      "triggers": [],
+      "name": "スケール管理",
+      "description": "最大レベルが<unbreak>#1[i]</unbreak>になり、「<gridfightinfo type=item id=350701>」と#2枚のコインを獲得する。",
+      "economy": {
+        "kind": "LevelCap",
+        "level": {
+          "param": 0
+        }
+      }
+    },
+    "302801": {
+      "selection": [],
+      "triggers": [],
+      "name": "切り札",
+      "description": "味方のパーティHPが0になる時、そのダメージを無効化してHPを#1にし、経験値#2とコイン#3枚を獲得する。",
+      "economy": {
+        "kind": "LethalGuard",
+        "hp": {
+          "param": 0
+        },
+        "xp": {
+          "param": 1
+        },
+        "gold": {
+          "param": 2
+        }
+      }
+    },
+    "303001": {
+      "selection": [],
+      "triggers": [],
+      "name": "スターピース保険",
+      "description": "失ったHPと同じ数のコインを獲得する。戦闘後にパーティHPを#1回復する。",
+      "economy": {
+        "kind": "HpRefund",
+        "heal": {
+          "param": 0
+        }
+      }
+    },
+    "201701": {
+      "selection": [
+        {
+          "kind": "Gold",
+          "count": {
+            "param": 1
+          },
+          "params": []
+        }
+      ],
+      "triggers": [],
+      "name": "強がり",
+      "description": "戦闘に敗北した時に連勝数は維持され、受けるパーティHPダメージ+#1。コインを#2枚獲得する。",
+      "economy": {
+        "kind": "PreserveStreak",
+        "extraLoss": {
+          "param": 0
+        }
+      }
+    },
+    "130501": {
+      "selection": [],
+      "triggers": [],
+      "name": "保険",
+      "description": "パーティHPが#1失われるごとに、コイン#2枚とランダムな基本装備を#3個獲得する。",
+      "economy": {
+        "kind": "HpInsurance",
+        "hp": {
+          "param": 0
+        },
+        "gold": {
+          "param": 1
+        },
+        "equipment": {
+          "param": 2
+        }
+      }
+    },
+    "200101": {
+      "selection": [
+        {
+          "kind": "Gold",
+          "count": {
+            "param": 0
+          },
+          "params": []
+        }
+      ],
+      "triggers": [
+        {
+          "kind": "EveryNode",
+          "nodes": 0,
+          "grants": [
+            {
+              "kind": "Gold",
+              "count": {
+                "param": 1
+              },
+              "params": []
+            }
+          ]
+        }
+      ],
+      "name": "定期ボーナス",
+      "description": "直ちにコイン#1枚を獲得し、新しいパートに入るたびにコインを#2枚獲得する。"
+    },
+    "101301": {
+      "selection": [],
+      "triggers": [],
+      "name": "スケールエフェクト",
+      "description": "初めて同じキャラを#1体獲得すると、<gridfightinfo type=item id=350106>を#2個獲得する。",
+      "economy": {
+        "kind": "AcquisitionThreshold",
+        "threshold": {
+          "param": 0
+        },
+        "item": 350106,
+        "count": {
+          "param": 1
+        }
+      }
+    },
+    "101801": {
+      "selection": [],
+      "triggers": [],
+      "name": "戦力更新",
+      "description": "装備を合成する時、無料更新を#1回獲得する。",
+      "economy": {
+        "kind": "CraftRefresh",
+        "refresh": {
+          "param": 0
+        }
+      }
+    },
+    "104001": {
+      "selection": [
+        {
+          "kind": "Item",
+          "count": {
+            "param": 1
+          },
+          "params": [
+            350105
+          ]
+        }
+      ],
+      "triggers": [],
+      "name": "星々の印",
+      "description": "★3のキャラクターを合成するたび、コインを<unbreak>#1[i]</unbreak>枚獲得する。即座に「<gridfightinfo type=item id=350105>」を<unbreak>#2[i]</unbreak>個獲得する。",
+      "economy": {
+        "kind": "MergeGold",
+        "star": 3,
+        "gold": {
+          "param": 0
+        }
+      }
+    },
+    "130401": {
+      "selection": [],
+      "triggers": [],
+      "name": "ダイヤモンド商人",
+      "description": "レベル9に到達すると、「<gridfightinfo type=item id=350701>」を獲得する。",
+      "economy": {
+        "kind": "LevelItem",
+        "level": 9,
+        "item": 350701
+      }
+    },
+    "130101": {
+      "selection": [
+        {
+          "kind": "RandomEquipByCategory",
+          "count": {
+            "param": 0
+          },
+          "params": [
+            1
+          ]
+        }
+      ],
+      "triggers": [],
+      "name": "カンパニー軍備更新・シルバー",
+      "description": "新しいパートに入るたびに、アイテム欄の装備品は同じレア度の別の装備に変化する。ランダムな基本装備を#1個獲得する。",
+      "economy": {
+        "kind": "BagEquipmentTransform"
+      }
+    },
+    "230601": {
+      "selection": [
+        {
+          "kind": "RandomEquipByCategory",
+          "count": {
+            "param": 0
+          },
+          "params": [
+            1
+          ]
+        }
+      ],
+      "triggers": [],
+      "name": "カンパニー軍備更新・ゴールド",
+      "description": "新しいパートに入るたびに、アイテム欄の装備品は同じレア度の別の装備に変化する。ランダムな基本装備を#1個獲得する。",
+      "economy": {
+        "kind": "BagEquipmentTransform"
+      }
+    },
+    "330601": {
+      "selection": [
+        {
+          "kind": "RandomEquipByCategory",
+          "count": {
+            "param": 0
+          },
+          "params": [
+            3
+          ]
+        }
+      ],
+      "triggers": [],
+      "name": "カンパニー軍備更新・プリズム",
+      "description": "新しいパートに入るたびに、アイテム欄の装備品は同じレア度の別の装備に変化する。ランダムな特権装備を1個獲得する。",
+      "economy": {
+        "kind": "BagEquipmentTransform"
+      }
+    },
+    "101501": {
+      "selection": [
+        {
+          "kind": "Gold",
+          "count": {
+            "param": 1
+          },
+          "params": []
+        }
+      ],
+      "triggers": [],
+      "name": "戦いで戦いを養う",
+      "description": "遭遇パートの戦闘後、「<gridfightinfo type=item id=99999>」を#1個入手する。コインを#2枚を獲得する。",
+      "economy": {
+        "kind": "EncounterItem",
+        "item": 99999,
+        "count": {
+          "param": 0
+        }
+      }
+    },
+    "230902": {
+      "selection": [
+        {
+          "kind": "Item",
+          "count": {
+            "param": 0
+          },
+          "params": [
+            99991
+          ]
+        },
+        {
+          "kind": "Gold",
+          "count": {
+            "param": 1
+          },
+          "params": []
+        }
+      ],
+      "triggers": [],
+      "name": "秘典+",
+      "description": "「<gridfightinfo type=item id=99991>」を#1個入手し、コインを#2枚獲得する。"
+    },
+    "131201": {
+      "selection": [
+        {
+          "kind": "Item",
+          "count": 1,
+          "params": [
+            352101
+          ]
+        },
+        {
+          "kind": "Gold",
+          "count": {
+            "param": 0
+          },
+          "params": []
+        }
+      ],
+      "triggers": [],
+      "name": "無害ゴミ",
+      "description": "「<gridfightinfo type=item id=352101>」を1個入手し、コインを<unbreak>#1[i]</unbreak>枚獲得する。"
+    },
+    "151001": {
+      "selection": [],
+      "triggers": [],
+      "name": "イージーモード",
+      "description": "敵の難易度を#1下げ、最低0まで下がる。",
+      "economy": {
+        "kind": "DifficultyReduction",
+        "amount": {
+          "param": 0
+        },
+        "eliteOnly": false
+      }
+    },
+    "151101": {
+      "selection": [],
+      "triggers": [],
+      "name": "難易度修正器",
+      "description": "遭遇とボスパートの敵の難易度が#1下がり、最低0まで下がる。",
+      "economy": {
+        "kind": "DifficultyReduction",
+        "amount": {
+          "param": 0
+        },
+        "eliteOnly": true
+      }
+    },
+    "302001": {
+      "selection": [
+        {
+          "kind": "Item",
+          "count": {
+            "param": 1
+          },
+          "params": [
+            99999
+          ]
+        }
+      ],
+      "triggers": [],
+      "name": "武装突入",
+      "description": "遭遇パートの報酬が<unbreak>#1[i]</unbreak>倍になり、「<gridfightinfo type=item id=99999>」を<unbreak>#2[i]</unbreak>個獲得する。",
+      "economy": {
+        "kind": "EncounterMultiplier",
+        "multiplier": {
+          "param": 0
+        }
+      }
+    },
+    "302401": {
+      "selection": [
+        {
+          "kind": "Exp",
+          "count": {
+            "param": 1
+          },
+          "params": []
+        }
+      ],
+      "triggers": [],
+      "name": "偉大なる征服",
+      "description": "連勝ボーナスが#1倍になり、敵の難易度がNアップする（Nは現在の連勝数）。#2の経験値を獲得する。",
+      "economy": {
+        "kind": "StreakMultiplier",
+        "multiplier": {
+          "param": 0
+        }
+      }
+    },
+    "101001": {
+      "selection": [],
+      "triggers": [],
+      "name": "パーティの希望",
+      "description": "前衛の1番枠にいる味方キャラのダメージ増幅が<unbreak>#1[i]%</unbreak>アップし、最大HP増幅が<unbreak>#2[i]%</unbreak>アップする。",
+      "properties": {
+        "kind": "Leader",
+        "values": [
+          {
+            "id": 1014,
+            "param": 0
+          },
+          {
+            "id": 1009,
+            "param": 1
+          }
+        ]
+      }
+    },
+    "151201": {
+      "selection": [],
+      "triggers": [],
+      "name": "幸運スプレー",
+      "description": "味方パーティのラッキーヒットダメージ+<unbreak>#1[i]%</unbreak>。",
+      "properties": {
+        "kind": "All",
+        "values": [
+          {
+            "id": 1025,
+            "param": 0
+          }
+        ]
+      }
+    },
+    "150701": {
+      "selection": [],
+      "triggers": [],
+      "name": "現場での貢献",
+      "description": "味方フィールド上に<color=#b4b4b4>コスト1のキャラ</color>1体につき、味方パーティの速度が<unbreak>#1[i]%</unbreak>増幅され、ダメージ軽減が<unbreak>#2[i]%</unbreak>アップ。★3コスト1のキャラの場合は速度増幅とダメージ軽減が#3倍になる。",
+      "properties": {
+        "kind": "OneCostStars",
+        "values": [
+          {
+            "id": 1020,
+            "param": 0
+          },
+          {
+            "id": 1018,
+            "param": 1
+          }
+        ]
+      }
+    },
+    "250201": {
+      "selection": [],
+      "triggers": [],
+      "name": "サプライチェーン・ゴールド",
+      "description": "味方パーティの速度増幅+<unbreak>#1[i]%</unbreak>。各パート開始時、追加で速度増幅+<unbreak>#2[i]%</unbreak>。",
+      "properties": {
+        "kind": "Nodes",
+        "values": [
+          {
+            "id": 1020,
+            "param": 0,
+            "perNode": 1
+          }
+        ]
+      }
+    },
+    "351301": {
+      "selection": [],
+      "triggers": [],
+      "name": "サプライチェーン・プリズム",
+      "description": "味方パーティの前衛/後衛戦力+<unbreak>#1[i]%</unbreak>、この効果は新しいパートに進むたびに<unbreak>#2[i]%</unbreak>アップする。",
+      "properties": {
+        "kind": "Nodes",
+        "values": [
+          {
+            "id": 1027,
+            "param": 0,
+            "perNode": 1
+          },
+          {
+            "id": 1030,
+            "param": 0,
+            "perNode": 1
+          }
+        ]
+      }
+    },
+    "251301": {
+      "selection": [],
+      "triggers": [],
+      "name": "OOTD・ゴールド",
+      "description": "味方パーティが装備する異なる装備1個につき、HP+<unbreak>#1[i]%</unbreak>、前衛/後衛戦力+<unbreak>#2[i]%</unbreak>。",
+      "properties": {
+        "kind": "DistinctEquipment",
+        "values": [
+          {
+            "id": 1009,
+            "param": 0
+          },
+          {
+            "id": 1027,
+            "param": 1
+          },
+          {
+            "id": 1030,
+            "param": 1
+          }
+        ]
+      }
+    },
+    "250501": {
+      "selection": [
+        {
+          "kind": "Gold",
+          "count": {
+            "param": 2
+          },
+          "params": []
+        }
+      ],
+      "triggers": [],
+      "name": "中流階級",
+      "description": "味方パーティに★2キャラが1名いるごとに、パーティのダメージ軽減+<unbreak>#1[i]%</unbreak>、前衛/後衛戦力+<unbreak>#2[i]%</unbreak>。さらにコイン#3枚を獲得する。",
+      "properties": {
+        "kind": "StarTwos",
+        "values": [
+          {
+            "id": 1018,
+            "param": 0
+          },
+          {
+            "id": 1027,
+            "param": 1
+          },
+          {
+            "id": 1030,
+            "param": 1
+          }
+        ]
+      }
+    },
+    "250701": {
+      "selection": [],
+      "triggers": [],
+      "name": "トリプルスリー",
+      "description": "★3/<color=#7196ff>コスト3</color>/装備を3つ装着したキャラは、<unbreak>#1[i]%</unbreak>の速度増幅と<unbreak>#2[i]%</unbreak>の前衛/後衛強化を獲得する。異なる条件の効果は重ねがけ可能。",
+      "properties": {
+        "kind": "Triple",
+        "values": [
+          {
+            "id": 1020,
+            "param": 0
+          },
+          {
+            "id": 1027,
+            "param": 1
+          },
+          {
+            "id": 1030,
+            "param": 1
+          }
+        ]
+      }
+    },
+    "350801": {
+      "selection": [],
+      "triggers": [],
+      "name": "後方支援超応答",
+      "description": "キャラの後衛戦力がアップし、その数値は後衛の総★数×<unbreak>#1[i]%</unbreak>に相当する。",
+      "properties": {
+        "kind": "BackStars",
+        "values": [
+          {
+            "id": 1030,
+            "param": 0
+          }
+        ]
+      }
+    },
+    "350901": {
+      "selection": [],
+      "triggers": [],
+      "name": "三々五々",
+      "description": "後衛キャラが3体/5体以上いる場合、パーティの速度が<unbreak>#1[i]%</unbreak>/<unbreak>#2[i]%</unbreak>アップし、前衛/後衛戦力が<unbreak>#3[i]%</unbreak>/<unbreak>#4[i]%</unbreak>アップする。",
+      "properties": {
+        "kind": "BackCount",
+        "values": [
+          {
+            "id": 1020,
+            "param": 0
+          },
+          {
+            "id": 1027,
+            "param": 2
+          },
+          {
+            "id": 1030,
+            "param": 2
+          }
+        ]
+      }
+    },
+    "330201": {
+      "selection": [
+        {
+          "kind": "Item",
+          "count": 1,
+          "params": [
+            350701
+          ]
+        }
+      ],
+      "triggers": [],
+      "name": "富は力なり",
+      "description": "「<gridfightinfo type=item id=350701>」を1個獲得。この装備は前衛/後衛戦力を<unbreak>#1[i]%</unbreak>、速度を<unbreak>#2[i]%</unbreak>追加で増幅させる。",
+      "properties": {
+        "kind": "Equipment",
+        "values": [
+          {
+            "id": 1027,
+            "param": 0
+          },
+          {
+            "id": 1030,
+            "param": 0
+          },
+          {
+            "id": 1020,
+            "param": 1
+          }
+        ],
+        "item": 350701
+      }
+    },
+    "231001": {
+      "selection": [
+        {
+          "kind": "Item",
+          "count": {
+            "param": 0
+          },
+          "params": [
+            35030203
+          ]
+        }
+      ],
+      "triggers": [],
+      "name": "大乱闘",
+      "description": "「<gridfightinfo type=item id=35030203>」を#1個獲得。「<gridfightinfo type=item id=35030203>」は追加で<unbreak>#2[i]%</unbreak>のラッキーヒット率、<unbreak>#3[i]%</unbreak>のラッキーヒットダメージ、<unbreak>#4[i]%</unbreak>の速度増幅を与える。",
+      "properties": {
+        "kind": "Equipment",
+        "values": [
+          {
+            "id": 1024,
+            "param": 1
+          },
+          {
+            "id": 1025,
+            "param": 2
+          },
+          {
+            "id": 1020,
+            "param": 3
+          }
+        ],
+        "item": 35030203
+      }
+    },
+    "150101": {
+      "selection": [],
+      "triggers": [],
+      "name": "パーティ戦力・シルバー",
+      "description": "発動済みの非独立の絆が1つにつき、パーティの前衛/後衛の戦力は<unbreak>#1[i]%</unbreak>アップする。",
+      "properties": {
+        "kind": "ActiveTraits",
+        "values": [
+          {
+            "id": 1027,
+            "param": 0
+          },
+          {
+            "id": 1030,
+            "param": 0
+          }
+        ],
+        "ordinaryOnly": true
+      }
+    },
+    "351801": {
+      "selection": [],
+      "triggers": [],
+      "name": "絆の力",
+      "description": "発動済みの非独立の絆が1つにつき、パーティは<unbreak>#1[i]%</unbreak>のダメージ増幅と<unbreak>#2[i]%</unbreak>のダメージ軽減を獲得する。",
+      "properties": {
+        "kind": "ActiveTraits",
+        "values": [
+          {
+            "id": 1014,
+            "param": 0
+          },
+          {
+            "id": 1018,
+            "param": 1
+          }
+        ],
+        "ordinaryOnly": true
+      }
+    },
+    "251501": {
+      "selection": [],
+      "triggers": [],
+      "name": "パーティパワー・ゴールド",
+      "description": "絆が1つ覚醒するごとに、パーティの前衛/後衛の戦力が<unbreak>#1[i]%</unbreak>、HPが<unbreak>#2[i]%</unbreak>増幅される。",
+      "properties": {
+        "kind": "ActiveTraits",
+        "values": [
+          {
+            "id": 1027,
+            "param": 0
+          },
+          {
+            "id": 1030,
+            "param": 0
+          },
+          {
+            "id": 1009,
+            "param": 1
+          }
+        ],
+        "ordinaryOnly": false
+      }
+    },
+    "253901": {
+      "selection": [],
+      "triggers": [],
+      "name": "終身雇用",
+      "description": "前衛または後衛のキャラは一度戦闘に参加すると、待機席に戻すことも売却することもできなくなる。各パート開始時、味方パーティのHP増幅および前衛/後衛戦力がそれぞれ+<unbreak>#1[i]%</unbreak>。この効果は累積できる。",
+      "properties": {
+        "kind": "Nodes",
+        "values": [
+          {
+            "id": 1009,
+            "param": 0,
+            "perNode": 0,
+            "zeroBase": true
+          },
+          {
+            "id": 1027,
+            "param": 0,
+            "perNode": 0,
+            "zeroBase": true
+          },
+          {
+            "id": 1030,
+            "param": 0,
+            "perNode": 0,
+            "zeroBase": true
+          }
+        ]
+      },
+      "economy": {
+        "kind": "EmploymentLock"
+      }
+    },
+    "352901": {
+      "selection": [],
+      "triggers": [],
+      "name": "拡張の代償",
+      "description": "パーティ規模の上限+<unbreak>#1[i]</unbreak>、味方パーティのダメージ軽減+<unbreak>#2[i]%</unbreak>。戦闘に敗北した時、パーティHPが受けるダメージが<unbreak>#3[i]</unbreak>倍になる。",
+      "properties": {
+        "kind": "All",
+        "values": [
+          {
+            "id": 1018,
+            "param": 1
+          }
+        ]
+      },
+      "economy": {
+        "kind": "CapacityRisk",
+        "capacity": {
+          "param": 0
+        },
+        "lossMultiplier": {
+          "param": 2
+        }
+      }
+    },
+    "250401": {
+      "selection": [],
+      "triggers": [],
+      "name": "一匹狼",
+      "description": "キャラが非独立の絆を持っていない場合、このキャラの前衛/後衛戦力+<unbreak>#1[i]%</unbreak>、<unbreak>#2[i]%</unbreak>のダメージ軽減を獲得する。",
+      "properties": {
+        "kind": "NoOrdinaryTrait",
+        "values": [
+          {
+            "id": 1027,
+            "param": 0
+          },
+          {
+            "id": 1030,
+            "param": 0
+          },
+          {
+            "id": 1018,
+            "param": 1
+          }
+        ]
+      }
+    },
+    "200901": {
+      "selection": [],
+      "triggers": [],
+      "name": "私たちの絆を甘く見ないで",
+      "description": "#1個の絆を覚醒し、戦闘を1回クリアした後、パートに進入する際にランダムなスターエンブレムを#2個獲得する。",
+      "economy": {
+        "kind": "TraitVictory",
+        "threshold": {
+          "param": 0
+        },
+        "count": {
+          "param": 1
+        }
+      }
+    },
+    "103802": {
+      "selection": [
+        {
+          "kind": "Gold",
+          "count": {
+            "param": 1
+          },
+          "params": []
+        }
+      ],
+      "triggers": [],
+      "name": "ダイオード",
+      "description": "今回の対局では、あなたの遭遇パートの難易度は最低か最高の2つのみになる。また、パーティHPと最大HPが<unbreak>#1[i]</unbreak>アップし、コインを<unbreak>#2[i]</unbreak>枚獲得する。",
+      "economy": {
+        "kind": "EncounterExtremes",
+        "hp": {
+          "param": 0
+        }
+      }
+    },
+    "103901": {
+      "selection": [],
+      "triggers": [],
+      "name": "無料アップグレード",
+      "description": "今回の対局中、遭遇報酬のレベルが<unbreak>#1[i]</unbreak>アップする（遭遇4でも追加報酬を獲得可能）。",
+      "economy": {
+        "kind": "EncounterUpgrade",
+        "tiers": {
+          "param": 0
+        }
+      }
+    },
+    "331401": {
+      "selection": [],
+      "triggers": [],
+      "name": "独占契約",
+      "description": "上級装備#1つの中から1つを選んで獲得する。このゲーム中、その装備を構成する基本装備を獲得した時、代わりにその上級装備を獲得する。",
+      "economy": {
+        "kind": "ExclusiveContract",
+        "choices": {
+          "param": 0
+        },
+        "item": 99998
+      }
+    },
+    "303601": {
+      "selection": [
+        {
+          "kind": "Gold",
+          "count": {
+            "param": 0
+          },
+          "params": []
+        }
+      ],
+      "triggers": [],
+      "name": "先見の明",
+      "description": "ランダムなゴールド投資戦略1つとコイン<unbreak>#1[i]</unbreak>枚を獲得する。以降の投資戦略パートは、ランダムなプリズム投資戦略を<unbreak>#2[i]</unbreak>個獲得するように変更され（更新不可）、敵の難易度は上がらない。",
+      "economy": {
+        "kind": "Foresight",
+        "count": {
+          "param": 1
+        }
+      }
+    },
+    "202801": {
+      "selection": [],
+      "triggers": [],
+      "name": "余剰価値",
+      "description": "戦闘終了時、残りの行動値#1につきコインを1枚獲得し、最大#2枚まで獲得できる。",
+      "economy": {
+        "kind": "ActionValueGold",
+        "interval": {
+          "param": 0
+        },
+        "cap": {
+          "param": 1
+        }
+      }
+    },
+    "151301": {
+      "selection": [
+        {
+          "kind": "Exp",
+          "count": {
+            "param": 1
+          },
+          "params": []
+        }
+      ],
+      "triggers": [],
+      "name": "休戦札",
+      "description": "戦闘パートに入ると、戦闘をスキップして次のパートに進む、<unbreak>#1[i]</unbreak>回有効。経験値を<unbreak>#2[i]</unbreak>獲得する。",
+      "economy": {
+        "kind": "SkipCombat",
+        "uses": {
+          "param": 0
+        }
+      }
+    },
+    "350301": {
+      "selection": [],
+      "triggers": [],
+      "name": "超光速昇進",
+      "description": "戦闘開始時、ランダムの<color=#b4b4b4>コスト1のキャラ</color>が1体、この戦闘中に★4にランクアップし、前衛/後衛戦力が<unbreak>#1[i]%</unbreak>アップする。",
+      "economy": {
+        "kind": "CombatStarPower",
+        "cost": 1,
+        "star": 4,
+        "powerParam": 0
+      }
+    },
+    "332001": {
+      "selection": [],
+      "triggers": [],
+      "name": "頭角を現す",
+      "description": "装備を#1個装備しているキャラが戦闘に入る時、装備中のランダムな装備1個が特権装備に変化し、戦闘終了まで継続する。",
+      "economy": {
+        "kind": "CombatRadiantEquipment",
+        "equipmentCount": {
+          "param": 0
+        }
+      }
+    },
+    "331301": {
+      "selection": [],
+      "triggers": [],
+      "name": "入社ギフトパック",
+      "description": "戦闘開始時：<unbreak>#1[i]</unbreak>個の装備を持っている最大<unbreak>#2[i]</unbreak>人のキャラが、推奨装備リストからランダムの上級装備を1つ獲得する。",
+      "economy": {
+        "kind": "CombatRecommendedEquipment",
+        "equipmentCount": {
+          "param": 0
+        },
+        "roleCount": {
+          "param": 1
+        }
+      }
+    },
+    "331001": {
+      "selection": [],
+      "triggers": [],
+      "name": "ペペのゲスト出演",
+      "description": "ペペ登場！戦闘パートをパーフェクトクリアするたびに、ペペは上級装備を1個身につける。#1個のパートに入った後、アーランがペペたちを連れて行き、装備をすべて残してくれる。",
+      "economy": {
+        "kind": "NpcCameo",
+        "nodes": {
+          "param": 0
+        },
+        "npc": 7,
+        "position": 11,
+        "slots": 3
+      }
+    },
+    "102601": {
+      "selection": [],
+      "triggers": [],
+      "name": "爆晶鉱・シルバー",
+      "description": "味方パーティが敵ターゲットを倒した時、<unbreak>#1[i]%</unbreak>の確率で戦利品の晶鉱を1個獲得する。",
+      "economy": {
+        "kind": "LootOrbs",
+        "chanceParam": 0
+      }
+    },
+    "202001": {
+      "selection": [],
+      "triggers": [],
+      "name": "爆晶鉱・ゴールド",
+      "description": "味方パーティが敵ターゲットを倒した時、<unbreak>#1[i]%</unbreak>の確率で戦利品の晶鉱を1個獲得する。",
+      "economy": {
+        "kind": "LootOrbs",
+        "chanceParam": 0
+      }
+    },
+    "301501": {
+      "selection": [],
+      "triggers": [],
+      "name": "爆晶鉱・プリズム",
+      "description": "味方パーティが敵ターゲットを倒した時、<unbreak>#1[i]%</unbreak>の確率で戦利品の晶鉱を1個獲得する。",
+      "economy": {
+        "kind": "LootOrbs",
+        "chanceParam": 0
+      }
+    },
+    "130301": {
+      "selection": [
+        {
+          "kind": "Item",
+          "count": 1,
+          "params": [
+            35030404
+          ]
+        }
+      ],
+      "triggers": [],
+      "name": "ゴッド・ギャンブラー・シルバー",
+      "description": "「<gridfightinfo type=item id=35030404>」を1つ獲得する。",
+      "economy": {
+        "kind": "DiceItem"
+      }
+    },
+    "330401": {
+      "selection": [
+        {
+          "kind": "Item",
+          "count": {
+            "param": 0
+          },
+          "params": [
+            350204
+          ]
+        }
+      ],
+      "triggers": [],
+      "name": "カスタマイズサービス",
+      "description": "「<gridfightinfo type=item id=35030404>」はキャラの推奨装備リストからランダムで装備品を選び出す。<unbreak>#1[i]</unbreak>個の「<gridfightinfo type=item id=350204>」を獲得する。",
+      "economy": {
+        "kind": "RecommendedDice"
+      }
+    },
+    "202901": {
+      "selection": [
+        {
+          "kind": "Gold",
+          "count": {
+            "param": 2
+          },
+          "params": []
+        }
+      ],
+      "triggers": [],
+      "name": "コスト管理",
+      "description": "戦闘終了時、残りの行動値<unbreak>#1[i]</unbreak>につき、パーティHPを1回復し、最大で<unbreak>#2[i]</unbreak>まで獲得できる。即座にコイン<unbreak>#3[i]</unbreak>枚、パーティHP<unbreak>#4[i]</unbreak>、最大HP<unbreak>#4[i]</unbreak>を獲得する。",
+      "economy": {
+        "kind": "ActionValueHeal",
+        "interval": {
+          "param": 0
+        },
+        "cap": {
+          "param": 1
+        },
+        "hp": {
+          "param": 3
+        }
+      }
+    },
+    "103101": {
+      "selection": [
+        {
+          "kind": "Item",
+          "count": {
+            "param": 0
+          },
+          "params": [
+            99994
+          ]
+        },
+        {
+          "kind": "Gold",
+          "count": {
+            "param": 1
+          },
+          "params": []
+        }
+      ],
+      "triggers": [],
+      "name": "採用経費",
+      "description": "#1枚の<color=#7196ff><gridfightinfo type=item id=99994></color>と#2枚のコインを獲得する。"
+    },
+    "103102": {
+      "selection": [
+        {
+          "kind": "Item",
+          "count": {
+            "param": 0
+          },
+          "params": [
+            99993
+          ]
+        },
+        {
+          "kind": "Gold",
+          "count": {
+            "param": 1
+          },
+          "params": []
+        }
+      ],
+      "triggers": [],
+      "name": "採用経費+",
+      "description": "#1枚の<color=#927fe7><gridfightinfo type=item id=99993></color>と#2枚のコインを獲得する。"
+    },
+    "203301": {
+      "selection": [
+        {
+          "kind": "Item",
+          "count": {
+            "param": 0
+          },
+          "params": [
+            99992
+          ]
+        },
+        {
+          "kind": "Gold",
+          "count": {
+            "param": 1
+          },
+          "params": []
+        }
+      ],
+      "triggers": [],
+      "name": "専門家募集",
+      "description": "<color=#ffd471><gridfightinfo type=item id=99992></color>を#1個入手し、コインを#2枚獲得する。"
+    },
+    "203302": {
+      "selection": [
+        {
+          "kind": "Item",
+          "count": {
+            "param": 0
+          },
+          "params": [
+            99992
+          ]
+        },
+        {
+          "kind": "Gold",
+          "count": {
+            "param": 1
+          },
+          "params": []
+        }
+      ],
+      "triggers": [],
+      "name": "専門家募集+",
+      "description": "<color=#ffd471><gridfightinfo type=item id=99992></color>を#1個入手し、コインを#2枚獲得する。"
+    },
+    "251601": {
+      "selection": [
+        {
+          "kind": "Item",
+          "count": {
+            "param": 0
+          },
+          "params": [
+            350601
+          ]
+        }
+      ],
+      "triggers": [],
+      "name": "ダイヤモンドは曇らない",
+      "description": "「<gridfightinfo type=item id=350601>」を#1個獲得。キャラが装備しているダイヤモンドまたはダイヤモンドから合成された装備1つにつき、新しいパートに入る際に<unbreak>#2[i]%</unbreak>のダメージ増幅を永続的に獲得する。",
+      "economy": {
+        "kind": "EquipmentGrowth",
+        "tag": 24,
+        "property": 1014,
+        "growthParam": 1
+      }
+    },
+    "303901": {
+      "selection": [
+        {
+          "kind": "Gold",
+          "count": {
+            "param": 1
+          },
+          "params": []
+        }
+      ],
+      "triggers": [],
+      "name": "「今」を大切に",
+      "description": "次に購入するコスト1/2/3/4/5のキャラが★<unbreak>#1[i]</unbreak>になり、その後ショップから削除される。直ちにコイン<unbreak>#2[i]</unbreak>枚を獲得する。",
+      "economy": {
+        "kind": "PerCostPurchasePromotion",
+        "star": {
+          "param": 0
+        }
+      }
+    },
+    "130601": {
+      "selection": [
+        {
+          "kind": "Item",
+          "count": {
+            "param": 0
+          },
+          "params": [
+            99999
+          ]
+        }
+      ],
+      "triggers": [],
+      "name": "自由市場",
+      "description": "基本装備を獲得するたびに、代わりに「<gridfightinfo type=item id=99999>」を1個獲得する。ランダムな基本装備を#1個獲得する。",
+      "economy": {
+        "kind": "EquipmentReplacement",
+        "category": "Basic",
+        "item": 99999
+      }
+    },
+    "231601": {
+      "selection": [
+        {
+          "kind": "RandomEquipByCategory",
+          "count": {
+            "param": 0
+          },
+          "params": [
+            1
+          ]
+        },
+        {
+          "kind": "Gold",
+          "count": {
+            "param": 1
+          },
+          "params": []
+        }
+      ],
+      "triggers": [],
+      "name": "福はうち",
+      "description": "上級装備の合成と獲得時に代わりに「<gridfightinfo type=item id=350107>」を獲得する。ランダムな基本装備#1個とコイン#2枚を獲得する。",
+      "economy": {
+        "kind": "EquipmentReplacement",
+        "category": "Craftable",
+        "item": 350107
+      }
+    },
+    "332301": {
+      "selection": [
+        {
+          "kind": "Item",
+          "count": {
+            "param": 0
+          },
+          "params": [
+            99999
+          ]
+        }
+      ],
+      "triggers": [],
+      "name": "融合召喚",
+      "description": "キャラに同じ上級装備を2つ装備すると、対応する特権装備に合成される。#1個の「<gridfightinfo type=item id=99999>」を獲得する。",
+      "economy": {
+        "kind": "RadiantFusion"
+      }
+    },
+    "230801": {
+      "selection": [
+        {
+          "kind": "Item",
+          "count": {
+            "param": 0
+          },
+          "params": [
+            350103
+          ]
+        }
+      ],
+      "triggers": [],
+      "name": "ボイラーをアップグレード",
+      "description": "基本装備に<gridfightinfo type=item id=350103>を使用すると、ターゲットはランダムな上級装備に変化する。同時に「<gridfightinfo type=item id=350103>」を#1個獲得する。",
+      "economy": {
+        "kind": "BasicRerollUpgrade"
+      }
+    },
+    "231701": {
+      "selection": [
+        {
+          "kind": "Item",
+          "count": 1,
+          "params": [
+            352201
+          ]
+        },
+        {
+          "kind": "Gold",
+          "count": {
+            "param": 0
+          },
+          "params": []
+        }
+      ],
+      "triggers": [],
+      "name": "金のゴミ",
+      "description": "「<gridfightinfo type=item id=352201>」を1つ獲得する。大量のステータス増幅とコイン<unbreak>#1[i]</unbreak>枚が手に入る。"
+    },
+    "103201": {
+      "selection": [],
+      "triggers": [],
+      "name": "バイブス組",
+      "description": "戦闘終了時、ダメージ集計で与えたダメージが0のキャラ2名につき、経験値を#1獲得する。",
+      "economy": {
+        "kind": "ZeroDamageXp",
+        "xp": {
+          "param": 0
+        }
+      }
+    },
+    "103202": {
+      "selection": [
+        {
+          "kind": "Exp",
+          "count": {
+            "param": 1
+          },
+          "params": []
+        }
+      ],
+      "triggers": [],
+      "name": "バイブス組+",
+      "description": "即座に経験値を#2獲得する。戦闘終了時、ダメージ集計で与えたダメージが0のキャラ2名につき、経験値を#1獲得する。",
+      "economy": {
+        "kind": "ZeroDamageXp",
+        "xp": {
+          "param": 0
+        }
+      }
+    },
+    "131001": {
+      "selection": [],
+      "triggers": [],
+      "name": "全部ほしい・シルバー",
+      "description": "今回の挑戦では、補給フェーズの選択肢が#1つ減少する。次の#2回の補給フェーズの選択後、選ばれなかったすべてのキャラと装備を追加獲得する。",
+      "economy": {
+        "kind": "AllUnselectedSupply",
+        "reduction": {
+          "param": 0
+        },
+        "supplies": {
+          "param": 1
+        },
+        "onlyNth": false
+      }
+    },
+    "203501": {
+      "selection": [],
+      "triggers": [],
+      "name": "全部ほしい・ゴールド",
+      "description": "今回の挑戦では、補給フェーズの選択肢が#1つ減少する。#2回目の補給フェーズの選択後、選ばれなかったすべてのキャラと装備を追加獲得する。",
+      "economy": {
+        "kind": "AllUnselectedSupply",
+        "reduction": {
+          "param": 0
+        },
+        "supplies": {
+          "param": 1
+        },
+        "onlyNth": true
+      }
+    },
+    "331701": {
+      "selection": [],
+      "triggers": [],
+      "name": "全部ほしい・プリズム",
+      "description": "今回の挑戦では、補給フェーズの選択肢が#1つ減少する。補給フェーズの選択後、選ばれなかったすべてのキャラと装備を追加獲得する。",
+      "economy": {
+        "kind": "AllUnselectedSupply",
+        "reduction": {
+          "param": 0
+        },
+        "supplies": {
+          "param": 1
+        },
+        "onlyNth": false
+      }
+    },
+    "350402": {
+      "selection": [
+        {
+          "kind": "Item",
+          "count": 1,
+          "params": [
+            99999
+          ]
+        }
+      ],
+      "triggers": [],
+      "name": "戦術義眼+",
+      "description": "味方パーティが通常/精鋭/ボスエネミーを倒すと、EPを<unbreak>#2[i]%</unbreak>/<unbreak>#3[i]%</unbreak>回復する。即座に「<gridfightinfo type=item id=99999>」を1個獲得する。",
+      "clientBattleBuff": 35402021
+    },
+    "350403": {
+      "selection": [
+        {
+          "kind": "Item",
+          "count": 1,
+          "params": [
+            99998
+          ]
+        }
+      ],
+      "triggers": [],
+      "name": "戦術義眼++",
+      "description": "味方パーティが通常/精鋭/ボスエネミーを倒すと、EPを<unbreak>#2[i]%</unbreak>/<unbreak>#3[i]%</unbreak>回復する。即座に「<gridfightinfo type=item id=99998>」を1個獲得する。",
+      "clientBattleBuff": 35402021
+    },
+    "240601": {
+      "selection": [
+        {
+          "kind": "Item",
+          "count": 1,
+          "params": [
+            350208
+          ]
+        },
+        {
+          "kind": "Gold",
+          "count": {
+            "param": 2
+          },
+          "params": []
+        }
+      ],
+      "triggers": [],
+      "name": "必殺アンコール",
+      "description": "「EPタイプ」の絆による必殺技を有効化する効果が、追加で1回発動できるようになる。「<gridfightinfo type=item id=350208>」とコイン<unbreak>#3[i]</unbreak>枚を獲得する。",
+      "clientBattleBuff": 35402057
+    },
+    "150201": {
+      "selection": [],
+      "triggers": [],
+      "name": "応援団",
+      "description": "戦闘開始時、後衛に4キャラ以上ついている場合、味方パーティの速度増幅+<unbreak>#2[i]%</unbreak>。",
+      "clientBattleBuff": 35402002
+    },
+    "150301": {
+      "selection": [],
+      "triggers": [],
+      "name": "ポジティブエナジー",
+      "description": "戦闘に入る時、味方パーティのEPを最大EP<unbreak>#2[i]%</unbreak>分回復する。",
+      "clientBattleBuff": 35402003
+    },
+    "200701": {
+      "selection": [],
+      "triggers": [],
+      "name": "繰延収益",
+      "description": "戦闘開始後、行動値が<unbreak>#2[i]</unbreak>になると、味方パーティのダメージ増幅+<unbreak>#3[i]%</unbreak>。",
+      "clientBattleBuff": 35402004
+    },
+    "201001": {
+      "selection": [],
+      "triggers": [],
+      "name": "★ランク制圧",
+      "description": "味方パーティの速度+<unbreak>#2[i]%</unbreak>、自身より★ランクの低い敵に攻撃する際、本来のダメージの<unbreak>#3[i]%</unbreak>分の確定ダメージを追加で1回与える。",
+      "clientBattleBuff": 35402005
+    },
+    "350101": {
+      "selection": [],
+      "triggers": [],
+      "name": "天の申し子",
+      "description": "味方パーティのラッキーヒット率+<unbreak>#2[i]%</unbreak>。戦闘開始時、ラッキーヒット率が<unbreak>100%</unbreak>に達した味方と記憶の精霊のラッキーヒットダメージ+<unbreak>#3[i]%</unbreak>。",
+      "clientBattleBuff": 35402006
+    },
+    "150501": {
+      "selection": [],
+      "triggers": [],
+      "name": "パーフェクトスタート",
+      "description": "戦闘中、ステージの進捗が<unbreak>#3[i]%</unbreak>未満の場合、味方パーティの前衛/後衛の戦力が<unbreak>#2[i]%</unbreak>アップする。",
+      "clientBattleBuff": 35402024
+    },
+    "150801": {
+      "selection": [],
+      "triggers": [],
+      "name": "模範の力・シルバー",
+      "description": "戦闘中、ダメージ集計でランク1位のキャラは「模範」となり、前衛/後衛戦力+<unbreak>#2[i]%</unbreak>。",
+      "clientBattleBuff": 35402023
+    },
+    "150901": {
+      "selection": [],
+      "triggers": [],
+      "name": "青天の霹靂",
+      "description": "各ウェーブ開始時、最大HPが最も高い敵に<unbreak>#2[i]%</unbreak>の基礎ダメージを与え、「脆弱」状態にする。「脆弱」：受けるダメージ+<unbreak>#3[i]%</unbreak>。",
+      "clientBattleBuff": 35402009
+    },
+    "250101": {
+      "selection": [],
+      "triggers": [],
+      "name": "人海戦術",
+      "description": "味方パーティの前衛/後衛戦力+<unbreak>#4[i]%</unbreak>。戦闘中、味方パーティの出場中のキャラと記憶の精霊が合計<unbreak>#2[i]</unbreak>体以上いる場合、味方パーティの前衛/後衛戦力+<unbreak>#3[i]%</unbreak>。",
+      "clientBattleBuff": 35402010
+    },
+    "250601": {
+      "selection": [],
+      "triggers": [],
+      "name": "序盤の攻め",
+      "description": "戦闘開始時、味方パーティの行動順が<unbreak>#2[i]%</unbreak>早まり、前衛/後衛戦力+<unbreak>#3[i]%</unbreak>。この効果は行動値1経過するごとに<unbreak>#4[i]%</unbreak>減少し、最低0まで下がる。",
+      "clientBattleBuff": 35402013
+    },
+    "250801": {
+      "selection": [],
+      "triggers": [],
+      "name": "トラウマ・パーティ",
+      "description": "味方パーティのダメージ増幅+<unbreak>#3[i]%</unbreak>、戦闘開始時に最大HP-<unbreak>#2[i]%</unbreak>。HPが0になる攻撃を受ける時、行動値ペナルティ-#4。",
+      "clientBattleBuff": 35402018
+    },
+    "250901": {
+      "selection": [],
+      "triggers": [],
+      "name": "早口言葉",
+      "description": "戦闘開始時、前衛1枠目のキャラとその記憶の精霊は後衛1枠目の後衛戦力の<unbreak>#2[i]%</unbreak>分の前衛戦力を獲得し、後衛1枠目のキャラは前衛1枠目の前衛戦力の<unbreak>#3[i]%</unbreak>分の後衛戦力を獲得する。",
+      "clientBattleBuff": 35402014
+    },
+    "251201": {
+      "selection": [],
+      "triggers": [],
+      "name": "模範の力・ゴールド",
+      "description": "戦闘中、ダメージ集計でランク1位のキャラは「模範」となり、前衛/後衛戦力+<unbreak>#2[i]%</unbreak>。他の味方前衛/後衛戦力+<unbreak>#3[i]%</unbreak>。",
+      "clientBattleBuff": 35402017
+    },
+    "251401": {
+      "selection": [],
+      "triggers": [],
+      "name": "人を殴るなら顔を狙え・ゴールド",
+      "description": "味方パーティのラッキーヒット率+<unbreak>#4[i]%</unbreak>、ラッキーヒットが攻撃を受けたターゲットを「脆弱」状態にする。この状態の敵は受けるダメージ+<unbreak>#2[i]%</unbreak>、<unbreak>#3[i]</unbreak>ターン継続。",
+      "clientBattleBuff": 35402031
+    },
+    "350401": {
+      "selection": [],
+      "triggers": [],
+      "name": "戦術義眼",
+      "description": "味方パーティが通常/精鋭/ボスエネミーを倒すと、EPを<unbreak>#2[i]%</unbreak>/<unbreak>#3[i]%</unbreak>回復する。",
+      "clientBattleBuff": 35402021
+    },
+    "350501": {
+      "selection": [],
+      "triggers": [],
+      "name": "模範の力・プリズム",
+      "description": "戦闘中、ダメージ集計でランク1位のキャラは「模範」となり、前衛/後衛戦力+<unbreak>#2[i]%</unbreak>。他の味方が攻撃を行った後、ターゲットに「模範」の累計ダメージの<unbreak>#3[i]%</unbreak>分の確定ダメージを与える。",
+      "clientBattleBuff": 35402022
+    },
+    "350701": {
+      "selection": [],
+      "triggers": [],
+      "name": "万矢の雨",
+      "description": "戦闘開始時、風矢を発射してランダムな敵に攻撃する。風矢の数はメンバーの合計★数+<unbreak>#3[i]</unbreak>本で、風矢1本ごとに基礎ダメージの<unbreak>#2[i]%</unbreak>分の風属性ダメージを与える。",
+      "clientBattleBuff": 35402032
+    },
+    "351101": {
+      "selection": [],
+      "triggers": [],
+      "name": "より速く、より幸運に",
+      "description": "戦闘開始時、最も速度の高いキャラとその記憶の精霊の速度増幅+<unbreak>#2[i]%</unbreak>、ラッキーヒット率+<unbreak>#3[i]%</unbreak>。行動値が<unbreak>#4[i]</unbreak>経過するごとに、別の味方キャラにも同じ効果が発動する。",
+      "clientBattleBuff": 35402033
+    },
+    "351401": {
+      "selection": [],
+      "triggers": [],
+      "name": "野蛮な成長",
+      "description": "戦闘開始時、ランダムな前衛キャラ2体の前衛戦力が<unbreak>#2[i]%</unbreak>アップし、ランダムな後衛キャラ2体の後衛戦力が<unbreak>#3[i]%</unbreak>アップする。",
+      "clientBattleBuff": 35402035
+    },
+    "351601": {
+      "selection": [],
+      "triggers": [],
+      "name": "攻防一体",
+      "description": "味方パーティはダメージ軽減<unbreak>#2[i]%</unbreak>を獲得し、戦闘中にダメージ軽減に相当するダメージ増幅を獲得する。",
+      "clientBattleBuff": 35402037
+    },
+    "351701": {
+      "selection": [],
+      "triggers": [],
+      "name": "ラッキー回避EX",
+      "description": "味方パーティのラッキーヒット率+<unbreak>#3[i]%</unbreak>、敵からの攻撃を受けた際、<unbreak>#2[i]%</unbreak>の確率で受けるダメージが1になる。",
+      "clientBattleBuff": 35402038
+    },
+    "253301": {
+      "selection": [],
+      "triggers": [],
+      "name": "強制決済",
+      "description": "味方パーティが敵を攻撃した後、その敵の残りHPが最大HP<unbreak>#2[i]%</unbreak>未満の場合、即座に倒す。",
+      "clientBattleBuff": 35402042
+    },
+    "351901": {
+      "selection": [],
+      "triggers": [],
+      "name": "定点爆破",
+      "description": "各ウェーブ開始時、「ハンマー」は現在HPが最も高い敵に即座に基礎ダメージの<unbreak>#2[i]%</unbreak>分のダメージを与え、ボスエネミーに対しては最大で最大HPの<unbreak>#3[i]%</unbreak>分のダメージを与えることができる。",
+      "clientBattleBuff": 35402043
+    },
+    "240801": {
+      "selection": [],
+      "triggers": [],
+      "name": "逆境ほど燃ゆる",
+      "description": "「カウンター王」が攻撃を受けるたびに、カウンターダメージ倍率+<unbreak>#2[i]%</unbreak>。戦闘終了まで継続し、最大で<unbreak>#3[i]</unbreak>層累積できる。",
+      "clientBattleBuff": 35402058
+    },
+    "254101": {
+      "selection": [],
+      "triggers": [],
+      "name": "あふれる幸運",
+      "description": "味方パーティのラッキーヒット率+<unbreak>#2[i]%</unbreak>。戦闘中、ラッキーヒット率のうち<unbreak>#3[i]%</unbreak>を超えた分は、1%につき<unbreak>#4[i]%</unbreak>のラッキーヒットダメージに変換される。",
+      "clientBattleBuff": 35402059
+    },
+    "201601": {
+      "selection": [],
+      "triggers": [],
+      "name": "スターシフト",
+      "description": "戦闘開始時、ランダムなコスト#1のキャラを★#2にする。",
+      "economy": {
+        "kind": "CombatStar",
+        "cost": {
+          "param": 0
+        },
+        "star": {
+          "param": 1
+        }
+      }
+    },
+    "301401": {
+      "selection": [],
+      "triggers": [],
+      "economy": {
+        "kind": "ChapterShop",
+        "count": {
+          "param": 0
+        },
+        "cost": {
+          "param": 1
+        },
+        "gold": {
+          "param": 2
+        }
+      }
+    },
+    "101901": {
+      "selection": [],
+      "triggers": [
+        {
+          "kind": "AfterNodes",
+          "nodes": {
+            "param": 0
+          },
+          "grants": [
+            {
+              "kind": "RandomEquipByCategory",
+              "count": {
+                "param": 1
+              },
+              "params": [
+                1
+              ]
+            }
+          ]
+        }
+      ],
+      "economy": {
+        "kind": "BenchLimit",
+        "nodes": {
+          "param": 0
+        },
+        "count": {
+          "param": 1
+        }
+      }
+    },
+    "330801": {
+      "selection": [
+        {
+          "kind": "Item",
+          "count": {
+            "param": 0
+          },
+          "params": [
+            350701
+          ]
+        }
+      ],
+      "triggers": [],
+      "economy": {
+        "kind": "CrownLimit",
+        "count": {
+          "param": 1
+        }
+      }
+    },
+    "301701": {
+      "selection": [
+        {
+          "kind": "Refresh",
+          "count": {
+            "param": 0
+          },
+          "params": []
+        }
+      ],
+      "triggers": [],
+      "economy": {
+        "kind": "TimedRefresh",
+        "seconds": {
+          "param": 1
+        }
+      }
+    },
+    "201901": {
+      "selection": [],
+      "triggers": [],
+      "economy": {
+        "kind": "AutomaticShop",
+        "seconds": {
+          "param": 0
+        },
+        "count": {
+          "param": 1
+        }
+      }
+    },
+    "350601": {
+      "selection": [
+        {
+          "kind": "Gold",
+          "count": {
+            "param": 0
+          },
+          "params": []
+        }
+      ],
+      "triggers": [],
+      "name": "ペペ参上！",
+      "description": "永続的なスターエンブレムを3つ持つ「ペペ」を1体獲得する。#1枚のコインを獲得する。",
+      "economy": {
+        "kind": "PermanentNpc",
+        "npc": 7,
+        "emblems": 3
+      }
+    },
+    "103501": {
+      "selection": [],
+      "triggers": [],
+      "name": "招き犬",
+      "description": "ペペを1体獲得する。戦闘に勝利した後、パーティHPが減らなかった場合、ペペ1体につきコイン1枚を獲得する。",
+      "economy": {
+        "kind": "PermanentNpc",
+        "npc": 7,
+        "winGold": 1
+      }
+    },
+    "231101": {
+      "selection": [],
+      "triggers": [],
+      "name": "こんなに大きなダイヤモンド",
+      "description": "「こんなに大きなダイヤモンド、あげるね！」っと喋りながら、ペペが「<gridfightinfo type=item id=350701>」を持って現われた。",
+      "economy": {
+        "kind": "PermanentNpc",
+        "npc": 7,
+        "equipment": 350701
+      }
+    },
+    "303201": {
+      "selection": [],
+      "triggers": [],
+      "name": "コイン大使ミスターフク郎",
+      "description": "超レアなミスターフク郎が登場！大量のコインをドロップしてくれる！！",
+      "economy": {
+        "kind": "Owlbert",
+        "uniqueNpc": true,
+        "npc": 901,
+        "intervalMs": 500,
+        "goldPerNode": 200
+      },
+      "compatibility": "m7h_owlbert_v1; current season2 emblem ID305201 replaces season1 ID303301; quantities and gold timing are M7H compatibility values"
+    },
+    "305201": {
+      "selection": [],
+      "triggers": [],
+      "name": "スターエンブレム大使ミスターフク郎",
+      "description": "超レアなミスターフク郎が登場！大量のスターエンブレムをドロップしてくれる！！",
+      "economy": {
+        "kind": "Owlbert",
+        "uniqueNpc": true,
+        "npc": 902,
+        "equipment": 350701,
+        "equipmentCount": 3,
+        "emblemCopies": 9
+      },
+      "compatibility": "m7h_owlbert_v1; current season2 emblem ID305201 replaces season1 ID303301; quantities and gold timing are M7H compatibility values"
+    },
+    "332401": {
+      "selection": [
+        {
+          "kind": "Item",
+          "count": 9,
+          "params": [
+            352201
+          ]
+        }
+      ],
+      "triggers": [],
+      "name": "環境大使ミスターフク郎",
+      "description": "超レアなミスターフク郎を獲得！！大量の「<gridfightinfo type=item id=352201>」を獲得！！",
+      "economy": {
+        "kind": "Owlbert",
+        "uniqueNpc": true,
+        "npc": 903,
+        "equipment": 352201,
+        "equipmentCount": 3
+      },
+      "compatibility": "m7h_owlbert_v1; current season2 emblem ID305201 replaces season1 ID303301; quantities and gold timing are M7H compatibility values"
+    },
+    "205001": {
+      "selection": [],
+      "triggers": [],
+      "economy": {
+        "kind": "SpotLightCharges",
+        "replace": {
+          "param": 0
+        },
+        "free": {
+          "param": 1
+        }
+      },
+      "name": "キャスト交代",
+      "description": "主人公変更のチャンスを<unbreak>#1[i]</unbreak>獲得し、主人公補正の無料更新を<unbreak>#2[i]</unbreak>回獲得する。"
+    },
+    "205101": {
+      "selection": [],
+      "triggers": [],
+      "economy": {
+        "kind": "SpotLightReroll",
+        "reward": {
+          "param": 0
+        },
+        "free": {
+          "param": 1
+        }
+      },
+      "name": "更新チェイン",
+      "description": "「主人公補正」の効果を更新する時、ショップの無料更新を<unbreak>#1[i]</unbreak>回獲得する。主人公補正の無料更新を<unbreak>#2[i]</unbreak>回獲得する。"
+    },
+    "205102": {
+      "selection": [],
+      "triggers": [],
+      "economy": {
+        "kind": "SpotLightReroll",
+        "reward": {
+          "param": 0
+        },
+        "free": {
+          "param": 1
+        }
+      },
+      "name": "更新チェイン+",
+      "description": "「主人公補正」の効果を更新する時、ショップの無料更新を<unbreak>#1[i]</unbreak>回獲得する。主人公補正の無料更新を<unbreak>#2[i]</unbreak>回獲得する。"
+    },
+    "104101": {
+      "selection": [],
+      "triggers": [],
+      "economy": {
+        "kind": "SpotLightInvalidate"
+      },
+      "name": "撮影現場解散",
+      "description": "味方の主人公全員の主人公補正が無効になり、無効になった補正の数と同じ回数だけ主人公を変更できるようになる。"
+    },
+    "203001": {
+      "selection": [
+        {
+          "kind": "Item",
+          "params": [
+            350202
+          ],
+          "count": 1
+        },
+        {
+          "kind": "Item",
+          "params": [
+            350203
+          ],
+          "count": 1
+        }
+      ],
+      "triggers": [],
+      "economy": {
+        "kind": "BattleFlagGold",
+        "key": "Augment203001_SavedValue01",
+        "gold": {
+          "param": 2
+        }
+      }
+    },
+    "240201": {
+      "selection": [
+        {
+          "kind": "Item",
+          "params": [
+            99999
+          ],
+          "count": 1
+        }
+      ],
+      "triggers": [],
+      "economy": {
+        "kind": "XianzhouRadiant",
+        "chanceParam": 0
+      },
+      "name": "艦装リニューアル",
+      "description": "「仙舟艦隊」が<unbreak>#1[i]%</unbreak>の確率で基本装備を一時的に特権装備にアップグレードする。「<gridfightinfo type=item id=99999>」を<unbreak>#2[i]</unbreak>個獲得する。"
+    },
+    "302301": {
+      "selection": [
+        {
+          "kind": "Gold",
+          "count": {
+            "param": 1
+          },
+          "params": []
+        }
+      ],
+      "triggers": [],
+      "economy": {
+        "kind": "RewardRoute",
+        "threshold": {
+          "param": 0
+        },
+        "lossMultiplier": 2
+      },
+      "compatibility": "future_nonboss_last_reward_template_per_chapter_v1; current battle and boss scaling unchanged; JP literal 2x damage, not param3=3"
+    },
+    "240401": {
+      "selection": [],
+      "triggers": [],
+      "economy": {
+        "kind": "Trailblaze",
+        "coin": {
+          "param": 1
+        },
+        "buff": {
+          "param": 0
+        }
+      },
+      "compatibility": "m7h_trailblaze_current4752_v1"
+    },
+    "240402": {
+      "selection": [],
+      "triggers": [],
+      "economy": {
+        "kind": "Trailblaze",
+        "coin": {
+          "param": 1
+        },
+        "buff": {
+          "param": 0
+        }
+      },
+      "compatibility": "m7h_trailblaze_current4752_v1"
+    },
+    "331801": {
+      "selection": [
+        {
+          "kind": "Item",
+          "count": 1,
+          "params": [
+            35030507
+          ]
+        }
+      ],
+      "triggers": [],
+      "name": "万物分解",
+      "description": "「<gridfightinfo type=item id=35030507>」を1個獲得し、今回の挑戦で、すべての上級装備が「<gridfightinfo type=item id=35030507>」に変化する。この装備は追加で<unbreak>#3[i]</unbreak>回のダメージを与え、通常/精鋭およびボスエネミーに対して最大HPの<unbreak>#1[i]%</unbreak>/<unbreak>#2[i]%</unbreak>分の確定ダメージを与え、味方パーティにダメージ軽減を<unbreak>#4[i]%</unbreak>付与する。",
+      "economy": {
+        "kind": "EquipmentReplacement",
+        "category": "Craftable",
+        "item": 35030507,
+        "convertExisting": true
+      }
+    },
+    "260601": {
+      "selection": [
+        {
+          "kind": "Gold",
+          "count": {
+            "param": 0
+          },
+          "params": []
+        }
+      ],
+      "triggers": [],
+      "name": "退化",
+      "description": "一番右の敵の特性を無効化し、敵の難易度を<unbreak>#2[i]</unbreak>下げる。コインを<unbreak>#1[i]</unbreak>枚獲得する。",
+      "economy": {
+        "kind": "DifficultyReduction",
+        "amount": {
+          "param": 1
+        },
+        "eliteOnly": false
+      }
+    },
+    "301201": {
+      "selection": [],
+      "triggers": [
+        {
+          "kind": "NextRewardNode",
+          "nodes": 1,
+          "grants": [
+            {
+              "kind": "Orb",
+              "count": 1,
+              "params": [
+                {
+                  "param": 0
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "name": "レインボー鉱脈",
+      "description": "次の報酬パートでプリズム晶鉱を1個追加で獲得し、中には豊富な戦利品が詰まっている。"
+    },
+    "301202": {
+      "selection": [],
+      "triggers": [
+        {
+          "kind": "NextRewardNode",
+          "nodes": 1,
+          "grants": [
+            {
+              "kind": "Orb",
+              "count": 1,
+              "params": [
+                {
+                  "param": 0
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "name": "レインボー鉱脈+",
+      "description": "次の報酬パートでプリズム晶鉱を1個追加で獲得し、中には豊富な戦利品が詰まっている。"
+    },
+    "302701": {
+      "selection": [
+        {
+          "kind": "Orb",
+          "count": 1,
+          "params": [
+            {
+              "param": 0
+            }
+          ]
+        }
+      ],
+      "triggers": [],
+      "name": "祝日ギフトボックス",
+      "description": "ランダムで大量のボーナスを獲得する。"
+    },
+    "103001": {
+      "selection": [
+        {
+          "kind": "Item",
+          "count": {
+            "param": 1
+          },
+          "params": [
+            350205
+          ]
+        }
+      ],
+      "triggers": [],
+      "economy": {
+        "kind": "NoDeathWinGold",
+        "gold": {
+          "param": 0
+        }
+      },
+      "name": "ノーダメージクリア",
+      "description": "直ちに装備350205を1個獲得する。戦闘終了時、戦闘不能者ゼロで勝利するとコインを1枚獲得する。"
+    },
+    "302101": {
+      "selection": [
+        {
+          "kind": "Orb",
+          "count": 1,
+          "params": [
+            305
+          ]
+        }
+      ],
+      "triggers": [],
+      "economy": {
+        "kind": "TopazMiner",
+        "chance": {
+          "param": 0
+        }
+      },
+      "name": "トパーズマイナー",
+      "description": "晶鉱を開ける時、50%の確率で1ランク低い晶鉱を1個、極めて低い確率でプリズム晶鉱を獲得。直ちにゴールド晶鉱を1個獲得。"
+    },
+    "302501": {
+      "selection": [],
+      "triggers": [],
+      "economy": {
+        "kind": "PermanentNpc",
+        "npc": 8
+      },
+      "name": "ぺぺとべべ",
+      "description": "べべを手に入れる、ペペとそっくりだね！"
+    },
+    "304701": {
+      "selection": [
+        {
+          "kind": "Item",
+          "count": {
+            "param": 0
+          },
+          "params": [
+            99999
+          ]
+        }
+      ],
+      "triggers": [
+        {
+          "kind": "ChapterStart",
+          "nodes": 0,
+          "grants": [
+            {
+              "kind": "RandomEquipByCategory",
+              "count": {
+                "param": 1
+              },
+              "params": [
+                1
+              ]
+            }
+          ]
+        }
+      ],
+      "economy": {
+        "kind": "SellEquipment"
+      },
+      "name": "装備換金",
+      "description": "装備を売却できる。即座に簡易武装箱を2個獲得し、各次元界の開始時にランダムな基本装備を1個獲得する。"
+    },
+    "304702": {
+      "selection": [
+        {
+          "kind": "Item",
+          "count": {
+            "param": 0
+          },
+          "params": [
+            99999
+          ]
+        }
+      ],
+      "triggers": [
+        {
+          "kind": "ChapterStart",
+          "nodes": 0,
+          "grants": [
+            {
+              "kind": "RandomEquipByCategory",
+              "count": {
+                "param": 1
+              },
+              "params": [
+                1
+              ]
+            }
+          ]
+        }
+      ],
+      "economy": {
+        "kind": "SellEquipment"
+      },
+      "name": "装備換金+",
+      "description": "装備を売却できる。即座に簡易武装箱を3個獲得し、各次元界の開始時にランダムな基本装備を1個獲得する。"
+    },
+    "240101": {
+      "selection": [
+        {
+          "kind": "SpecificAvatar",
+          "count": {
+            "param": 2
+          },
+          "params": [
+            1405,
+            1
+          ]
+        },
+        {
+          "kind": "Item",
+          "count": {
+            "param": 3
+          },
+          "params": [
+            350118
+          ]
+        }
+      ],
+      "triggers": [],
+      "economy": {
+        "kind": "ChimeraGrowth",
+        "energy": {
+          "param": 0
+        },
+        "gold": {
+          "param": 1
+        }
+      },
+      "name": "キメラ成長記",
+      "description": "ショップのレベルが上がるとキメネルギー+2、コイン+6。1405を1体とキメラプロジェクターを1個獲得する。"
+    },
+    "240701": {
+      "selection": [
+        {
+          "kind": "Exp",
+          "count": {
+            "param": 2
+          },
+          "params": []
+        }
+      ],
+      "triggers": [],
+      "economy": {
+        "kind": "PermanentNpc",
+        "npc": 1,
+        "summonPowerPerNpc": {
+          "param": 1
+        }
+      },
+      "name": "仲間総動員",
+      "description": "かわいいペペを1匹獲得。キャラ以外のメンバー1体につき召喚力+1。経験値を12獲得する。"
+    },
+    "340301": {
+      "selection": [
+        {
+          "kind": "RandomEquipByCategory",
+          "count": {
+            "param": 0
+          },
+          "params": [
+            3
+          ]
+        }
+      ],
+      "triggers": [],
+      "economy": {
+        "kind": "ExpandingNetwork",
+        "startThreshold": 2
+      },
+      "name": "広がる人脈",
+      "description": "ランダムなスターエンブレムを1個獲得。1回の戦闘で独立型以外の絆を2つ以上発動すると段階的に豪華な報酬を獲得。"
+    },
+    "340401": {
+      "selection": [
+        {
+          "kind": "RandomTraitAvatar",
+          "count": 3,
+          "params": [
+            200702,
+            1
+          ]
+        }
+      ],
+      "triggers": [],
+      "economy": {
+        "kind": "ElationEquipDress",
+        "sellBonus": {
+          "param": 0
+        }
+      },
+      "name": "みんなで楽しもう",
+      "description": "アッハ装備をキャラも装備可能になり、売却価格+2コイン。ランダムな愉悦キャラを3体獲得する。"
+    },
+    "240901": {
+      "selection": [
+        {
+          "kind": "Item",
+          "count": {
+            "param": 2
+          },
+          "params": [
+            99999
+          ]
+        }
+      ],
+      "triggers": [],
+      "economy": {
+        "kind": "AhaDelight"
+      },
+      "name": "アッハご満悦",
+      "description": "愉悦発動時アッハのダメージ増幅+40%。アッハ装備テンプレートを4択選択形式に変更。簡易武装箱を1個獲得。"
+    }
+  },
+  "sources": [
+    {
+      "path": "StarRail_4.7.dev\\DUMP\\Resources\\ExcelOutput\\GridFightAugmentMonster.json",
+      "sha256": "1d9314a36e7031f5d9a6b9b830e743a8def8f57bc848bef38383639f6ef6282d"
+    },
+    {
+      "path": "online\\March7thHoney\\GameServer\\Game\\GridFight\\GridFightForesightAugment.cs",
+      "sha256": "0716df7a3e591d49f8b9bbb8550a6c5b48bf24bc45fa368b4eea7c828bfd6ee5"
+    },
+    {
+      "path": "StarRail_4.7.dev\\DUMP\\Resources\\ExcelOutput\\GridFightCraftConfig.json",
+      "sha256": "52e0ac35373282f2635afea7437139f97785fd2982a8eb5c1a235e607c9287b4"
+    },
+    {
+      "path": "StarRail_4.7.dev\\DUMP\\Resources\\ExcelOutput\\GridFightSeasonCraft.json",
+      "sha256": "f22502048fb96a1de5aa15e67725e47a177632fe35de8f9a482ea28f2c724cec"
+    },
+    {
+      "path": "StarRail_4.7.dev\\DUMP\\Resources\\ExcelOutput\\GridFightForge.json",
+      "sha256": "821ef384eab844b895a1e1ec0320f6b80773b762b39252d42d391f6963ffeb4f"
+    },
+    {
+      "path": "StarRail_4.7.dev\\DUMP\\Resources\\ExcelOutput\\GridFightEquipUpgrade.json",
+      "sha256": "e557c1dc8f0257721049d4ce5e973d86986d2e8726da8eaf914e84c87c7bd10a"
+    },
+    {
+      "path": "StarRail_4.7.dev\\DUMP\\Resources\\ExcelOutput\\GridFightEquipment.json",
+      "sha256": "0761a81c132c81d5257347795fd1f2a94caa2fb452972f1d960ed1bb7fc525e2"
+    },
+    {
+      "path": "lunercore-project\\turnbasedgamedata\\TextMap\\TextMapEN.json",
+      "sha256": "b0536b33442139ff612bcf5282bbbcf2ebdc2e396afeeb1ecf68a77eedebdad1"
+    },
+    {
+      "path": "StarRail_4.7.dev\\DUMP\\Resources\\ExcelOutput\\GridFightAugment.json",
+      "sha256": "30ca493534b7159024e7193e60e4af6192adf013971077a6c22c79115b0d0f38"
+    },
+    {
+      "path": "StarRail_4.7.dev\\DUMP\\Resources\\TextMap\\TextMapJP.json",
+      "sha256": "c5779e23626b2891458b8cbb805da8816071ae5782cd0d34e72c64ae144a1aa1"
+    },
+    {
+      "path": "StarRail_4.7.dev\\DUMP\\Resources\\ExcelOutput\\GridFightAugmentMazebuff.json",
+      "sha256": "94086e43c767e0730485e19dba521abdcce85dc65aa3969d6873c2d3dd70b434"
+    },
+    {
+      "path": "StarRail_4.7.dev\\DUMP\\Resources\\Config\\ConfigAbility\\BattleEvent\\GridFight\\3.5\\AugmentAbility\\GridFight_Augment_01.json",
+      "sha256": "ebe8e0848dab1ddcdf71d764b6d1f34076d8de813823e0e6ef97dedeef30bbca"
+    },
+    {
+      "path": "StarRail_4.7.dev\\DUMP\\Resources\\Config\\ConfigAbility\\BattleEvent\\GridFight\\4.0\\AugmentAbility\\GridFight_Augment_4.0_01.json",
+      "sha256": "e0ee082226cd20b4d062b4b6754c3a2f9be9262ccad4c2c19a86302006dd5b47"
+    },
+    {
+      "path": "StarRail_4.7.dev\\DUMP\\Resources\\Config\\ConfigAbility\\BattleEvent\\GridFight\\4.4\\AugmentAbility\\GridFight_Augment_4.4_01.json",
+      "sha256": "a3607605bb4863a85e12f2a1665783139081ec60de02557a3871cbac2eaebe46"
+    },
+    {
+      "path": "StarRail_4.7.dev\\DUMP\\Resources\\Config\\ConfigAbility\\BattleEvent\\GridFight\\4.7\\AgumentAbility\\GridFight_Augment_4.7.json",
+      "sha256": "e0147b1998bc15834d681761115e4219345d0c9af46f8befea7e04adab3c8a52"
+    },
+    {
+      "path": "online\\March7thHoney\\GameServer\\Game\\GridFight\\GridFightAugmentEffects.cs",
+      "sha256": "bbfad1b6ff62f16577a5ef782a3a27a9f9f1946f52f9efc572ec3bda498cb02e"
+    },
+    {
+      "path": "online\\March7thHoney\\GameServer\\Game\\GridFight\\GridFightSeasonTwoAugmentEffects.cs",
+      "sha256": "968596478d7ecc802b18b31cf800536b8afacddd39e44bacc366985de316aacb"
+    },
+    {
+      "path": "online\\March7thHoney\\GameServer\\Game\\GridFight\\GridFightInvestmentStrategies.cs",
+      "sha256": "6979e5cc12a892b796c392229b7dc7bc8c839eb171c9ea19b705bae47e665093"
+    },
+    {
+      "path": "online\\March7thHoney\\GameServer\\Game\\GridFight\\GridFightPortalInvestmentRewards.cs",
+      "sha256": "6a4a0d898c30bd64717c74bd39d90b7a33b04a16264d9e882094c45272db196a"
+    },
+    {
+      "path": "online\\March7thHoney\\Common\\Enums\\Avatar\\AvatarPropertyTypeEnum.cs",
+      "sha256": "c770d4ba05ec9dfd9ed9968d9c3228c8f30830eb43e90282a3fdccb439769d4b"
+    },
+    {
+      "path": "StarRail_4.7.dev\\DUMP\\Resources\\ExcelOutput\\GridFightEquipTag.json",
+      "sha256": "d6a69d204eccbd74fc818225b4f61c6c2506984bc66f55fb924c771f2437870b"
+    },
+    {
+      "path": "online\\March7thHoney\\GameServer\\Game\\GridFight\\GridFightSession.cs",
+      "sha256": "98efb4847a3ea6583481824eb7367ce73f0d084aba296ee4688c48384ddcdaed"
+    },
+    {
+      "path": "online\\March7thHoney\\GameServer\\Game\\GridFight\\GridFightPowerGrowth.cs",
+      "sha256": "70376294a199e6ea65079e3bc979fb5ded174d33d3db754f838a74078af7597f"
+    },
+    {
+      "path": "StarRail_4.7.dev\\DUMP\\Resources\\ExcelOutput\\GridFightRoleRecommendEquip.json",
+      "sha256": "ef92a50b4f0234c69bf9c2298cd71240ad35c35020b09be8cedaf3f21208be2a"
+    },
+    {
+      "path": "StarRail_4.7.dev\\DUMP\\methods2.json",
+      "sha256": "b9ffb94f075ceeeeba9d191e394eb778c7dd00dea0514273acdd9da0cdafbea1"
+    },
+    {
+      "path": "StarRail_4.7.dev\\DUMP\\Resources\\ExcelOutput\\GridFightNpcConfig.json",
+      "sha256": "c9922dd8cc59a5651f8a904a6b260efcfc86d5724afcd506fa10f1c73dd4fca2"
+    },
+    {
+      "path": "online\\March7thHoney\\GameServer\\Game\\GridFight\\GridFightPepeCameo.cs",
+      "sha256": "93d610dbeee0204b0fb85e333a85607086fe64fc0dd6f023fa0257ecfdbf9801"
+    },
+    {
+      "path": "online\\March7thHoney\\GameServer\\Game\\GridFight\\GridFightPepePortal.cs",
+      "sha256": "209929185f5e6152679590767c2e63684236028d92655242a45c162ed5e46373"
+    },
+    {
+      "path": "online\\March7thHoney\\GameServer\\Game\\GridFight\\GridFightPepePortalSync.cs",
+      "sha256": "09e20dd407cbac03c2f9097737c3c35409a81203ac352b38090f5b5832d54e2c"
+    },
+    {
+      "path": "online\\March7thHoney\\GameServer\\Game\\GridFight\\GridFightSeasonTwoTraits.cs",
+      "sha256": "53e858a7534eba8d010303780eb6f3b4300621449b465a93f5811a0e56839508"
+    },
+    {
+      "path": "online\\March7thHoney\\GameServer\\Game\\GridFight\\Battle\\GridFightBattleProtoBuilder.cs",
+      "sha256": "e218e13bb8bf2e69bb63d6ad5e8f632e87770ff7b336b3775ece97960e17d389"
+    },
+    {
+      "path": "online\\March7thHoney\\GameServer\\Game\\GridFight\\GridFightResourceCatalog.cs",
+      "sha256": "f20f27b9858cfa7b6ca5a368ca938a7a55c10ee2c2ce3a46a3c5fed3642eabb1"
+    },
+    {
+      "path": "online\\March7thHoney\\GameServer\\Game\\GridFight\\GridFightOwlbert.cs",
+      "sha256": "74c34182c2c8d2a120c3dcdc87c07950b5e4c589ff3c225db7d2cbb4172feca4"
+    },
+    {
+      "path": "StarRail_4.7.dev\\DUMP\\Resources\\ExcelOutput\\GridFightSeasonAugment.json",
+      "sha256": "4ad15f8426d59d9bd1bc7165bc74034e8ea52c3d5b4b8928350857f492549a73"
+    },
+    {
+      "path": "StarRail_4.7.dev/DUMP/Resources/ExcelOutput/GridFightTraitBasicInfo.json",
+      "sha256": "084e4743d3b40f5180549ee39df1cdc6b9e79ca751cde94519c15d89babf3c0c"
+    },
+    {
+      "path": "StarRail_4.7.dev/DUMP/Resources/ExcelOutput/GridFightTraitEffectLayerPa.json",
+      "sha256": "31342f5141e936dab2c1ec26bee11532177b3a048c0f3df2438da59e5c9d0ec4"
+    },
+    {
+      "path": "StarRail_4.7.dev/DUMP/Resources/ExcelOutput/GridFightEquipCategoryInfo.json",
+      "sha256": "f32fa215939fe563e173c45f14f80d56a8e2103628a931423e2d31df57b72fda"
+    },
+    {
+      "path": "StarRail_4.7.dev/DUMP/Resources/ExcelOutput/GridFightTraitRemark.json",
+      "sha256": "ba91c981ef16165015b8ffce45357b8cf0ad533460f96d1ff2a076eff7d22316"
+    },
+    {
+      "path": "StarRail_4.7.dev/DUMP/Resources/Config/ConfigAbility/BattleEvent/GridFight/4.7/OriginAbility/GridFight_Origin_100102_StageAbility.json",
+      "sha256": "c3f929077f7c7a70797e0263866ade10888284a9a2a07c336ba42c588d24dae0"
+    },
+    {
+      "path": "online/March7thHoney/GameServer/Game/GridFight/GridFightSeasonTwoOrigins.cs",
+      "sha256": "e12ba9f6fbd8e15a5d9931f9a485e1ece0f89797c29a46e84fa5d35504bd40a3"
+    }
+  ]
+}

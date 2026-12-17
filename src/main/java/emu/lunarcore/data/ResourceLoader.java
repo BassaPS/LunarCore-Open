@@ -16,13 +16,13 @@ import org.reflections.Reflections;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
-import com.google.gson.JsonElement;
-import com.google.gson.JsonParser;
-import com.google.gson.reflect.TypeToken;
+import com.google.gson.stream.JsonReader;
+import com.google.gson.stream.JsonToken;
 
 import emu.lunarcore.LunarCore;
 import emu.lunarcore.data.ResourceDeserializers.LunarCoreDoubleDeserializer;
 import emu.lunarcore.data.ResourceDeserializers.LunarCoreHashDeserializer;
+import emu.lunarcore.data.ResourceDeserializers.LunarCoreIntDeserializer;
 import emu.lunarcore.data.config.FloorInfo.FloorGroupSimpleInfo;
 import emu.lunarcore.data.resource.ResourceBase;
 import emu.lunarcore.data.resource.ResourceMap;
@@ -36,6 +36,8 @@ public class ResourceLoader {
 
     // Special gson factory we create for loading resources
     @Getter private static final Gson gson = new GsonBuilder()
+            .registerTypeAdapter(int.class, new LunarCoreIntDeserializer())
+            .registerTypeAdapter(Integer.class, new LunarCoreIntDeserializer())
             .registerTypeAdapter(double.class, new LunarCoreDoubleDeserializer())
             .registerTypeAdapter(long.class, new LunarCoreHashDeserializer())
             .create();
@@ -88,7 +90,7 @@ public class ResourceLoader {
     }
 
     private static List<Class<?>> getResourceDefClasses() {
-        Reflections reflections = new Reflections(LunarCore.class.getPackage().getName());
+        Reflections reflections = LunarCore.getStartupReflections();
         Set<?> classes = reflections.getSubTypesOf(ResourceBase.class);
 
         List<Class<?>> classList = new ArrayList<>(classes.size());
@@ -150,232 +152,168 @@ public class ResourceLoader {
         return HexFormat.of().formatHex(digest.digest());
     }
 
-    private static <T> int loadFromResource(Class<T> c, ResourceType type, String fileName, ResourceMap<T> map) throws Exception {
-        // Get file name
-        String file = LunarCore.getConfig().getResourceDir() + "/ExcelOutput/" + fileName;
-
-        // Load reader from file
-        try (InputStreamReader fileReader = new InputStreamReader(new FileInputStream(file), StandardCharsets.UTF_8)) {
-            // Setup variables
-            Stream<T> stream = null;
-
-            // Determine format of json
-            JsonElement json = JsonParser.parseReader(fileReader);
-
-            if (json.isJsonArray()) {
-                // Parse list
-                List<T> excels = gson.fromJson(json, TypeToken.getParameterized(List.class, c).getType());
-                stream = excels.stream();
-            } else if (json.isJsonObject()) {
-                // Check if object is map or a nested map
-                boolean isMap = true;
-
-                var it = json.getAsJsonObject().asMap().entrySet().iterator();
-                if (it.hasNext()) {
-                    var it2 = it.next().getValue().getAsJsonObject().asMap().entrySet().iterator();
-                    String key = it2.next().getKey();
-                    try {
-                        Integer.parseInt(key);
-                        isMap = false;
-                    } catch (Exception ex) {
-
-                    }
-                }
-
-                // Parse json
-                if (isMap) {
-                    // Map
-                    Map<Integer, T> excels = gson.fromJson(json, TypeToken.getParameterized(Map.class, Integer.class, c).getType());
-                    stream = excels.values().stream();
-                } else {
-                    // Nested Map
-                    Map<String, Map<Integer, T>> excels = gson.fromJson(json, TypeToken.getParameterized(Map.class, String.class, TypeToken.getParameterized(Map.class, Integer.class, c).getType()).getType());
-                    stream = excels.values().stream().flatMap(m -> m.values().stream());
-                }
-            } else {
-                throw new Exception("Invalid excel file: " + fileName);
+    private static boolean isNestedExcelObject(File file) throws IOException {
+        try (JsonReader peek = new JsonReader(new BufferedReader(new InputStreamReader(new FileInputStream(file), StandardCharsets.UTF_8), 8192))) {
+            if (peek.peek() != JsonToken.BEGIN_OBJECT) return false;
+            peek.beginObject();
+            if (!peek.hasNext()) return false;
+            peek.nextName();
+            if (peek.peek() != JsonToken.BEGIN_OBJECT) return false;
+            peek.beginObject();
+            if (!peek.hasNext()) return false;
+            String innerKey = peek.nextName();
+            try {
+                Integer.parseInt(innerKey);
+                return true;
+            } catch (NumberFormatException ignored) {
+                return false;
             }
-
-            // Sanity check
-            if (stream == null) return 0;
-            
-            // Mutable integer
-            AtomicInteger count = new AtomicInteger();
-            
-            // Put excels into 
-            stream.forEach(obj -> {
-                try {
-                    // Cast object to excel
-                    ResourceBase excel = (ResourceBase) obj;
-                    
-                    // Call onLoad event
-                    excel.onLoad();
-
-                    // Add to excel map
-                    if (map != null) {
-                        map.add(obj);
-                    }
-                    
-                    // Increment counter
-                    count.incrementAndGet();
-                } catch (Exception e) {
-                    e.printStackTrace();
-                }
-            });
-            
-            // Return the amount of excels we loaded
-            return count.get();
         }
     }
 
- // Might be better to cache
-    private static void loadFloorInfos() {
-        // Load floor infos
-        LunarCore.getLogger().info("Loading floor infos... this may take a while.");
-        long timestamp = System.currentTimeMillis();
-        
-        // Get floor directory
-        File floorDir = new File(LunarCore.getConfig().getResourceDir() + "/Config/LevelOutput/RuntimeFloor/");
-        boolean missingGroupInfos = false;
+    private static <T> boolean registerExcel(T obj, ResourceMap<T> map) {
+        if (obj == null) return false;
+        try {
+            ResourceBase excel = (ResourceBase) obj;
+            excel.onLoad();
+            if (map != null) {
+                map.add(obj);
+            }
+            return true;
+        } catch (Exception e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
 
+    private static <T> int loadFromResource(Class<T> c, ResourceType type, String fileName, ResourceMap<T> map) throws Exception {
+        File file = new File(LunarCore.getConfig().getResourceDir() + "/ExcelOutput/" + fileName);
+        if (!file.exists()) {
+            throw new FileNotFoundException(file.getPath());
+        }
+
+        // Stream directly via JsonReader without building a full Gson DOM tree or temporary List/Map copy.
+        int count = 0;
+        try (JsonReader reader = new JsonReader(new BufferedReader(new InputStreamReader(new FileInputStream(file), StandardCharsets.UTF_8), 65536))) {
+            JsonToken first = reader.peek();
+            if (first == JsonToken.BEGIN_ARRAY) {
+                reader.beginArray();
+                while (reader.hasNext()) {
+                    T obj = gson.fromJson(reader, c);
+                    if (registerExcel(obj, map)) count++;
+                }
+                reader.endArray();
+            } else if (first == JsonToken.BEGIN_OBJECT) {
+                boolean nested = isNestedExcelObject(file);
+                reader.beginObject();
+                while (reader.hasNext()) {
+                    reader.nextName();
+                    if (nested) {
+                        if (reader.peek() == JsonToken.BEGIN_OBJECT) {
+                            reader.beginObject();
+                            while (reader.hasNext()) {
+                                reader.nextName();
+                                T obj = gson.fromJson(reader, c);
+                                if (registerExcel(obj, map)) count++;
+                            }
+                            reader.endObject();
+                        } else {
+                            reader.skipValue();
+                        }
+                    } else {
+                        T obj = gson.fromJson(reader, c);
+                        if (registerExcel(obj, map)) count++;
+                    }
+                }
+                reader.endObject();
+            } else {
+                throw new Exception("Invalid excel file: " + fileName);
+            }
+        }
+        return count;
+    }
+
+    /** Loads a single FloorInfo and its main-dimension groups on demand in declared group order. */
+    public static FloorInfo loadSingleFloorInfo(String floorName) {
+        if (floorName == null || floorName.isEmpty()) return null;
+        String resDir = LunarCore.getConfig().getResourceDir();
+        File file = new File(resDir + "/Config/LevelOutput/RuntimeFloor/" + floorName + ".json");
+        if (!file.exists()) {
+            return null;
+        }
+        FloorInfo floor;
+        try (BufferedReader reader = new BufferedReader(new InputStreamReader(new FileInputStream(file), StandardCharsets.UTF_8), 16384)) {
+            floor = gson.fromJson(reader, FloorInfo.class);
+        } catch (Exception e) {
+            e.printStackTrace();
+            return null;
+        }
+        if (floor == null) return null;
+
+        var dimension = floor.getMainDimension();
+        if (dimension != null && dimension.getGroupIndexList() != null && floor.getSimpleGroupList() != null) {
+            for (int index : dimension.getGroupIndexList()) {
+                if (index < 0 || index >= floor.getSimpleGroupList().size()) continue;
+                FloorGroupSimpleInfo simpleGroup = floor.getSimpleGroupList().get(index);
+                if (simpleGroup == null || simpleGroup.isIsDelete()) continue;
+
+                File groupFile = Paths.get(resDir, simpleGroup.getGroupPath()).toFile();
+                if (!groupFile.exists()) {
+                    groupFile = Paths.get(resDir, simpleGroup.getGroupPath().replace("/RuntimeGroup", "/SharedRuntimeGroup")).toFile();
+                    if (!groupFile.exists()) {
+                        continue;
+                    }
+                }
+                try (BufferedReader gr = new BufferedReader(new InputStreamReader(new FileInputStream(groupFile), StandardCharsets.UTF_8), 8192)) {
+                    GroupInfo group = gson.fromJson(gr, GroupInfo.class);
+                    if (group != null) {
+                        group.setId(simpleGroup.getID());
+                        floor.getGroups().put(group.getId(), group);
+                    }
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
+            }
+        }
+        floor.onLoad();
+        return floor;
+    }
+
+    private static void loadFloorInfos() {
+        long timestamp = System.currentTimeMillis();
+        File floorDir = new File(LunarCore.getConfig().getResourceDir() + "/Config/LevelOutput/RuntimeFloor/");
         if (!floorDir.exists()) {
             LunarCore.getLogger().warn("Floor infos are missing, please check your resources folder: {resources}/Config/LevelOutput/RuntimeFloor. Teleports and natural world spawns may not work!");
             return;
         }
-        
-        // Virtual thread list
-        List<Thread> threads = new ArrayList<>();
 
-        // Load floor infos
-        for (var excel : GameData.getMapEntranceExcelMap().values()) {
-            Runnable task = () -> {
+        // Default low-memory mode: index available floor files (~50KB) and load floors lazily into GameData's bounded LRU cache.
+        if (GameData.getFloorCacheLimit() > 0) {
+            Set<String> available = new HashSet<>();
+            for (var excel : GameData.getMapEntranceExcelMap().values()) {
                 String name = "P" + excel.getPlaneID() + "_F" + excel.getFloorID();
-                File file = new File(LunarCore.getConfig().getResourceDir() + "/Config/LevelOutput/RuntimeFloor/" + name + ".json");
-                
-                if (!file.exists()) {
-                    LunarCore.getLogger().warn("Missing floor info: " + name);
-                    return;
-                }
-                
-                try (FileReader reader = new FileReader(file)) {
-                    FloorInfo floor = gson.fromJson(reader, FloorInfo.class);
-                    
-                    synchronized (GameData.getFloorInfos()) {
-                        GameData.getFloorInfos().put(name, floor);
-                    }
-                } catch (Exception e) {
-                    e.printStackTrace();
-                }
-            };
-            
-            // Start virtual thread
-            threads.add(Thread.ofVirtual().start(task));
-        }
-        
-        // Wait for floors to finish loading
-        for (var vt : threads) {
-            try {
-                vt.join();
-            } catch (InterruptedException e) {
-                // TODO Auto-generated catch block
-                e.printStackTrace();
-            }
-        }
-        
-        threads.clear();
-
-        // Parse groups in parallel, then publish them in the floor's declared
-        // order. Completion order must not decide entity IDs or duplicate NPCs.
-        Map<FloorInfo, GroupInfo[]> parsedGroups = new IdentityHashMap<>();
-
-        // Load floor + group infos
-        for (FloorInfo floor : GameData.getFloorInfos().values()) {
-            // Get loadable groups
-            var loadableGroupList = new IntArrayList();
-            
-            var dimension = floor.getMainDimension();
-            if (dimension != null) {
-                loadableGroupList = dimension.getGroupIndexList();
-            }
-            GroupInfo[] results = new GroupInfo[floor.getSimpleGroupList().size()];
-            parsedGroups.put(floor, results);
-
-            // Load groups
-            for (int index : loadableGroupList) {
-                // Get group
-                FloorGroupSimpleInfo simpleGroup = floor.getSimpleGroupList().get(index);
-                
-                // Dont load "deprecated" groups
-                if (simpleGroup.isIsDelete()) {
-                    continue;
-                }
-                
-                // Get group file from resource directory
-                Runnable task = () -> {
-                    File file = Paths.get(LunarCore.getConfig().getResourceDir(), simpleGroup.getGroupPath()).toFile();
-                    
-                    if (!file.exists()) {
-                        // temp fix
-                        file = Paths.get(LunarCore.getConfig().getResourceDir(), simpleGroup.getGroupPath().replace("/RuntimeGroup", "/SharedRuntimeGroup")).toFile();
-                        if (!file.exists()) {
-                            LunarCore.getLogger().warn("Group not found: " + simpleGroup.getGroupPath());
-                            return;
-                        }
-                    }
-        
-                    try (FileReader reader = new FileReader(file)) {
-                        // Parse group info
-                        GroupInfo group = gson.fromJson(reader, GroupInfo.class);
-                        group.setId(simpleGroup.getID());
-                        
-                        results[index] = group;
-                    } catch (Exception e) {
-                        e.printStackTrace();
-                    }
-                };
-                
-                // Start virtual thread
-                threads.add(Thread.ofVirtual().start(task));
-            }
-        }
-        
-        // Wait for groups to finish loading
-        for (var vt : threads) {
-            try {
-                vt.join();
-            } catch (InterruptedException e) {
-                // TODO Auto-generated catch block
-                e.printStackTrace();
-            }
-        }
-        
-        // Finish loading floors
-        for (FloorInfo floor : GameData.getFloorInfos().values()) {
-            var dimension = floor.getMainDimension();
-            if (dimension != null) {
-                GroupInfo[] results = parsedGroups.get(floor);
-                for (int index : dimension.getGroupIndexList()) {
-                    GroupInfo group = results[index];
-                    if (group != null) floor.getGroups().put(group.getId(), group);
+                if (available.contains(name)) continue;
+                File file = new File(floorDir, name + ".json");
+                if (file.exists()) {
+                    available.add(name);
                 }
             }
+            GameData.setIndexedFloorKeys(available);
+            LunarCore.getLogger().info("Indexed {} floor infos (lazy LRU cache limit={}) in {} ms.",
+                    available.size(), GameData.getFloorCacheLimit(), (System.currentTimeMillis() - timestamp));
+            return;
+        }
 
-            // Check if we are missing group infos TODO broken
-            if (floor.getGroups().size() == 0) {
-                LunarCore.getLogger().warn("Floor " + floor.getFloorID() + " is missing group infos.");
-                missingGroupInfos = true;
+        // Legacy eager mode (when -Dlunarcore.floorCacheSize=0)
+        LunarCore.getLogger().info("Loading floor infos eagerly... this may take a while.");
+        for (var excel : GameData.getMapEntranceExcelMap().values()) {
+            String name = "P" + excel.getPlaneID() + "_F" + excel.getFloorID();
+            if (GameData.getFloorInfos().containsKey(name)) continue;
+            FloorInfo floor = loadSingleFloorInfo(name);
+            if (floor != null) {
+                GameData.getFloorInfos().put(name, floor);
             }
-            
-            // Post load callback to cache floor info
-            floor.onLoad();
         }
-        
-        // Notify the server owner if we are missing any files
-        if (missingGroupInfos) {
-            LunarCore.getLogger().warn("Group infos are missing, please check your resources folder: {resources}/Config/LevelOutput/SharedRuntimeGroup. Teleports, monster battles, and natural world spawns may not work!");
-        }
-        
-        // Done
         LunarCore.getLogger().info("Loaded " + GameData.getFloorInfos().size() + " floor infos in " + (System.currentTimeMillis() - timestamp) + " ms.");
     }
 

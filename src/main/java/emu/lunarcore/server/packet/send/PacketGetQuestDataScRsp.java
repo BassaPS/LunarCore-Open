@@ -2,6 +2,7 @@ package emu.lunarcore.server.packet.send;
 
 import emu.lunarcore.data.GameData;
 import emu.lunarcore.LunarCore;
+import emu.lunarcore.game.gridfight.GridFightCatalog;
 import emu.lunarcore.game.player.Player;
 import emu.lunarcore.proto.GetQuestDataScRspOuterClass.GetQuestDataScRsp;
 import emu.lunarcore.proto.QuestOuterClass.Quest;
@@ -54,6 +55,14 @@ public class PacketGetQuestDataScRsp extends BasePacket {
             if (LunarCore.getConfig().getServerOptions().unlockAllChallenges
                     && peakEntryPrerequisites.contains(questId)) {
                 quest.setStatus(QuestStatus.QUEST_FINISH);
+            }
+
+            // Grid's native home panel gates use QuestModule separately from its tutorial map.
+            // The requested skip projects only tutorial prerequisites as closed, with no saved
+            // quest mutation or claimable reward. Ordinary season objectives remain unchanged.
+            if (LunarCore.getConfig().getServerOptions().completeUniverseTutorials
+                    && GridFightCatalog.get().tutorialUnlockQuests.contains(questId)) {
+                quest.setStatus(QuestStatus.QUEST_CLOSE);
             }
 
             data.addQuestList(quest);

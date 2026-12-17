@@ -16,6 +16,32 @@ import com.google.gson.stream.JsonWriter;
 
 public class ResourceDeserializers {
 
+    protected static class LunarCoreIntDeserializer extends TypeAdapter<Integer> {
+        @Override
+        public Integer read(JsonReader reader) throws IOException {
+            JsonToken token = reader.peek();
+            if (token == JsonToken.NULL) {
+                reader.nextNull();
+                return 0;
+            }
+            String s = reader.nextString();
+            try {
+                return Integer.parseInt(s);
+            } catch (NumberFormatException e) {
+                try {
+                    return (int) Long.parseLong(s);
+                } catch (NumberFormatException e2) {
+                    return (int) Double.parseDouble(s);
+                }
+            }
+        }
+
+        @Override
+        public void write(JsonWriter writer, Integer value) throws IOException {
+            writer.value(value);
+        }
+    }
+
     protected static class LunarCoreDoubleDeserializer implements JsonDeserializer<Double> {
         @Override
         public Double deserialize(JsonElement json, Type typeOfT, JsonDeserializationContext context) throws JsonParseException {

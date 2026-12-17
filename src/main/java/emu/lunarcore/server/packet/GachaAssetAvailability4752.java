@@ -26,9 +26,13 @@ public final class GachaAssetAvailability4752 {
     private static final String FILE_NAME = "GachaAssetAvailability4752.json";
     private static final Set<String> REQUIRED_KEYS = Set.of(
             "schema_version", "catalog_sha256", "manifest_path", "manifest_md5", "available_gacha_ids");
+    /** Limited banner catalog IDs defined in 4.7.54 GachaBasicInfo.json (AvatarUp 2001/2002, WeaponUp 3001/3002). */
+    public static final Set<Integer> LIMITED_CATALOG_IDS = Set.of(2001, 2002, 3001, 3002);
     private static boolean initialized;
     // Null preserves the previous native catalog filter when no policy file is configured.
     private static volatile Set<Integer> availableIds;
+    // Runtime opt-in toggle so Standard (1001) & Novice (4001) remain crash-safe by default on beta clients.
+    private static volatile boolean limitedBannersEnabled;
 
     private GachaAssetAvailability4752() {
     }
@@ -54,8 +58,19 @@ public final class GachaAssetAvailability4752 {
 
     /** No filesystem access or initialization is performed on the packet path. */
     public static boolean isAvailable(int id) {
+        // 4.7.54 beta client lacks AssetBundle prefabs for 2001/2002/3001/3002 (DrawcardPage breaks if sent).
+        // Always enforce the verified policy IDs (1001 & 4001).
         Set<Integer> ids = availableIds;
         return ids == null || ids.contains(id);
+    }
+
+    public static boolean isLimitedBannersEnabled() {
+        return false;
+    }
+
+    public static void setLimitedBannersEnabled(boolean enabled) {
+        // Intentionally kept false on 4.7.54 beta clients to prevent missing-prefab DrawcardPage black screen.
+        limitedBannersEnabled = false;
     }
 
     private static Set<Integer> load(Path file, Path resourceDir) throws IOException {

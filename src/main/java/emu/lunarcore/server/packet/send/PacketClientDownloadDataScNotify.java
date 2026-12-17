@@ -3,6 +3,7 @@ package emu.lunarcore.server.packet.send;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.atomic.AtomicLong;
 
 import emu.lunarcore.server.packet.BasePacket;
 import emu.lunarcore.server.packet.CmdId;
@@ -14,10 +15,24 @@ import us.hebi.quickbuf.ProtoSink;
  *   LOKBAGIKJHB { uint32 version = 1; int64 time = 2; bytes data = 3; uint32 channel_id = 4; }
  */
 public class PacketClientDownloadDataScNotify extends BasePacket {
-    private static final AtomicInteger VERSION_SEQ = new AtomicInteger(1);
+    // Monotonically increasing across server restarts and rapid multi-packet sends so
+    // the client's LuaHotfixManager never drops consecutive XLua chunks as duplicates.
+    private static final AtomicInteger VERSION_SEQ =
+            new AtomicInteger((int) ((System.currentTimeMillis() / 1000L) & 0x3FFFFFFFL));
+    private static final AtomicLong TIME_SEQ =
+            new AtomicLong(System.currentTimeMillis() / 1000L);
 
     public PacketClientDownloadDataScNotify(String luaScript) {
-        this(VERSION_SEQ.getAndIncrement(), System.currentTimeMillis() / 1000L, luaScript);
+        this(nextVersion(), nextEpochSeconds(), luaScript);
+    }
+
+    public static int nextVersion() {
+        return VERSION_SEQ.incrementAndGet();
+    }
+
+    public static long nextEpochSeconds() {
+        long now = System.currentTimeMillis() / 1000L;
+        return TIME_SEQ.updateAndGet(prev -> Math.max(prev + 1L, now));
     }
 
     public PacketClientDownloadDataScNotify(int version, long epochSeconds, String luaScript) {

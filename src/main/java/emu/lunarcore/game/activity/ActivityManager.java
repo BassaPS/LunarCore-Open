@@ -11,6 +11,7 @@ import emu.lunarcore.data.excel.RewardExcel;
 import emu.lunarcore.data.resource.ExcelMap;
 import emu.lunarcore.data.resource.GameResource;
 import emu.lunarcore.data.resource.ResourceType;
+import emu.lunarcore.game.gridfight.GridFightCatalog;
 import emu.lunarcore.game.inventory.GameItem;
 import emu.lunarcore.game.player.BasePlayerManager;
 import emu.lunarcore.game.player.Player;
@@ -190,6 +191,9 @@ public final class ActivityManager extends BasePlayerManager {
             if (!progress.finishedQuestIds.contains(questId)) continue;
             if (progress.claimedQuestRewardIds.contains(questId)) continue;
             if (PEAK_PROJECTION_ONLY.contains(questId)) continue;
+            try {
+                if (GridFightCatalog.get().tutorialUnlockQuests.contains(questId)) continue;
+            } catch (RuntimeException ignored) {}
 
             QuestExcel excel = GameData.getQuestExcelMap().get(questId);
             if (excel == null) continue;
@@ -214,6 +218,11 @@ public final class ActivityManager extends BasePlayerManager {
         if (!progress.finishedQuestIds.contains(questId)) return new OptionalQuestClaimResult(1, questId, List.of());
         if (progress.claimedQuestRewardIds.contains(questId)) return new OptionalQuestClaimResult(1, questId, List.of());
         if (PEAK_PROJECTION_ONLY.contains(questId)) return new OptionalQuestClaimResult(1, questId, List.of());
+        try {
+            if (GridFightCatalog.get().tutorialUnlockQuests.contains(questId)) {
+                return new OptionalQuestClaimResult(1, questId, List.of());
+            }
+        } catch (RuntimeException ignored) {}
 
         QuestExcel excel = GameData.getQuestExcelMap().get(questId);
         Integer giftItemId = emu.lunarcore.game.misc.PrioritySGameData.get().optionalQuestGiftItem().get(questId);

@@ -1,0 +1,30 @@
+{
+  "policyId": "classic_debt_curio_v1",
+  "rules": [
+    {
+      "id": 1060,
+      "group": 21002,
+      "uses": 5,
+      "multiplier": 2,
+      "effect": "suppress_victory_fragments_then_multiply"
+    }
+  ],
+  "sources": [
+    {
+      "path": "ExcelOutput/RogueMiracle.json",
+      "sha256": "14759466b13f9a6bed827426b7cfb4ef345c4922905542389142cd9c9e9e7d0a"
+    },
+    {
+      "path": "ExcelOutput/RogueMiracleDisplay.json",
+      "sha256": "bb2db1835b8878039d15a196333ef70ead7a49e16b4d8a6e00b4aadb9522ac8a"
+    },
+    {
+      "path": "ExcelOutput/RogueMiracleEffect.json",
+      "sha256": "6b540c2cce77b0f1fc1cd0eb17a7c6053a9431c8e43fc385759475a8e604b64d"
+    },
+    {
+      "path": "ExcelOutput/RogueMiracleGroup.json",
+      "sha256": "c0714f59584b37189115ed83ded8fc31c522289bbcf88edc80786a515d28dbeb"
+    }
+  ]
+}

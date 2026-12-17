@@ -1,0 +1,18 @@
+{
+  "policyId": "pinned_m7h_classic_occurrence_v2",
+  "authority": "Private compatibility policy from Mar7thDev/March7thHoney8048b9aaa98fbdaa1f3f844acb0557dccea6562a Config/Custom/RogueDialogueEffects.json (Git blob b77d24e7c9e3076e8b6f420577e480827f315a47). No official random event pool is claimed.",
+  "selection": "fixed_supported_compatibility_pool",
+  "visualNpcId": 3013,
+  "roomType": 3,
+  "npcConfigId": 40398,
+  "progress": 0,
+  "npcPath": "Config/Level/Rogue/RogueNPC/RogueNPC40398.json",
+  "npcSha256": "e12142d2830e39548ce9ba1b6db8cc0ce0cf0c1ca0ee67cf302ce55aec1f7024",
+  "actSha256": "7d0a9046d5018a9ddbbe74e1861de7764703601a51b5f0ed4a41bd80de504c4b",
+  "optSha256": "d2dde301ecc6f67c0e1a3a51df0809709ec8d27238e714bc290d58960aa18e89",
+  "effects": [
+    { "optionId": 14101, "fragments": 150, "buffGroup": 0 },
+    { "optionId": 14102, "fragments": 0, "buffGroup": 100005 },
+    { "optionId": 14103, "fragments": 0, "buffGroup": 0 }
+  ]
+}

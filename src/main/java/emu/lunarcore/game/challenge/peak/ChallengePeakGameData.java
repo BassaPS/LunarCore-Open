@@ -8,6 +8,7 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -86,14 +87,23 @@ public final class ChallengePeakGameData {
         HashSet<Integer> used = new HashSet<>();
         for (var challenge : GameData.getChallengeExcelMap()) addFloor(used, challenge.getMapEntranceID());
         for (Arena arena : result.values()) addFloor(used, arena.entranceId());
-        List<FloorInfo> floors = GameData.getFloorInfos().values().stream()
-                .filter(floor -> floor.getFloorID() / 100000 == 301 && !used.contains(floor.getFloorID()))
-                .sorted(Comparator.comparingInt(FloorInfo::getFloorID).reversed()).toList();
         List<Group> missing = groups().stream().filter(group -> !result.containsKey(group.BossLevelID))
                 .sorted(Comparator.comparingInt((Group group) -> group.ID).reversed()).toList();
+        if (missing.isEmpty()) return;
+        Map<Integer, Integer> unused301PlanesByFloor = new LinkedHashMap<>();
+        for (var row : GameData.getMapEntranceExcelMap().values()) {
+            int fId = row.getFloorID();
+            if (fId / 100000 == 301 && !used.contains(fId)) {
+                unused301PlanesByFloor.putIfAbsent(fId, row.getPlaneID());
+            }
+        }
+        List<Map.Entry<Integer, Integer>> candidates = unused301PlanesByFloor.entrySet().stream()
+                .sorted(Comparator.comparingInt((Map.Entry<Integer, Integer> e) -> e.getKey()).reversed()).toList();
         int next = 0;
-        for (FloorInfo floor : floors) {
+        for (var cand : candidates) {
             if (next >= missing.size()) break;
+            FloorInfo floor = GameData.getFloorInfo(cand.getValue(), cand.getKey());
+            if (floor == null) continue;
             List<GroupInfo> placeholders = floor.getGroups().values().stream().filter(group -> placeholder(group) != null)
                     .sorted(Comparator.comparingInt(GroupInfo::getId)).toList();
             if (placeholders.isEmpty()) continue;

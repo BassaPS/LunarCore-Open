@@ -53,6 +53,11 @@ public class ChatManager extends BasePlayerManager {
 
         // Direct chat with basaps command bot (UID 99)
         if (targetUid == GameConstants.SERVER_CONSOLE_UID) {
+            // Silent internal telemetry commands (no chat echo bubble)
+            if (trimmed.startsWith("/dps _live ") || trimmed.startsWith("/dps _sync ")) {
+                LunarCore.getCommandManager().invoke(getPlayer(), trimmed);
+                return;
+            }
             // Echo player's own message into chat history & UI first (redact password commands)
             String displayText = emu.lunarcore.command.CommandManager.redactSensitiveCommand(trimmed);
             this.addChatMessage(new ChatMessage(this.getPlayer().getUid(), targetUid, displayText));

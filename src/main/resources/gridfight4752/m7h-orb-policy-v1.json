@@ -1,0 +1,425 @@
+{
+  "policyId": "m7h_445ac346_orbs_v1",
+  "authority": "Explicit pinned M7H private-server compatibility recipes. Its capture claims have not been independently verified here; no claim of official economic equivalence.",
+  "sourceCommit": "445ac346d0232a1cf3c94988d6a50877fb6c16cd",
+  "sources": [
+    {
+      "path": "Config\\Custom\\GridFightBasicOrbRewards.json",
+      "sha256": "d5c6e0a285bca5ad2adca99db0948d508c7d06bd99e828ec730a1188838905a9"
+    },
+    {
+      "path": "GameServer\\Game\\GridFight\\GridFightSpecialFeatures.cs",
+      "sha256": "02de197e103e0debabf9661577eb651533ec7613be0585a7f4b4072086a025b7"
+    }
+  ],
+  "override103": "Same pinned source precedence:350101x2. This is a valid current consumable, not equipment.",
+  "OrbRewards": {
+    "102": {
+      "OrbId": 102,
+      "Rewards": {
+        "0": [
+          {
+            "BonusType": "Item",
+            "BonusTypeParamList": [
+              350103
+            ],
+            "Value": 1
+          }
+        ]
+      }
+    },
+    "103": {
+      "OrbId": 103,
+      "Rewards": {
+        "0": [
+          {
+            "BonusType": "Item",
+            "BonusTypeParamList": [
+              350101
+            ],
+            "Value": 2
+          }
+        ]
+      }
+    },
+    "199": {
+      "OrbId": 199,
+      "Rewards": {
+        "0": [
+          {
+            "BonusType": "Gold",
+            "Value": 2
+          }
+        ]
+      }
+    },
+    "203": {
+      "OrbId": 203,
+      "Rewards": {
+        "0": [
+          {
+            "BonusType": "RandomEquipByCategory",
+            "BonusTypeParamList": [
+              1
+            ],
+            "Value": 1
+          }
+        ]
+      }
+    },
+    "204": {
+      "OrbId": 204,
+      "Rewards": {
+        "0": [
+          {
+            "BonusType": "RandomEquipByCategory",
+            "BonusTypeParamList": [
+              1
+            ],
+            "Value": 1
+          }
+        ],
+        "1": [
+          {
+            "BonusType": "Gold",
+            "Value": 3
+          },
+          {
+            "BonusType": "RandomAvatar",
+            "BonusTypeParamList": [
+              2,
+              1
+            ],
+            "Value": 1
+          }
+        ]
+      }
+    },
+    "205": {
+      "OrbId": 205,
+      "Rewards": {
+        "0": [
+          {
+            "BonusType": "Item",
+            "BonusTypeParamList": [
+              99999
+            ],
+            "Value": 1
+          }
+        ]
+      }
+    },
+    "206": {
+      "OrbId": 206,
+      "Rewards": {
+        "0": [
+          {
+            "BonusType": "RandomAvatar",
+            "BonusTypeParamList": [
+              3,
+              1
+            ],
+            "Value": 1
+          }
+        ]
+      }
+    },
+    "207": {
+      "OrbId": 207,
+      "Rewards": {
+        "0": [
+          {
+            "BonusType": "RandomAvatar",
+            "BonusTypeParamList": [
+              4,
+              1
+            ],
+            "Value": 1
+          }
+        ]
+      }
+    },
+    "208": {
+      "OrbId": 208,
+      "Rewards": {
+        "0": [
+          {
+            "BonusType": "RandomAvatar",
+            "BonusTypeParamList": [
+              4,
+              1
+            ],
+            "Value": 1
+          }
+        ],
+        "1": [
+          {
+            "BonusType": "RandomAvatar",
+            "BonusTypeParamList": [
+              3,
+              2
+            ],
+            "Value": 1
+          },
+          {
+            "BonusType": "RandomAvatar",
+            "BonusTypeParamList": [
+              3,
+              2
+            ],
+            "Value": 1
+          }
+        ]
+      }
+    },
+    "305": {
+      "OrbId": 305,
+      "Rewards": {
+        "0": [
+          {
+            "BonusType": "Item",
+            "BonusTypeParamList": [
+              350107
+            ],
+            "Value": 1
+          }
+        ]
+      }
+    },
+    "120031": {
+      "OrbId": 120031,
+      "Rewards": {
+        "0": [
+          {
+            "BonusType": "Item",
+            "BonusTypeParamList": [
+              99998
+            ],
+            "Value": 1
+          }
+        ]
+      }
+    },
+    "121009": {
+      "OrbId": 121009,
+      "Rewards": {
+        "0": [
+          {
+            "BonusType": "Gold",
+            "Value": 12
+          },
+          {
+            "BonusType": "RandomEquipByCategory",
+            "BonusTypeParamList": [
+              1
+            ],
+            "Value": 2
+          },
+          {
+            "BonusType": "RandomAvatar",
+            "BonusTypeParamList": [
+              4,
+              1
+            ],
+            "Value": 1
+          }
+        ],
+        "1": [
+          {
+            "BonusType": "Gold",
+            "Value": 15
+          },
+          {
+            "BonusType": "RandomEquipByCategory",
+            "BonusTypeParamList": [
+              2
+            ],
+            "Value": 1
+          },
+          {
+            "BonusType": "Exp",
+            "Value": 8
+          }
+        ],
+        "2": [
+          {
+            "BonusType": "Gold",
+            "Value": 10
+          },
+          {
+            "BonusType": "RandomEquipByCategory",
+            "BonusTypeParamList": [
+              3
+            ],
+            "Value": 1
+          },
+          {
+            "BonusType": "RandomAvatar",
+            "BonusTypeParamList": [
+              3,
+              1
+            ],
+            "Value": 2
+          }
+        ]
+      }
+    },
+    "121010": {
+      "OrbId": 121010,
+      "Rewards": {
+        "0": [
+          {
+            "BonusType": "Gold",
+            "Value": 18
+          },
+          {
+            "BonusType": "RandomEquipByCategory",
+            "BonusTypeParamList": [
+              2
+            ],
+            "Value": 2
+          },
+          {
+            "BonusType": "RandomAvatar",
+            "BonusTypeParamList": [
+              5,
+              1
+            ],
+            "Value": 1
+          }
+        ],
+        "1": [
+          {
+            "BonusType": "Gold",
+            "Value": 20
+          },
+          {
+            "BonusType": "RandomEquipByCategory",
+            "BonusTypeParamList": [
+              7
+            ],
+            "Value": 1
+          },
+          {
+            "BonusType": "Exp",
+            "Value": 10
+          }
+        ],
+        "2": [
+          {
+            "BonusType": "Gold",
+            "Value": 16
+          },
+          {
+            "BonusType": "RandomEquipByCategory",
+            "BonusTypeParamList": [
+              3
+            ],
+            "Value": 2
+          },
+          {
+            "BonusType": "RandomAvatar",
+            "BonusTypeParamList": [
+              4,
+              1
+            ],
+            "Value": 2
+          }
+        ]
+      }
+    },
+    "121011": {
+      "OrbId": 121011,
+      "Rewards": {
+        "0": [
+          {
+            "BonusType": "Gold",
+            "Value": 25
+          },
+          {
+            "BonusType": "RandomEquipByCategory",
+            "BonusTypeParamList": [
+              7
+            ],
+            "Value": 1
+          },
+          {
+            "BonusType": "RandomAvatar",
+            "BonusTypeParamList": [
+              5,
+              1
+            ],
+            "Value": 2
+          }
+        ],
+        "1": [
+          {
+            "BonusType": "Gold",
+            "Value": 20
+          },
+          {
+            "BonusType": "RandomEquipByCategory",
+            "BonusTypeParamList": [
+              2
+            ],
+            "Value": 2
+          },
+          {
+            "BonusType": "RandomEquipByCategory",
+            "BonusTypeParamList": [
+              3
+            ],
+            "Value": 1
+          }
+        ],
+        "2": [
+          {
+            "BonusType": "Gold",
+            "Value": 30
+          },
+          {
+            "BonusType": "Exp",
+            "Value": 16
+          },
+          {
+            "BonusType": "Refresh",
+            "Value": 10
+          },
+          {
+            "BonusType": "RandomAvatar",
+            "BonusTypeParamList": [
+              5,
+              1
+            ],
+            "Value": 1
+          }
+        ]
+      }
+    }
+  },
+  "equipmentCategories": {
+    "0": "None",
+    "1": "Basic",
+    "10": "Material",
+    "11": "Trash",
+    "12": "GoldTrash",
+    "13": "Hack",
+    "14": "FateEquip",
+    "15": "Intrinsic",
+    "16": "SpotLightEquip",
+    "17": "Food",
+    "18": "Trailblaze",
+    "2": "Craftable",
+    "3": "Emblem",
+    "4": "Crown",
+    "5": "TraitSpecial",
+    "6": "Artifacts",
+    "7": "Radiant",
+    "8": "Support",
+    "9": "Other"
+  },
+  "equipmentCategorySource": {
+    "path": "StarRail_4.7.dev/DUMP/data.json",
+    "sha256": "d8069a26a1b101a8f35a18494c8f148d45f4fe0736f9455e309851892a820ceb"
+  }
+}

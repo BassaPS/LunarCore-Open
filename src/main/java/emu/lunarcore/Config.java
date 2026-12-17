@@ -27,9 +27,29 @@ public class Config {
     public LogOptions logOptions = new LogOptions();
     public LoginOptions loginOptions = new LoginOptions();
     public SrToolsOptions srTools = new SrToolsOptions();
+    public RegisterBridgeOptions registerBridge = new RegisterBridgeOptions();
+
+    public RegisterBridgeOptions getRegisterBridge() {
+        if (registerBridge == null) {
+            registerBridge = new RegisterBridgeOptions();
+        }
+        return registerBridge;
+    }
 
     public String resourceDir = "./resources";
     public String dataDir = "./data";
+
+    @Getter
+    public static class RegisterBridgeOptions {
+        public boolean enabled = true;
+        public String bridgeSecret = "";
+        public boolean allowLoopbackWithoutSecret = true;
+        public boolean requireDeviceId = true;
+        public boolean allowLauncherTokenLogin = true;
+        public String launcherAuthVerifyUrl = "https://register.bassaps.com/api/launcher/me";
+        public List<Integer> adminUids = List.of();
+        public String adminApiKey = "";
+    }
 
     @Getter
     public static class SrToolsOptions {
@@ -107,9 +127,9 @@ public class Config {
 
     @Getter
     public static class GameServerConfig extends ServerConfig {
-        public String id = "lunar_core";
-        public String name = "Lunar Core";
-        public String description = "A Lunar Core server";
+        public String id = "bassaps";
+        public String name = "bassaps";
+        public String description = "BassaPS Private Server";
         public int kcpInterval = 40;
         public Integer kcpTimeout = 30;
 
@@ -167,8 +187,8 @@ public class Config {
     @Getter
     public static class WatermarkConfig {
         public boolean enabled = true;
-        public String line1Template = "{nickname} | {serverName}";
-        public String line2Template = "{version} | UID:{uid}";
+        public String line1Template = "{nickname}｜BASSAPS";
+        public String line2Template = "{version}｜UID:{uid}";
         public int fontSize = 76;
         public boolean useGradient = true;
         public String gradientStartColor = "#54C3F7";
@@ -186,8 +206,8 @@ public class Config {
     
     @Getter
     public static class ServerProfile {
-        public String name = "Lunar Core";
-        public String signature = "Type /help for a list of commands";
+        public String name = "BASSAPS";
+        public String signature = "/help でコマンド一覧、/id でID検索";
         public int level = 70;
         public int headIcon = 200150;
         public int headIconFrameId = 226004;
@@ -215,16 +235,27 @@ public class Config {
         public List<ItemParam> attachments;
         
         public WelcomeMail() {
-            this.title = "Welcome to LunarCore";
-            this.sender = "Lunar Core";
-            this.content = "Welcome to LunarCore (4.7.54).\n\n"
-                    + "Send /help in chat to view available commands.\n"
-                    + "Supports Forgotten Hall, Pure Fiction, Apocalyptic Shadow, Anomaly Arbitration, and SRTools sync.";
+            this.title = "BASSAPS へようこそ！";
+            this.sender = "bassaps";
+            this.content = "開拓者様、BASSAPS サーバーへようこそ！\n\n"
+                    + "星穹列車の旅をサポートするため、スタートダッシュ用の物資をお届けします。\n"
+                    + "ゲーム内のチャット欄にいる「bassaps」にコマンドを送ることで、育成・装備・装飾などを自由に調整できます。\n\n"
+                    + "【おすすめコマンド】\n"
+                    + "・/help … コマンド一覧を表示\n"
+                    + "・/id <キーワード> … キャラ・光円錐・アイテムIDを日本語検索\n"
+                    + "・/cosmetic … スマホ壁紙・吹き出し・フレーム・開拓コーデ等を全解放\n"
+                    + "・/craft … 遺物合成・リロール素材を一括付与\n"
+                    + "・/jade … 星玉＆跳躍チケットを補充\n"
+                    + "・/maxavatar … 編成キャラのLv・軌跡・星魂を最大強化\n"
+                    + "・/bp max ＋ /time bp … ナナシの勲功をLv.70＆プレミアム解放\n\n"
+                    + "エンドコンテンツ（忘却の庭・虚構叙事・末日の幻影・異相の仲裁）や SRTools 連携もぜひお楽しみください！";
             this.attachments = List.of(
                 new ItemParam(2, 1000000),
                 new ItemParam(1, 16000),
                 new ItemParam(101, 100),
-                new ItemParam(102, 100)
+                new ItemParam(102, 100),
+                new ItemParam(235, 2000),
+                new ItemParam(236, 10)
             );
         }
     }

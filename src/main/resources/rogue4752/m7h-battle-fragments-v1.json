@@ -1,0 +1,8 @@
+{
+  "policyId": "m7h_445ac346_classic_battle_fragments_v1",
+  "provenance": "March7thHoney 445ac346d0232a1cf3c94988d6a50877fb6c16cd GameServer/Game/Rogue/RogueManager.cs OnBattleEnd",
+  "minPerEncounter": 20,
+  "maxPerEncounter": 40,
+  "excludeRoomType": 7,
+  "techniquePolicy": "Same reward and duplicate-defeat guard as an ordinary victory"
+}

@@ -11,6 +11,8 @@ import emu.lunarcore.data.resource.ExcelMap;
 import emu.lunarcore.data.resource.GameResource;
 import emu.lunarcore.data.resource.ResourceType;
 import emu.lunarcore.game.challenge.peak.ChallengePeakGameData;
+import emu.lunarcore.game.gridfight.GridFightCatalog;
+import emu.lunarcore.game.rogue.RogueGameData;
 import emu.lunarcore.proto.GetActivityScheduleConfigScRspOuterClass.GetActivityScheduleConfigScRsp;
 import us.hebi.quickbuf.ProtoSink;
 
@@ -40,6 +42,41 @@ public final class NativeActivitySchedule4752 {
                 // Existing private-server policy: historical content remains available.
                 schedule(output, module, panel, 0, Integer.MAX_VALUE);
                 advertised.add(module);
+            }
+            // Current native season/module identity; the existing private-server availability policy also applies here.
+            int gridModule = GridFightCatalog.get().moduleId;
+            if (advertised.add(gridModule)) schedule(output, gridModule, panelFor(gridModule), 0, Integer.MAX_VALUE);
+            // Mirror the primary Rogue timetable; native Classic checks may also resolve their separate client Excel cache.
+            var rogueSeason = RogueGameData.season(System.currentTimeMillis() / 1000);
+            if (rogueSeason != null && advertised.add(rogueSeason.ScheduleDataID)) {
+                schedule(output, rogueSeason.ScheduleDataID, 0, rogueSeason.begin(), rogueSeason.end());
+            }
+            // Current 4.7.52 native DU query advertises main3/sub2. Resolve its real module from the primary table.
+            var tourn = tournModuleMap.get(302);
+            if (tourn == null || tourn.ActivityModuleID <= 0) throw new IllegalStateException("Missing DU main3/sub2 activity module");
+            // Native ActivityData.IsInTimeLimitSchedule compares this field with ActivityConfig.ActivityID.
+            // It is not the UI panel: current DU activity60024 uses handbook panel60018.
+            var tournActivity = activityFor(tourn.ActivityModuleID);
+            if (advertised.add(tourn.ActivityModuleID)) schedule(output, tourn.ActivityModuleID, tournActivity.getId(), 0, Integer.MAX_VALUE);
+
+            // Permanent Conventional Memoir (常時略伝) major events:
+            // Advertise ONLY ResidentModuleList (permanent modules), NEVER limited-time ActivityModuleIDList
+            // (sending limited-time modules forces them into the main Events tab with countdowns & broken overlays).
+            int[][] permanentMemoirs = {
+                    {50002, 5000201, 5000202, 5000203, 5000204},
+                    {50005, 5000501, 5000502, 5000503, 5000504, 5000505},
+                    {50006, 5000601, 5000602, 5000603, 5000604, 5000605},
+                    {50009, 5000902}
+            };
+            for (int[] memoir : permanentMemoirs) {
+                int panelId = memoir[0];
+                if (!GameData.getActivityPanelExcelMap().containsKey(panelId)) continue;
+                for (int i = 1; i < memoir.length; i++) {
+                    int modId = memoir[i];
+                    if (advertised.add(modId)) {
+                        schedule(output, modId, panelId, 0, Integer.MAX_VALUE);
+                    }
+                }
             }
             if (data.hasRetcode()) output.writeUInt32(14, data.getRetcode());
         } catch (IOException failure) {

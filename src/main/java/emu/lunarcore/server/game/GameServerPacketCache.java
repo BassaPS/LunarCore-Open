@@ -19,7 +19,7 @@ public class GameServerPacketCache {
         this.packets = new ConcurrentHashMap<>();
         
         // Pre cache packets
-        var list = new Reflections(LunarCore.class.getPackageName()).getTypesAnnotatedWith(CacheablePacket.class);
+        var list = LunarCore.getStartupReflections().getTypesAnnotatedWith(CacheablePacket.class);
         for (Class<?> packetClass : list) {
             try {
                 if (BasePacket.class.isAssignableFrom(packetClass)) {

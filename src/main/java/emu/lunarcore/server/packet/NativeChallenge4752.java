@@ -25,6 +25,7 @@ import emu.lunarcore.proto.SceneInfoOuterClass.SceneInfo;
 import emu.lunarcore.data.GameData;
 import emu.lunarcore.game.challenge.ChallengeInstance;
 import emu.lunarcore.game.challenge.ChallengeType;
+import emu.lunarcore.game.challenge.tierce.ChallengeTierceGameData;
 import emu.lunarcore.game.player.Player;
 import us.hebi.quickbuf.ProtoSink;
 import us.hebi.quickbuf.ProtoSource;
@@ -66,11 +67,39 @@ public final class NativeChallenge4752 {
     public static byte[] encode(GetChallengeScRsp data, Iterable<Integer> configuredGroups, boolean unlockAll, Player player) {
         return message(out -> {
             for (var value : data.getChallengeList()) child(out, 1, challenge(value));
+            // Compute Tierce medal & special-reward flags per group and per ChallengeGroupType.
+            var badgeByGroup = new TreeMap<Integer, Boolean>();
+            var specialTakenByGroup = new TreeMap<Integer, Boolean>();
+            boolean memoryMedal = false, storyMedal = false, bossMedal = false;
+            if (player != null && player.getChallengeTierceProgress() != null) {
+                var tierce = player.getChallengeTierceProgress();
+                for (var row : ChallengeTierceGameData.rows()) {
+                    var pre = GameData.getChallengeExcelMap().get(row.preId);
+                    if (pre == null) continue;
+                    int gid = pre.getGroupID();
+                    var hist = tierce.history(row.id);
+                    boolean obtained = hist != null && hist.badgeObtained;
+                    var taken = player.getChallengeManager() == null ? null : player.getChallengeManager().getTakenRewards().get(gid);
+                    boolean specialTaken = taken != null && taken.hasTakenReward(0);
+                    if (obtained || specialTaken) {
+                        badgeByGroup.put(gid, badgeByGroup.getOrDefault(gid, false) || obtained);
+                        specialTakenByGroup.put(gid, specialTakenByGroup.getOrDefault(gid, false) || specialTaken);
+                    }
+                    if (obtained) {
+                        switch (pre.getType()) {
+                            case MEMORY -> memoryMedal = true;
+                            case STORY -> storyMedal = true;
+                            case BOSS -> bossMedal = true;
+                        }
+                    }
+                }
+            }
             // Existing unlockAllChallenges is a display policy, never a completion/reward write.
+            // These three display limits are the exact pinned M7H policy for native MoC/PF/AS.
             if (unlockAll) {
-                child(out, 3, maxLevel(1, 12, false));
-                child(out, 3, maxLevel(2, 4, false));
-                child(out, 3, maxLevel(3, 4, false));
+                child(out, 3, maxLevel(1, 12, memoryMedal));
+                child(out, 3, maxLevel(2, 4, storyMedal));
+                child(out, 3, maxLevel(3, 4, bossMedal));
             }
             var rewards = new TreeMap<Integer, Long>();
             for (var value : data.getChallengeRewardList())
@@ -83,6 +112,16 @@ public final class NativeChallenge4752 {
                 p.writeUInt32(10, group);
             }));
             if (data.hasRetcode()) out.writeUInt32(13, data.getRetcode());
+            // Native 4.7.52 field 14 (KKIAFPFKLGE / FMDAAIKLAJA): restores Tierce HasObtainedBadge & HasTakenSpecialReward on login.
+            for (int gid : badgeByGroup.keySet()) {
+                boolean hasBadge = badgeByGroup.getOrDefault(gid, false);
+                boolean hasTaken = specialTakenByGroup.getOrDefault(gid, false);
+                child(out, 14, message(p -> {
+                    p.writeUInt32(1, gid);
+                    if (hasBadge) p.writeBool(2, true);
+                    if (hasTaken) p.writeBool(3, true);
+                }));
+            }
         });
     }
 

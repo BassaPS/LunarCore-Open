@@ -1,0 +1,3375 @@
+{
+  "policyId": "pinned_classic_occurrence_catalog_v3",
+  "selection": "current_graph_supported_compatibility_pool",
+  "reforgeSourceRarities": {
+    "10501": [
+      1,
+      2
+    ],
+    "13801": [
+      3
+    ],
+    "13802": [
+      1,
+      2
+    ],
+    "313801": [
+      3
+    ],
+    "313802": [
+      1,
+      2
+    ],
+    "110501": [
+      1,
+      2
+    ],
+    "110503": [
+      1,
+      2
+    ],
+    "110504": [
+      1,
+      2,
+      3
+    ]
+  },
+  "entries": [
+    {
+      "npc": 10101,
+      "progress": 0,
+      "options": [
+        10101,
+        10102
+      ],
+      "clientFinish": false
+    },
+    {
+      "npc": 10301,
+      "progress": 0,
+      "options": [
+        10301,
+        10302
+      ],
+      "clientFinish": false
+    },
+    {
+      "npc": 10501,
+      "progress": 0,
+      "options": [
+        10501,
+        10502
+      ],
+      "clientFinish": false
+    },
+    {
+      "npc": 10601,
+      "progress": 0,
+      "options": [
+        10601,
+        10602,
+        10603
+      ],
+      "clientFinish": true
+    },
+    {
+      "npc": 10701,
+      "progress": 0,
+      "options": [
+        10701,
+        10702
+      ],
+      "clientFinish": true
+    },
+    {
+      "npc": 10801,
+      "progress": 0,
+      "options": [
+        10801,
+        10802,
+        10805,
+        10806,
+        10807,
+        10808
+      ],
+      "clientFinish": true,
+      "initialOptions": [
+        10801,
+        10802
+      ],
+      "transitions": [
+        {
+          "option": 10801,
+          "event": 10803,
+          "nextOptions": [
+            10805,
+            10806
+          ]
+        },
+        {
+          "option": 10801,
+          "event": 10804,
+          "nextOptions": [
+            10807,
+            10808
+          ]
+        },
+        {
+          "option": 10802,
+          "event": 10803,
+          "nextOptions": [
+            10805,
+            10806
+          ]
+        },
+        {
+          "option": 10802,
+          "event": 10804,
+          "nextOptions": [
+            10807,
+            10808
+          ]
+        },
+        {
+          "option": 10805,
+          "event": 10809,
+          "nextOptions": []
+        },
+        {
+          "option": 10805,
+          "event": 10810,
+          "nextOptions": []
+        },
+        {
+          "option": 10805,
+          "event": 10811,
+          "nextOptions": []
+        },
+        {
+          "option": 10805,
+          "event": 10812,
+          "nextOptions": []
+        },
+        {
+          "option": 10806,
+          "event": 10809,
+          "nextOptions": []
+        },
+        {
+          "option": 10806,
+          "event": 10810,
+          "nextOptions": []
+        },
+        {
+          "option": 10806,
+          "event": 10811,
+          "nextOptions": []
+        },
+        {
+          "option": 10806,
+          "event": 10812,
+          "nextOptions": []
+        },
+        {
+          "option": 10807,
+          "event": 10810,
+          "nextOptions": []
+        },
+        {
+          "option": 10807,
+          "event": 10811,
+          "nextOptions": []
+        },
+        {
+          "option": 10807,
+          "event": 10812,
+          "nextOptions": []
+        },
+        {
+          "option": 10808,
+          "event": 10810,
+          "nextOptions": []
+        },
+        {
+          "option": 10808,
+          "event": 10811,
+          "nextOptions": []
+        },
+        {
+          "option": 10808,
+          "event": 10812,
+          "nextOptions": []
+        }
+      ]
+    },
+    {
+      "npc": 11001,
+      "progress": 0,
+      "options": [
+        11001,
+        11002
+      ],
+      "clientFinish": false
+    },
+    {
+      "npc": 11301,
+      "progress": 0,
+      "options": [
+        11301,
+        11302
+      ],
+      "clientFinish": true
+    },
+    {
+      "npc": 12701,
+      "progress": 0,
+      "options": [
+        12701,
+        12702
+      ],
+      "clientFinish": false
+    },
+    {
+      "npc": 13801,
+      "progress": 0,
+      "options": [
+        13801,
+        13802,
+        13803
+      ],
+      "clientFinish": false
+    },
+    {
+      "npc": 13901,
+      "progress": 0,
+      "options": [
+        13901,
+        13902,
+        13903
+      ],
+      "clientFinish": false
+    },
+    {
+      "npc": 14001,
+      "progress": 0,
+      "options": [
+        14001,
+        14002,
+        14003
+      ],
+      "clientFinish": false
+    },
+    {
+      "npc": 40398,
+      "progress": 0,
+      "options": [
+        14101,
+        14102,
+        14103
+      ],
+      "clientFinish": true
+    },
+    {
+      "npc": 110701,
+      "progress": 0,
+      "options": [
+        110701,
+        110702,
+        110705,
+        110706
+      ],
+      "clientFinish": true
+    },
+    {
+      "npc": 111001,
+      "progress": 0,
+      "options": [
+        111001,
+        111002,
+        111004
+      ],
+      "clientFinish": false
+    },
+    {
+      "npc": 112701,
+      "progress": 0,
+      "options": [
+        112701,
+        112702
+      ],
+      "clientFinish": false
+    },
+    {
+      "npc": 118901,
+      "progress": 0,
+      "options": [
+        118901,
+        118902
+      ],
+      "clientFinish": false
+    },
+    {
+      "npc": 119101,
+      "progress": 0,
+      "options": [
+        119101,
+        119102
+      ],
+      "clientFinish": false
+    },
+    {
+      "npc": 310101,
+      "progress": 0,
+      "options": [
+        310101,
+        310102
+      ],
+      "clientFinish": false
+    },
+    {
+      "npc": 310301,
+      "progress": 0,
+      "options": [
+        310301,
+        310302
+      ],
+      "clientFinish": false
+    },
+    {
+      "npc": 311301,
+      "progress": 0,
+      "options": [
+        311301,
+        311302
+      ],
+      "clientFinish": true
+    },
+    {
+      "npc": 311701,
+      "progress": 0,
+      "options": [
+        311707,
+        311708,
+        311709
+      ],
+      "clientFinish": false
+    },
+    {
+      "npc": 313801,
+      "progress": 0,
+      "options": [
+        313801,
+        313802,
+        313803
+      ],
+      "clientFinish": false
+    },
+    {
+      "npc": 13301,
+      "progress": 0,
+      "options": [
+        13301,
+        13302
+      ],
+      "clientFinish": true
+    },
+    {
+      "npc": 13302,
+      "progress": 0,
+      "options": [
+        13303,
+        13304
+      ],
+      "clientFinish": true
+    },
+    {
+      "npc": 13401,
+      "progress": 0,
+      "options": [
+        13401,
+        13402
+      ],
+      "clientFinish": true
+    },
+    {
+      "npc": 13402,
+      "progress": 0,
+      "options": [
+        13403,
+        13404
+      ],
+      "clientFinish": true
+    },
+    {
+      "npc": 13601,
+      "progress": 0,
+      "options": [
+        13601,
+        13602,
+        13603
+      ],
+      "clientFinish": true
+    },
+    {
+      "npc": 13602,
+      "progress": 0,
+      "options": [
+        13604,
+        13605,
+        13606
+      ],
+      "clientFinish": true
+    },
+    {
+      "npc": 13603,
+      "progress": 0,
+      "options": [
+        13607,
+        13608,
+        13609
+      ],
+      "clientFinish": true
+    },
+    {
+      "npc": 110501,
+      "progress": 0,
+      "options": [
+        110501,
+        110502,
+        110503,
+        110504
+      ],
+      "clientFinish": false
+    },
+    {
+      "npc": 110601,
+      "progress": 0,
+      "options": [
+        110601,
+        110602,
+        110603,
+        110604,
+        110605
+      ],
+      "clientFinish": true
+    },
+    {
+      "npc": 111301,
+      "progress": 0,
+      "options": [
+        111301,
+        111302,
+        111303,
+        111304
+      ],
+      "clientFinish": true
+    },
+    {
+      "npc": 110201,
+      "progress": 0,
+      "options": [
+        110201,
+        110202,
+        110203,
+        110204,
+        110205,
+        110206
+      ],
+      "clientFinish": true
+    },
+    {
+      "npc": 110101,
+      "progress": 0,
+      "options": [
+        110101,
+        110102,
+        110103,
+        110104
+      ],
+      "clientFinish": true
+    },
+    {
+      "npc": 113901,
+      "progress": 0,
+      "options": [
+        113901,
+        113902,
+        113903,
+        113904
+      ],
+      "clientFinish": true
+    },
+    {
+      "npc": 113601,
+      "progress": 0,
+      "options": [
+        113601,
+        113602,
+        113603,
+        113610,
+        113611
+      ],
+      "clientFinish": true
+    },
+    {
+      "npc": 113401,
+      "progress": 0,
+      "options": [
+        113401,
+        113402,
+        113409,
+        113410
+      ],
+      "clientFinish": true
+    },
+    {
+      "npc": 110901,
+      "progress": 0,
+      "options": [
+        110908,
+        110909,
+        110910,
+        110911
+      ],
+      "clientFinish": true
+    }
+  ],
+  "effects": {
+    "10101": {
+      "EventID": 10101,
+      "EventDisplayID": 10101,
+      "RogueEffectType": "EnhanceRogueBuff",
+      "RogueEffectParamList": [
+        100520,
+        2
+      ],
+      "CostParamList": [],
+      "ConditionIDList": []
+    },
+    "10102": {
+      "EventID": 10102,
+      "EventDisplayID": 10102,
+      "RogueEffectType": "TriggerRogueBuffSelect",
+      "RogueEffectParamList": [
+        12002,
+        7,
+        1
+      ],
+      "CostParamList": [],
+      "ConditionIDList": []
+    },
+    "10301": {
+      "EventID": 10301,
+      "EventDisplayID": 10301,
+      "RogueEffectType": "TriggerRogueBuffSelect",
+      "RogueEffectParamList": [
+        100410,
+        7,
+        1
+      ],
+      "CostParamList": [],
+      "ConditionIDList": []
+    },
+    "10302": {
+      "EventID": 10302,
+      "EventDisplayID": 10302,
+      "RogueEffectType": "GetItem",
+      "RogueEffectParamList": [
+        31,
+        100,
+        2
+      ],
+      "CostParamList": [],
+      "DescValue": 100,
+      "ConditionIDList": []
+    },
+    "10501": {
+      "EventID": 10501,
+      "EventDisplayID": 10501,
+      "RogueEffectType": "TriggerRogueBuffReforge",
+      "RogueEffectParamList": [
+        100610,
+        0,
+        1,
+        100620,
+        7,
+        1
+      ],
+      "CostParamList": [],
+      "ConditionIDList": []
+    },
+    "10502": {
+      "EventID": 10502,
+      "EventDisplayID": 10502,
+      "RogueEffectType": "GetItem",
+      "RogueEffectParamList": [
+        31,
+        80,
+        2
+      ],
+      "CostParamList": [],
+      "DescValue": 80,
+      "ConditionIDList": []
+    },
+    "10601": {
+      "EventID": 10601,
+      "EventDisplayID": 10601,
+      "RogueEffectType": "TriggerRogueBuffSelect",
+      "RogueEffectParamList": [
+        12602,
+        7,
+        1
+      ],
+      "CostParamList": [],
+      "ConditionIDList": []
+    },
+    "10602": {
+      "EventID": 10602,
+      "EventDisplayID": 10602,
+      "RogueEffectType": "TriggerRogueBuffSelect",
+      "RogueEffectParamList": [
+        12402,
+        7,
+        1
+      ],
+      "CostParamList": [],
+      "ConditionIDList": []
+    },
+    "10603": {
+      "EventID": 10603,
+      "EventDisplayID": 10603,
+      "RogueEffectType": "ChangeLineupData",
+      "RogueEffectParamList": [
+        100,
+        0,
+        0
+      ],
+      "CostParamList": [],
+      "DescValue": 1,
+      "ConditionIDList": []
+    },
+    "10701": {
+      "EventID": 10701,
+      "EventDisplayID": 10701,
+      "RogueEffectType": "GetItem",
+      "RogueEffectParamList": [
+        31,
+        200,
+        2
+      ],
+      "CostParamList": [],
+      "DescValue": 200,
+      "ConditionIDList": []
+    },
+    "10702": {
+      "EventID": 10702,
+      "EventDisplayID": 10702,
+      "RogueEffectType": "TriggerDialogueEventList",
+      "RogueEffectParamList": [
+        10703,
+        10704
+      ],
+      "CostType": "CostHpCurrentPercent",
+      "CostParamList": [
+        20
+      ],
+      "DescValue": 20,
+      "ConditionIDList": []
+    },
+    "10703": {
+      "EventID": 10703,
+      "EventDisplayID": 10703,
+      "RogueEffectType": "TriggerRogueBuffSelect",
+      "RogueEffectParamList": [
+        100001,
+        7,
+        1
+      ],
+      "CostParamList": [],
+      "ConditionIDList": []
+    },
+    "10704": {
+      "EventID": 10704,
+      "EventDisplayID": 10704,
+      "RogueEffectType": "TriggerRogueBuffSelect",
+      "RogueEffectParamList": [
+        100001,
+        7,
+        1
+      ],
+      "CostParamList": [],
+      "ConditionIDList": []
+    },
+    "11001": {
+      "EventID": 11001,
+      "EventDisplayID": 11001,
+      "RogueEffectType": "TriggerRogueBuffSelect",
+      "RogueEffectParamList": [
+        100002,
+        7,
+        1
+      ],
+      "CostType": "CostHpCurrentPercent",
+      "CostParamList": [
+        30
+      ],
+      "DescValue": 30,
+      "ConditionIDList": []
+    },
+    "11002": {
+      "EventID": 11002,
+      "EventDisplayID": 11002,
+      "RogueEffectType": "TriggerRogueBuffSelect",
+      "RogueEffectParamList": [
+        100003,
+        7,
+        1
+      ],
+      "CostType": "CostHpCurrentPercent",
+      "CostParamList": [
+        80
+      ],
+      "DescValue": 80,
+      "ConditionIDList": []
+    },
+    "11301": {
+      "EventID": 11301,
+      "EventDisplayID": 11301,
+      "RogueEffectType": "TriggerBattle",
+      "RogueEffectParamList": [
+        80212011
+      ],
+      "CostParamList": [],
+      "ConditionIDList": []
+    },
+    "11302": {
+      "EventID": 11302,
+      "EventDisplayID": 11302,
+      "RogueEffectParamList": [],
+      "CostParamList": [],
+      "ConditionIDList": []
+    },
+    "12701": {
+      "EventID": 12701,
+      "EventDisplayID": 12701,
+      "RogueEffectType": "ReplaceRogueBuff",
+      "RogueEffectParamList": [
+        100002,
+        2,
+        100002,
+        4
+      ],
+      "CostParamList": [],
+      "DescValue": 4,
+      "ConditionIDList": []
+    },
+    "12702": {
+      "EventID": 12702,
+      "EventDisplayID": 12702,
+      "RogueEffectType": "ReplaceRogueBuff",
+      "RogueEffectParamList": [
+        100003,
+        1,
+        100003,
+        2
+      ],
+      "CostParamList": [],
+      "DescValue": 2,
+      "ConditionIDList": []
+    },
+    "13801": {
+      "EventID": 13801,
+      "EventDisplayID": 13801,
+      "RogueEffectType": "TriggerRogueBuffReforge",
+      "RogueEffectParamList": [
+        100003,
+        0,
+        1,
+        100003,
+        7,
+        1
+      ],
+      "CostParamList": [],
+      "ConditionIDList": []
+    },
+    "13802": {
+      "EventID": 13802,
+      "EventDisplayID": 13802,
+      "RogueEffectType": "TriggerRogueBuffReforge",
+      "RogueEffectParamList": [
+        100610,
+        0,
+        1,
+        100620,
+        7,
+        1
+      ],
+      "CostParamList": [],
+      "ConditionIDList": []
+    },
+    "13803": {
+      "EventID": 13803,
+      "EventDisplayID": 13803,
+      "RogueEffectParamList": [],
+      "CostParamList": [],
+      "ConditionIDList": []
+    },
+    "13901": {
+      "EventID": 13901,
+      "EventDisplayID": 13901,
+      "RogueEffectType": "TriggerRogueBuffSelect",
+      "RogueEffectParamList": [
+        100002,
+        7,
+        1
+      ],
+      "CostType": "CostHpCurrentPercent",
+      "CostParamList": [
+        20
+      ],
+      "DescValue": 20,
+      "ConditionIDList": []
+    },
+    "13902": {
+      "EventID": 13902,
+      "EventDisplayID": 13902,
+      "RogueEffectType": "TriggerRogueBuffSelect",
+      "RogueEffectParamList": [
+        100003,
+        7,
+        1
+      ],
+      "CostType": "CostHpCurrentPercent",
+      "CostParamList": [
+        80
+      ],
+      "DescValue": 80,
+      "ConditionIDList": []
+    },
+    "13903": {
+      "EventID": 13903,
+      "EventDisplayID": 13903,
+      "RogueEffectParamList": [],
+      "CostParamList": [],
+      "ConditionIDList": []
+    },
+    "14001": {
+      "EventID": 14001,
+      "EventDisplayID": 14001,
+      "RogueEffectType": "TriggerRogueBuffSelect",
+      "RogueEffectParamList": [
+        100410,
+        7,
+        1
+      ],
+      "CostType": "CostItemValue",
+      "CostParamList": [
+        31,
+        50
+      ],
+      "DescValue": 50,
+      "ConditionIDList": []
+    },
+    "14002": {
+      "EventID": 14002,
+      "EventDisplayID": 14002,
+      "RogueEffectType": "TriggerRogueBuffSelect",
+      "RogueEffectParamList": [
+        100420,
+        7,
+        1
+      ],
+      "CostType": "CostItemValue",
+      "CostParamList": [
+        31,
+        100
+      ],
+      "DescValue": 100,
+      "ConditionIDList": []
+    },
+    "14003": {
+      "EventID": 14003,
+      "EventDisplayID": 14003,
+      "RogueEffectParamList": [],
+      "CostParamList": [],
+      "ConditionIDList": []
+    },
+    "14101": {
+      "EventID": 14101,
+      "EventDisplayID": 14101,
+      "RogueEffectType": "GetItem",
+      "RogueEffectParamList": [
+        31,
+        150,
+        2
+      ],
+      "CostParamList": [],
+      "ConditionIDList": []
+    },
+    "14102": {
+      "EventID": 14102,
+      "EventDisplayID": 14102,
+      "RogueEffectType": "TriggerRogueBuffSelect",
+      "RogueEffectParamList": [
+        100410,
+        7,
+        1
+      ],
+      "CostParamList": [],
+      "ConditionIDList": []
+    },
+    "14103": {
+      "EventID": 14103,
+      "EventDisplayID": 14103,
+      "RogueEffectParamList": [],
+      "CostParamList": [],
+      "ConditionIDList": []
+    },
+    "112701": {
+      "EventID": 112701,
+      "EventDisplayID": 12701,
+      "RogueEffectType": "ReplaceRogueBuff",
+      "RogueEffectParamList": [
+        200002,
+        2,
+        200022,
+        4
+      ],
+      "CostParamList": [],
+      "DescValue": 4,
+      "ConditionIDList": []
+    },
+    "112702": {
+      "EventID": 112702,
+      "EventDisplayID": 12702,
+      "RogueEffectType": "ReplaceRogueBuff",
+      "RogueEffectParamList": [
+        200003,
+        1,
+        200023,
+        2
+      ],
+      "CostParamList": [],
+      "DescValue": 2,
+      "ConditionIDList": []
+    },
+    "118901": {
+      "EventID": 118901,
+      "EventDisplayID": 18901,
+      "RogueEffectType": "TriggerDialogueEventList",
+      "RogueEffectParamList": [
+        118907,
+        118907
+      ],
+      "CostParamList": [],
+      "ConditionIDList": []
+    },
+    "118902": {
+      "EventID": 118902,
+      "EventDisplayID": 18902,
+      "RogueEffectType": "EnhanceRogueBuff",
+      "RogueEffectParamList": [
+        200520,
+        1
+      ],
+      "CostType": "CostHpCurrentPercent",
+      "CostParamList": [
+        30
+      ],
+      "DescValue": 30,
+      "ConditionIDList": []
+    },
+    "118907": {
+      "EventID": 118907,
+      "RogueEffectType": "TriggerRogueBuffSelect",
+      "RogueEffectParamList": [
+        200510,
+        7,
+        1
+      ],
+      "CostParamList": [],
+      "ConditionIDList": []
+    },
+    "119101": {
+      "EventID": 119101,
+      "EventDisplayID": 19101,
+      "RogueEffectType": "GetItem",
+      "RogueEffectParamList": [
+        31,
+        150,
+        2
+      ],
+      "CostParamList": [],
+      "DescValue": 150,
+      "ConditionIDList": []
+    },
+    "119102": {
+      "EventID": 119102,
+      "EventDisplayID": 19102,
+      "RogueEffectParamList": [],
+      "CostType": "CostHpCurrentPercent",
+      "CostParamList": [
+        50
+      ],
+      "DescValue": 50,
+      "ConditionIDList": []
+    },
+    "310101": {
+      "EventID": 310101,
+      "EventDisplayID": 10101,
+      "RogueEffectType": "EnhanceRogueBuff",
+      "RogueEffectParamList": [
+        300420,
+        2
+      ],
+      "CostParamList": [],
+      "ConditionIDList": []
+    },
+    "310102": {
+      "EventID": 310102,
+      "EventDisplayID": 10102,
+      "RogueEffectType": "TriggerRogueBuffSelect",
+      "RogueEffectParamList": [
+        12002,
+        7,
+        1
+      ],
+      "CostParamList": [],
+      "ConditionIDList": []
+    },
+    "310301": {
+      "EventID": 310301,
+      "EventDisplayID": 10301,
+      "RogueEffectType": "TriggerRogueBuffSelect",
+      "RogueEffectParamList": [
+        300410,
+        7,
+        1
+      ],
+      "CostParamList": [],
+      "ConditionIDList": []
+    },
+    "310302": {
+      "EventID": 310302,
+      "EventDisplayID": 10302,
+      "RogueEffectType": "GetItem",
+      "RogueEffectParamList": [
+        31,
+        100,
+        2
+      ],
+      "CostParamList": [],
+      "DescValue": 100,
+      "ConditionIDList": []
+    },
+    "311301": {
+      "EventID": 311301,
+      "EventDisplayID": 11301,
+      "RogueEffectType": "TriggerBattle",
+      "RogueEffectParamList": [
+        82312031
+      ],
+      "CostParamList": [],
+      "ConditionIDList": []
+    },
+    "311302": {
+      "EventID": 311302,
+      "EventDisplayID": 11302,
+      "RogueEffectParamList": [],
+      "CostParamList": [],
+      "ConditionIDList": []
+    },
+    "311707": {
+      "EventID": 311707,
+      "EventDisplayID": 11707,
+      "RogueEffectType": "EnhanceRogueBuff",
+      "RogueEffectParamList": [
+        300420,
+        3
+      ],
+      "CostType": "CostItemValue",
+      "CostParamList": [
+        31,
+        10
+      ],
+      "DescValue": 10,
+      "ConditionIDList": []
+    },
+    "311708": {
+      "EventID": 311708,
+      "EventDisplayID": 11708,
+      "RogueEffectType": "TriggerRogueBuffSelect",
+      "RogueEffectParamList": [
+        300003,
+        7,
+        1
+      ],
+      "CostType": "CostItemValue",
+      "CostParamList": [
+        31,
+        10
+      ],
+      "DescValue": 10,
+      "ConditionIDList": []
+    },
+    "311709": {
+      "EventID": 311709,
+      "EventDisplayID": 11709,
+      "RogueEffectParamList": [],
+      "CostParamList": [],
+      "ConditionIDList": []
+    },
+    "313801": {
+      "EventID": 313801,
+      "EventDisplayID": 13801,
+      "RogueEffectType": "TriggerRogueBuffReforge",
+      "RogueEffectParamList": [
+        300003,
+        0,
+        1,
+        300003,
+        7,
+        1
+      ],
+      "CostParamList": [],
+      "ConditionIDList": []
+    },
+    "313802": {
+      "EventID": 313802,
+      "EventDisplayID": 13802,
+      "RogueEffectType": "TriggerRogueBuffReforge",
+      "RogueEffectParamList": [
+        300410,
+        0,
+        1,
+        300420,
+        7,
+        1
+      ],
+      "CostParamList": [],
+      "ConditionIDList": []
+    },
+    "313803": {
+      "EventID": 313803,
+      "EventDisplayID": 13803,
+      "RogueEffectParamList": [],
+      "CostParamList": [],
+      "ConditionIDList": []
+    },
+    "10801": {
+      "EventID": 10801,
+      "EventDisplayID": 10801,
+      "RogueEffectType": "TriggerRandomEventList",
+      "RogueEffectParamList": [
+        10803,
+        6,
+        10804,
+        4
+      ],
+      "CostParamList": [],
+      "ConditionIDList": []
+    },
+    "10803": {
+      "EventID": 10803,
+      "EventDisplayID": 10803,
+      "RogueEffectParamList": [],
+      "CostParamList": [],
+      "ConditionIDList": []
+    },
+    "10804": {
+      "EventID": 10804,
+      "EventDisplayID": 10804,
+      "RogueEffectParamList": [],
+      "CostParamList": [],
+      "ConditionIDList": []
+    },
+    "10802": {
+      "EventID": 10802,
+      "EventDisplayID": 10802,
+      "RogueEffectType": "TriggerRandomEventList",
+      "RogueEffectParamList": [
+        10803,
+        6,
+        10804,
+        4
+      ],
+      "CostParamList": [],
+      "ConditionIDList": []
+    },
+    "10805": {
+      "EventID": 10805,
+      "EventDisplayID": 10805,
+      "RogueEffectType": "TriggerRandomEventList",
+      "RogueEffectParamList": [
+        10809,
+        7,
+        10810,
+        1,
+        10811,
+        1,
+        10812,
+        1
+      ],
+      "CostParamList": [],
+      "ConditionIDList": []
+    },
+    "10809": {
+      "EventID": 10809,
+      "EventDisplayID": 10809,
+      "RogueEffectType": "GetItem",
+      "RogueEffectParamList": [
+        31,
+        150,
+        2
+      ],
+      "CostParamList": [],
+      "DescValue": 150,
+      "ConditionIDList": []
+    },
+    "10810": {
+      "EventID": 10810,
+      "EventDisplayID": 10810,
+      "RogueEffectParamList": [],
+      "CostParamList": [],
+      "ConditionIDList": []
+    },
+    "10811": {
+      "EventID": 10811,
+      "EventDisplayID": 10811,
+      "RogueEffectType": "GetItem",
+      "RogueEffectParamList": [
+        31,
+        400,
+        2
+      ],
+      "CostParamList": [],
+      "DescValue": 400,
+      "ConditionIDList": []
+    },
+    "10812": {
+      "EventID": 10812,
+      "EventDisplayID": 10812,
+      "RogueEffectParamList": [],
+      "CostParamList": [],
+      "ConditionIDList": []
+    },
+    "10806": {
+      "EventID": 10806,
+      "EventDisplayID": 10806,
+      "RogueEffectType": "TriggerRandomEventList",
+      "RogueEffectParamList": [
+        10809,
+        7,
+        10810,
+        1,
+        10811,
+        1,
+        10812,
+        1
+      ],
+      "CostParamList": [],
+      "ConditionIDList": []
+    },
+    "10807": {
+      "EventID": 10807,
+      "EventDisplayID": 10807,
+      "RogueEffectType": "TriggerRandomEventList",
+      "RogueEffectParamList": [
+        10810,
+        3,
+        10811,
+        4,
+        10812,
+        3
+      ],
+      "CostParamList": [],
+      "ConditionIDList": []
+    },
+    "10808": {
+      "EventID": 10808,
+      "EventDisplayID": 10808,
+      "RogueEffectType": "TriggerRandomEventList",
+      "RogueEffectParamList": [
+        10810,
+        3,
+        10811,
+        4,
+        10812,
+        3
+      ],
+      "CostParamList": [],
+      "ConditionIDList": []
+    },
+    "110701": {
+      "EventID": 110701,
+      "EventDisplayID": 10701,
+      "RogueEffectType": "GetItem",
+      "RogueEffectParamList": [
+        31,
+        200,
+        2
+      ],
+      "CostParamList": [],
+      "DescValue": 200,
+      "ConditionIDList": []
+    },
+    "110702": {
+      "EventID": 110702,
+      "EventDisplayID": 10702,
+      "RogueEffectType": "TriggerDialogueEventList",
+      "RogueEffectParamList": [
+        110703,
+        110704
+      ],
+      "CostType": "CostHpCurrentPercent",
+      "CostParamList": [
+        20
+      ],
+      "DescValue": 20,
+      "ConditionIDList": []
+    },
+    "110703": {
+      "EventID": 110703,
+      "EventDisplayID": 10703,
+      "RogueEffectType": "TriggerRogueBuffSelect",
+      "RogueEffectParamList": [
+        200021,
+        7,
+        1
+      ],
+      "CostParamList": [],
+      "ConditionIDList": []
+    },
+    "110704": {
+      "EventID": 110704,
+      "EventDisplayID": 10704,
+      "RogueEffectType": "TriggerRogueBuffSelect",
+      "RogueEffectParamList": [
+        200021,
+        7,
+        1
+      ],
+      "CostParamList": [],
+      "ConditionIDList": []
+    },
+    "110705": {
+      "EventID": 110705,
+      "EventDisplayID": 10705,
+      "RogueEffectType": "TriggerRandomEventList",
+      "RogueEffectParamList": [
+        110707,
+        75,
+        110708,
+        25
+      ],
+      "CostParamList": [],
+      "DescValue": 75,
+      "ConditionIDList": [
+        712
+      ],
+      "AeonOption": "Elation",
+      "PerformanceType": 7
+    },
+    "110706": {
+      "EventID": 110706,
+      "EventDisplayID": 10706,
+      "RogueEffectType": "GetItem",
+      "RogueEffectParamList": [
+        31,
+        300,
+        2
+      ],
+      "CostParamList": [],
+      "DescValue": 300,
+      "ConditionIDList": [
+        409
+      ],
+      "AeonOption": "Abundance",
+      "PerformanceType": 4
+    },
+    "110707": {
+      "EventID": 110707,
+      "RogueEffectType": "TriggerRogueBuffSelect",
+      "RogueEffectParamList": [
+        12603,
+        7,
+        1
+      ],
+      "CostParamList": [],
+      "ConditionIDList": []
+    },
+    "110708": {
+      "EventID": 110708,
+      "RogueEffectParamList": [],
+      "CostParamList": [],
+      "ConditionIDList": []
+    },
+    "111001": {
+      "EventID": 111001,
+      "EventDisplayID": 11001,
+      "RogueEffectType": "TriggerRogueBuffSelect",
+      "RogueEffectParamList": [
+        200022,
+        7,
+        1
+      ],
+      "CostType": "CostHpCurrentPercent",
+      "CostParamList": [
+        30
+      ],
+      "DescValue": 30,
+      "ConditionIDList": []
+    },
+    "111002": {
+      "EventID": 111002,
+      "EventDisplayID": 11002,
+      "RogueEffectType": "TriggerRogueBuffSelect",
+      "RogueEffectParamList": [
+        200023,
+        7,
+        1
+      ],
+      "CostType": "CostHpCurrentPercent",
+      "CostParamList": [
+        80
+      ],
+      "DescValue": 80,
+      "ConditionIDList": []
+    },
+    "111004": {
+      "EventID": 111004,
+      "EventDisplayID": 11004,
+      "RogueEffectType": "TriggerRogueBuffSelect",
+      "RogueEffectParamList": [
+        12313,
+        7,
+        1
+      ],
+      "CostType": "CostHpCurrentPercent",
+      "CostParamList": [
+        99
+      ],
+      "DescValue": 99,
+      "ConditionIDList": [
+        409
+      ],
+      "AeonOption": "Abundance",
+      "PerformanceType": 4
+    },
+    "13408": {
+      "EventID": 13408,
+      "EventDisplayID": 13408,
+      "RogueEffectType": "TriggerBattle",
+      "RogueEffectParamList": [
+        80212033
+      ],
+      "CostParamList": [],
+      "ConditionIDList": []
+    },
+    "13403": {
+      "EventID": 13403,
+      "EventDisplayID": 13403,
+      "RogueEffectType": "TriggerRandomEventList",
+      "RogueEffectParamList": [
+        13407,
+        1,
+        13408,
+        1
+      ],
+      "CostParamList": [],
+      "ConditionIDList": []
+    },
+    "13404": {
+      "EventID": 13404,
+      "EventDisplayID": 13404,
+      "RogueEffectParamList": [],
+      "CostType": "CostItemValue",
+      "CostParamList": [
+        31,
+        100
+      ],
+      "DescValue": 100,
+      "ConditionIDList": []
+    },
+    "13301": {
+      "EventID": 13301,
+      "EventDisplayID": 13301,
+      "RogueEffectParamList": [],
+      "CostType": "CostItemPercent",
+      "CostParamList": [
+        31,
+        50
+      ],
+      "DescValue": 50,
+      "ConditionIDList": []
+    },
+    "13302": {
+      "EventID": 13302,
+      "EventDisplayID": 13302,
+      "RogueEffectType": "TriggerRandomEventList",
+      "RogueEffectParamList": [
+        13307,
+        1,
+        13308,
+        1
+      ],
+      "CostParamList": [],
+      "ConditionIDList": []
+    },
+    "13303": {
+      "EventID": 13303,
+      "EventDisplayID": 13303,
+      "RogueEffectParamList": [],
+      "CostType": "CostItemPercent",
+      "CostParamList": [
+        31,
+        50
+      ],
+      "DescValue": 50,
+      "ConditionIDList": []
+    },
+    "13304": {
+      "EventID": 13304,
+      "EventDisplayID": 13304,
+      "RogueEffectType": "TriggerBattle",
+      "RogueEffectParamList": [
+        80212023
+      ],
+      "CostParamList": [],
+      "ConditionIDList": []
+    },
+    "13401": {
+      "EventID": 13401,
+      "EventDisplayID": 13401,
+      "RogueEffectType": "TriggerBattle",
+      "RogueEffectParamList": [
+        80212031
+      ],
+      "CostParamList": [],
+      "ConditionIDList": []
+    },
+    "13402": {
+      "EventID": 13402,
+      "EventDisplayID": 13402,
+      "RogueEffectParamList": [],
+      "CostType": "CostItemValue",
+      "CostParamList": [
+        31,
+        100
+      ],
+      "DescValue": 100,
+      "ConditionIDList": []
+    },
+    "13307": {
+      "EventID": 13307,
+      "EventDisplayID": 13307,
+      "RogueEffectType": "TriggerBattle",
+      "RogueEffectParamList": [
+        80212021
+      ],
+      "CostParamList": [],
+      "ConditionIDList": []
+    },
+    "13308": {
+      "EventID": 13308,
+      "EventDisplayID": 13308,
+      "RogueEffectType": "TriggerBattle",
+      "RogueEffectParamList": [
+        80212022
+      ],
+      "CostParamList": [],
+      "ConditionIDList": []
+    },
+    "13407": {
+      "EventID": 13407,
+      "EventDisplayID": 13407,
+      "RogueEffectType": "TriggerBattle",
+      "RogueEffectParamList": [
+        80212032
+      ],
+      "CostParamList": [],
+      "ConditionIDList": []
+    },
+    "13601": {
+      "EventID": 13601,
+      "EventDisplayID": 13601,
+      "RogueEffectType": "TriggerBattle",
+      "RogueEffectParamList": [
+        80210031
+      ],
+      "CostParamList": [],
+      "ConditionIDList": []
+    },
+    "13602": {
+      "EventID": 13602,
+      "EventDisplayID": 13602,
+      "RogueEffectType": "TriggerBattle",
+      "RogueEffectParamList": [
+        80210032
+      ],
+      "CostParamList": [],
+      "ConditionIDList": []
+    },
+    "13603": {
+      "EventID": 13603,
+      "EventDisplayID": 13603,
+      "RogueEffectType": "TriggerBattle",
+      "RogueEffectParamList": [
+        80210033
+      ],
+      "CostParamList": [],
+      "ConditionIDList": []
+    },
+    "13604": {
+      "EventID": 13604,
+      "EventDisplayID": 13604,
+      "RogueEffectType": "TriggerBattle",
+      "RogueEffectParamList": [
+        80210022
+      ],
+      "CostParamList": [],
+      "ConditionIDList": []
+    },
+    "13605": {
+      "EventID": 13605,
+      "EventDisplayID": 13605,
+      "RogueEffectType": "TriggerBattle",
+      "RogueEffectParamList": [
+        80210021
+      ],
+      "CostParamList": [],
+      "ConditionIDList": []
+    },
+    "13606": {
+      "EventID": 13606,
+      "EventDisplayID": 13606,
+      "RogueEffectType": "TriggerBattle",
+      "RogueEffectParamList": [
+        80210023
+      ],
+      "CostParamList": [],
+      "ConditionIDList": []
+    },
+    "13607": {
+      "EventID": 13607,
+      "EventDisplayID": 13607,
+      "RogueEffectType": "TriggerBattle",
+      "RogueEffectParamList": [
+        80210011
+      ],
+      "CostParamList": [],
+      "ConditionIDList": []
+    },
+    "13608": {
+      "EventID": 13608,
+      "EventDisplayID": 13608,
+      "RogueEffectType": "TriggerBattle",
+      "RogueEffectParamList": [
+        80210012
+      ],
+      "CostParamList": [],
+      "ConditionIDList": []
+    },
+    "13609": {
+      "EventID": 13609,
+      "EventDisplayID": 13609,
+      "RogueEffectType": "TriggerBattle",
+      "RogueEffectParamList": [
+        80210013
+      ],
+      "CostParamList": [],
+      "ConditionIDList": []
+    },
+    "110501": {
+      "EventID": 110501,
+      "EventDisplayID": 10501,
+      "RogueEffectType": "TriggerRogueBuffReforge",
+      "RogueEffectParamList": [
+        200510,
+        0,
+        1,
+        200420,
+        7,
+        1
+      ],
+      "CostParamList": [],
+      "ConditionIDList": []
+    },
+    "110502": {
+      "EventID": 110502,
+      "EventDisplayID": 10502,
+      "RogueEffectType": "GetItem",
+      "RogueEffectParamList": [
+        31,
+        80,
+        2
+      ],
+      "CostParamList": [],
+      "DescValue": 80,
+      "ConditionIDList": []
+    },
+    "110503": {
+      "EventID": 110503,
+      "EventDisplayID": 10503,
+      "RogueEffectType": "TriggerRogueBuffReforge",
+      "RogueEffectParamList": [
+        200510,
+        0,
+        1,
+        1210,
+        7,
+        1
+      ],
+      "CostParamList": [],
+      "ConditionIDList": [
+        202
+      ],
+      "AeonOption": "Remembrance",
+      "PerformanceType": 2
+    },
+    "110504": {
+      "EventID": 110504,
+      "EventDisplayID": 10504,
+      "RogueEffectType": "TriggerRogueBuffReforge",
+      "RogueEffectParamList": [
+        1220,
+        0,
+        1,
+        1220,
+        7,
+        1
+      ],
+      "CostParamList": [],
+      "ConditionIDList": [
+        306
+      ],
+      "AeonOption": "Nihility",
+      "PerformanceType": 3
+    },
+    "110601": {
+      "EventID": 110601,
+      "EventDisplayID": 10601,
+      "RogueEffectType": "TriggerRogueBuffSelect",
+      "RogueEffectParamList": [
+        12602,
+        7,
+        1
+      ],
+      "CostParamList": [],
+      "ConditionIDList": []
+    },
+    "110602": {
+      "EventID": 110602,
+      "EventDisplayID": 10602,
+      "RogueEffectType": "TriggerRogueBuffSelect",
+      "RogueEffectParamList": [
+        12402,
+        7,
+        1
+      ],
+      "CostParamList": [],
+      "ConditionIDList": []
+    },
+    "110603": {
+      "EventID": 110603,
+      "EventDisplayID": 10603,
+      "RogueEffectType": "ChangeLineupData",
+      "RogueEffectParamList": [
+        100,
+        0,
+        0
+      ],
+      "CostParamList": [],
+      "DescValue": 1,
+      "ConditionIDList": []
+    },
+    "110604": {
+      "EventID": 110604,
+      "EventDisplayID": 10604,
+      "RogueEffectType": "EnhanceRogueBuff",
+      "RogueEffectParamList": [
+        1240,
+        3
+      ],
+      "CostParamList": [],
+      "DescValue": 3,
+      "ConditionIDList": [
+        502
+      ],
+      "AeonOption": "TheHunt",
+      "PerformanceType": 5
+    },
+    "110605": {
+      "EventID": 110605,
+      "EventDisplayID": 10605,
+      "RogueEffectType": "TriggerDialogueEventList",
+      "RogueEffectParamList": [
+        110606,
+        110606
+      ],
+      "CostParamList": [],
+      "DescValue": 2,
+      "ConditionIDList": [
+        407
+      ],
+      "AeonOption": "Abundance",
+      "PerformanceType": 4
+    },
+    "110606": {
+      "EventID": 110606,
+      "RogueEffectType": "TriggerRogueBuffSelect",
+      "RogueEffectParamList": [
+        12302,
+        7,
+        1
+      ],
+      "CostParamList": [],
+      "ConditionIDList": []
+    },
+    "111301": {
+      "EventID": 111301,
+      "EventDisplayID": 11301,
+      "RogueEffectType": "TriggerBattle",
+      "RogueEffectParamList": [
+        81312011
+      ],
+      "CostParamList": [],
+      "ConditionIDList": []
+    },
+    "111302": {
+      "EventID": 111302,
+      "EventDisplayID": 11302,
+      "RogueEffectParamList": [],
+      "CostParamList": [],
+      "ConditionIDList": []
+    },
+    "111303": {
+      "EventID": 111303,
+      "EventDisplayID": 11303,
+      "RogueEffectType": "TriggerBattle",
+      "RogueEffectParamList": [
+        81326021
+      ],
+      "CostParamList": [],
+      "ConditionIDList": [
+        506
+      ],
+      "AeonOption": "TheHunt",
+      "PerformanceType": 5
+    },
+    "111304": {
+      "EventID": 111304,
+      "EventDisplayID": 11304,
+      "RogueEffectType": "TriggerBattle",
+      "RogueEffectParamList": [
+        81326011
+      ],
+      "CostParamList": [],
+      "ConditionIDList": [
+        110
+      ],
+      "AeonOption": "Preservation",
+      "PerformanceType": 1
+    },
+    "110201": {
+      "EventID": 110201,
+      "EventDisplayID": 10201,
+      "RogueEffectType": "EnhanceRogueBuff",
+      "RogueEffectParamList": [
+        12001,
+        3
+      ],
+      "CostParamList": [],
+      "DynamicContentID": 3,
+      "ConditionIDList": []
+    },
+    "110202": {
+      "EventID": 110202,
+      "EventDisplayID": 10202,
+      "RogueEffectType": "EnhanceRogueBuff",
+      "RogueEffectParamList": [
+        12001,
+        2
+      ],
+      "CostParamList": [],
+      "DynamicContentID": 4,
+      "ConditionIDList": []
+    },
+    "110203": {
+      "EventID": 110203,
+      "EventDisplayID": 10203,
+      "RogueEffectType": "EnhanceRogueBuff",
+      "RogueEffectParamList": [
+        12001,
+        1
+      ],
+      "CostParamList": [],
+      "DynamicContentID": 5,
+      "ConditionIDList": []
+    },
+    "110204": {
+      "EventID": 110204,
+      "EventDisplayID": 10204,
+      "RogueEffectParamList": [],
+      "CostParamList": [],
+      "ConditionIDList": []
+    },
+    "110205": {
+      "EventID": 110205,
+      "EventDisplayID": 10205,
+      "RogueEffectType": "ReplaceRogueBuff",
+      "RogueEffectParamList": [
+        200520,
+        3,
+        200450,
+        3
+      ],
+      "CostParamList": [],
+      "ConditionIDList": [
+        702
+      ],
+      "AeonOption": "Elation",
+      "PerformanceType": 7
+    },
+    "110206": {
+      "EventID": 110206,
+      "EventDisplayID": 10206,
+      "RogueEffectType": "TriggerRogueBuffSelect",
+      "RogueEffectParamList": [
+        1213,
+        7,
+        1
+      ],
+      "CostParamList": [],
+      "ConditionIDList": [
+        216
+      ],
+      "AeonOption": "Remembrance",
+      "PerformanceType": 2
+    },
+    "110101": {
+      "EventID": 110101,
+      "EventDisplayID": 10101,
+      "RogueEffectType": "EnhanceRogueBuff",
+      "RogueEffectParamList": [
+        200520,
+        2
+      ],
+      "CostParamList": [],
+      "ConditionIDList": []
+    },
+    "110102": {
+      "EventID": 110102,
+      "EventDisplayID": 10102,
+      "RogueEffectType": "TriggerRogueBuffSelect",
+      "RogueEffectParamList": [
+        12002,
+        7,
+        1
+      ],
+      "CostParamList": [],
+      "ConditionIDList": []
+    },
+    "110103": {
+      "EventID": 110103,
+      "EventDisplayID": 10103,
+      "RogueEffectType": "TriggerBattle",
+      "RogueEffectParamList": [
+        81312021
+      ],
+      "CostParamList": [],
+      "DynamicContentID": 110103,
+      "ConditionIDList": [
+        605
+      ],
+      "AeonOption": "Destruction",
+      "PerformanceType": 6
+    },
+    "110104": {
+      "EventID": 110104,
+      "EventDisplayID": 10104,
+      "RogueEffectType": "TriggerRogueBuffSelect",
+      "RogueEffectParamList": [
+        12012,
+        7,
+        1
+      ],
+      "CostParamList": [],
+      "ConditionIDList": [
+        115
+      ],
+      "AeonOption": "Preservation",
+      "PerformanceType": 1
+    },
+    "113901": {
+      "EventID": 113901,
+      "EventDisplayID": 13901,
+      "RogueEffectType": "TriggerRogueBuffSelect",
+      "RogueEffectParamList": [
+        200022,
+        7,
+        1
+      ],
+      "CostType": "CostHpCurrentPercent",
+      "CostParamList": [
+        20
+      ],
+      "DescValue": 20,
+      "ConditionIDList": []
+    },
+    "113902": {
+      "EventID": 113902,
+      "EventDisplayID": 13902,
+      "RogueEffectType": "TriggerRogueBuffSelect",
+      "RogueEffectParamList": [
+        200023,
+        7,
+        1
+      ],
+      "CostType": "CostHpCurrentPercent",
+      "CostParamList": [
+        80
+      ],
+      "DescValue": 80,
+      "ConditionIDList": []
+    },
+    "113903": {
+      "EventID": 113903,
+      "EventDisplayID": 13903,
+      "RogueEffectParamList": [],
+      "CostParamList": [],
+      "ConditionIDList": []
+    },
+    "113904": {
+      "EventID": 113904,
+      "EventDisplayID": 13904,
+      "RogueEffectType": "TriggerBattle",
+      "RogueEffectParamList": [
+        81312021
+      ],
+      "CostParamList": [],
+      "DynamicContentID": 113904,
+      "ConditionIDList": [
+        402
+      ],
+      "AeonOption": "Abundance",
+      "PerformanceType": 4
+    },
+    "113601": {
+      "EventID": 113601,
+      "EventDisplayID": 13601,
+      "RogueEffectType": "TriggerBattle",
+      "RogueEffectParamList": [
+        81310031
+      ],
+      "CostParamList": [],
+      "ConditionIDList": []
+    },
+    "113602": {
+      "EventID": 113602,
+      "EventDisplayID": 13602,
+      "RogueEffectType": "TriggerBattle",
+      "RogueEffectParamList": [
+        81310032
+      ],
+      "CostParamList": [],
+      "ConditionIDList": []
+    },
+    "113603": {
+      "EventID": 113603,
+      "EventDisplayID": 13603,
+      "RogueEffectType": "TriggerBattle",
+      "RogueEffectParamList": [
+        81310033
+      ],
+      "CostParamList": [],
+      "ConditionIDList": []
+    },
+    "113610": {
+      "EventID": 113610,
+      "EventDisplayID": 13610,
+      "RogueEffectType": "TriggerBattle",
+      "RogueEffectParamList": [
+        81312021
+      ],
+      "CostParamList": [],
+      "DynamicContentID": 113610,
+      "ConditionIDList": [
+        605
+      ],
+      "AeonOption": "Destruction",
+      "PerformanceType": 6
+    },
+    "113611": {
+      "EventID": 113611,
+      "EventDisplayID": 13611,
+      "RogueEffectType": "TriggerRandomEventList",
+      "RogueEffectParamList": [
+        113614,
+        75,
+        113615,
+        25
+      ],
+      "CostParamList": [],
+      "DescValue": 400,
+      "ConditionIDList": [
+        706
+      ],
+      "AeonOption": "Elation",
+      "PerformanceType": 7
+    },
+    "113614": {
+      "EventID": 113614,
+      "RogueEffectType": "GetItem",
+      "RogueEffectParamList": [
+        31,
+        400,
+        2
+      ],
+      "CostParamList": [],
+      "ConditionIDList": []
+    },
+    "113615": {
+      "EventID": 113615,
+      "RogueEffectParamList": [],
+      "CostType": "CostItemPercent",
+      "CostParamList": [
+        31,
+        20
+      ],
+      "ConditionIDList": []
+    },
+    "113401": {
+      "EventID": 113401,
+      "EventDisplayID": 13401,
+      "RogueEffectType": "TriggerBattle",
+      "RogueEffectParamList": [
+        81312031
+      ],
+      "CostParamList": [],
+      "ConditionIDList": []
+    },
+    "113402": {
+      "EventID": 113402,
+      "EventDisplayID": 13402,
+      "RogueEffectParamList": [],
+      "CostType": "CostItemValue",
+      "CostParamList": [
+        31,
+        100
+      ],
+      "DescValue": 100,
+      "ConditionIDList": []
+    },
+    "113409": {
+      "EventID": 113409,
+      "EventDisplayID": 13409,
+      "RogueEffectType": "TriggerBattle",
+      "RogueEffectParamList": [
+        81312021
+      ],
+      "CostParamList": [],
+      "DescValue": 2,
+      "DynamicContentID": 113409,
+      "ConditionIDList": [
+        510
+      ],
+      "AeonOption": "TheHunt",
+      "PerformanceType": 5
+    },
+    "113410": {
+      "EventID": 113410,
+      "EventDisplayID": 13410,
+      "RogueEffectType": "TriggerRandomEventList",
+      "RogueEffectParamList": [
+        113411,
+        78,
+        113412,
+        22
+      ],
+      "CostParamList": [],
+      "DescValue": 2,
+      "ConditionIDList": [
+        203
+      ],
+      "AeonOption": "Remembrance",
+      "PerformanceType": 2
+    },
+    "113411": {
+      "EventID": 113411,
+      "RogueEffectType": "TriggerDialogueEventList",
+      "RogueEffectParamList": [
+        113413,
+        113413
+      ],
+      "CostParamList": [],
+      "ConditionIDList": []
+    },
+    "113413": {
+      "EventID": 113413,
+      "RogueEffectType": "GetRogueBuff",
+      "RogueEffectParamList": [
+        200022,
+        1
+      ],
+      "CostParamList": [],
+      "ConditionIDList": []
+    },
+    "113412": {
+      "EventID": 113412,
+      "RogueEffectParamList": [],
+      "CostParamList": [],
+      "ConditionIDList": []
+    },
+    "110908": {
+      "EventID": 110908,
+      "EventDisplayID": 10908,
+      "RogueEffectType": "GetRogueMiracle",
+      "RogueEffectParamList": [
+        21002,
+        1
+      ],
+      "CostParamList": [],
+      "ConditionIDList": []
+    },
+    "110909": {
+      "EventID": 110909,
+      "EventDisplayID": 10909,
+      "RogueEffectType": "GetItem",
+      "RogueEffectParamList": [
+        31,
+        100,
+        2
+      ],
+      "CostParamList": [],
+      "DescValue": 100,
+      "ConditionIDList": []
+    },
+    "110910": {
+      "EventID": 110910,
+      "EventDisplayID": 10910,
+      "RogueEffectType": "TriggerDialogueEventList",
+      "RogueEffectParamList": [
+        110912,
+        110913
+      ],
+      "CostParamList": [],
+      "ConditionIDList": [
+        316
+      ],
+      "AeonOption": "Nihility",
+      "PerformanceType": 3
+    },
+    "110912": {
+      "EventID": 110912,
+      "RogueEffectType": "GetRogueMiracle",
+      "RogueEffectParamList": [
+        21002,
+        1
+      ],
+      "CostParamList": [],
+      "ConditionIDList": []
+    },
+    "110913": {
+      "EventID": 110913,
+      "RogueEffectType": "DestroyRogueMiracle",
+      "RogueEffectParamList": [
+        21002,
+        0
+      ],
+      "CostParamList": [],
+      "ConditionIDList": []
+    },
+    "110911": {
+      "EventID": 110911,
+      "EventDisplayID": 10911,
+      "RogueEffectType": "TriggerDialogueEventList",
+      "RogueEffectParamList": [
+        110914,
+        110915
+      ],
+      "CostParamList": [],
+      "DescValue": 100,
+      "ConditionIDList": [
+        103
+      ],
+      "AeonOption": "Preservation",
+      "PerformanceType": 1
+    },
+    "110914": {
+      "EventID": 110914,
+      "RogueEffectType": "GetRogueMiracle",
+      "RogueEffectParamList": [
+        21002,
+        1
+      ],
+      "CostParamList": [],
+      "ConditionIDList": []
+    },
+    "110915": {
+      "EventID": 110915,
+      "RogueEffectType": "GetItem",
+      "RogueEffectParamList": [
+        31,
+        100,
+        2
+      ],
+      "CostParamList": [],
+      "ConditionIDList": []
+    }
+  },
+  "sources": [
+    {
+      "path": "StarRail_4.7.dev\\DUMP\\Resources\\Config\\Level\\Rogue\\RogueDialogue\\Event0010101\\Act0010101.json",
+      "sha256": "60c7b318592090778fa9a66a5bd3a6e70a36a164d5a6e535ab0d60c37bb9e079"
+    },
+    {
+      "path": "StarRail_4.7.dev\\DUMP\\Resources\\Config\\Level\\Rogue\\RogueDialogue\\Event0010101\\Opt0010101.json",
+      "sha256": "88d9fe704188203b7da6f81f28b88b3b1284c869ef3d7707782ff7680b6e3663"
+    },
+    {
+      "path": "StarRail_4.7.dev\\DUMP\\Resources\\Config\\Level\\Rogue\\RogueDialogue\\Event0010301\\Act0010301.json",
+      "sha256": "bdb7727c27ec391b08fdbcee2082eeec2eb95ef08e2d5d55d5e55415039a5517"
+    },
+    {
+      "path": "StarRail_4.7.dev\\DUMP\\Resources\\Config\\Level\\Rogue\\RogueDialogue\\Event0010301\\Opt0010301.json",
+      "sha256": "d5c18fd174844fb65665a0cf0bd9403847a998fd3877f5fe439858b2e15bc098"
+    },
+    {
+      "path": "StarRail_4.7.dev\\DUMP\\Resources\\Config\\Level\\Rogue\\RogueDialogue\\Event0010501\\Act0010501.json",
+      "sha256": "22a1aa6c122964f7edf22a4755cf25d851313e578e37bfba5734f6417a314628"
+    },
+    {
+      "path": "StarRail_4.7.dev\\DUMP\\Resources\\Config\\Level\\Rogue\\RogueDialogue\\Event0010501\\Opt0010501.json",
+      "sha256": "5b4e0779fe6227a029460ee0674c78d01f9f89202ead17c37d4e6e7816c33bdb"
+    },
+    {
+      "path": "StarRail_4.7.dev\\DUMP\\Resources\\Config\\Level\\Rogue\\RogueDialogue\\Event0010601\\Act0010601.json",
+      "sha256": "7f9230f686eca7e347047e6529525ffc461702a8c36a9dc81c7d79628c4d27df"
+    },
+    {
+      "path": "StarRail_4.7.dev\\DUMP\\Resources\\Config\\Level\\Rogue\\RogueDialogue\\Event0010601\\Opt0010601.json",
+      "sha256": "4c3b3bebc6a3ae3605d0daa788a53d4c93c44e69b1b0eb61f5d72ee4f4a86674"
+    },
+    {
+      "path": "StarRail_4.7.dev\\DUMP\\Resources\\Config\\Level\\Rogue\\RogueDialogue\\Event0010701\\Act0010701.json",
+      "sha256": "d01ecede6f9109253296b23aad22c1f4a82a69faf552323c5d5430388a1aad89"
+    },
+    {
+      "path": "StarRail_4.7.dev\\DUMP\\Resources\\Config\\Level\\Rogue\\RogueDialogue\\Event0010701\\Opt0010701.json",
+      "sha256": "06cab37bfbefb1a648fe2e1ca015c58531849a376409d452c213ce6c9c88d777"
+    },
+    {
+      "path": "StarRail_4.7.dev\\DUMP\\Resources\\Config\\Level\\Rogue\\RogueDialogue\\Event0010801\\Act0010801.json",
+      "sha256": "20c0adb64a1425bbafd139ea71af7f5553fffa7f9b63a9252353cb5dbe9313fb"
+    },
+    {
+      "path": "StarRail_4.7.dev\\DUMP\\Resources\\Config\\Level\\Rogue\\RogueDialogue\\Event0010801\\Opt0010801.json",
+      "sha256": "3a5209ff80754b63b43e0991c216a0b3c589ace99e632cf84b70db2830498fa4"
+    },
+    {
+      "path": "StarRail_4.7.dev\\DUMP\\Resources\\Config\\Level\\Rogue\\RogueDialogue\\Event0011001\\Act0011001.json",
+      "sha256": "7a9e3cf7d39cb150c535d5ff1b7840b7c9ef9e3a75c1b329e837aa770a045374"
+    },
+    {
+      "path": "StarRail_4.7.dev\\DUMP\\Resources\\Config\\Level\\Rogue\\RogueDialogue\\Event0011001\\Opt0011001.json",
+      "sha256": "06c8812e2313d0532a4c45a0a2c82c8b857f5377ddee72423b574c6fb551b4b9"
+    },
+    {
+      "path": "StarRail_4.7.dev\\DUMP\\Resources\\Config\\Level\\Rogue\\RogueDialogue\\Event0011301\\Act0011301.json",
+      "sha256": "0ceb0fa99e2eb11338896ba549158bf2dc3423d3dcb2d5cf742679b6f3880201"
+    },
+    {
+      "path": "StarRail_4.7.dev\\DUMP\\Resources\\Config\\Level\\Rogue\\RogueDialogue\\Event0011301\\Opt0011301.json",
+      "sha256": "b0e6f2d43144d1b4aaae34de66676e6adfb71e133ee880ead4174e0ce18b2232"
+    },
+    {
+      "path": "StarRail_4.7.dev\\DUMP\\Resources\\Config\\Level\\Rogue\\RogueDialogue\\Event0012701\\Act0012701.json",
+      "sha256": "07b54c3fc9f2abe20ac1c654420aa0f8850d544245ad205233838f0fa66e1473"
+    },
+    {
+      "path": "StarRail_4.7.dev\\DUMP\\Resources\\Config\\Level\\Rogue\\RogueDialogue\\Event0012701\\Opt0012701.json",
+      "sha256": "28aeaaea5c2653a35dc063417d742fdb5587bef12492d9f2b9a0e0f97db2e828"
+    },
+    {
+      "path": "StarRail_4.7.dev/DUMP/Resources/Config/Level/Rogue/RogueDialogue/Event0013301/Act0013301.json",
+      "sha256": "187285f6a9276ff38ac131e0724cbdc8e9a867d0ba1380d1eaa6faf8a097465b"
+    },
+    {
+      "path": "StarRail_4.7.dev/DUMP/Resources/Config/Level/Rogue/RogueDialogue/Event0013301/Opt0013301.json",
+      "sha256": "cd481aba36897fb04f7248d881d2ade741072c2a617d175c523c6f0199c3f01d"
+    },
+    {
+      "path": "StarRail_4.7.dev/DUMP/Resources/Config/Level/Rogue/RogueDialogue/Event0013302/Act0013302.json",
+      "sha256": "525d8033a855b1b23171893844c8f86ad57b93884e09e64ab5fb1dde142d3a38"
+    },
+    {
+      "path": "StarRail_4.7.dev/DUMP/Resources/Config/Level/Rogue/RogueDialogue/Event0013302/Opt0013302.json",
+      "sha256": "4e89bfad6dbf67d34e1f420bac78eaff3f4046ac3eb1016c3d6ec3fc5784e0ec"
+    },
+    {
+      "path": "StarRail_4.7.dev/DUMP/Resources/Config/Level/Rogue/RogueDialogue/Event0013401/Act0013401.json",
+      "sha256": "ec8d782d333311fe3269f6af56686b8abe2c3018afa4fc75490b274fe22a526b"
+    },
+    {
+      "path": "StarRail_4.7.dev/DUMP/Resources/Config/Level/Rogue/RogueDialogue/Event0013401/Opt0013401.json",
+      "sha256": "c6e56547b41dbb39d0fd59e3d0d2c1747e98f1baf61b932de6ab509f1ae42531"
+    },
+    {
+      "path": "StarRail_4.7.dev/DUMP/Resources/Config/Level/Rogue/RogueDialogue/Event0013402/Act0013402.json",
+      "sha256": "4950a7031bcaa87327f39f270b6e11c249c9b15f3533b7aba1f5b47076159947"
+    },
+    {
+      "path": "StarRail_4.7.dev/DUMP/Resources/Config/Level/Rogue/RogueDialogue/Event0013402/Opt0013402.json",
+      "sha256": "e47e2f6005d512eca8432234b51a8c7384d5628fdce0ad531a707f77060d9009"
+    },
+    {
+      "path": "StarRail_4.7.dev/DUMP/Resources/Config/Level/Rogue/RogueDialogue/Event0013601/Act0013601.json",
+      "sha256": "b02972c2ced08486b013f4cd49a9ab66c8fc469b9cf80c71deb0bf8c99ca239b"
+    },
+    {
+      "path": "StarRail_4.7.dev/DUMP/Resources/Config/Level/Rogue/RogueDialogue/Event0013601/Opt0013601.json",
+      "sha256": "da03ef97be2b876f471795a68c1bd02b77a4aa618042a242250086adac1248e4"
+    },
+    {
+      "path": "StarRail_4.7.dev/DUMP/Resources/Config/Level/Rogue/RogueDialogue/Event0013602/Act0013602.json",
+      "sha256": "de583f7c924e16fb2b4ddafe7c6e24364b45337c62b8d2c936b17ad6ba84cd8f"
+    },
+    {
+      "path": "StarRail_4.7.dev/DUMP/Resources/Config/Level/Rogue/RogueDialogue/Event0013602/Opt0013602.json",
+      "sha256": "2404edfcfd3fa011f7932fcb1ff89dbf252dab9e13f847629f21edcff5041afd"
+    },
+    {
+      "path": "StarRail_4.7.dev/DUMP/Resources/Config/Level/Rogue/RogueDialogue/Event0013603/Act0013603.json",
+      "sha256": "9b87f3004995d99aa0d2adbcf7fd4b2ce1a1ea7a7059aa391f8f290ec3867e2c"
+    },
+    {
+      "path": "StarRail_4.7.dev/DUMP/Resources/Config/Level/Rogue/RogueDialogue/Event0013603/Opt0013603.json",
+      "sha256": "9091a6bd5ce0692d8c76b50f173d5449af8047f0a82faa41ecf2ced96459f89b"
+    },
+    {
+      "path": "StarRail_4.7.dev\\DUMP\\Resources\\Config\\Level\\Rogue\\RogueDialogue\\Event0013801\\Act0013801.json",
+      "sha256": "a60d52564d73b3140c319ebdaaa6f23351c7d5aba83ce741c01c8c1802ad2a78"
+    },
+    {
+      "path": "StarRail_4.7.dev\\DUMP\\Resources\\Config\\Level\\Rogue\\RogueDialogue\\Event0013801\\Opt0013801.json",
+      "sha256": "316401df3782c5ba7816f8223bb0f78c93b39c6e03c0805266183ccd4962f6db"
+    },
+    {
+      "path": "StarRail_4.7.dev\\DUMP\\Resources\\Config\\Level\\Rogue\\RogueDialogue\\Event0013901\\Act0013901.json",
+      "sha256": "4ec1789440249cc3cf663ef5db3c22d46e329a0912ae604fea38f4dc870fe465"
+    },
+    {
+      "path": "StarRail_4.7.dev\\DUMP\\Resources\\Config\\Level\\Rogue\\RogueDialogue\\Event0013901\\Opt0013901.json",
+      "sha256": "b25bb6db948255d678598827b1faf89810821638ed0e59b1647922aca764c783"
+    },
+    {
+      "path": "StarRail_4.7.dev\\DUMP\\Resources\\Config\\Level\\Rogue\\RogueDialogue\\Event0014001\\Act0014001.json",
+      "sha256": "94daebb23306dc069557bd5e0952a3d0d18253f4bf37d30fbd99e62b0965dfec"
+    },
+    {
+      "path": "StarRail_4.7.dev\\DUMP\\Resources\\Config\\Level\\Rogue\\RogueDialogue\\Event0014001\\Opt0014001.json",
+      "sha256": "ff2b183b77ed50a1e082ecd3d325eafbb89cd34cf5de55a96d913bfc9007bb89"
+    },
+    {
+      "path": "StarRail_4.7.dev/DUMP/Resources/Config/Level/Rogue/RogueDialogue/Event0110101/Act0110101.json",
+      "sha256": "bf9647fdad49056ab244a7bcdbde7dcb24731ba98be8e5915d173a883081bee6"
+    },
+    {
+      "path": "StarRail_4.7.dev/DUMP/Resources/Config/Level/Rogue/RogueDialogue/Event0110101/Opt0110101.json",
+      "sha256": "c1161d90c8146baf5d9819e2b549ff218aed95191df20efb0fd4a0da289c7e8c"
+    },
+    {
+      "path": "StarRail_4.7.dev/DUMP/Resources/Config/Level/Rogue/RogueDialogue/Event0110201/Act0110201.json",
+      "sha256": "07cb23d843e795d7224158cc2c357b632994ff5c1050243b6c6174a0ab5fb663"
+    },
+    {
+      "path": "StarRail_4.7.dev/DUMP/Resources/Config/Level/Rogue/RogueDialogue/Event0110201/Opt0110201.json",
+      "sha256": "924c37f4fb7be29b8ababf50fab27864f9a4a7f8e25d45bc403378846cf5d99f"
+    },
+    {
+      "path": "StarRail_4.7.dev/DUMP/Resources/Config/Level/Rogue/RogueDialogue/Event0110501/Act0110501.json",
+      "sha256": "df29e83ae06890a6f7a88f28e45148056ede3ba4040a4c7ba0159f6531a581e5"
+    },
+    {
+      "path": "StarRail_4.7.dev/DUMP/Resources/Config/Level/Rogue/RogueDialogue/Event0110501/Opt0110501.json",
+      "sha256": "3c5e2eadc8d50a98049c7f86e6ae54d5171cb6a8eed29d0804101efb1d033ea5"
+    },
+    {
+      "path": "StarRail_4.7.dev/DUMP/Resources/Config/Level/Rogue/RogueDialogue/Event0110601/Act0110601.json",
+      "sha256": "e3de50f44984bfbe6aed7a2d4f3678e9bcd9871b05c392a8aa5615aec1b5e3d9"
+    },
+    {
+      "path": "StarRail_4.7.dev/DUMP/Resources/Config/Level/Rogue/RogueDialogue/Event0110601/Opt0110601.json",
+      "sha256": "aa334448da4b05b6d1f3012a80480e9d5a5eb09605b5f29011e6bd81c9198748"
+    },
+    {
+      "path": "StarRail_4.7.dev/DUMP/Resources/Config/Level/Rogue/RogueDialogue/Event0110701/Act0110701.json",
+      "sha256": "c94c06ce28725e3db27c5e3bb8fe158092eb241cd23773d33d38cb307f19ee81"
+    },
+    {
+      "path": "StarRail_4.7.dev/DUMP/Resources/Config/Level/Rogue/RogueDialogue/Event0110701/Opt0110701.json",
+      "sha256": "f2806c53720ce3d4dd280f43999fbf693a816d86f9fdc27f51cdf17e7018b735"
+    },
+    {
+      "path": "StarRail_4.7.dev/DUMP/Resources/Config/Level/Rogue/RogueDialogue/Event0110901/Act0110901.json",
+      "sha256": "82efa2ce6bbd6234d7c0f84cd9cd7d8674cfb8efd20214a82f10a5488ff063ac"
+    },
+    {
+      "path": "StarRail_4.7.dev/DUMP/Resources/Config/Level/Rogue/RogueDialogue/Event0110901/Opt0110901.json",
+      "sha256": "bfa45a89c93a814564f82e1366f144dde3383374b78d1d2ea6e0a3d52903e70c"
+    },
+    {
+      "path": "StarRail_4.7.dev/DUMP/Resources/Config/Level/Rogue/RogueDialogue/Event0111001/Act0111001.json",
+      "sha256": "e2c7e924990b673990279b9c249eb8c2403d70adaefc8d8bddf5331101cc77b8"
+    },
+    {
+      "path": "StarRail_4.7.dev/DUMP/Resources/Config/Level/Rogue/RogueDialogue/Event0111001/Opt0111001.json",
+      "sha256": "dc70b274a7965ec2cb96028ad54446e5ae845769cf1af0c8362aca98bd41e3a0"
+    },
+    {
+      "path": "StarRail_4.7.dev/DUMP/Resources/Config/Level/Rogue/RogueDialogue/Event0111301/Act0111301.json",
+      "sha256": "bbac9d60bd0cd42ef08c5a26aabcf798093a2cc8bc9890b55447a87b8e6ac8d8"
+    },
+    {
+      "path": "StarRail_4.7.dev/DUMP/Resources/Config/Level/Rogue/RogueDialogue/Event0111301/Opt0111301.json",
+      "sha256": "4884af44c149f04f475dbe4bc0d61790dc66c95e884876c145da7a716fa428d1"
+    },
+    {
+      "path": "StarRail_4.7.dev\\DUMP\\Resources\\Config\\Level\\Rogue\\RogueDialogue\\Event0112701\\Act0112701.json",
+      "sha256": "8f85a2481125825b14fc7bfa8ab3149642ac25df57e13954826403f7bcb193be"
+    },
+    {
+      "path": "StarRail_4.7.dev\\DUMP\\Resources\\Config\\Level\\Rogue\\RogueDialogue\\Event0112701\\Opt0112701.json",
+      "sha256": "51fa43f5bfac057aefa66f284b01f4db41e39e7ad33ac227fd03827bb00d9720"
+    },
+    {
+      "path": "StarRail_4.7.dev/DUMP/Resources/Config/Level/Rogue/RogueDialogue/Event0113401/Act0113401.json",
+      "sha256": "43fba797a49c0d7e632e96b75a0ea5ac014e7d9f5a25b7b6854f0077cba2c9c5"
+    },
+    {
+      "path": "StarRail_4.7.dev/DUMP/Resources/Config/Level/Rogue/RogueDialogue/Event0113401/Opt0113401.json",
+      "sha256": "80be880a2e58a65dc0b825cf0f9d786eb81dc07434ef03e8c4c72f3841f13f96"
+    },
+    {
+      "path": "StarRail_4.7.dev/DUMP/Resources/Config/Level/Rogue/RogueDialogue/Event0113601/Act0113601.json",
+      "sha256": "bdbd4b8d6340a9dfd22e28c6696d31029cf49508a7e5e3ec24a77eab806c59a3"
+    },
+    {
+      "path": "StarRail_4.7.dev/DUMP/Resources/Config/Level/Rogue/RogueDialogue/Event0113601/Opt0113601.json",
+      "sha256": "6ba6bf749ce7d429b42dade7f02fdddb223ef12eb72baf30d674d2229ee882c8"
+    },
+    {
+      "path": "StarRail_4.7.dev/DUMP/Resources/Config/Level/Rogue/RogueDialogue/Event0113901/Act0113901.json",
+      "sha256": "ad29c201eb434cdb40857e91d0d42339da22ea58ad0e11b30426d2780aa8ec39"
+    },
+    {
+      "path": "StarRail_4.7.dev/DUMP/Resources/Config/Level/Rogue/RogueDialogue/Event0113901/Opt0113901.json",
+      "sha256": "74035d00ab31f412aa5359138d7b1813c4839a58ee5e14196881e8b79a4b7854"
+    },
+    {
+      "path": "StarRail_4.7.dev\\DUMP\\Resources\\Config\\Level\\Rogue\\RogueDialogue\\Event0118901\\Act0118901.json",
+      "sha256": "0ec99269713a13194782d4a3796a0cf8d43d07c8b53836012608f424acb34f59"
+    },
+    {
+      "path": "StarRail_4.7.dev\\DUMP\\Resources\\Config\\Level\\Rogue\\RogueDialogue\\Event0118901\\Opt0118901.json",
+      "sha256": "ff567f6de12593752992e10169055a008fe6422664606d729fe5dd45ba2ecc92"
+    },
+    {
+      "path": "StarRail_4.7.dev\\DUMP\\Resources\\Config\\Level\\Rogue\\RogueDialogue\\Event0119101\\Act0119101.json",
+      "sha256": "15252aac0129c7372a437818322acc5bcaac08e9ca4eab9962c8a5e7c73c9ef4"
+    },
+    {
+      "path": "StarRail_4.7.dev\\DUMP\\Resources\\Config\\Level\\Rogue\\RogueDialogue\\Event0119101\\Opt0119101.json",
+      "sha256": "11ee096ca27d18ec26c3e52ca7192bb5acc3f635b80754bcf46914bc78e8cb7f"
+    },
+    {
+      "path": "StarRail_4.7.dev\\DUMP\\Resources\\Config\\Level\\Rogue\\RogueDialogue\\Event0310101\\Act0310101.json",
+      "sha256": "af39cf69543e4e204ea2e258ebf6878737777beca2e7a7181b3e8c8073e5d562"
+    },
+    {
+      "path": "StarRail_4.7.dev\\DUMP\\Resources\\Config\\Level\\Rogue\\RogueDialogue\\Event0310101\\Opt0310101.json",
+      "sha256": "9af645fc3047785f57800cd588bbd09f7130fef4d7c7ab4694c46d65991daa52"
+    },
+    {
+      "path": "StarRail_4.7.dev\\DUMP\\Resources\\Config\\Level\\Rogue\\RogueDialogue\\Event0310301\\Act0310301.json",
+      "sha256": "e2770a5a0ad99a57df63751fe2de54ef50dfb02be8d84fc33b621acb7c0a1e4b"
+    },
+    {
+      "path": "StarRail_4.7.dev\\DUMP\\Resources\\Config\\Level\\Rogue\\RogueDialogue\\Event0310301\\Opt0310301.json",
+      "sha256": "76dfed8a2e64a1cfabae72232570c19548034f35048c4cb76f91fe8247e37fae"
+    },
+    {
+      "path": "StarRail_4.7.dev\\DUMP\\Resources\\Config\\Level\\Rogue\\RogueDialogue\\Event0311301\\Act0311301.json",
+      "sha256": "49cb5d410833a24bc78099e169b1ff3e55ac01da301b45c4ecc0be4a4a5f9ef4"
+    },
+    {
+      "path": "StarRail_4.7.dev\\DUMP\\Resources\\Config\\Level\\Rogue\\RogueDialogue\\Event0311301\\Opt0311301.json",
+      "sha256": "dc50859dccdaae686e22a3481bd49953a03218088253e0dd3fafe24abb7e01c2"
+    },
+    {
+      "path": "StarRail_4.7.dev\\DUMP\\Resources\\Config\\Level\\Rogue\\RogueDialogue\\Event0311701\\Act0311701.json",
+      "sha256": "902859d6547845ada5a7a05f67c8667950ec37ea149769f15486873e4cae705b"
+    },
+    {
+      "path": "StarRail_4.7.dev\\DUMP\\Resources\\Config\\Level\\Rogue\\RogueDialogue\\Event0311701\\Opt0311701.json",
+      "sha256": "fd90252fd0a13f6c1c4c1e5ca2ccff8cb4f363f9a0b13f41332996191bf375f7"
+    },
+    {
+      "path": "StarRail_4.7.dev\\DUMP\\Resources\\Config\\Level\\Rogue\\RogueDialogue\\Event0313801\\Act0313801.json",
+      "sha256": "c00af9103906dac27d158171f3a8ece87137522520a55872ab4b87f8236498ba"
+    },
+    {
+      "path": "StarRail_4.7.dev\\DUMP\\Resources\\Config\\Level\\Rogue\\RogueDialogue\\Event0313801\\Opt0313801.json",
+      "sha256": "fc38faa2563505680c66842c8530e79e38a00516930a19d0aa3ee119daf92271"
+    },
+    {
+      "path": "StarRail_4.7.dev\\DUMP\\Resources\\Config\\Level\\Rogue\\RogueDialogue\\Event40398\\Act40398.json",
+      "sha256": "7d0a9046d5018a9ddbbe74e1861de7764703601a51b5f0ed4a41bd80de504c4b"
+    },
+    {
+      "path": "StarRail_4.7.dev\\DUMP\\Resources\\Config\\Level\\Rogue\\RogueDialogue\\Event40398\\Opt40398.json",
+      "sha256": "d2dde301ecc6f67c0e1a3a51df0809709ec8d27238e714bc290d58960aa18e89"
+    },
+    {
+      "path": "StarRail_4.7.dev\\DUMP\\Resources\\Config\\Level\\Rogue\\RogueNPC\\RogueNPC10101.json",
+      "sha256": "abf176ec6a5db37526d1f9ed480b4e2032d0e5857ff50872344c4ecf361ab600"
+    },
+    {
+      "path": "StarRail_4.7.dev\\DUMP\\Resources\\Config\\Level\\Rogue\\RogueNPC\\RogueNPC10301.json",
+      "sha256": "e7997a38ec650abc34f2d5c0a41880fa5bfb3a93ad169e67a9082758b5fae14b"
+    },
+    {
+      "path": "StarRail_4.7.dev\\DUMP\\Resources\\Config\\Level\\Rogue\\RogueNPC\\RogueNPC10501.json",
+      "sha256": "04b12c7fd87129fc1f20f7811fd700a5959bcf75250ee141387f929522f97c13"
+    },
+    {
+      "path": "StarRail_4.7.dev\\DUMP\\Resources\\Config\\Level\\Rogue\\RogueNPC\\RogueNPC10601.json",
+      "sha256": "bdcf51381e11589781a14bff607a773ea21023d26d28089287dca1fb857e9f59"
+    },
+    {
+      "path": "StarRail_4.7.dev\\DUMP\\Resources\\Config\\Level\\Rogue\\RogueNPC\\RogueNPC10701.json",
+      "sha256": "4cd43ee680c0111be25dc440b6e0df5b34c361d621aa4f9270890283e7b7138c"
+    },
+    {
+      "path": "StarRail_4.7.dev\\DUMP\\Resources\\Config\\Level\\Rogue\\RogueNPC\\RogueNPC10801.json",
+      "sha256": "3bc100f018e5e93bb4578016f53462256e9414fbaa56ca8f8642967678d514ef"
+    },
+    {
+      "path": "StarRail_4.7.dev\\DUMP\\Resources\\Config\\Level\\Rogue\\RogueNPC\\RogueNPC11001.json",
+      "sha256": "3a2890c38775333b2abbc77c5aec10986eebc2fb621395d9d6d328455199a96d"
+    },
+    {
+      "path": "StarRail_4.7.dev/DUMP/Resources/Config/Level/Rogue/RogueNPC/RogueNPC110101.json",
+      "sha256": "ba805b20c166786f907957846f4b88f9621dfa67ca08f51229f24c992f04b35d"
+    },
+    {
+      "path": "StarRail_4.7.dev/DUMP/Resources/Config/Level/Rogue/RogueNPC/RogueNPC110201.json",
+      "sha256": "10aa2a735053a8656f7ef1028b53d1244c94634b91344a0f7d2065716165709f"
+    },
+    {
+      "path": "StarRail_4.7.dev/DUMP/Resources/Config/Level/Rogue/RogueNPC/RogueNPC110501.json",
+      "sha256": "3a4649e162beace8e7a3ef518613f00d92ffc1e31983c844d0069c8ad1350474"
+    },
+    {
+      "path": "StarRail_4.7.dev/DUMP/Resources/Config/Level/Rogue/RogueNPC/RogueNPC110601.json",
+      "sha256": "86ab781d5c404765e2f7ed22a6a2d27f9ef1b05b152e8ef2a4cdff952c02c8df"
+    },
+    {
+      "path": "StarRail_4.7.dev/DUMP/Resources/Config/Level/Rogue/RogueNPC/RogueNPC110701.json",
+      "sha256": "cc9ced606cb611fdd47818b69503fd1bb008c776504f69403ef223231c4e245d"
+    },
+    {
+      "path": "StarRail_4.7.dev/DUMP/Resources/Config/Level/Rogue/RogueNPC/RogueNPC110901.json",
+      "sha256": "f00683b5713b57fedf461764611afd2a19e63bfc55d8de42abee3f92986c46b6"
+    },
+    {
+      "path": "StarRail_4.7.dev/DUMP/Resources/Config/Level/Rogue/RogueNPC/RogueNPC111001.json",
+      "sha256": "dbfd7b3bea27284cd4e0fc3a99122f61bfcdcd4b058537975cd73c94add0321c"
+    },
+    {
+      "path": "StarRail_4.7.dev/DUMP/Resources/Config/Level/Rogue/RogueNPC/RogueNPC111301.json",
+      "sha256": "83863629ac6e3bebd7440f7a8b202f8bdbc04f4c1caf27951145f76688b8e8ea"
+    },
+    {
+      "path": "StarRail_4.7.dev\\DUMP\\Resources\\Config\\Level\\Rogue\\RogueNPC\\RogueNPC112701.json",
+      "sha256": "b87007e884d9142fa7e9be762e8c5bf78e58b9760c41f78edd6fe109aa8cab0c"
+    },
+    {
+      "path": "StarRail_4.7.dev\\DUMP\\Resources\\Config\\Level\\Rogue\\RogueNPC\\RogueNPC11301.json",
+      "sha256": "09ea9ed3f99f01b05acd2b5e8cc2e951ccf9cc906abf8bcbe17c61c88ce0e049"
+    },
+    {
+      "path": "StarRail_4.7.dev/DUMP/Resources/Config/Level/Rogue/RogueNPC/RogueNPC113401.json",
+      "sha256": "8fa7907ae215c1d8dcf5f653cc4f8e2e629b7532abeb8d2cc18c8a32c76e3d9e"
+    },
+    {
+      "path": "StarRail_4.7.dev/DUMP/Resources/Config/Level/Rogue/RogueNPC/RogueNPC113601.json",
+      "sha256": "4cb82510fd21eee8f9b9f3bd688d7bbf35a267d7fe6e30cda68f85abf3e3988c"
+    },
+    {
+      "path": "StarRail_4.7.dev/DUMP/Resources/Config/Level/Rogue/RogueNPC/RogueNPC113901.json",
+      "sha256": "419e82b230061765639fc48c5545a3908d0c49099c95e34e1dda4ce629949e02"
+    },
+    {
+      "path": "StarRail_4.7.dev\\DUMP\\Resources\\Config\\Level\\Rogue\\RogueNPC\\RogueNPC118901.json",
+      "sha256": "b973ea804156c4ad9a77a5f5465d9c5f65df7cee29396324482e4c2d0c2dce3d"
+    },
+    {
+      "path": "StarRail_4.7.dev\\DUMP\\Resources\\Config\\Level\\Rogue\\RogueNPC\\RogueNPC119101.json",
+      "sha256": "e75bb845abb69cebe6035270a016c39a47d39c1b42b5b2be17eeef4d048e461e"
+    },
+    {
+      "path": "StarRail_4.7.dev\\DUMP\\Resources\\Config\\Level\\Rogue\\RogueNPC\\RogueNPC12701.json",
+      "sha256": "35a30c612c4598382219d384a9c0bbaa6c909823298767242261163e73802d9a"
+    },
+    {
+      "path": "StarRail_4.7.dev/DUMP/Resources/Config/Level/Rogue/RogueNPC/RogueNPC13301.json",
+      "sha256": "fdff0acdbde611457f4a98b3015501ffbdcecc4ae666deab2c7a70f2f4f8978a"
+    },
+    {
+      "path": "StarRail_4.7.dev/DUMP/Resources/Config/Level/Rogue/RogueNPC/RogueNPC13302.json",
+      "sha256": "cb545b8a05dddbaecb5c28ab192d705442799dbfed879628d0aaec984d8a1244"
+    },
+    {
+      "path": "StarRail_4.7.dev/DUMP/Resources/Config/Level/Rogue/RogueNPC/RogueNPC13401.json",
+      "sha256": "5bf64cb4ffee5d746ea2af2d941306ca60bb278bb6af7827e35d815e46efff57"
+    },
+    {
+      "path": "StarRail_4.7.dev/DUMP/Resources/Config/Level/Rogue/RogueNPC/RogueNPC13402.json",
+      "sha256": "8726173c1a7bb9c465922b6553f2ff60ff724102c85bf7e2b97326fbd8580504"
+    },
+    {
+      "path": "StarRail_4.7.dev/DUMP/Resources/Config/Level/Rogue/RogueNPC/RogueNPC13601.json",
+      "sha256": "4acd7e44c1b085bd6fee1670978c4f4eb26d490742e73fcad1992d7416b3490a"
+    },
+    {
+      "path": "StarRail_4.7.dev/DUMP/Resources/Config/Level/Rogue/RogueNPC/RogueNPC13602.json",
+      "sha256": "8aa2080df2c7764d9d4d0f28b537b2c2e832f2d5c717f554e6a0aaeefbf424d3"
+    },
+    {
+      "path": "StarRail_4.7.dev/DUMP/Resources/Config/Level/Rogue/RogueNPC/RogueNPC13603.json",
+      "sha256": "c8c1fd7ce2d225e82d7fbac4e51b9bdd876b79ca4d2ce46a0b01e24495df7259"
+    },
+    {
+      "path": "StarRail_4.7.dev\\DUMP\\Resources\\Config\\Level\\Rogue\\RogueNPC\\RogueNPC13801.json",
+      "sha256": "0495fb6d0a09e1df52104d94a0da786e13e75da98aeb807d3c3ea9d08900e4f4"
+    },
+    {
+      "path": "StarRail_4.7.dev\\DUMP\\Resources\\Config\\Level\\Rogue\\RogueNPC\\RogueNPC13901.json",
+      "sha256": "5b85525953a75e860bd5e5d5eaef5d34a455f0e7104e673a7d4850e5086c2bcf"
+    },
+    {
+      "path": "StarRail_4.7.dev\\DUMP\\Resources\\Config\\Level\\Rogue\\RogueNPC\\RogueNPC14001.json",
+      "sha256": "4eff1679359d19c123cb3be13a59c08182ff8dad0a9a3aa0c6848c263f6165f9"
+    },
+    {
+      "path": "StarRail_4.7.dev\\DUMP\\Resources\\Config\\Level\\Rogue\\RogueNPC\\RogueNPC310101.json",
+      "sha256": "310276943eedd8b453b3bce1a076707922dc2529e4cd32afcc9d52766fb43c41"
+    },
+    {
+      "path": "StarRail_4.7.dev\\DUMP\\Resources\\Config\\Level\\Rogue\\RogueNPC\\RogueNPC310301.json",
+      "sha256": "fcb4ee0935a20b340cd38b45cfef663b74b84133d2a4749a3e411ebbf8671172"
+    },
+    {
+      "path": "StarRail_4.7.dev\\DUMP\\Resources\\Config\\Level\\Rogue\\RogueNPC\\RogueNPC311301.json",
+      "sha256": "4521ceda1b46e8236130501759c008c868ab29c676c0ab76ea1d0a8c4f351db3"
+    },
+    {
+      "path": "StarRail_4.7.dev\\DUMP\\Resources\\Config\\Level\\Rogue\\RogueNPC\\RogueNPC311701.json",
+      "sha256": "c7d166e34d36740abdd64326a620e25997b2260bb9270d2157ff0347596cd41d"
+    },
+    {
+      "path": "StarRail_4.7.dev\\DUMP\\Resources\\Config\\Level\\Rogue\\RogueNPC\\RogueNPC313801.json",
+      "sha256": "edf0015db91f6be72d53e76c4c80f0b47a8910ab56b6cfa4238c4d10fe83b98f"
+    },
+    {
+      "path": "StarRail_4.7.dev\\DUMP\\Resources\\Config\\Level\\Rogue\\RogueNPC\\RogueNPC40398.json",
+      "sha256": "e12142d2830e39548ce9ba1b6db8cc0ce0cf0c1ca0ee67cf302ce55aec1f7024"
+    },
+    {
+      "path": "StarRail_4.7.dev/DUMP/Resources/ExcelOutput/MazeBuff.json",
+      "sha256": "94086e43c767e0730485e19dba521abdcce85dc65aa3969d6873c2d3dd70b434"
+    },
+    {
+      "path": "StarRail_4.7.dev/DUMP/Resources/ExcelOutput/PlaneEvent.json",
+      "sha256": "602ef7021d89d6093b810a81539325dccc4d11460fada24fa8c41cb61fd69a2d"
+    },
+    {
+      "path": "StarRail_4.7.dev/DUMP/Resources/ExcelOutput/RogueAeon.json",
+      "sha256": "69741923fcffd151c002934f949a02a21e46f4fa05dea6308dfca558b34c7dad"
+    },
+    {
+      "path": "StarRail_4.7.dev/DUMP/Resources/ExcelOutput/RogueAeonDisplay.json",
+      "sha256": "b290f797077fda497c817cdddc88b664f6eadc2f4f56cfea13b40708fe567fa6"
+    },
+    {
+      "path": "StarRail_4.7.dev/DUMP/Resources/ExcelOutput/RogueBuff.json",
+      "sha256": "e5d3097d681c53641b88e18aadace6b329d21492fde60945cd4e2b4f8a000a9d"
+    },
+    {
+      "path": "StarRail_4.7.dev/DUMP/Resources/ExcelOutput/RogueBuffGroup.json",
+      "sha256": "ac71d2f72f2e458a7731a2e1bd4f65c3085547512ccc7c57f0fe2978e3aa692d"
+    },
+    {
+      "path": "StarRail_4.7.dev/DUMP/Resources/ExcelOutput/RogueDialogueDynamicDisplay.json",
+      "sha256": "d60233ec4557f4cf806e2aff96edca29ba2720112cbd2dcb058996090ee72096"
+    },
+    {
+      "path": "StarRail_4.7.dev/DUMP/Resources/ExcelOutput/RogueDialogueOptionDisplay.json",
+      "sha256": "6f054382bd66854a90fb1fb7765021d76204e76e792ad2042842a5eccf1debf9"
+    },
+    {
+      "path": "StarRail_4.7.dev/DUMP/Resources/ExcelOutput/RogueEventSpecialOption.json",
+      "sha256": "ff7d2db2123b845ec4f9a54bf0081148c7b7c649a1a8c9f73a32c5586e268c9c"
+    },
+    {
+      "path": "StarRail_4.7.dev/DUMP/Resources/ExcelOutput/RogueMiracle.json",
+      "sha256": "14759466b13f9a6bed827426b7cfb4ef345c4922905542389142cd9c9e9e7d0a"
+    },
+    {
+      "path": "StarRail_4.7.dev/DUMP/Resources/ExcelOutput/RogueMiracleDisplay.json",
+      "sha256": "bb2db1835b8878039d15a196333ef70ead7a49e16b4d8a6e00b4aadb9522ac8a"
+    },
+    {
+      "path": "StarRail_4.7.dev/DUMP/Resources/ExcelOutput/RogueMiracleEffect.json",
+      "sha256": "6b540c2cce77b0f1fc1cd0eb17a7c6053a9431c8e43fc385759475a8e604b64d"
+    },
+    {
+      "path": "StarRail_4.7.dev/DUMP/Resources/ExcelOutput/RogueMiracleGroup.json",
+      "sha256": "c0714f59584b37189115ed83ded8fc31c522289bbcf88edc80786a515d28dbeb"
+    },
+    {
+      "path": "StarRail_4.7.dev/DUMP/Resources/ExcelOutput/StageConfig.json",
+      "sha256": "b98ee763600b8194291e9e5607d17e3b11ef363d8265a83c3e3752bd23c6f971"
+    },
+    {
+      "path": "StarRail_4.7.dev/DUMP/Resources/TextMap/TextMapJP.json",
+      "sha256": "c5779e23626b2891458b8cbb805da8816071ae5782cd0d34e72c64ae144a1aa1"
+    },
+    {
+      "path": "lunercore-project/artifacts/classic-event-reference-20261127-v1/references/Danheng-3.1-DialogueEvent.json",
+      "sha256": "ca3f6c222c5e16d18b28264393aac96e5c2e0028a15c4398e51bb4473173e11d"
+    },
+    {
+      "path": "lunercore-project/artifacts/content-completion-20261129-v59/references/Danheng-3.1-DialogueDynamicContent.json",
+      "sha256": "4279d5a1ccf28ec5c1d3d7a3be1f7bc2a41316f55197efd7eba76bc3079c7d6a"
+    },
+    {
+      "path": "lunercore-project/artifacts/content-completion-20261129-v60/references/Danheng-3.1-DialogueDynamicContent.json",
+      "sha256": "4279d5a1ccf28ec5c1d3d7a3be1f7bc2a41316f55197efd7eba76bc3079c7d6a"
+    },
+    {
+      "path": "lunercore-project/artifacts/content-completion-20261129-v61/references/Danheng-3.1-DialogueDynamicContent.json",
+      "sha256": "4279d5a1ccf28ec5c1d3d7a3be1f7bc2a41316f55197efd7eba76bc3079c7d6a"
+    },
+    {
+      "path": "lunercore-project/artifacts/content-completion-20261129-v62/references/Danheng-3.1-DialogueDynamicContent.json",
+      "sha256": "4279d5a1ccf28ec5c1d3d7a3be1f7bc2a41316f55197efd7eba76bc3079c7d6a"
+    },
+    {
+      "path": "online\\March7thHoney\\GameServer\\Game\\Rogue\\RogueManager.cs",
+      "sha256": "94e750d411e93bee465955cfb918bf9821009e769da8a493fb77e3cd5dfe38a9"
+    }
+  ],
+  "pathOptions": {
+    "110705": {
+      "aeon": 7,
+      "name": "Elation",
+      "conditions": [
+        712
+      ]
+    },
+    "110706": {
+      "aeon": 4,
+      "name": "Abundance",
+      "conditions": [
+        409
+      ]
+    },
+    "111004": {
+      "aeon": 4,
+      "name": "Abundance",
+      "conditions": [
+        409
+      ]
+    },
+    "110503": {
+      "aeon": 2,
+      "name": "Remembrance",
+      "conditions": [
+        202
+      ]
+    },
+    "110504": {
+      "aeon": 3,
+      "name": "Nihility",
+      "conditions": [
+        306
+      ]
+    },
+    "110604": {
+      "aeon": 5,
+      "name": "TheHunt",
+      "conditions": [
+        502
+      ]
+    },
+    "110605": {
+      "aeon": 4,
+      "name": "Abundance",
+      "conditions": [
+        407
+      ]
+    },
+    "111303": {
+      "aeon": 5,
+      "name": "TheHunt",
+      "conditions": [
+        506
+      ]
+    },
+    "111304": {
+      "aeon": 1,
+      "name": "Preservation",
+      "conditions": [
+        110
+      ]
+    },
+    "110205": {
+      "aeon": 7,
+      "name": "Elation",
+      "conditions": [
+        702
+      ]
+    },
+    "110206": {
+      "aeon": 2,
+      "name": "Remembrance",
+      "conditions": [
+        216
+      ]
+    },
+    "110103": {
+      "aeon": 6,
+      "name": "Destruction",
+      "conditions": [
+        605
+      ]
+    },
+    "110104": {
+      "aeon": 1,
+      "name": "Preservation",
+      "conditions": [
+        115
+      ]
+    },
+    "113904": {
+      "aeon": 4,
+      "name": "Abundance",
+      "conditions": [
+        402
+      ]
+    },
+    "113610": {
+      "aeon": 6,
+      "name": "Destruction",
+      "conditions": [
+        605
+      ]
+    },
+    "113611": {
+      "aeon": 7,
+      "name": "Elation",
+      "conditions": [
+        706
+      ]
+    },
+    "113409": {
+      "aeon": 5,
+      "name": "TheHunt",
+      "conditions": [
+        510
+      ]
+    },
+    "113410": {
+      "aeon": 2,
+      "name": "Remembrance",
+      "conditions": [
+        203
+      ]
+    },
+    "110910": {
+      "aeon": 3,
+      "name": "Nihility",
+      "conditions": [
+        316
+      ]
+    },
+    "110911": {
+      "aeon": 1,
+      "name": "Preservation",
+      "conditions": [
+        103
+      ]
+    }
+  },
+  "battleRewardPaths": {
+    "13601": [
+      1
+    ],
+    "13602": [
+      3
+    ],
+    "13603": [
+      1,
+      3
+    ],
+    "13604": [
+      7
+    ],
+    "13605": [
+      5
+    ],
+    "13606": [
+      7,
+      5
+    ],
+    "13607": [
+      2
+    ],
+    "13608": [
+      6
+    ],
+    "13609": [
+      2,
+      6
+    ],
+    "113601": [
+      1
+    ],
+    "113602": [
+      3
+    ],
+    "113603": [
+      1,
+      3
+    ]
+  },
+  "enhancedBattleOptions": [
+    111303,
+    111304
+  ],
+  "dynamicOptions": {
+    "110201": {
+      "contentId": 3,
+      "variants": [
+        {
+          "arg": 120,
+          "params": [
+            12001,
+            3
+          ]
+        },
+        {
+          "arg": 121,
+          "params": [
+            12101,
+            3
+          ]
+        },
+        {
+          "arg": 122,
+          "params": [
+            12201,
+            3
+          ]
+        },
+        {
+          "arg": 123,
+          "params": [
+            12301,
+            3
+          ]
+        },
+        {
+          "arg": 124,
+          "params": [
+            12401,
+            3
+          ]
+        },
+        {
+          "arg": 125,
+          "params": [
+            12501,
+            3
+          ]
+        },
+        {
+          "arg": 126,
+          "params": [
+            12601,
+            3
+          ]
+        },
+        {
+          "arg": 127,
+          "params": [
+            12701,
+            3
+          ]
+        },
+        {
+          "arg": 128,
+          "params": [
+            12801,
+            3
+          ]
+        }
+      ]
+    },
+    "110202": {
+      "contentId": 4,
+      "variants": [
+        {
+          "arg": 120,
+          "params": [
+            12002,
+            2
+          ]
+        },
+        {
+          "arg": 121,
+          "params": [
+            12102,
+            2
+          ]
+        },
+        {
+          "arg": 122,
+          "params": [
+            12202,
+            2
+          ]
+        },
+        {
+          "arg": 123,
+          "params": [
+            12302,
+            2
+          ]
+        },
+        {
+          "arg": 124,
+          "params": [
+            12402,
+            2
+          ]
+        },
+        {
+          "arg": 125,
+          "params": [
+            12502,
+            2
+          ]
+        },
+        {
+          "arg": 126,
+          "params": [
+            12602,
+            2
+          ]
+        },
+        {
+          "arg": 127,
+          "params": [
+            12702,
+            2
+          ]
+        },
+        {
+          "arg": 128,
+          "params": [
+            12802,
+            2
+          ]
+        }
+      ]
+    },
+    "110203": {
+      "contentId": 5,
+      "variants": [
+        {
+          "arg": 120,
+          "params": [
+            12003,
+            1
+          ]
+        },
+        {
+          "arg": 121,
+          "params": [
+            12103,
+            1
+          ]
+        },
+        {
+          "arg": 122,
+          "params": [
+            12203,
+            1
+          ]
+        },
+        {
+          "arg": 123,
+          "params": [
+            12303,
+            1
+          ]
+        },
+        {
+          "arg": 124,
+          "params": [
+            12403,
+            1
+          ]
+        },
+        {
+          "arg": 125,
+          "params": [
+            12503,
+            1
+          ]
+        },
+        {
+          "arg": 126,
+          "params": [
+            12603,
+            1
+          ]
+        },
+        {
+          "arg": 127,
+          "params": [
+            12703,
+            1
+          ]
+        },
+        {
+          "arg": 128,
+          "params": [
+            12803,
+            1
+          ]
+        }
+      ]
+    },
+    "110103": {
+      "contentId": 110103,
+      "variants": [
+        {
+          "arg": 1,
+          "params": [
+            81324011
+          ]
+        },
+        {
+          "arg": 2,
+          "params": [
+            81324012
+          ]
+        },
+        {
+          "arg": 3,
+          "params": [
+            81324013
+          ]
+        }
+      ]
+    },
+    "113904": {
+      "contentId": 113904,
+      "variants": [
+        {
+          "arg": 1,
+          "params": [
+            81333011
+          ]
+        },
+        {
+          "arg": 2,
+          "params": [
+            81333012
+          ]
+        }
+      ]
+    },
+    "113610": {
+      "contentId": 113610,
+      "variants": [
+        {
+          "arg": 1,
+          "params": [
+            81331015
+          ]
+        },
+        {
+          "arg": 2,
+          "params": [
+            81331016
+          ]
+        }
+      ]
+    },
+    "113409": {
+      "contentId": 113409,
+      "variants": [
+        {
+          "arg": 1,
+          "params": [
+            81330011
+          ]
+        },
+        {
+          "arg": 2,
+          "params": [
+            81330012
+          ]
+        },
+        {
+          "arg": 3,
+          "params": [
+            81330013
+          ]
+        }
+      ]
+    }
+  },
+  "exchangeRewardLevels": {
+    "110205": 2
+  },
+  "dynamicSelection": "uniform_pinned_variants_once_at_dialogue_creation_saved_arg_v1",
+  "battleRewardGroups": {
+    "110103": [
+      1250,
+      1250
+    ],
+    "113904": [
+      200023
+    ],
+    "113610": [
+      12503
+    ]
+  },
+  "upgradedBattleRewards": {
+    "113409": {
+      "group": 200410,
+      "categories": [
+        "Common",
+        "Rare"
+      ],
+      "count": 2
+    }
+  }
+}

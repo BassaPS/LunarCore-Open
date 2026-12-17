@@ -1,0 +1,1058 @@
+{
+  "policyId": "m7h_445ac346_recurring_current4752_v1",
+  "sourceCommit": "445ac346d0232a1cf3c94988d6a50877fb6c16cd",
+  "parameterPolicy": "Current 4.7.52 EffectParamList wins over old M7H literal amounts; e.g. GrowthFund is36, not40. Trigger semantics follow pinned M7H. Capacity-delayed grants retain concrete rewards; no historical replay.",
+  "sources": [
+    {
+      "path": "hsr-server-core/references/March7thHoney/GameServer/Game/GridFight/GridFightAugmentEffects.cs",
+      "sha256": "c16e91f7cce473af2979d15942db20f3ccd16688e0d8c06175ccfd3dcc2d6e5c"
+    },
+    {
+      "path": "hsr-server-core/references/March7thHoney/GameServer/Game/GridFight/GridFightSeason2AugmentEffects.cs",
+      "sha256": "40588e339d2dae045eec6ffa40f8f9e0e053232eaa744d3c514e62db3a1de5e8"
+    },
+    {
+      "path": "hsr-server-core/references/March7thHoney/GameServer/Game/GridFight/GridFightEconomyAugments.cs",
+      "sha256": "923dad03f93c163ce75dfb1903931e21d9845584709294e95e5c94f0f5126d72"
+    },
+    {
+      "path": "hsr-server-core/references/March7thHoney/GameServer/Game/GridFight/GridFightInvestmentDiamondSync.cs",
+      "sha256": "a36867114cb23b47da43b524b27f2c8781eebd04daa0e55f42546d7ca6814c8b"
+    },
+    {
+      "path": "StarRail_4.7.dev/DUMP/Resources/ExcelOutput/GridFightAugment.json",
+      "sha256": "30ca493534b7159024e7193e60e4af6192adf013971077a6c22c79115b0d0f38"
+    },
+    {
+      "path": "StarRail_4.7.dev/DUMP/Resources/ExcelOutput/GridFightForge.json",
+      "sha256": "821ef384eab844b895a1e1ec0320f6b80773b762b39252d42d391f6963ffeb4f"
+    },
+    {
+      "path": "StarRail_4.7.dev/DUMP/Resources/ExcelOutput/GridFightConsumables.json",
+      "sha256": "aacb4db0ee26dcede93f671f6673460d8ee9bbe98c20c22f808008ff015ae8b3"
+    },
+    {
+      "path": "StarRail_4.7.dev/DUMP/Resources/ExcelOutput/GridFightEquipment.json",
+      "sha256": "0761a81c132c81d5257347795fd1f2a94caa2fb452972f1d960ed1bb7fc525e2"
+    }
+  ],
+  "strategies": {
+    "100101": {
+      "selection": [],
+      "triggers": [
+        {
+          "kind": "BossNode",
+          "nodes": 0,
+          "grants": [
+            {
+              "kind": "Gold",
+              "count": {
+                "param": 0
+              },
+              "params": []
+            }
+          ]
+        }
+      ]
+    },
+    "100102": {
+      "selection": [],
+      "triggers": [
+        {
+          "kind": "BossNode",
+          "nodes": 0,
+          "grants": [
+            {
+              "kind": "Gold",
+              "count": {
+                "param": 0
+              },
+              "params": []
+            }
+          ]
+        }
+      ]
+    },
+    "101601": {
+      "selection": [
+        {
+          "kind": "Item",
+          "count": {
+            "param": 0
+          },
+          "params": [
+            350105
+          ]
+        }
+      ],
+      "triggers": [
+        {
+          "kind": "AfterNodes",
+          "nodes": {
+            "param": 1
+          },
+          "grants": [
+            {
+              "kind": "Item",
+              "count": {
+                "param": 2
+              },
+              "params": [
+                350105
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "101602": {
+      "selection": [
+        {
+          "kind": "Item",
+          "count": {
+            "param": 0
+          },
+          "params": [
+            350105
+          ]
+        }
+      ],
+      "triggers": [
+        {
+          "kind": "AfterNodes",
+          "nodes": {
+            "param": 1
+          },
+          "grants": [
+            {
+              "kind": "Item",
+              "count": {
+                "param": 2
+              },
+              "params": [
+                350105
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "130201": {
+      "selection": [],
+      "triggers": [
+        {
+          "kind": "AfterNodes",
+          "nodes": {
+            "param": 0
+          },
+          "grants": [
+            {
+              "kind": "Item",
+              "count": {
+                "param": 1
+              },
+              "params": [
+                99997
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "130701": {
+      "selection": [
+        {
+          "kind": "HpLoss",
+          "count": {
+            "param": 0
+          },
+          "params": []
+        }
+      ],
+      "triggers": [
+        {
+          "kind": "AfterNodes",
+          "nodes": {
+            "param": 1
+          },
+          "grants": [
+            {
+              "kind": "Item",
+              "count": {
+                "param": 2
+              },
+              "params": [
+                99999
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "200301": {
+      "selection": [
+        {
+          "kind": "Gold",
+          "count": {
+            "param": 1
+          },
+          "params": []
+        },
+        {
+          "kind": "Refresh",
+          "count": {
+            "param": 0
+          },
+          "params": []
+        }
+      ],
+      "triggers": [
+        {
+          "kind": "EveryNode",
+          "nodes": 0,
+          "grants": [
+            {
+              "kind": "Refresh",
+              "count": {
+                "param": 0
+              },
+              "params": []
+            }
+          ]
+        }
+      ]
+    },
+    "200501": {
+      "selection": [
+        {
+          "kind": "RandomEquipByCategory",
+          "count": {
+            "param": 0
+          },
+          "params": [
+            1
+          ]
+        }
+      ],
+      "triggers": [
+        {
+          "kind": "AfterBoss",
+          "nodes": 0,
+          "grants": [
+            {
+              "kind": "RandomEquipByCategory",
+              "count": {
+                "param": 1
+              },
+              "params": [
+                1
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "200502": {
+      "selection": [
+        {
+          "kind": "RandomEquipByCategory",
+          "count": {
+            "param": 0
+          },
+          "params": [
+            1
+          ]
+        }
+      ],
+      "triggers": [
+        {
+          "kind": "AfterBoss",
+          "nodes": 0,
+          "grants": [
+            {
+              "kind": "RandomEquipByCategory",
+              "count": {
+                "param": 1
+              },
+              "params": [
+                1
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "201301": {
+      "selection": [
+        {
+          "kind": "Gold",
+          "count": {
+            "param": 1
+          },
+          "params": []
+        }
+      ],
+      "triggers": [
+        {
+          "kind": "ForNextNodes",
+          "nodes": {
+            "param": 0
+          },
+          "grants": [
+            {
+              "kind": "Gold",
+              "count": {
+                "param": 1
+              },
+              "params": []
+            }
+          ]
+        }
+      ]
+    },
+    "201302": {
+      "selection": [
+        {
+          "kind": "Gold",
+          "count": {
+            "param": 1
+          },
+          "params": []
+        }
+      ],
+      "triggers": [
+        {
+          "kind": "ForNextNodes",
+          "nodes": {
+            "param": 0
+          },
+          "grants": [
+            {
+              "kind": "Gold",
+              "count": {
+                "param": 1
+              },
+              "params": []
+            }
+          ]
+        }
+      ]
+    },
+    "201801": {
+      "selection": [
+        {
+          "kind": "Exp",
+          "count": {
+            "param": 0
+          },
+          "params": []
+        },
+        {
+          "kind": "Refresh",
+          "count": {
+            "param": 1
+          },
+          "params": []
+        }
+      ],
+      "triggers": [
+        {
+          "kind": "ChapterStart",
+          "nodes": 0,
+          "grants": [
+            {
+              "kind": "Exp",
+              "count": {
+                "param": 0
+              },
+              "params": []
+            },
+            {
+              "kind": "Refresh",
+              "count": {
+                "param": 1
+              },
+              "params": []
+            }
+          ]
+        }
+      ]
+    },
+    "201802": {
+      "selection": [
+        {
+          "kind": "Exp",
+          "count": {
+            "param": 0
+          },
+          "params": []
+        },
+        {
+          "kind": "Refresh",
+          "count": {
+            "param": 1
+          },
+          "params": []
+        }
+      ],
+      "triggers": [
+        {
+          "kind": "ChapterStart",
+          "nodes": 0,
+          "grants": [
+            {
+              "kind": "Exp",
+              "count": {
+                "param": 0
+              },
+              "params": []
+            },
+            {
+              "kind": "Refresh",
+              "count": {
+                "param": 1
+              },
+              "params": []
+            }
+          ]
+        }
+      ]
+    },
+    "230701": {
+      "selection": [
+        {
+          "kind": "RandomEquipByCategory",
+          "count": {
+            "param": 0
+          },
+          "params": [
+            2
+          ]
+        }
+      ],
+      "triggers": [
+        {
+          "kind": "AfterNodes",
+          "nodes": {
+            "param": 1
+          },
+          "grants": [
+            {
+              "kind": "RandomEquipByCategory",
+              "count": {
+                "param": 2
+              },
+              "params": [
+                1
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "230702": {
+      "selection": [
+        {
+          "kind": "RandomEquipByCategory",
+          "count": {
+            "param": 0
+          },
+          "params": [
+            2
+          ]
+        }
+      ],
+      "triggers": [
+        {
+          "kind": "AfterNodes",
+          "nodes": {
+            "param": 1
+          },
+          "grants": [
+            {
+              "kind": "RandomEquipByCategory",
+              "count": {
+                "param": 2
+              },
+              "params": [
+                1
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "303701": {
+      "selection": [
+        {
+          "kind": "Refresh",
+          "count": {
+            "param": 0
+          },
+          "params": []
+        }
+      ],
+      "triggers": [
+        {
+          "kind": "EveryNode",
+          "nodes": 0,
+          "grants": [
+            {
+              "kind": "Refresh",
+              "count": {
+                "param": 0
+              },
+              "params": []
+            }
+          ]
+        }
+      ]
+    },
+    "330901": {
+      "selection": [
+        {
+          "kind": "Item",
+          "count": 1,
+          "params": [
+            99991
+          ]
+        }
+      ],
+      "triggers": [
+        {
+          "kind": "ChapterStart",
+          "nodes": 0,
+          "grants": [
+            {
+              "kind": "Item",
+              "count": 1,
+              "params": [
+                99991
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "331601": {
+      "selection": [
+        {
+          "kind": "Item",
+          "count": {
+            "param": 0
+          },
+          "params": [
+            350107
+          ]
+        }
+      ],
+      "triggers": [
+        {
+          "kind": "EveryNNodes",
+          "nodes": {
+            "param": 1
+          },
+          "grants": [
+            {
+              "kind": "Item",
+              "count": {
+                "param": 2
+              },
+              "params": [
+                350107
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "304901": {
+      "selection": [
+        {
+          "kind": "RandomAvatar",
+          "count": {
+            "param": 0
+          },
+          "params": [
+            3,
+            1
+          ]
+        }
+      ],
+      "triggers": [
+        {
+          "kind": "EveryNode",
+          "nodes": 0,
+          "grants": [
+            {
+              "kind": "RandomAvatar",
+              "count": {
+                "param": 0
+              },
+              "params": [
+                3,
+                1
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "305101": {
+      "selection": [
+        {
+          "kind": "RandomAvatar",
+          "count": {
+            "param": 0
+          },
+          "params": [
+            4,
+            1
+          ]
+        }
+      ],
+      "triggers": [
+        {
+          "kind": "AfterNodes",
+          "nodes": {
+            "param": 1
+          },
+          "grants": [
+            {
+              "kind": "RandomAvatar",
+              "count": {
+                "param": 0
+              },
+              "params": [
+                4,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "BossNode",
+          "nodes": 0,
+          "grants": [
+            {
+              "kind": "RandomAvatar",
+              "count": {
+                "param": 0
+              },
+              "params": [
+                4,
+                1
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "204901": {
+      "selection": [],
+      "triggers": [
+        {
+          "kind": "EveryNode",
+          "nodes": 0,
+          "grants": [
+            {
+              "kind": "RandomAvatarRange",
+              "count": 1,
+              "params": [
+                1,
+                2,
+                1
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "254001": {
+      "selection": [],
+      "triggers": [
+        {
+          "kind": "EveryNode",
+          "nodes": 0,
+          "grants": [
+            {
+              "kind": "Exp",
+              "count": {
+                "param": 0
+              },
+              "params": []
+            }
+          ]
+        }
+      ]
+    },
+    "104301": {
+      "selection": [
+        {
+          "kind": "Item",
+          "count": {
+            "param": 0
+          },
+          "params": [
+            350108
+          ]
+        }
+      ],
+      "triggers": [
+        {
+          "kind": "AfterNodes",
+          "nodes": {
+            "param": 1
+          },
+          "grants": [
+            {
+              "kind": "Item",
+              "count": {
+                "param": 3
+              },
+              "params": [
+                350108
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "200601": {
+      "selection": [
+        {
+          "kind": "Item",
+          "count": {
+            "param": 0
+          },
+          "params": [
+            350105
+          ]
+        },
+        {
+          "kind": "Gold",
+          "count": {
+            "param": 1
+          },
+          "params": []
+        }
+      ],
+      "triggers": []
+    },
+    "200602": {
+      "selection": [
+        {
+          "kind": "Item",
+          "count": {
+            "param": 0
+          },
+          "params": [
+            350105
+          ]
+        },
+        {
+          "kind": "Gold",
+          "count": {
+            "param": 1
+          },
+          "params": []
+        }
+      ],
+      "triggers": []
+    },
+    "230101": {
+      "selection": [
+        {
+          "kind": "Item",
+          "count": 1,
+          "params": [
+            350204
+          ]
+        }
+      ],
+      "triggers": []
+    },
+    "230201": {
+      "selection": [
+        {
+          "kind": "Item",
+          "count": 1,
+          "params": [
+            350202
+          ]
+        }
+      ],
+      "triggers": []
+    },
+    "230301": {
+      "selection": [
+        {
+          "kind": "Item",
+          "count": 1,
+          "params": [
+            350203
+          ]
+        }
+      ],
+      "triggers": []
+    },
+    "230901": {
+      "selection": [
+        {
+          "kind": "Item",
+          "count": {
+            "param": 0
+          },
+          "params": [
+            99991
+          ]
+        },
+        {
+          "kind": "Gold",
+          "count": {
+            "param": 1
+          },
+          "params": []
+        }
+      ],
+      "triggers": []
+    },
+    "231401": {
+      "selection": [
+        {
+          "kind": "Item",
+          "count": {
+            "param": 0
+          },
+          "params": [
+            350102
+          ]
+        },
+        {
+          "kind": "Item",
+          "count": {
+            "param": 1
+          },
+          "params": [
+            350103
+          ]
+        },
+        {
+          "kind": "RandomEquipByCategory",
+          "count": {
+            "param": 2
+          },
+          "params": [
+            1
+          ]
+        }
+      ],
+      "triggers": []
+    },
+    "231501": {
+      "selection": [
+        {
+          "kind": "Item",
+          "count": {
+            "param": 0
+          },
+          "params": [
+            350107
+          ]
+        },
+        {
+          "kind": "RandomEquipByCategory",
+          "count": {
+            "param": 1
+          },
+          "params": [
+            1
+          ]
+        }
+      ],
+      "triggers": []
+    },
+    "300501": {
+      "selection": [
+        {
+          "kind": "RandomAvatar",
+          "count": 1,
+          "params": [
+            1,
+            3
+          ]
+        },
+        {
+          "kind": "Item",
+          "count": {
+            "param": 0
+          },
+          "params": [
+            99999
+          ]
+        }
+      ],
+      "triggers": []
+    },
+    "330101": {
+      "selection": [
+        {
+          "kind": "Item",
+          "count": {
+            "param": 0
+          },
+          "params": [
+            350104
+          ]
+        },
+        {
+          "kind": "Item",
+          "count": {
+            "param": 1
+          },
+          "params": [
+            99999
+          ]
+        }
+      ],
+      "triggers": []
+    },
+    "330701": {
+      "selection": [
+        {
+          "kind": "Item",
+          "count": {
+            "param": 1
+          },
+          "params": [
+            350203
+          ]
+        }
+      ],
+      "triggers": []
+    },
+    "331501": {
+      "selection": [
+        {
+          "kind": "Item",
+          "count": {
+            "param": 0
+          },
+          "params": [
+            350102
+          ]
+        },
+        {
+          "kind": "Item",
+          "count": {
+            "param": 1
+          },
+          "params": [
+            35040404
+          ]
+        }
+      ],
+      "triggers": []
+    },
+    "101201": {
+      "selection": [],
+      "triggers": [],
+      "economy": {
+        "kind": "Rebate",
+        "cost": 5,
+        "purchases": {
+          "param": 0
+        },
+        "gold": {
+          "param": 1
+        }
+      }
+    },
+    "101701": {
+      "selection": [],
+      "triggers": [],
+      "economy": {
+        "kind": "GrowthFund",
+        "level": 9,
+        "gold": {
+          "param": 0
+        }
+      }
+    },
+    "202201": {
+      "selection": [
+        {
+          "kind": "Gold",
+          "count": {
+            "param": 0
+          },
+          "params": []
+        }
+      ],
+      "triggers": [],
+      "economy": {
+        "kind": "PurchasePromotion",
+        "cost": 4,
+        "star": 2,
+        "uses": 1
+      }
+    },
+    "300101": {
+      "selection": [
+        {
+          "kind": "Gold",
+          "count": {
+            "param": 0
+          },
+          "params": []
+        }
+      ],
+      "triggers": [],
+      "economy": {
+        "kind": "NoSpendInterest",
+        "cap": {
+          "param": 1
+        }
+      }
+    },
+    "300801": {
+      "selection": [
+        {
+          "kind": "Gold",
+          "count": {
+            "param": 0
+          },
+          "params": []
+        }
+      ],
+      "triggers": [],
+      "economy": {
+        "kind": "InterestCap",
+        "cap": {
+          "param": 1
+        }
+      }
+    },
+    "301301": {
+      "selection": [],
+      "triggers": [],
+      "economy": {
+        "kind": "PromoteShopAfterXp"
+      }
+    },
+    "300201": {
+      "selection": [],
+      "triggers": [],
+      "economy": {
+        "kind": "XpPurchaseAndLevelGrant",
+        "discount": {
+          "param": 0
+        },
+        "roles": {
+          "param": 1
+        }
+      }
+    }
+  },
+  "excluded": "M7H partial/deferred choices, procurement, diamond dynamic rewards, special partners, special avatar restrictions and generic unported server abilities are not enabled by this policy."
+}

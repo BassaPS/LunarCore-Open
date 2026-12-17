@@ -14,6 +14,9 @@ public class HandlerPVEBattleResultCsReq extends PacketHandler {
     @Override
     public void handle(GameSession session, byte[] data) throws Exception {
         var req = PVEBattleResultCsReq.parseFrom(data);
+        if(!emu.lunarcore.game.rogue.RogueDialogueBattle.acceptsResult(session.getPlayer(),req.getBattleId(),req.getStageId(),req.getEndStatus())) {
+            session.send(new PacketPVEBattleResultScRsp());return;
+        }
 
         Battle battle = session.getServer().getBattleService().finishBattle(
                 session.getPlayer(),
@@ -22,10 +25,20 @@ public class HandlerPVEBattleResultCsReq extends PacketHandler {
         );
 
         if (battle != null) {
+            var report = session.getPlayer().getCombatAnalyticsManager().onBattleFinished(battle, req.getEndStatus(), data);
             session.send(new PacketPVEBattleResultScRsp(req, battle));
+            emu.lunarcore.game.rogue.RogueDialogueService.afterSelect(session.getPlayer());
             if (req.getEndStatus() == emu.lunarcore.proto.BattleEndStatusOuterClass.BattleEndStatus.BATTLE_END_WIN) {
                 int apGain = (battle.getMappingInfoId() > 0 || battle.getCocoonWave() > 0) ? 200 : 100;
                 session.getPlayer().getActivityManager().addDailyActivePointAndNotify(apGain);
+            }
+            if (report != null) {
+                if (report.totalDamage > 0 && session.getPlayer().getCombatAnalyticsData().autoChatSummary) {
+                    session.getPlayer().sendMessage(
+                            emu.lunarcore.game.combat.CombatAnalyticsManager.formatCompactSummary(report));
+                }
+                session.getPlayer().getCombatAnalyticsManager().schedulePostBattleTabletSync(
+                        report.totalDamage > 0 && session.getPlayer().getCombatAnalyticsData().tabletAutoOpen);
             }
         } else {
             session.send(new PacketPVEBattleResultScRsp());

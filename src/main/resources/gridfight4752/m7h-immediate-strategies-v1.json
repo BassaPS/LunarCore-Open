@@ -1,0 +1,151 @@
+{
+  "policyId": "m7h_445ac346_full_immediate_strategies_v1",
+  "authority": "Explicit bounded full immediate grants from pinned M7H; no official equivalence or unported delayed hooks claimed.",
+  "sourceCommit": "445ac346d0232a1cf3c94988d6a50877fb6c16cd",
+  "sourcePath": "GameServer/Game/GridFight/GridFightAugmentEffects.cs",
+  "sourceSha256": "c16e91f7cce473af2979d15942db20f3ccd16688e0d8c06175ccfd3dcc2d6e5c",
+  "strategies": {
+    "100301": [
+      {
+        "BonusType": "Refresh",
+        "Value": 11,
+        "BonusTypeParamList": []
+      }
+    ],
+    "101401": [
+      {
+        "BonusType": "Item",
+        "Value": 1,
+        "BonusTypeParamList": [
+          99999
+        ]
+      },
+      {
+        "BonusType": "Gold",
+        "Value": 4,
+        "BonusTypeParamList": []
+      }
+    ],
+    "101402": [
+      {
+        "BonusType": "Item",
+        "Value": 1,
+        "BonusTypeParamList": [
+          99999
+        ]
+      },
+      {
+        "BonusType": "Gold",
+        "Value": 8,
+        "BonusTypeParamList": []
+      }
+    ],
+    "102401": [
+      {
+        "BonusType": "RandomAvatar",
+        "Value": 2,
+        "BonusTypeParamList": [
+          1,
+          1
+        ]
+      },
+      {
+        "BonusType": "RandomAvatar",
+        "Value": 2,
+        "BonusTypeParamList": [
+          2,
+          1
+        ]
+      },
+      {
+        "BonusType": "RandomAvatar",
+        "Value": 1,
+        "BonusTypeParamList": [
+          3,
+          1
+        ]
+      }
+    ],
+    "102501": [
+      {
+        "BonusType": "RandomEquipByCategory",
+        "Value": 1,
+        "BonusTypeParamList": [
+          1
+        ]
+      },
+      {
+        "BonusType": "RandomAvatar",
+        "Value": 2,
+        "BonusTypeParamList": [
+          3,
+          1
+        ]
+      }
+    ],
+    "102502": [
+      {
+        "BonusType": "RandomEquipByCategory",
+        "Value": 1,
+        "BonusTypeParamList": [
+          1
+        ]
+      },
+      {
+        "BonusType": "RandomAvatar",
+        "Value": 1,
+        "BonusTypeParamList": [
+          4,
+          1
+        ]
+      },
+      {
+        "BonusType": "Gold",
+        "Value": 6,
+        "BonusTypeParamList": []
+      }
+    ],
+    "110101": [
+      {
+        "BonusType": "RandomEquipByCategory",
+        "Value": 1,
+        "BonusTypeParamList": [
+          3
+        ]
+      }
+    ],
+    "110102": [
+      {
+        "BonusType": "RandomEquipByCategory",
+        "Value": 1,
+        "BonusTypeParamList": [
+          3
+        ]
+      },
+      {
+        "BonusType": "Item",
+        "Value": 1,
+        "BonusTypeParamList": [
+          350103
+        ]
+      }
+    ],
+    "130801": [
+      {
+        "BonusType": "Item",
+        "Value": 1,
+        "BonusTypeParamList": [
+          350102
+        ]
+      },
+      {
+        "BonusType": "RandomEquipByCategory",
+        "Value": 1,
+        "BonusTypeParamList": [
+          1
+        ]
+      }
+    ]
+  },
+  "excluded": "Only rows whose full behavior is the immediate grant are adopted. Existing8supportedstrategies remain separate; delayed hooks and unverified costs do not enter the offer pool."
+}

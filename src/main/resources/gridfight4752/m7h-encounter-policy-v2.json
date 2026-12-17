@@ -1,0 +1,101 @@
+{
+  "policyId": "m7h_445ac346_supported_encounters_v2",
+  "authority": "Private server compatibility policy; amounts are M7H estimates, not official primary formulas.",
+  "sourceCommit": "445ac346d0232a1cf3c94988d6a50877fb6c16cd",
+  "sourcePath": "GameServer/Game/GridFight/GridFightEncounterRewards.cs",
+  "sourceSha256": "bd2ffc47ddea7ee8390d0136c3920ce2b404c958b1780bb2aabee9e27de8d412",
+  "tiers": {
+    "1": [
+      {
+        "kind": "Coin",
+        "chapterMultiplier": 1,
+        "amount": 1
+      },
+      {
+        "kind": "Exp",
+        "amount": 2
+      },
+      {
+        "kind": "Refresh",
+        "amount": 2
+      }
+    ],
+    "2": [
+      {
+        "kind": "Coin",
+        "chapterMultiplier": 1,
+        "amount": 3
+      },
+      {
+        "kind": "Exp",
+        "amount": 4
+      },
+      {
+        "kind": "Refresh",
+        "amount": 4
+      },
+      {
+        "kind": "Equipment",
+        "category": "Basic",
+        "amount": 1
+      }
+    ],
+    "3": [
+      {
+        "kind": "Coin",
+        "chapterMultiplier": 2,
+        "amount": 4
+      },
+      {
+        "kind": "Exp",
+        "amount": 6
+      },
+      {
+        "kind": "Refresh",
+        "amount": 6
+      },
+      {
+        "kind": "Equipment",
+        "category": "Basic",
+        "amount": 2
+      },
+      {
+        "kind": "Equipment",
+        "category": "Craftable",
+        "amount": 1
+      }
+    ],
+    "4": [
+      {
+        "kind": "Equipment",
+        "itemId": 350701,
+        "amount": 1
+      },
+      {
+        "kind": "Forge",
+        "itemId": 99998,
+        "amount": 1
+      },
+      {
+        "kind": "Forge",
+        "itemId": 99997,
+        "amount": 1
+      }
+    ]
+  },
+  "scope": "M7H private estimated quantities retained. New offers roll and save all forge choices with their displayed reward. 103901 upgrades reward tiers, with a distinct second tier-4 recipe at tier4. Previously saved v1 offers are validated against v1 without migration. Full benches defer the exact earned forge receipt; they do not discard a reward or block battle settlement.",
+  "sources": [
+    {
+      "path": "online/March7thHoney/GameServer/Game/GridFight/GridFightEncounterRewards.cs",
+      "sha256": "f84c90242ab9901ceb2e6d13b5c05901ee2f95f613dbc9f475ac6c52e5a69bba"
+    },
+    {
+      "path": "StarRail_4.7.dev/DUMP/Resources/ExcelOutput/GridFightForge.json",
+      "sha256": "821ef384eab844b895a1e1ec0320f6b80773b762b39252d42d391f6963ffeb4f"
+    },
+    {
+      "path": "StarRail_4.7.dev/DUMP/Resources/ExcelOutput/GridFightAugment.json",
+      "sha256": "30ca493534b7159024e7193e60e4af6192adf013971077a6c22c79115b0d0f38"
+    }
+  ]
+}

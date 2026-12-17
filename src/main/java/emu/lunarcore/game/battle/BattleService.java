@@ -170,6 +170,7 @@ public class BattleService extends BaseGameService {
             
             // Set battle and send rsp packet
             player.setBattle(battle);
+            player.getCombatAnalyticsManager().onBattleStart(battle);
             player.sendPacket(new PacketSceneCastSkillScRsp(battle, attackedGroupId));
             return;
         }
@@ -199,6 +200,7 @@ public class BattleService extends BaseGameService {
         // Create new battle for player
         Battle battle = new Battle(player, player.getCurrentLineup(), stage);
         player.setBattle(battle);
+        player.getCombatAnalyticsManager().onBattleStart(battle);
         
         // Player game instance callback
         if (player.getInstance() != null) {
@@ -254,6 +256,7 @@ public class BattleService extends BaseGameService {
         battle.setStaminaCost(cost);
         
         player.setBattle(battle);
+        player.getCombatAnalyticsManager().onBattleStart(battle);
 
         return battle;
     }
@@ -381,6 +384,7 @@ public class BattleService extends BaseGameService {
         Battle battle = new Battle(player, player.getCurrentLineup(), stage);
         battle.setStaminaCost(GameConstants.FARM_ELEMENT_STAMINA_COST);
         player.setBattle(battle);
+        player.getCombatAnalyticsManager().onBattleStart(battle);
         
         // Get mapping info id
         int mappingInfoId = ((stageId / 10) % 100) + 1100;
@@ -484,6 +488,7 @@ public class BattleService extends BaseGameService {
             }
         });
         player.setBattle(battle);
+        player.getCombatAnalyticsManager().onBattleStart(battle);
         return battle;
     }
 }

@@ -3,7 +3,11 @@ package emu.lunarcore.game.gacha;
 import java.io.FileReader;
 import java.nio.file.*;
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
+import java.util.Map;
 import java.util.concurrent.ThreadLocalRandom;
 
 import emu.lunarcore.GameConstants;
@@ -57,6 +61,68 @@ public class GachaService extends BaseGameService {
             1221, 1302, 1006                          // Ver.4.2: Yunli, Argenti, Silver Wolf
     };
 
+    public record BannerPreset(
+            String key,
+            String label,
+            int[] char1Up5,
+            int[] weapon1Up5,
+            int[] char2Up5,
+            int[] weapon2Up5,
+            int[] char1Up4,
+            int[] weapon1Up4,
+            int[] char2Up4,
+            int[] weapon2Up4) {}
+
+    private static final Map<String, BannerPreset> LIMITED_PRESETS;
+    static {
+        Map<String, BannerPreset> presets = new LinkedHashMap<>();
+        presets.put("4.7", new BannerPreset(
+                "4.7", "Ver.4.7 最新 (アストラ・ヤオ / エレン)",
+                new int[] {1515}, new int[] {23067},
+                new int[] {1514}, new int[] {23066},
+                new int[] {1223, 1301, 1312}, new int[] {21018, 21019, 21020},
+                new int[] {1214, 1215, 1207}, new int[] {21015, 21016, 21017}));
+        presets.put("4.7b", new BannerPreset(
+                "4.7b", "Ver.4.7 後半 (アベンチュリン・波濤 / ロビン・夏空の歌)",
+                new int[] {1513}, new int[] {23065},
+                new int[] {1512}, new int[] {23063},
+                new int[] {1223, 1301, 1312}, new int[] {21018, 21019, 21020},
+                new int[] {1214, 1215, 1207}, new int[] {21015, 21016, 21017}));
+        presets.put("4.6", new BannerPreset(
+                "4.6", "Ver.4.6 (ニヒリュクス / 姫子・ノヴァ)",
+                new int[] {1511}, new int[] {23064},
+                new int[] {1510}, new int[] {23061},
+                new int[] {1223, 1301, 1312}, new int[] {21018, 21019, 21020},
+                new int[] {1214, 1215, 1207}, new int[] {21015, 21016, 21017}));
+        presets.put("fate", new BannerPreset(
+                "fate", "コラボ限定 (ギルガメッシュ / 遠坂凛)",
+                new int[] {1509}, new int[] {23062},
+                new int[] {1508}, new int[] {23060},
+                new int[] {1223, 1301, 1312}, new int[] {21018, 21019, 21020},
+                new int[] {1214, 1215, 1207}, new int[] {21015, 21016, 21017}));
+        presets.put("4.5", new BannerPreset(
+                "4.5", "Ver.4.5 (銀狼Lv999 / エヴァネシア)",
+                new int[] {1506}, new int[] {23058},
+                new int[] {1505}, new int[] {23057},
+                new int[] {1223, 1301, 1312}, new int[] {21018, 21019, 21020},
+                new int[] {1214, 1215, 1207}, new int[] {21015, 21016, 21017}));
+        presets.put("3.7", new BannerPreset(
+                "3.7", "Ver.3.7 (キュレネ / エヴァーナイト)",
+                new int[] {1415}, new int[] {23052},
+                new int[] {1413}, new int[] {23049},
+                new int[] {1223, 1301, 1312}, new int[] {21018, 21019, 21020},
+                new int[] {1214, 1215, 1207}, new int[] {21015, 21016, 21017}));
+        presets.put("classic", new BannerPreset(
+                "classic", "Ver.1.0 クラシック (ゼーレ / 景元)",
+                new int[] {1102}, new int[] {23001},
+                new int[] {1204}, new int[] {23010},
+                new int[] {1105, 1106, 1109}, new int[] {21001, 21005, 21000},
+                new int[] {1206, 1001, 1103}, new int[] {21003, 21002, 21013}));
+        LIMITED_PRESETS = Collections.unmodifiableMap(presets);
+    }
+
+    private volatile String activePresetKey = "4.7";
+
     public GachaService(GameServer server) {
         super(server);
         this.gachaBanners = new Int2ObjectOpenHashMap<>();
@@ -92,14 +158,50 @@ public class GachaService extends BaseGameService {
 
     private int[] getAllFiveStarWeapons() {
         IntList pool = new IntArrayList();
-        for (var entry : GameData.getEquipExcelMap().values()) {
-            int id = entry.getEquipmentID();
-            ItemExcel item = GameData.getItemExcelMap().get(id);
+        for (var item : GameData.getItemExcelMap().values()) {
             if (item != null && item.getItemMainType() == ItemMainType.Equipment && item.getRarity() == ItemRarity.SuperRare) {
-                pool.add(id);
+                pool.add(item.getId());
             }
         }
         return pool.isEmpty() ? this.yellowWeapons : pool.toIntArray();
+    }
+
+    public boolean isValidFiveStarAvatar(int id) {
+        if (id < 1000 || id >= 2000) return false;
+        if (!GameData.getAvatarExcelMap().containsKey(id)) return false;
+        ItemExcel item = GameData.getItemExcelMap().get(id);
+        return item == null || (item.getItemMainType() == ItemMainType.AvatarCard && item.getRarity() == ItemRarity.SuperRare);
+    }
+
+    public boolean isValidFiveStarWeapon(int id) {
+        ItemExcel item = GameData.getItemExcelMap().get(id);
+        return item != null && item.getItemMainType() == ItemMainType.Equipment && item.getRarity() == ItemRarity.SuperRare;
+    }
+
+    public static Map<String, BannerPreset> getLimitedPresets() {
+        return LIMITED_PRESETS;
+    }
+
+    public synchronized boolean applyPreset(String presetKey) {
+        if (presetKey == null) return false;
+        BannerPreset preset = LIMITED_PRESETS.get(presetKey.trim().toLowerCase(Locale.ROOT));
+        if (preset == null) return false;
+        this.activePresetKey = preset.key();
+        applyPresetToLimitedBanners(preset);
+        return true;
+    }
+
+    private void applyPresetToLimitedBanners(BannerPreset preset) {
+        if (preset == null) return;
+        int end = 1924992000;
+        getGachaBanners().put(2001, new GachaBanner().createBanner(
+                2001, GachaType.AvatarUp, 0, end, preset.char1Up5(), preset.char1Up4(), 50));
+        getGachaBanners().put(3001, new GachaBanner().createBanner(
+                3001, GachaType.WeaponUp, 0, end, preset.weapon1Up5(), preset.weapon1Up4(), 75));
+        getGachaBanners().put(2002, new GachaBanner().createBanner(
+                2002, GachaType.AvatarUp, 0, end, preset.char2Up5(), preset.char2Up4(), 50));
+        getGachaBanners().put(3002, new GachaBanner().createBanner(
+                3002, GachaType.WeaponUp, 0, end, preset.weapon2Up5(), preset.weapon2Up4(), 75));
     }
 
     private int[] filterFiveStar(int[] ids) {
@@ -149,6 +251,7 @@ public class GachaService extends BaseGameService {
                 LunarCore.getLogger().error("Watch service thread error: ", e);
             }
         });
+        this.watchThread.setDaemon(true);
         this.watchThread.start();
     }
 
@@ -170,6 +273,20 @@ public class GachaService extends BaseGameService {
             GachaBanner novice = new GachaBanner().createBanner(
                     4001, GachaType.Newbie, 0, 1924992000, this.yellowAvatars, this.purpleAvatars, 50);
             getGachaBanners().put(4001, novice);
+        }
+
+        // Keep Standard (1001) available even if Banners.json is missing/trimmed.
+        if (!getGachaBanners().containsKey(1001)) {
+            GachaBanner standard = new GachaBanner().createBanner(
+                    1001, GachaType.Normal, 0, 1924992000, this.yellowAvatars, this.defaultFeaturedIds, 50);
+            getGachaBanners().put(1001, standard);
+        }
+
+        // Apply active 4.7.54 limited banner preset in memory to catalog IDs 2001/3001/2002/3002
+        // (advertised only when GachaAssetAvailability4752.isLimitedBannersEnabled() is true).
+        BannerPreset activePreset = LIMITED_PRESETS.get(this.activePresetKey);
+        if (activePreset != null) {
+            applyPresetToLimitedBanners(activePreset);
         }
     }
 
@@ -200,12 +317,7 @@ public class GachaService extends BaseGameService {
         }
 
         boolean isNewbie = banner.getGachaType() == GachaType.Newbie;
-        if (isNewbie) {
-            if ((times != 10 && times != 1) || player.getGachaInfo().getNewbiePulls() + times > 50) {
-                player.sendPacket(new PacketDoGachaScRsp(Retcode.FAIL));
-                return;
-            }
-        }
+        // Novice banner (4001) runs crash-free limited character presets with no 50-pull lockout.
 
         int ticketCost = (isNewbie && times == 10) ? 8 : times;
 
@@ -235,25 +347,64 @@ public class GachaService extends BaseGameService {
         boolean isNormalBanner = banner.getGachaType() == GachaType.Normal;
         int[] allFiveStarAvatars = this.getAllFiveStarAvatars();
         int[] allFiveStarWeapons = this.getAllFiveStarWeapons();
-        int[] validRateUp5 = isNormalBanner ? new int[0] : this.filterFiveStar(banner.getRateUpItems5());
+
+        // Resolve per-player custom pickup & active 4.7.54 limited preset overrides
+        // (runs safely on client-verified 4001 & 1001 prefabs without altering displayed featured slots).
+        int customAvatarId = player.getGachaInfo().getCustomPickupAvatarId();
+        int customWeaponId = player.getGachaInfo().getCustomPickupWeaponId();
+        boolean hasCustomAvatar = customAvatarId > 0 && isValidFiveStarAvatar(customAvatarId);
+        boolean hasCustomWeapon = customWeaponId > 0 && isValidFiveStarWeapon(customWeaponId);
+        int customRate = player.getGachaInfo().getEffectiveCustomPickupRate();
+
+        int[] validRateUp5;
+        int effectiveFeaturedRate;
+        if (isNewbie) {
+            if (hasCustomAvatar) {
+                validRateUp5 = new int[] {customAvatarId};
+                effectiveFeaturedRate = customRate;
+            } else {
+                BannerPreset preset = LIMITED_PRESETS.get(this.activePresetKey);
+                IntList presetAvatars = new IntArrayList(2);
+                if (preset != null) {
+                    for (int id : preset.char1Up5()) if (isValidFiveStarAvatar(id)) presetAvatars.add(id);
+                    for (int id : preset.char2Up5()) if (isValidFiveStarAvatar(id)) presetAvatars.add(id);
+                }
+                validRateUp5 = presetAvatars.toIntArray();
+                effectiveFeaturedRate = customRate;
+            }
+        } else if (isNormalBanner) {
+            IntList customNormalTargets = new IntArrayList(2);
+            if (hasCustomAvatar) customNormalTargets.add(customAvatarId);
+            if (hasCustomWeapon) customNormalTargets.add(customWeaponId);
+            validRateUp5 = customNormalTargets.toIntArray();
+            effectiveFeaturedRate = customRate;
+        } else if (isWeaponBanner && hasCustomWeapon) {
+            validRateUp5 = new int[] {customWeaponId};
+            effectiveFeaturedRate = customRate;
+        } else if (!isWeaponBanner && hasCustomAvatar) {
+            validRateUp5 = new int[] {customAvatarId};
+            effectiveFeaturedRate = customRate;
+        } else {
+            validRateUp5 = this.filterFiveStar(banner.getRateUpItems5());
+            effectiveFeaturedRate = banner.getEventChance() > 0 ? banner.getEventChance() : (isWeaponBanner ? 75 : 50);
+        }
 
         for (int i = 0; i < times; i++) {
             int itemId = 0;
 
-            if (isNewbie) {
-                itemId = getRandom(allFiveStarAvatars);
-                player.getGachaInfo().setNewbieFiveStarClaimed(true);
-            } else if (validRateUp5.length > 0) {
+            if (validRateUp5.length > 0) {
                 int eventChance = this.randomRange(1, 100);
-                int featuredRate = banner.getEventChance() > 0 ? banner.getEventChance() : (isWeaponBanner ? 75 : 50);
 
-                if (eventChance <= featuredRate || gachaInfo.getFailedFeaturedItemPulls() >= 1) {
+                if (eventChance <= effectiveFeaturedRate || gachaInfo.getFailedFeaturedItemPulls() >= 1) {
                     itemId = getRandom(validRateUp5);
                     gachaInfo.setFailedFeaturedItemPulls(0);
                 } else {
-                    // Lost the 50/50 or 75/25: next 5-star is guaranteed featured
+                    // Lost the featured roll: next 5-star is guaranteed featured
                     gachaInfo.addFailedFeaturedItemPulls(1);
                 }
+            }
+            if (isNewbie) {
+                player.getGachaInfo().setNewbieFiveStarClaimed(true);
             }
 
             if (itemId == 0) {

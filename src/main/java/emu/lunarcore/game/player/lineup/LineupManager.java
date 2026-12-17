@@ -308,6 +308,8 @@ public class LineupManager {
                 || lineupList.stream().anyMatch(id -> id == null || getPlayer().getAvatarById(id) == null)
                 || (leader >= 0 && !lineupList.isEmpty() && leader >= lineupList.size())
                 || extraLineupType < 0 || ExtraLineupType.forNumber(extraLineupType) == null) return false;
+        if (extraLineupType == ExtraLineupType.LINEUP_ROGUE_VALUE && getPlayer().getInstance(emu.lunarcore.game.rogue.RogueInstance.class) != null)
+            return emu.lunarcore.game.rogue.RogueRosterService.replace(getPlayer(), lineupList, leader);
         // Get lineup
         PlayerLineup lineup = this.getLineupByIndex(index, extraLineupType);
         if (lineup == null) return false;

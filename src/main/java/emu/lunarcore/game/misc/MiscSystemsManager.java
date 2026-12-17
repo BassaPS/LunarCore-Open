@@ -490,7 +490,11 @@ public class MiscSystemsManager extends BasePlayerManager {
     public record OfferingClaimResult(int retcode, OfferingSnapshot snapshot, List<GameItem> rewards) {}
 
     private static boolean isGridFightOffering(int offeringId) {
-        return false;
+        try {
+            return emu.lunarcore.game.gridfight.GridFightCatalog.get().offeringId == offeringId;
+        } catch (RuntimeException ignored) {
+            return false;
+        }
     }
 
     public synchronized OfferingSnapshot getOfferingSnapshot(int offeringId) {

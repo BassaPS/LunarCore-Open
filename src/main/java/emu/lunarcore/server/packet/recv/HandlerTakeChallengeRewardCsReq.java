@@ -19,7 +19,15 @@ public class HandlerTakeChallengeRewardCsReq extends PacketHandler {
 
         synchronized (session.getPlayer()) {
             List<TakenChallengeRewardInfo> rewardInfos = session.getPlayer().getChallengeManager().takeRewards(groupId);
-            session.send(new PacketTakeChallengeRewardScRsp(groupId, rewardInfos));
+            try {
+                var tierceReward = rewardInfos == null ? null
+                        : emu.lunarcore.game.challenge.tierce.ChallengeTierceRewards.take(session.getPlayer(), groupId);
+                session.send(new PacketTakeChallengeRewardScRsp(groupId, rewardInfos, tierceReward));
+            } catch (RuntimeException failure) {
+                emu.lunarcore.LunarCore.getLogger().warn("Tierce reward claim incomplete uid={} group={}: {}",
+                        session.getPlayer().getUid(), groupId, failure.getClass().getSimpleName());
+                session.send(new PacketTakeChallengeRewardScRsp(groupId, null));
+            }
         }
     }
 

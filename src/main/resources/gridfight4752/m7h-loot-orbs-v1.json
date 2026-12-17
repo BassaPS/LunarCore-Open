@@ -1,0 +1,41 @@
+{
+  "policyId": "m7h_loot_orbs_v1",
+  "authority": "M7H compatibility; colour weights and same-colour reward aliases are estimates, not official captures",
+  "recipeAliases": {
+    "121006": 199,
+    "121007": 204,
+    "121008": 305
+  },
+  "colours": [
+    {
+      "orb": 121006,
+      "weight": 6
+    },
+    {
+      "orb": 121007,
+      "weight": 3
+    },
+    {
+      "orb": 121008,
+      "weight": 1
+    }
+  ],
+  "sources": [
+    {
+      "path": "online/March7thHoney/GameServer/Game/GridFight/GridFightLootOrbAugments.cs",
+      "sha256": "32dedfaacecde517946ade290a78a41ff1f7cdf5eaa44af92a4303057284b2d8"
+    },
+    {
+      "path": "online/March7thHoney/GameServer/Game/GridFight/GridFightSpecialFeatures.cs",
+      "sha256": "1d63ec47bd37d30fc54ab161a98affb4c7869cb51c4681178452fa91d3c914b7"
+    },
+    {
+      "path": "StarRail_4.7.dev/DUMP/Resources/ExcelOutput/GridFightOrb.json",
+      "sha256": "cad6573c1d6e4f0926a86e145d9d6604f8f8025cd14370db6b951cb0fe508669"
+    },
+    {
+      "path": "StarRail_4.7.dev/DUMP/Resources/ExcelOutput/GridFightAugment.json",
+      "sha256": "30ca493534b7159024e7193e60e4af6192adf013971077a6c22c79115b0d0f38"
+    }
+  ]
+}

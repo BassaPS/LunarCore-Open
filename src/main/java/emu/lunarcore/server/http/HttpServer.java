@@ -36,7 +36,9 @@ public class HttpServer {
 
     public HttpServer(ServerType type) {
         this.type = type;
-        this.app = Javalin.create();
+        this.app = Javalin.create(config -> {
+            config.jetty.threadPool = new org.eclipse.jetty.util.thread.QueuedThreadPool(32, 2, 30_000);
+        });
         this.modes = new LinkedList<>();
         this.regions = new Object2ObjectOpenHashMap<>();
 
@@ -151,6 +153,9 @@ public class HttpServer {
     private void addDispatchRoutes() {
         // Get region info
         getApp().get("/query_dispatch", new QueryDispatchHandler(this));
+
+        // BassaPS Register & Launcher Auth Bridge (https://register.bassaps.com/register compatible)
+        RegisterBridgeApi.register(getApp());
 
         // Captcha -> api-account-os.hoyoverse.com
         getApp().post("/account/risky/api/check", new HttpJsonResponse("{\"retcode\":0,\"message\":\"OK\",\"data\":{\"id\":\"none\",\"action\":\"ACTION_NONE\",\"geetest\":null}}"));

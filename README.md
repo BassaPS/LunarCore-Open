@@ -3,7 +3,8 @@
 
 [EN](README.md) | [ID](docs/README_id-ID.md) | [简中](docs/README_zh-CN.md) | [繁中](docs/README_zh-TW.md) | [JP](docs/README_ja-JP.md) | [RU](docs/README_ru-RU.md) | [FR](docs/README_fr-FR.md) | [KR](docs/README_ko-KR.md) | [VI](docs/README_vi-VI.md)
 
-Modified fork of [Melledy/LunarCore](https://github.com/Melledy/LunarCore) updated for version **4.7.54**, licensed under **GNU AGPL-3.0** (see [`LICENSE`](LICENSE)).
+Modified fork of [Melledy/LunarCore](https://github.com/Melledy/LunarCore) updated for version **4.7.54** (`v104`), licensed under **GNU AGPL-3.0** (see [`LICENSE`](LICENSE)).  
+This repository publishes the complete corresponding source code of the BassaPS server (`https://bassaps.com`).
 
 ### Notable features
 - Basic game features: Logging in, team setup, inventory, basic scene/entity management
@@ -18,10 +19,15 @@ Modified fork of [Melledy/LunarCore](https://github.com/Melledy/LunarCore) updat
 - Forgotten Hall (Memory of Chaos)
 - Pure Fiction
 - Apocalyptic Shadow
-- Anomaly Arbitration (Challenge Peak)
+- Anomaly Arbitration (Challenge Peak) & Star Shatter (Challenge Tierce)
+- Simulated Universe / Divergent Universe / Gold & Gears / Unknowable Domain
+- Currency Wars (GridFight) & Conventional Memoir events (`/memoir`)
+- Permanent gacha banner management (`/gacha`)
 - Automatic per-version hotfix fetching & CDN proxy
 - SRTools build sync (`srTools` in `config.json`, `/password`)
-- Configurable server-side client watermark (`serverOptions.watermark` in `config.json`)
+- Custom combat sandbox (`/sim`, Infinite HP), Enemy Real-Stats Monitor (`F11`), and 5-tab Combat Analytics & Command Tablet (`F12`)
+- Client XLua studio & camera toolkit (`/freecam`, `/fov`, `/fps`, `/speed`, `/mood`, `/weather`, `/pose`, `/clone`, `/shader`, `/noclip`, `/hideui`, `/wm`)
+- Low-memory mode for 2 GB servers (streaming Excel loader, lazy bounded LRU `FloorInfo` cache, compact Netty/Jetty/Mongo pools)
 
 # Running the server and client
 

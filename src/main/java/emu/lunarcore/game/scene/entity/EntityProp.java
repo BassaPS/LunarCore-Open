@@ -5,6 +5,7 @@ import emu.lunarcore.data.config.PropInfo;
 import emu.lunarcore.data.excel.PropExcel;
 import emu.lunarcore.game.enums.PropState;
 import emu.lunarcore.game.enums.PropType;
+import emu.lunarcore.game.rogue.RogueImmersionService;
 import emu.lunarcore.game.scene.Scene;
 import emu.lunarcore.proto.MotionInfoOuterClass.MotionInfo;
 import emu.lunarcore.proto.PropTimelineInfoOuterClass.PropTimelineInfo;
@@ -110,6 +111,11 @@ public class EntityProp implements GameEntity {
         
         if (this.timelineInfo != null) {
             prop.getMutableExtraInfo().setPropTimelineInfo(this.timelineInfo);
+        }
+
+        Integer remaining = RogueImmersionService.remaining(this.scene.getPlayer(), this);
+        if (remaining != null) {
+            prop.getMutableExtraInfo().getMutableRogueGameInfo().setRemainingCount(remaining);
         }
 
         var proto = SceneEntityInfo.newInstance()

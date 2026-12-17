@@ -24,6 +24,10 @@ import emu.lunarcore.game.avatar.GameAvatar;
 import emu.lunarcore.game.avatar.AvatarMultiPath;
 import emu.lunarcore.game.battle.Battle;
 import emu.lunarcore.game.battle.BattleExtraProgress;
+import emu.lunarcore.game.rogue.chess.ChessRogueManager;
+import emu.lunarcore.game.rogue.chess.ChessRogueProgress;
+import emu.lunarcore.game.rogue.magic.RogueMagicManager;
+import emu.lunarcore.game.rogue.magic.RogueMagicProgress;
 import emu.lunarcore.game.prioritya.PriorityAManager;
 import emu.lunarcore.game.prioritya.PriorityAProgress;
 import emu.lunarcore.game.misc.MiscSystemsManager;
@@ -35,6 +39,9 @@ import emu.lunarcore.game.challenge.ChallengeManager;
 import emu.lunarcore.game.challenge.peak.ChallengePeakInstance;
 import emu.lunarcore.game.challenge.peak.ChallengePeakManager;
 import emu.lunarcore.game.challenge.peak.ChallengePeakProgress;
+import emu.lunarcore.game.challenge.tierce.ChallengeTierceInstance;
+import emu.lunarcore.game.challenge.tierce.ChallengeTierceManager;
+import emu.lunarcore.game.challenge.tierce.ChallengeTierceProgress;
 import emu.lunarcore.game.chat.ChatManager;
 import emu.lunarcore.game.chat.ChatMessage;
 import emu.lunarcore.game.enums.PlaneType;
@@ -43,10 +50,16 @@ import emu.lunarcore.game.enums.PropType;
 import emu.lunarcore.game.friends.FriendList;
 import emu.lunarcore.game.friends.Friendship;
 import emu.lunarcore.game.gacha.PlayerGachaInfo;
+import emu.lunarcore.game.gridfight.GridFightManager;
+import emu.lunarcore.game.gridfight.GridFightProgress;
 import emu.lunarcore.game.inventory.GameItem;
 import emu.lunarcore.game.inventory.Inventory;
 import emu.lunarcore.game.mail.Mail;
 import emu.lunarcore.game.mail.Mailbox;
+import emu.lunarcore.game.rogue.RogueManager;
+import emu.lunarcore.game.rogue.RogueProgress;
+import emu.lunarcore.game.rogue.tourn.RogueTournManager;
+import emu.lunarcore.game.rogue.tourn.RogueTournProgress;
 import emu.lunarcore.game.player.lineup.LineupManager;
 import emu.lunarcore.game.player.lineup.PlayerExtraLineup;
 import emu.lunarcore.game.player.lineup.PlayerLineup;
@@ -56,6 +69,10 @@ import emu.lunarcore.game.scene.entity.EntityProp;
 import emu.lunarcore.game.scene.entity.GameEntity;
 import emu.lunarcore.game.activity.ActivityManager;
 import emu.lunarcore.game.activity.ActivityProgress;
+import emu.lunarcore.game.combat.CombatAnalyticsData;
+import emu.lunarcore.game.combat.CombatAnalyticsManager;
+import emu.lunarcore.game.memoir.MemoirManager;
+import emu.lunarcore.game.memoir.MemoirProgress;
 import emu.lunarcore.game.mission.MissionManager;
 import emu.lunarcore.game.mission.MissionProgress;
 import emu.lunarcore.game.trial.TrialInstance;
@@ -150,13 +167,29 @@ public class Player implements Tickable, Syncable {
     private PlayerGachaInfo gachaInfo;
     private ChallengePeakProgress challengePeakProgress;
     private transient ChallengePeakManager challengePeakManager;
+    private ChallengeTierceProgress challengeTierceProgress;
+    private transient ChallengeTierceManager challengeTierceManager;
+    private GridFightProgress gridFightProgress;
+    private transient GridFightManager gridFightManager;
+    private RogueProgress rogueProgress;
+    private transient RogueManager rogueManager;
+    private RogueTournProgress rogueTournProgress;
+    private transient RogueTournManager rogueTournManager;
     private MissionProgress missionProgress;
     private transient MissionManager missionManager;
     private ActivityProgress activityProgress;
     private transient ActivityManager activityManager;
+    private MemoirProgress memoirProgress;
+    private transient MemoirManager memoirManager;
+    private CombatAnalyticsData combatAnalytics;
+    private transient CombatAnalyticsManager combatAnalyticsManager;
     private BattleExtraProgress battleExtraProgress;
+    private ChessRogueProgress chessRogueProgress;
+    private transient ChessRogueManager chessRogueManager;
     private MiscSystemsProgress miscSystemsProgress;
     private transient MiscSystemsManager miscSystemsManager;
+    private RogueMagicProgress rogueMagicProgress;
+    private transient RogueMagicManager rogueMagicManager;
     private PriorityAProgress priorityAProgress;
     private transient PriorityAManager priorityAManager;
     private List<ObjectId> assistAvatars;
@@ -248,6 +281,94 @@ public class Player implements Tickable, Syncable {
         return this.challengePeakManager;
     }
 
+    public synchronized MemoirProgress getMemoirProgress() {
+        if (this.memoirProgress == null) this.memoirProgress = new MemoirProgress();
+        return this.memoirProgress;
+    }
+
+    public synchronized MemoirManager getMemoirManager() {
+        if (this.memoirManager == null) this.memoirManager = new MemoirManager(this, getMemoirProgress());
+        return this.memoirManager;
+    }
+
+    public synchronized CombatAnalyticsData getCombatAnalyticsData() {
+        if (this.combatAnalytics == null) this.combatAnalytics = new CombatAnalyticsData();
+        return this.combatAnalytics;
+    }
+
+    public synchronized CombatAnalyticsManager getCombatAnalyticsManager() {
+        if (this.combatAnalyticsManager == null) {
+            this.combatAnalyticsManager = new CombatAnalyticsManager(this, getCombatAnalyticsData());
+        }
+        return this.combatAnalyticsManager;
+    }
+
+    public synchronized ChallengeTierceProgress getChallengeTierceProgress() {
+        if (this.challengeTierceProgress == null) this.challengeTierceProgress = new ChallengeTierceProgress();
+        return this.challengeTierceProgress;
+    }
+
+    public synchronized ChallengeTierceManager getChallengeTierceManager() {
+        if (this.challengeTierceManager == null) this.challengeTierceManager = new ChallengeTierceManager(this);
+        return this.challengeTierceManager;
+    }
+
+    /** Currency and its Tierce grant receipt share one Mongo document and one save. */
+    public synchronized void beginTierceRewardClaim(ChallengeTierceProgress.RewardClaim claim) {
+        var claims = getChallengeTierceProgress().rewardClaims;
+        if (claims.stream().anyMatch(previous -> previous.groupId == claim.groupId))
+            throw new IllegalStateException("Tierce reward already started");
+        int oldHcoin = hcoin, oldScoin = scoin;
+        try {
+            for (var item : claim.items) {
+                if (item.id == 1) hcoin = Math.addExact(hcoin, item.count);
+                if (item.id == 2) scoin = Math.addExact(scoin, item.count);
+            }
+            claims.add(claim);
+            save();
+        } catch (RuntimeException failure) {
+            // An acknowledged document may exist even when the driver lost its reply.
+            // Verify the exact plan before deciding whether the local save can be retried.
+            try {
+                var stored = LunarCore.getGameDatabase().getObjectByUid(Player.class, getUid());
+                if (stored != null && stored.challengeTierceProgress != null) {
+                    var saved = stored.challengeTierceProgress.rewardClaims.stream()
+                            .filter(value -> value.groupId == claim.groupId && value.challengeId == claim.challengeId
+                                    && value.rewardId == claim.rewardId && value.items.size() == claim.items.size()
+                                    && value.items.stream().allMatch(item -> claim.items.stream()
+                                        .anyMatch(expected -> item.id == expected.id && item.count == expected.count)))
+                            .findFirst().orElse(null);
+                    if (saved != null) {
+                        hcoin = stored.hcoin; scoin = stored.scoin; claim.complete = saved.complete;
+                        return;
+                    }
+                }
+            } catch (RuntimeException readFailure) { failure.addSuppressed(readFailure); }
+            hcoin = oldHcoin; scoin = oldScoin; claims.remove(claim);
+            throw failure;
+        }
+    }
+
+    public synchronized GridFightProgress getGridFightProgress() {
+        if (this.gridFightProgress == null) this.gridFightProgress = new GridFightProgress();
+        return this.gridFightProgress;
+    }
+
+    public synchronized GridFightManager getGridFightManager() {
+        if (this.gridFightManager == null) this.gridFightManager = new GridFightManager(this);
+        return this.gridFightManager;
+    }
+
+    public synchronized RogueProgress getRogueProgress() {
+        if (this.rogueProgress == null) this.rogueProgress = new RogueProgress();
+        return this.rogueProgress;
+    }
+
+    public synchronized RogueManager getRogueManager() {
+        if (this.rogueManager == null) this.rogueManager = new RogueManager(this);
+        return this.rogueManager;
+    }
+
     public synchronized MissionProgress getMissionProgress() {
         if (this.missionProgress == null) this.missionProgress = new MissionProgress();
         return this.missionProgress;
@@ -273,6 +394,16 @@ public class Player implements Tickable, Syncable {
         return this.battleExtraProgress;
     }
 
+    public synchronized ChessRogueProgress getChessRogueProgress() {
+        if (this.chessRogueProgress == null) this.chessRogueProgress = new ChessRogueProgress();
+        return this.chessRogueProgress;
+    }
+
+    public synchronized ChessRogueManager getChessRogueManager() {
+        if (this.chessRogueManager == null) this.chessRogueManager = new ChessRogueManager(this, getChessRogueProgress());
+        return this.chessRogueManager;
+    }
+
     public synchronized MiscSystemsProgress getMiscSystemsProgress() {
         if (this.miscSystemsProgress == null) this.miscSystemsProgress = new MiscSystemsProgress();
         return this.miscSystemsProgress;
@@ -283,6 +414,16 @@ public class Player implements Tickable, Syncable {
         return this.miscSystemsManager;
     }
 
+    public synchronized RogueMagicProgress getRogueMagicProgress() {
+        if (this.rogueMagicProgress == null) this.rogueMagicProgress = new RogueMagicProgress();
+        return this.rogueMagicProgress;
+    }
+
+    public synchronized RogueMagicManager getRogueMagicManager() {
+        if (this.rogueMagicManager == null) this.rogueMagicManager = new RogueMagicManager(this, getRogueMagicProgress());
+        return this.rogueMagicManager;
+    }
+
     public synchronized PriorityAProgress getPriorityAProgress() {
         if (this.priorityAProgress == null) this.priorityAProgress = new PriorityAProgress();
         return this.priorityAProgress;
@@ -291,6 +432,116 @@ public class Player implements Tickable, Syncable {
     public synchronized PriorityAManager getPriorityAManager() {
         if (this.priorityAManager == null) this.priorityAManager = new PriorityAManager(this, getPriorityAProgress());
         return this.priorityAManager;
+    }
+
+    /** Stamina, XP and the immutable immersion plan commit together in this player document. */
+    public synchronized void beginImmersionClaim(RogueProgress.ImmersionClaim claim) {
+        var progress = getRogueProgress();
+        if (progress.immersionClaims == null) progress.immersionClaims = new java.util.ArrayList<>();
+        if (progress.immersionClaims.stream().anyMatch(value -> value.id.equals(claim.id)))
+            throw new IllegalStateException("Immersion claim already exists");
+        var oldClaims = progress.immersionClaims; var oldExchanges = progress.immersionExchanges;
+        pruneImmersionJournal(claim.connectionId);
+        progress.immersionClaims.add(claim);
+        try { updateImmersionClaim(claim, true, false); }
+        catch (RuntimeException failure) { progress.immersionClaims = oldClaims; progress.immersionExchanges = oldExchanges; throw failure; }
+    }
+
+    private void pruneImmersionJournal(String connectionId) {
+        var progress = getRogueProgress(); String currentRun = progress.run == null ? null : progress.run.immersionId;
+        var claims = new java.util.ArrayList<RogueProgress.ImmersionClaim>();
+        if (progress.immersionClaims != null) for (var claim : progress.immersionClaims)
+            if (!claim.complete || java.util.Objects.equals(claim.runId, currentRun) || connectionId.equals(claim.connectionId)) claims.add(claim);
+        var exchanges = new java.util.ArrayList<RogueProgress.ImmersionExchange>();
+        if (progress.immersionExchanges != null) for (var exchange : progress.immersionExchanges)
+            if (connectionId.equals(exchange.connectionId)) exchanges.add(exchange);
+        progress.immersionClaims = claims; progress.immersionExchanges = exchanges;
+    }
+
+    public synchronized void finishImmersionClaim(RogueProgress.ImmersionClaim claim) {
+        if (!claim.paid) throw new IllegalStateException("Unpaid immersion claim");
+        updateImmersionClaim(claim, false, true);
+    }
+
+    /** Exchange keys and consume stamina in the same durable player write. */
+    public synchronized void exchangeImmersionKeys(RogueProgress.ImmersionExchange exchange, int cost, int softCap) {
+        var progress = getRogueProgress();
+        if (progress.immersionExchanges == null) progress.immersionExchanges = new java.util.ArrayList<>();
+        int previousStamina = stamina, previousKeys = progress.immersionKeys;
+        if (exchange.count < 1 || cost < 1 || stamina < cost || progress.immersionKeys > softCap - exchange.count)
+            throw new IllegalStateException("Invalid immersion exchange");
+        var oldClaims = progress.immersionClaims; var oldExchanges = progress.immersionExchanges;
+        pruneImmersionJournal(exchange.connectionId);
+        try {
+            stamina -= cost; progress.immersionKeys += exchange.count; progress.immersionExchanges.add(exchange); save();
+        } catch (RuntimeException failure) {
+            try {
+                var stored = LunarCore.getGameDatabase().getObjectByUid(Player.class, getUid());
+                if (stored != null && stored.rogueProgress != null && stored.rogueProgress.immersionExchanges != null
+                        && stored.rogueProgress.immersionExchanges.stream().anyMatch(value -> value.packetId == exchange.packetId
+                            && value.count == exchange.count && exchange.connectionId.equals(value.connectionId))) {
+                    stamina = stored.stamina; progress.immersionKeys = stored.rogueProgress.immersionKeys; return;
+                }
+            } catch (RuntimeException readFailure) { failure.addSuppressed(readFailure); }
+            stamina = previousStamina; progress.immersionKeys = previousKeys;
+            progress.immersionClaims = oldClaims; progress.immersionExchanges = oldExchanges; throw failure;
+        }
+    }
+
+    private void updateImmersionClaim(RogueProgress.ImmersionClaim claim, boolean pay, boolean finish) {
+        int oldStamina = stamina, oldExp = exp, oldLevel = level, oldWorld = worldLevel, oldScoin = scoin;
+        int oldKeys = getRogueProgress().immersionKeys;
+        boolean oldPaid = claim.paid, oldComplete = claim.complete;
+        try {
+            if (pay && !claim.paid) {
+                if (claim.useKey) {
+                    if (getRogueProgress().immersionKeys < 1) throw new IllegalStateException("Not enough immersion keys");
+                    getRogueProgress().immersionKeys--;
+                } else {
+                    if (stamina < claim.staminaCost) throw new IllegalStateException("Not enough immersion stamina");
+                    stamina -= claim.staminaCost;
+                }
+                exp = Math.addExact(exp, claim.trailblazeExp);
+                scoin = Math.addExact(scoin, claim.credits);
+                while (level < GameConstants.MAX_TRAILBLAZER_LEVEL) {
+                    int required = GameData.getPlayerExpRequired(level + 1);
+                    if (required <= 0 || exp < required) break;
+                    level++;
+                }
+                if (LunarCore.getConfig().getServerOptions().autoUpgradeWorldLevel)
+                    for (int i = 0; i < GameConstants.WORLD_LEVEL_UPGRADES.length; i++)
+                        if (level >= GameConstants.WORLD_LEVEL_UPGRADES[i]) worldLevel = Math.max(worldLevel, i);
+                claim.paid = true;
+            }
+            if (finish) claim.complete = true;
+            save();
+        } catch (RuntimeException failure) {
+            try {
+                var stored = LunarCore.getGameDatabase().getObjectByUid(Player.class, getUid());
+                if (stored != null && stored.rogueProgress != null && stored.rogueProgress.immersionClaims != null) {
+                    var saved = stored.rogueProgress.immersionClaims.stream().filter(value -> claim.id.equals(value.id))
+                            .findFirst().orElse(null);
+                    if (saved != null && (!pay || saved.paid) && (!finish || saved.complete)) {
+                        stamina = stored.stamina; exp = stored.exp; level = stored.level; worldLevel = stored.worldLevel; scoin = stored.scoin;
+                        getRogueProgress().immersionKeys = stored.rogueProgress.immersionKeys;
+                        claim.paid = saved.paid; claim.complete = saved.complete; return;
+                    }
+                }
+            } catch (RuntimeException readFailure) { failure.addSuppressed(readFailure); }
+            stamina = oldStamina; exp = oldExp; level = oldLevel; worldLevel = oldWorld; scoin = oldScoin;
+            getRogueProgress().immersionKeys = oldKeys;
+            claim.paid = oldPaid; claim.complete = oldComplete; throw failure;
+        }
+    }
+
+    public synchronized RogueTournProgress getRogueTournProgress() {
+        if (this.rogueTournProgress == null) this.rogueTournProgress = new RogueTournProgress();
+        return this.rogueTournProgress;
+    }
+
+    public synchronized RogueTournManager getRogueTournManager() {
+        if (this.rogueTournManager == null) this.rogueTournManager = new RogueTournManager(this);
+        return this.rogueTournManager;
     }
     
     public Account getAccount() {
@@ -979,7 +1230,8 @@ public class Player implements Tickable, Syncable {
         switch (planeExcel.getPlaneType()) {
             case Challenge:
                 if (this.getInstance(ChallengeInstance.class) == null
-                        && this.getInstance(ChallengePeakInstance.class) == null) {
+                        && this.getInstance(ChallengePeakInstance.class) == null
+                        && this.getInstance(ChallengeTierceInstance.class) == null) {
                     return enterScene(GameConstants.CHALLENGE_ENTRANCE, 0, false);
                 }
                 break;
@@ -1038,6 +1290,7 @@ public class Player implements Tickable, Syncable {
         if (sendPacket) {
             this.getSession().send(CmdId.SyncServerSceneChangeNotify);
             this.getSession().send(new PacketEnterSceneByServerScNotify(this));
+            emu.lunarcore.server.game.ClientLuaToolkit.scheduleGuideBoardSyncForScene(this.getSession(), planeId, floorId);
         }
         
         // Done, return success
@@ -1110,6 +1363,8 @@ public class Player implements Tickable, Syncable {
     public void onTick(long timestamp, long delta) {
         // Update stamina
         this.updateStamina(timestamp);
+        // Do not allocate/load GridFight for players who have never opened it.
+        if (this.gridFightManager != null) this.gridFightManager.onTick(timestamp);
         // Scene update
         if (this.getScene() != null) {
             this.getScene().onTick(timestamp, delta);
@@ -1127,6 +1382,10 @@ public class Player implements Tickable, Syncable {
         this.getFriendList().loadFromDatabase();
         this.getMailbox().loadFromDatabase();
         this.getChallengeManager().loadFromDatabase();
+        if (this.challengeTierceProgress != null)
+            emu.lunarcore.game.challenge.tierce.ChallengeTierceRewards.recover(this);
+        if (this.rogueProgress != null)
+            emu.lunarcore.game.rogue.RogueImmersionService.recover(this);
         
         // Load unlockables
         this.loadUnlocksFromDatabase();
@@ -1139,8 +1398,17 @@ public class Player implements Tickable, Syncable {
             this.worldId = GameConstants.DEFAULT_WORLD_ID;
         }
         
+        // Set default world id if we don't have it
+        if (this.worldId == 0) {
+            this.worldId = GameConstants.DEFAULT_WORLD_ID;
+        }
+        
         // Rebind a valid saved Peak run before constructing its challenge scene.
         this.getChallengePeakManager().restoreBeforeScene();
+        if (this.challengeTierceProgress != null) this.getChallengeTierceManager().restoreBeforeScene();
+        if (this.rogueProgress != null) this.getRogueManager().restoreBeforeScene();
+        if (this.rogueTournProgress != null) this.getRogueTournManager().restore();
+        if (this.gridFightProgress != null) this.getGridFightManager().restoreBeforeScene();
 
         // A suspended/unsupported run keeps its progress, but cannot load an unbound Rogue floor.
         MazePlaneExcel planeExcel = GameData.getMazePlaneExcelMap().get(planeId);
@@ -1189,6 +1457,10 @@ public class Player implements Tickable, Syncable {
     public void onLogout() {
         this.loggedIn = false;
         this.lastActiveTime = System.currentTimeMillis() / 1000;
+        if (this.rogueManager != null) this.rogueManager.saveRun();
+        if (this.challengeTierceManager != null) this.challengeTierceManager.onLogout();
+        if (this.rogueTournManager != null) this.rogueTournManager.saveRun();
+        if (this.gridFightManager != null) this.gridFightManager.persist();
     }
     
     // Database

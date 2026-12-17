@@ -22,8 +22,8 @@ public class CommandManager {
         this.labels = new Object2ObjectOpenHashMap<>();
         this.commands = new Object2ObjectOpenHashMap<>();
         
-        // Scan for commands
-        var commandClasses = new Reflections(CommandManager.class.getPackageName()).getTypesAnnotatedWith(Command.class);
+        // Scan for commands using shared startup Reflections
+        var commandClasses = LunarCore.getStartupReflections().getTypesAnnotatedWith(Command.class);
         
         for (var cls : commandClasses) {
             if (!CommandHandler.class.isAssignableFrom(cls)) {

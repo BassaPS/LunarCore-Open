@@ -38,16 +38,20 @@ public class StageExcel extends GameResource implements BattleStage {
             this.StageType = emu.lunarcore.game.enums.StageType.Unknown;
         }
 
-        // Cache monster list
-        this.monsterWaves = new ArrayList<>();
-
-        for (StageMonsterWave wave : MonsterList) {
-            var monsterIds = wave.toList();
-
-            if (!monsterIds.isEmpty()) {
-                this.monsterWaves.add(monsterIds);
+        // Cache monster list compactly and release raw Gson wave objects
+        if (MonsterList == null || MonsterList.isEmpty()) {
+            this.monsterWaves = List.of();
+        } else {
+            List<IntList> waves = new ArrayList<>(MonsterList.size());
+            for (StageMonsterWave wave : MonsterList) {
+                var monsterIds = wave.toList();
+                if (!monsterIds.isEmpty()) {
+                    waves.add(monsterIds);
+                }
             }
+            this.monsterWaves = waves.isEmpty() ? List.of() : List.copyOf(waves);
         }
+        this.MonsterList = null;
     }
 
     public static class StageMonsterWave {
@@ -59,21 +63,22 @@ public class StageExcel extends GameResource implements BattleStage {
 
         // Sigh...
         public IntList toList() {
-            IntList list = new IntArrayList(5);
+            int count = 0;
+            if (this.Monster0 != 0) count++;
+            if (this.Monster1 != 0) count++;
+            if (this.Monster2 != 0) count++;
+            if (this.Monster3 != 0) count++;
+            if (this.Monster4 != 0) count++;
+            if (count == 0) return IntList.of();
 
-            if (this.Monster0 != 0) {
-                list.add(this.Monster0);
-            } if (this.Monster1 != 0) {
-                list.add(this.Monster1);
-            } if (this.Monster2 != 0) {
-                list.add(this.Monster2);
-            } if (this.Monster3 != 0) {
-                list.add(this.Monster3);
-            } if (this.Monster4 != 0) {
-                list.add(this.Monster4);
-            }
-
-            return list;
+            int[] arr = new int[count];
+            int idx = 0;
+            if (this.Monster0 != 0) arr[idx++] = this.Monster0;
+            if (this.Monster1 != 0) arr[idx++] = this.Monster1;
+            if (this.Monster2 != 0) arr[idx++] = this.Monster2;
+            if (this.Monster3 != 0) arr[idx++] = this.Monster3;
+            if (this.Monster4 != 0) arr[idx++] = this.Monster4;
+            return IntArrayList.wrap(arr);
         }
     }
 }

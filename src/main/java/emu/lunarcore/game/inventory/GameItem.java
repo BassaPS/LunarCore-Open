@@ -46,6 +46,20 @@ public class GameItem implements Syncable {
     private int count;
     // Tierce grants are idempotent independently of the player document.
     private List<Integer> tierceRewardGroups;
+    /** A planned identity and affixes survive retries; this factory does not roll anything. */
+    public static GameItem immersionRelic(emu.lunarcore.game.rogue.RogueProgress.ImmersionRelic plan) {
+        var item = new GameItem();
+        item.id = new ObjectId(plan.objectId); item.itemId = plan.itemId; item.count = 1;
+        item.excel = GameData.getItemExcelMap().get(plan.itemId);
+        if (item.excel == null || item.excel.getRelicExcel() == null || plan.mainAffix <= 0)
+            throw new IllegalArgumentException("Invalid immersion relic plan");
+        item.mainAffix = plan.mainAffix; item.subAffixes = new ArrayList<>();
+        for (var source : plan.subAffixes) {
+            var affix = new GameItemSubAffix(); affix.setId(source.getId()); affix.setCount(source.getCount()); affix.setStep(source.getStep());
+            item.subAffixes.add(affix);
+        }
+        return item;
+    }
 
     public boolean hasTierceReward(int groupId) {
         return tierceRewardGroups != null && tierceRewardGroups.contains(groupId);
