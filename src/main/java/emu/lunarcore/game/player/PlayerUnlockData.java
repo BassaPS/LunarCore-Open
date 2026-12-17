@@ -10,6 +10,7 @@ import emu.lunarcore.game.enums.PersonalizeShowType;
 import emu.lunarcore.proto.PlayerSyncScNotifyOuterClass.PlayerSyncScNotify;
 import emu.lunarcore.server.game.Syncable;
 import emu.lunarcore.server.packet.BasePacket;
+import emu.lunarcore.server.packet.NativeHeadFrame4752;
 import emu.lunarcore.server.packet.send.PacketPlayerSyncScNotify;
 import emu.lunarcore.server.packet.send.PacketUnlockAvatarSkinScNotify;
 import emu.lunarcore.server.packet.send.PacketUnlockChatBubbleScNotify;
@@ -129,7 +130,22 @@ public class PlayerUnlockData implements Syncable {
         return this.pets;
     }
     
+    public static boolean isValidHeadIcon(int headIconId) {
+        if (headIconId <= 0) {
+            return false;
+        }
+        var icons = GameData.getPlayerIconExcelMap();
+        if (icons != null && icons.size() > 0 && !icons.containsKey(headIconId)) {
+            return false;
+        }
+        var items = GameData.getItemExcelMap();
+        return items == null || items.size() == 0 || items.containsKey(headIconId);
+    }
+
     public void addHeadIcon(int headIconId) {
+        if (!isValidHeadIcon(headIconId)) {
+            return;
+        }
         boolean success = this.getHeadIcons().add(headIconId);
         
         if (success && this.getOwner().isLoggedIn()) {
@@ -143,6 +159,7 @@ public class PlayerUnlockData implements Syncable {
         
         if (success && this.getOwner().isLoggedIn()) {
             this.sendPacket(new PacketPlayerSyncScNotify(this));
+            this.sendPacket(new emu.lunarcore.server.packet.send.PacketGetPlayerBoardDataScRsp(this.getOwner()));
             LunarCore.getGameDatabase().addToSet(this, this.getOwnerUid(), "headIconFrames", headIconFrameId);
         }
     }
@@ -187,7 +204,7 @@ public class PlayerUnlockData implements Syncable {
         boolean success = this.getPlayerOutfits().add(playerOutfitId);
         
         if (success && this.getOwner().isLoggedIn()) {
-            // TODO packet
+            this.sendPacket(new PacketPlayerSyncScNotify(this));
             LunarCore.getGameDatabase().addToSet(this, this.getOwnerUid(), "playerOutfits", playerOutfitId);
         }
     }
@@ -207,7 +224,7 @@ public class PlayerUnlockData implements Syncable {
         boolean success = this.getPets().add(excel.getPetID());
         
         if (success && this.getOwner().isLoggedIn()) {
-            // Pet sync packet TODO
+            this.sendPacket(new emu.lunarcore.server.packet.send.PacketGetPetDataScRsp(this.getOwner()));
             LunarCore.getGameDatabase().addToSet(this, this.getOwnerUid(), "pets", excel.getPetID());
         }
     }
@@ -220,6 +237,21 @@ public class PlayerUnlockData implements Syncable {
     
     public void onSync(PlayerSyncScNotify proto) {
         proto.setBoardDataSync(this.getOwner().toBoardData());
+        var materialView = NativeHeadFrame4752.materialView(proto.getMaterialList(),
+                this.getHeadIconFrames(), GameData.getItemExcelMap());
+        IntSet seenTids = new IntOpenHashSet();
+        proto.clearMaterialList();
+        for (var material : materialView) {
+            seenTids.add(material.getTid());
+            proto.addMaterialList(material);
+        }
+        for (int outfitItemId : this.getPlayerOutfits()) {
+            if (outfitItemId > 0 && seenTids.add(outfitItemId)) {
+                proto.addMaterialList(emu.lunarcore.proto.MaterialOuterClass.Material.newInstance()
+                        .setTid(outfitItemId)
+                        .setNum(1));
+            }
+        }
     }
     
     // Database

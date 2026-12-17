@@ -1,0 +1,18 @@
+// Generated candidate. Install only after API and wire checks.
+syntax = "proto2";
+
+option java_package = "emu.lunarcore.proto";
+option java_outer_classname = "SceneGroupRefreshInfoOuterClass";
+option java_multiple_files = false;
+
+import "SceneEntityGroupInfoOuterClass.proto";
+import "SceneEntityRefreshInfoOuterClass.proto";
+import "SceneGroupRefreshTypeOuterClass.proto";
+
+message SceneGroupRefreshInfo {
+  repeated .SceneEntityRefreshInfo refresh_entity = 1;
+  optional .SceneEntityGroupInfo entity_group_info = 6;
+  optional uint32 state = 8;
+  optional .SceneGroupRefreshType group_refresh_type = 9;
+  optional uint32 group_id = 12;
+}

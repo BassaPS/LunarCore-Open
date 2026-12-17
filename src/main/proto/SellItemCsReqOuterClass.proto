@@ -1,0 +1,13 @@
+// Generated candidate. Install only after API and wire checks.
+syntax = "proto2";
+
+option java_package = "emu.lunarcore.proto";
+option java_outer_classname = "SellItemCsReqOuterClass";
+option java_multiple_files = false;
+
+import "ItemCostListOuterClass.proto";
+
+message SellItemCsReq {
+  optional bool to_material = 1;
+  optional .ItemCostList item_cost_list = 2;
+}

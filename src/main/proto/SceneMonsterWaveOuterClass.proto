@@ -1,0 +1,16 @@
+// Generated candidate. Install only after API and wire checks.
+syntax = "proto2";
+
+option java_package = "emu.lunarcore.proto";
+option java_outer_classname = "SceneMonsterWaveOuterClass";
+option java_multiple_files = false;
+
+import "SceneMonsterOuterClass.proto";
+import "SceneMonsterWaveParamOuterClass.proto";
+
+message SceneMonsterWave {
+  optional uint32 stage_id = 1;
+  optional uint32 wave_id = 7;
+  optional .SceneMonsterWaveParam wave_param = 13;
+  repeated .SceneMonster monster_list = 15;
+}

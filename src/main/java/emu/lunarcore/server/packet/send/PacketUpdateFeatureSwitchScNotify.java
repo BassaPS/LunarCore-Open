@@ -6,6 +6,7 @@ import emu.lunarcore.proto.FeatureSwitchTypeOuterClass.FeatureSwitchType;
 import emu.lunarcore.proto.UpdateFeatureSwitchScNotifyOuterClass.UpdateFeatureSwitchScNotify;
 import emu.lunarcore.server.packet.BasePacket;
 import emu.lunarcore.server.packet.CmdId;
+import emu.lunarcore.server.packet.NativeInitialization4752;
 
 public class PacketUpdateFeatureSwitchScNotify extends BasePacket {
 
@@ -20,6 +21,6 @@ public class PacketUpdateFeatureSwitchScNotify extends BasePacket {
 
         data.addSwitchInfoList(switch1);
 
-        this.setData(data);
+        this.setData(NativeInitialization4752.encode(data));
     }
 }

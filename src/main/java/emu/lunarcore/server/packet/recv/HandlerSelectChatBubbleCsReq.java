@@ -13,10 +13,12 @@ public class HandlerSelectChatBubbleCsReq extends PacketHandler {
     @Override
     public void handle(GameSession session, byte[] data) throws Exception {
         var req = SelectChatBubbleCsReq.parseFrom(data);
+        var player = session.getPlayer();
+        int prev = player.getChatBubble();
 
-        if (session.getPlayer().setChatBubble(req.getBubbleId())) {
+        if (player.setChatBubble(req.getBubbleId())) {
             // Success
-            session.send(new PacketSelectChatBubbleScRsp(req.getBubbleId()));
+            session.send(new PacketSelectChatBubbleScRsp(prev, req.getBubbleId()));
         } else {
             // Failure (player didnt have the chat bubble)
             session.send(new PacketSelectChatBubbleScRsp());

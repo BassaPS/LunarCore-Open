@@ -1,0 +1,16 @@
+// Generated candidate. Install only after API and wire checks.
+syntax = "proto2";
+
+option java_package = "emu.lunarcore.proto";
+option java_outer_classname = "BuyGoodsScRspOuterClass";
+option java_multiple_files = false;
+
+import "ItemListOuterClass.proto";
+
+message BuyGoodsScRsp {
+  optional uint32 goods_buy_times = 3;
+  optional uint32 retcode = 4;
+  optional uint32 shop_id = 6;
+  optional uint32 goods_id = 8;
+  optional .ItemList return_item_list = 15;
+}

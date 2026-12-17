@@ -19,7 +19,12 @@ public final class HeadIconFrameInfoOuterClass {
     private static final long serialVersionUID = 0L;
 
     /**
-     * <code>optional uint32 head_icon_frame_id = 9;</code>
+     * <code>optional int64 head_frame_expire_time = 2;</code>
+     */
+    private long headFrameExpireTime;
+
+    /**
+     * <code>optional uint32 head_icon_frame_id = 1;</code>
      */
     private int headIconFrameId;
 
@@ -34,25 +39,62 @@ public final class HeadIconFrameInfoOuterClass {
     }
 
     /**
-     * <code>optional uint32 head_icon_frame_id = 9;</code>
-     * @return whether the headIconFrameId field is set
+     * <code>optional int64 head_frame_expire_time = 2;</code>
+     * @return whether the headFrameExpireTime field is set
      */
-    public boolean hasHeadIconFrameId() {
+    public boolean hasHeadFrameExpireTime() {
       return (bitField0_ & 0x00000001) != 0;
     }
 
     /**
-     * <code>optional uint32 head_icon_frame_id = 9;</code>
+     * <code>optional int64 head_frame_expire_time = 2;</code>
+     * @return this
+     */
+    public HeadIconFrameInfo clearHeadFrameExpireTime() {
+      bitField0_ &= ~0x00000001;
+      headFrameExpireTime = 0L;
+      return this;
+    }
+
+    /**
+     * <code>optional int64 head_frame_expire_time = 2;</code>
+     * @return the headFrameExpireTime
+     */
+    public long getHeadFrameExpireTime() {
+      return headFrameExpireTime;
+    }
+
+    /**
+     * <code>optional int64 head_frame_expire_time = 2;</code>
+     * @param value the headFrameExpireTime to set
+     * @return this
+     */
+    public HeadIconFrameInfo setHeadFrameExpireTime(final long value) {
+      bitField0_ |= 0x00000001;
+      headFrameExpireTime = value;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 head_icon_frame_id = 1;</code>
+     * @return whether the headIconFrameId field is set
+     */
+    public boolean hasHeadIconFrameId() {
+      return (bitField0_ & 0x00000002) != 0;
+    }
+
+    /**
+     * <code>optional uint32 head_icon_frame_id = 1;</code>
      * @return this
      */
     public HeadIconFrameInfo clearHeadIconFrameId() {
-      bitField0_ &= ~0x00000001;
+      bitField0_ &= ~0x00000002;
       headIconFrameId = 0;
       return this;
     }
 
     /**
-     * <code>optional uint32 head_icon_frame_id = 9;</code>
+     * <code>optional uint32 head_icon_frame_id = 1;</code>
      * @return the headIconFrameId
      */
     public int getHeadIconFrameId() {
@@ -60,12 +102,12 @@ public final class HeadIconFrameInfoOuterClass {
     }
 
     /**
-     * <code>optional uint32 head_icon_frame_id = 9;</code>
+     * <code>optional uint32 head_icon_frame_id = 1;</code>
      * @param value the headIconFrameId to set
      * @return this
      */
     public HeadIconFrameInfo setHeadIconFrameId(final int value) {
-      bitField0_ |= 0x00000001;
+      bitField0_ |= 0x00000002;
       headIconFrameId = value;
       return this;
     }
@@ -75,6 +117,7 @@ public final class HeadIconFrameInfoOuterClass {
       cachedSize = other.cachedSize;
       if ((bitField0_ | other.bitField0_) != 0) {
         bitField0_ = other.bitField0_;
+        headFrameExpireTime = other.headFrameExpireTime;
         headIconFrameId = other.headIconFrameId;
       }
       return this;
@@ -86,6 +129,9 @@ public final class HeadIconFrameInfoOuterClass {
         return this;
       }
       cachedSize = -1;
+      if (other.hasHeadFrameExpireTime()) {
+        setHeadFrameExpireTime(other.headFrameExpireTime);
+      }
       if (other.hasHeadIconFrameId()) {
         setHeadIconFrameId(other.headIconFrameId);
       }
@@ -99,6 +145,7 @@ public final class HeadIconFrameInfoOuterClass {
       }
       cachedSize = -1;
       bitField0_ = 0;
+      headFrameExpireTime = 0L;
       headIconFrameId = 0;
       return this;
     }
@@ -123,13 +170,18 @@ public final class HeadIconFrameInfoOuterClass {
       }
       HeadIconFrameInfo other = (HeadIconFrameInfo) o;
       return bitField0_ == other.bitField0_
+        && (!hasHeadFrameExpireTime() || headFrameExpireTime == other.headFrameExpireTime)
         && (!hasHeadIconFrameId() || headIconFrameId == other.headIconFrameId);
     }
 
     @Override
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeRawByte((byte) 72);
+        output.writeRawByte((byte) 16);
+        output.writeInt64NoTag(headFrameExpireTime);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeRawByte((byte) 8);
         output.writeUInt32NoTag(headIconFrameId);
       }
     }
@@ -138,6 +190,9 @@ public final class HeadIconFrameInfoOuterClass {
     protected int computeSerializedSize() {
       int size = 0;
       if ((bitField0_ & 0x00000001) != 0) {
+        size += 1 + ProtoSink.computeInt64SizeNoTag(headFrameExpireTime);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
         size += 1 + ProtoSink.computeUInt32SizeNoTag(headIconFrameId);
       }
       return size;
@@ -150,10 +205,19 @@ public final class HeadIconFrameInfoOuterClass {
       int tag = input.readTag();
       while (true) {
         switch (tag) {
-          case 72: {
+          case 16: {
+            // headFrameExpireTime
+            headFrameExpireTime = input.readInt64();
+            bitField0_ |= 0x00000001;
+            tag = input.readTag();
+            if (tag != 8) {
+              break;
+            }
+          }
+          case 8: {
             // headIconFrameId
             headIconFrameId = input.readUInt32();
-            bitField0_ |= 0x00000001;
+            bitField0_ |= 0x00000002;
             tag = input.readTag();
             if (tag != 0) {
               break;
@@ -177,6 +241,9 @@ public final class HeadIconFrameInfoOuterClass {
     public void writeTo(final JsonSink output) throws IOException {
       output.beginObject();
       if ((bitField0_ & 0x00000001) != 0) {
+        output.writeInt64(FieldNames.headFrameExpireTime, headFrameExpireTime);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
         output.writeUInt32(FieldNames.headIconFrameId, headIconFrameId);
       }
       output.endObject();
@@ -189,12 +256,24 @@ public final class HeadIconFrameInfoOuterClass {
       }
       while (!input.isAtEnd()) {
         switch (input.readFieldHash()) {
+          case -1737167911:
+          case 1757918588: {
+            if (input.isAtField(FieldNames.headFrameExpireTime)) {
+              if (!input.trySkipNullValue()) {
+                headFrameExpireTime = input.readInt64();
+                bitField0_ |= 0x00000001;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
           case 398428847:
           case 152205844: {
             if (input.isAtField(FieldNames.headIconFrameId)) {
               if (!input.trySkipNullValue()) {
                 headIconFrameId = input.readUInt32();
-                bitField0_ |= 0x00000001;
+                bitField0_ |= 0x00000002;
               }
             } else {
               input.skipUnknownField();
@@ -254,6 +333,8 @@ public final class HeadIconFrameInfoOuterClass {
      * Contains name constants used for serializing JSON
      */
     static class FieldNames {
+      static final FieldName headFrameExpireTime = FieldName.forField("headFrameExpireTime", "head_frame_expire_time");
+
       static final FieldName headIconFrameId = FieldName.forField("headIconFrameId", "head_icon_frame_id");
     }
   }

@@ -20,7 +20,7 @@ public final class NewMailScNotifyOuterClass {
     private static final long serialVersionUID = 0L;
 
     /**
-     * <code>repeated uint32 mail_id_list = 8;</code>
+     * <code>repeated uint32 mail_id_list = 12 [packed = true];</code>
      */
     private final RepeatedInt mailIdList = RepeatedInt.newEmptyInstance();
 
@@ -35,7 +35,7 @@ public final class NewMailScNotifyOuterClass {
     }
 
     /**
-     * <code>repeated uint32 mail_id_list = 8;</code>
+     * <code>repeated uint32 mail_id_list = 12 [packed = true];</code>
      * @return whether the mailIdList field is set
      */
     public boolean hasMailIdList() {
@@ -43,7 +43,7 @@ public final class NewMailScNotifyOuterClass {
     }
 
     /**
-     * <code>repeated uint32 mail_id_list = 8;</code>
+     * <code>repeated uint32 mail_id_list = 12 [packed = true];</code>
      * @return this
      */
     public NewMailScNotify clearMailIdList() {
@@ -53,7 +53,7 @@ public final class NewMailScNotifyOuterClass {
     }
 
     /**
-     * <code>repeated uint32 mail_id_list = 8;</code>
+     * <code>repeated uint32 mail_id_list = 12 [packed = true];</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -67,7 +67,7 @@ public final class NewMailScNotifyOuterClass {
     }
 
     /**
-     * <code>repeated uint32 mail_id_list = 8;</code>
+     * <code>repeated uint32 mail_id_list = 12 [packed = true];</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -81,7 +81,7 @@ public final class NewMailScNotifyOuterClass {
     }
 
     /**
-     * <code>repeated uint32 mail_id_list = 8;</code>
+     * <code>repeated uint32 mail_id_list = 12 [packed = true];</code>
      * @param value the mailIdList to add
      * @return this
      */
@@ -92,7 +92,7 @@ public final class NewMailScNotifyOuterClass {
     }
 
     /**
-     * <code>repeated uint32 mail_id_list = 8;</code>
+     * <code>repeated uint32 mail_id_list = 12 [packed = true];</code>
      * @param values the mailIdList to add
      * @return this
      */
@@ -162,10 +162,8 @@ public final class NewMailScNotifyOuterClass {
     @Override
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
-        for (int i = 0; i < mailIdList.length(); i++) {
-          output.writeRawByte((byte) 64);
-          output.writeUInt32NoTag(mailIdList.array()[i]);
-        }
+        output.writeRawByte((byte) 98);
+        output.writePackedUInt32NoTag(mailIdList);
       }
     }
 
@@ -173,7 +171,8 @@ public final class NewMailScNotifyOuterClass {
     protected int computeSerializedSize() {
       int size = 0;
       if ((bitField0_ & 0x00000001) != 0) {
-        size += (1 * mailIdList.length()) + ProtoSink.computeRepeatedUInt32SizeNoTag(mailIdList);
+        final int dataSize = ProtoSink.computeRepeatedUInt32SizeNoTag(mailIdList);
+        size += 1 + ProtoSink.computeDelimitedSize(dataSize);
       }
       return size;
     }
@@ -185,7 +184,7 @@ public final class NewMailScNotifyOuterClass {
       int tag = input.readTag();
       while (true) {
         switch (tag) {
-          case 66: {
+          case 98: {
             // mailIdList [packed=true]
             input.readPackedUInt32(mailIdList, tag);
             bitField0_ |= 0x00000001;
@@ -204,7 +203,7 @@ public final class NewMailScNotifyOuterClass {
             tag = input.readTag();
             break;
           }
-          case 64: {
+          case 96: {
             // mailIdList [packed=false]
             tag = input.readRepeatedUInt32(mailIdList, tag);
             bitField0_ |= 0x00000001;

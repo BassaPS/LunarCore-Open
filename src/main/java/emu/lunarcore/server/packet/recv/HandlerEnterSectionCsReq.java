@@ -1,5 +1,6 @@
 package emu.lunarcore.server.packet.recv;
 
+import emu.lunarcore.server.game.ClientLuaService;
 import emu.lunarcore.server.game.GameSession;
 import emu.lunarcore.server.packet.CmdId;
 import emu.lunarcore.server.packet.Opcodes;
@@ -11,5 +12,6 @@ public class HandlerEnterSectionCsReq extends PacketHandler {
     @Override
     public void handle(GameSession session, byte[] data) throws Exception {
         session.send(CmdId.EnterSectionScRsp);
+        ClientLuaService.sendLoginScriptsOnSceneReady(session, "EnterSectionCsReq");
     }
 }

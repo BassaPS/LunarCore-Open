@@ -1,0 +1,13 @@
+// Generated candidate. Install only after API and wire checks.
+syntax = "proto2";
+
+option java_package = "emu.lunarcore.proto";
+option java_outer_classname = "AssistSimpleInfoOuterClass";
+option java_multiple_files = false;
+
+message AssistSimpleInfo {
+  optional uint32 avatar_id = 1;
+  optional uint32 level = 2;
+  optional uint32 dressed_skin_id = 3;
+  optional uint32 pos = 4;
+}

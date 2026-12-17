@@ -131,7 +131,7 @@ public class CommandManager {
             // Check if sender has permission to run the command.
             if (sender != null && !this.checkPermission(sender, command)) {
                 // We have a double null check here just in case
-                sender.sendMessage("You do not have permission to use this command.");
+                sender.sendMessage("このコマンドを実行する権限がありません。");
                 return;
             }
             
@@ -140,29 +140,55 @@ public class CommandManager {
             
             // Check targeted permission
             if (sender != cmdArgs.getTarget() && !this.checkTargetPermission(sender, command)) {
-                cmdArgs.sendMessage("You do not have permission to use this command on another player.");
+                cmdArgs.sendMessage("他のプレイヤーに対してこのコマンドを実行する権限がありません。");
                 return;
             }
             
             // Make sure our command has a target
             if (command.requireTarget() && cmdArgs.getTarget() == null) {
-                cmdArgs.sendMessage("Error: Targeted player not found or offline");
+                cmdArgs.sendMessage("エラー: 対象のプレイヤーが見つからないかオフラインです。");
                 return;
             }
             
-            // Log
+            // Log (redact sensitive password commands)
             if (sender != null && LunarCore.getConfig().getLogOptions().commands) {
-                LunarCore.getLogger().info("[UID: " + sender.getUid() + "] " + sender.getName() + " used command: " + message);
+                LunarCore.getLogger().info("[UID: " + sender.getUid() + "] " + sender.getName() + " used command: " + redactSensitiveCommand(message));
             }
             
             // Run command
             handler.execute(cmdArgs);
         } else {
             if (sender != null) {
-                sender.sendMessage("Invalid Command!");
+                sender.sendMessage("不明なコマンドです: /" + label + "\n/help でコマンド一覧を確認できます。");
             } else {
-                LunarCore.getLogger().info("Invalid Command!");
+                LunarCore.getLogger().info("不明なコマンドです: /" + label);
             }
         }
+    }
+
+    public static String redactSensitiveCommand(String message) {
+        if (message == null) return "";
+        String trimmed = message.trim();
+        if (trimmed.isEmpty()) return trimmed;
+        String[] parts = trimmed.split("\\s+");
+        String first = parts[0].toLowerCase();
+        String prefix = "";
+        if (first.startsWith("/") || first.startsWith("!")) {
+            prefix = first.substring(0, 1);
+            first = first.substring(1);
+        }
+        if (first.equals("password") || first.equals("passwd") || first.equals("srpass")) {
+            return parts.length > 1 ? prefix + first + " ********" : trimmed;
+        }
+        if (first.equals("account") && parts.length >= 3) {
+            String sub = parts[1].toLowerCase();
+            if (sub.equals("password")) {
+                return prefix + "account password " + parts[2] + (parts.length > 3 ? " ********" : "");
+            }
+            if (sub.equals("create") && parts.length >= 4) {
+                return prefix + "account create " + parts[2] + " ********";
+            }
+        }
+        return trimmed;
     }
 }

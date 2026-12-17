@@ -27,7 +27,7 @@ public class EquipmentExcel extends GameResource {
     }
 
     public boolean isRankUpItem(GameItem item) {
-        return item.getItemId() == this.EquipmentID || RankUpCostList.contains(item.getItemId());
+        return item.getItemId() == this.EquipmentID || (RankUpCostList != null && RankUpCostList.contains(item.getItemId()));
     }
 
     @Override

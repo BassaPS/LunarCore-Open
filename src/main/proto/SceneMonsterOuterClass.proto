@@ -1,0 +1,15 @@
+// Generated candidate. Install only after API and wire checks.
+syntax = "proto2";
+
+option java_package = "emu.lunarcore.proto";
+option java_outer_classname = "SceneMonsterOuterClass";
+option java_multiple_files = false;
+
+import "SceneMonsterExtraInfoOuterClass.proto";
+
+message SceneMonster {
+  optional uint32 cur_hp = 3;
+  optional uint32 max_hp = 8;
+  optional .SceneMonsterExtraInfo extra_info = 10;
+  optional uint32 monster_id = 14;
+}

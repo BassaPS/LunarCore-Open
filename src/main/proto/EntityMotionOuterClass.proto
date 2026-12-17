@@ -1,0 +1,14 @@
+// Generated candidate. Install only after API and wire checks.
+syntax = "proto2";
+
+option java_package = "emu.lunarcore.proto";
+option java_outer_classname = "EntityMotionOuterClass";
+option java_multiple_files = false;
+
+import "MotionInfoOuterClass.proto";
+
+message EntityMotion {
+  optional uint32 map_layer = 7;
+  optional uint32 entity_id = 9;
+  optional .MotionInfo motion = 13;
+}

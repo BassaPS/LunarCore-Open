@@ -1,0 +1,11 @@
+// Generated candidate. Install only after API and wire checks.
+syntax = "proto2";
+
+option java_package = "emu.lunarcore.proto";
+option java_outer_classname = "PropTimelineInfoOuterClass";
+option java_multiple_files = false;
+
+message PropTimelineInfo {
+  optional bool is_inited = 13;
+  optional bytes CBFCAGNBEJB = 15;
+}

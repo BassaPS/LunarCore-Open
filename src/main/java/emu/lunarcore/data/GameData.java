@@ -57,7 +57,7 @@ public class GameData {
     @Getter private static ExcelMap<ContentPackageExcel> contentPackageExcelMap = new ExcelMap<>();
     @Getter private static ExcelMap<OfferingTypeExcel> offeringTypeExcelMap = new ExcelMap<>();
     @Getter private static ExcelMap<AvatarDemoExcel> avatarDemoExcelMap = new ExcelMap<>();
-    @Getter private static ExcelMap<SpecialAvatarExcel> specialAvatarExcelMap = new ExcelMap<>();
+    @Getter private static MultiKeyExcelMap<SpecialAvatarExcel> specialAvatarExcelMap = new MultiKeyExcelMap<>();
     @Getter private static ExcelMap<MainMissionExcel> mainMissionExcelMap = new ExcelMap<>();
     
     // Multikey excels

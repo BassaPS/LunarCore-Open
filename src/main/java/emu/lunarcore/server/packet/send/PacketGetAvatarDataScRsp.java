@@ -37,7 +37,13 @@ public class PacketGetAvatarDataScRsp extends BasePacket {
         }
         
         // Set player outfit data
-        data.getMutablePlayerOutfitData();
+        var outfitData = data.getMutablePlayerOutfitData();
+        var equippedOutfits = player.getPriorityAManager().getProgress().getEquippedPlayerOutfits();
+        if (equippedOutfits != null && !equippedOutfits.isEmpty()) {
+            for (int outfitId : equippedOutfits) {
+                if (outfitId > 0) outfitData.addOutfitIdList(outfitId);
+            }
+        }
 
         this.setData(data);
     }

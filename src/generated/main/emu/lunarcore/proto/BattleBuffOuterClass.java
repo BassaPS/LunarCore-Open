@@ -43,7 +43,7 @@ public final class BattleBuffOuterClass {
     private int waveFlag;
 
     /**
-     * <code>repeated uint32 target_index_list = 5;</code>
+     * <code>repeated uint32 target_index_list = 5 [packed = true];</code>
      */
     private final RepeatedInt targetIndexList = RepeatedInt.newEmptyInstance();
 
@@ -211,7 +211,7 @@ public final class BattleBuffOuterClass {
     }
 
     /**
-     * <code>repeated uint32 target_index_list = 5;</code>
+     * <code>repeated uint32 target_index_list = 5 [packed = true];</code>
      * @return whether the targetIndexList field is set
      */
     public boolean hasTargetIndexList() {
@@ -219,7 +219,7 @@ public final class BattleBuffOuterClass {
     }
 
     /**
-     * <code>repeated uint32 target_index_list = 5;</code>
+     * <code>repeated uint32 target_index_list = 5 [packed = true];</code>
      * @return this
      */
     public BattleBuff clearTargetIndexList() {
@@ -229,7 +229,7 @@ public final class BattleBuffOuterClass {
     }
 
     /**
-     * <code>repeated uint32 target_index_list = 5;</code>
+     * <code>repeated uint32 target_index_list = 5 [packed = true];</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -243,7 +243,7 @@ public final class BattleBuffOuterClass {
     }
 
     /**
-     * <code>repeated uint32 target_index_list = 5;</code>
+     * <code>repeated uint32 target_index_list = 5 [packed = true];</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -257,7 +257,7 @@ public final class BattleBuffOuterClass {
     }
 
     /**
-     * <code>repeated uint32 target_index_list = 5;</code>
+     * <code>repeated uint32 target_index_list = 5 [packed = true];</code>
      * @param value the targetIndexList to add
      * @return this
      */
@@ -268,7 +268,7 @@ public final class BattleBuffOuterClass {
     }
 
     /**
-     * <code>repeated uint32 target_index_list = 5;</code>
+     * <code>repeated uint32 target_index_list = 5 [packed = true];</code>
      * @param values the targetIndexList to add
      * @return this
      */
@@ -453,10 +453,8 @@ public final class BattleBuffOuterClass {
         output.writeUInt32NoTag(waveFlag);
       }
       if ((bitField0_ & 0x00000010) != 0) {
-        for (int i = 0; i < targetIndexList.length(); i++) {
-          output.writeRawByte((byte) 40);
-          output.writeUInt32NoTag(targetIndexList.array()[i]);
-        }
+        output.writeRawByte((byte) 42);
+        output.writePackedUInt32NoTag(targetIndexList);
       }
       if ((bitField0_ & 0x00000020) != 0) {
         for (int i = 0; i < dynamicValues.length(); i++) {
@@ -482,7 +480,8 @@ public final class BattleBuffOuterClass {
         size += 1 + ProtoSink.computeUInt32SizeNoTag(waveFlag);
       }
       if ((bitField0_ & 0x00000010) != 0) {
-        size += (1 * targetIndexList.length()) + ProtoSink.computeRepeatedUInt32SizeNoTag(targetIndexList);
+        final int dataSize = ProtoSink.computeRepeatedUInt32SizeNoTag(targetIndexList);
+        size += 1 + ProtoSink.computeDelimitedSize(dataSize);
       }
       if ((bitField0_ & 0x00000020) != 0) {
         size += (1 * dynamicValues.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(dynamicValues);

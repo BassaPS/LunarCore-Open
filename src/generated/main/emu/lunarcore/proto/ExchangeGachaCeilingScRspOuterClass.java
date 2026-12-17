@@ -19,29 +19,29 @@ public final class ExchangeGachaCeilingScRspOuterClass {
     private static final long serialVersionUID = 0L;
 
     /**
-     * <code>optional uint32 retcode = 2;</code>
-     */
-    private int retcode;
-
-    /**
-     * <code>optional uint32 gacha_type = 8;</code>
+     * <code>optional uint32 gacha_type = 6;</code>
      */
     private int gachaType;
 
     /**
-     * <code>optional uint32 avatar_id = 9;</code>
+     * <code>optional uint32 avatar_id = 8;</code>
      */
     private int avatarId;
+
+    /**
+     * <code>optional uint32 retcode = 14;</code>
+     */
+    private int retcode;
+
+    /**
+     * <code>optional .GachaCeiling gacha_ceiling = 2;</code>
+     */
+    private final GachaCeilingOuterClass.GachaCeiling gachaCeiling = GachaCeilingOuterClass.GachaCeiling.newInstance();
 
     /**
      * <code>optional .ItemList transfer_item_list = 3;</code>
      */
     private final ItemListOuterClass.ItemList transferItemList = ItemListOuterClass.ItemList.newInstance();
-
-    /**
-     * <code>optional .GachaCeiling gacha_ceiling = 6;</code>
-     */
-    private final GachaCeilingOuterClass.GachaCeiling gachaCeiling = GachaCeilingOuterClass.GachaCeiling.newInstance();
 
     private ExchangeGachaCeilingScRsp() {
     }
@@ -54,62 +54,25 @@ public final class ExchangeGachaCeilingScRspOuterClass {
     }
 
     /**
-     * <code>optional uint32 retcode = 2;</code>
-     * @return whether the retcode field is set
+     * <code>optional uint32 gacha_type = 6;</code>
+     * @return whether the gachaType field is set
      */
-    public boolean hasRetcode() {
+    public boolean hasGachaType() {
       return (bitField0_ & 0x00000001) != 0;
     }
 
     /**
-     * <code>optional uint32 retcode = 2;</code>
-     * @return this
-     */
-    public ExchangeGachaCeilingScRsp clearRetcode() {
-      bitField0_ &= ~0x00000001;
-      retcode = 0;
-      return this;
-    }
-
-    /**
-     * <code>optional uint32 retcode = 2;</code>
-     * @return the retcode
-     */
-    public int getRetcode() {
-      return retcode;
-    }
-
-    /**
-     * <code>optional uint32 retcode = 2;</code>
-     * @param value the retcode to set
-     * @return this
-     */
-    public ExchangeGachaCeilingScRsp setRetcode(final int value) {
-      bitField0_ |= 0x00000001;
-      retcode = value;
-      return this;
-    }
-
-    /**
-     * <code>optional uint32 gacha_type = 8;</code>
-     * @return whether the gachaType field is set
-     */
-    public boolean hasGachaType() {
-      return (bitField0_ & 0x00000002) != 0;
-    }
-
-    /**
-     * <code>optional uint32 gacha_type = 8;</code>
+     * <code>optional uint32 gacha_type = 6;</code>
      * @return this
      */
     public ExchangeGachaCeilingScRsp clearGachaType() {
-      bitField0_ &= ~0x00000002;
+      bitField0_ &= ~0x00000001;
       gachaType = 0;
       return this;
     }
 
     /**
-     * <code>optional uint32 gacha_type = 8;</code>
+     * <code>optional uint32 gacha_type = 6;</code>
      * @return the gachaType
      */
     public int getGachaType() {
@@ -117,36 +80,36 @@ public final class ExchangeGachaCeilingScRspOuterClass {
     }
 
     /**
-     * <code>optional uint32 gacha_type = 8;</code>
+     * <code>optional uint32 gacha_type = 6;</code>
      * @param value the gachaType to set
      * @return this
      */
     public ExchangeGachaCeilingScRsp setGachaType(final int value) {
-      bitField0_ |= 0x00000002;
+      bitField0_ |= 0x00000001;
       gachaType = value;
       return this;
     }
 
     /**
-     * <code>optional uint32 avatar_id = 9;</code>
+     * <code>optional uint32 avatar_id = 8;</code>
      * @return whether the avatarId field is set
      */
     public boolean hasAvatarId() {
-      return (bitField0_ & 0x00000004) != 0;
+      return (bitField0_ & 0x00000002) != 0;
     }
 
     /**
-     * <code>optional uint32 avatar_id = 9;</code>
+     * <code>optional uint32 avatar_id = 8;</code>
      * @return this
      */
     public ExchangeGachaCeilingScRsp clearAvatarId() {
-      bitField0_ &= ~0x00000004;
+      bitField0_ &= ~0x00000002;
       avatarId = 0;
       return this;
     }
 
     /**
-     * <code>optional uint32 avatar_id = 9;</code>
+     * <code>optional uint32 avatar_id = 8;</code>
      * @return the avatarId
      */
     public int getAvatarId() {
@@ -154,13 +117,108 @@ public final class ExchangeGachaCeilingScRspOuterClass {
     }
 
     /**
-     * <code>optional uint32 avatar_id = 9;</code>
+     * <code>optional uint32 avatar_id = 8;</code>
      * @param value the avatarId to set
      * @return this
      */
     public ExchangeGachaCeilingScRsp setAvatarId(final int value) {
-      bitField0_ |= 0x00000004;
+      bitField0_ |= 0x00000002;
       avatarId = value;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 retcode = 14;</code>
+     * @return whether the retcode field is set
+     */
+    public boolean hasRetcode() {
+      return (bitField0_ & 0x00000004) != 0;
+    }
+
+    /**
+     * <code>optional uint32 retcode = 14;</code>
+     * @return this
+     */
+    public ExchangeGachaCeilingScRsp clearRetcode() {
+      bitField0_ &= ~0x00000004;
+      retcode = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 retcode = 14;</code>
+     * @return the retcode
+     */
+    public int getRetcode() {
+      return retcode;
+    }
+
+    /**
+     * <code>optional uint32 retcode = 14;</code>
+     * @param value the retcode to set
+     * @return this
+     */
+    public ExchangeGachaCeilingScRsp setRetcode(final int value) {
+      bitField0_ |= 0x00000004;
+      retcode = value;
+      return this;
+    }
+
+    /**
+     * <code>optional .GachaCeiling gacha_ceiling = 2;</code>
+     * @return whether the gachaCeiling field is set
+     */
+    public boolean hasGachaCeiling() {
+      return (bitField0_ & 0x00000008) != 0;
+    }
+
+    /**
+     * <code>optional .GachaCeiling gacha_ceiling = 2;</code>
+     * @return this
+     */
+    public ExchangeGachaCeilingScRsp clearGachaCeiling() {
+      bitField0_ &= ~0x00000008;
+      gachaCeiling.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional .GachaCeiling gacha_ceiling = 2;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableGachaCeiling()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public GachaCeilingOuterClass.GachaCeiling getGachaCeiling() {
+      return gachaCeiling;
+    }
+
+    /**
+     * <code>optional .GachaCeiling gacha_ceiling = 2;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public GachaCeilingOuterClass.GachaCeiling getMutableGachaCeiling() {
+      bitField0_ |= 0x00000008;
+      return gachaCeiling;
+    }
+
+    /**
+     * <code>optional .GachaCeiling gacha_ceiling = 2;</code>
+     * @param value the gachaCeiling to set
+     * @return this
+     */
+    public ExchangeGachaCeilingScRsp setGachaCeiling(
+        final GachaCeilingOuterClass.GachaCeiling value) {
+      bitField0_ |= 0x00000008;
+      gachaCeiling.copyFrom(value);
       return this;
     }
 
@@ -169,7 +227,7 @@ public final class ExchangeGachaCeilingScRspOuterClass {
      * @return whether the transferItemList field is set
      */
     public boolean hasTransferItemList() {
-      return (bitField0_ & 0x00000008) != 0;
+      return (bitField0_ & 0x00000010) != 0;
     }
 
     /**
@@ -177,7 +235,7 @@ public final class ExchangeGachaCeilingScRspOuterClass {
      * @return this
      */
     public ExchangeGachaCeilingScRsp clearTransferItemList() {
-      bitField0_ &= ~0x00000008;
+      bitField0_ &= ~0x00000010;
       transferItemList.clear();
       return this;
     }
@@ -206,7 +264,7 @@ public final class ExchangeGachaCeilingScRspOuterClass {
      * @return internal storage object for modifications
      */
     public ItemListOuterClass.ItemList getMutableTransferItemList() {
-      bitField0_ |= 0x00000008;
+      bitField0_ |= 0x00000010;
       return transferItemList;
     }
 
@@ -216,66 +274,8 @@ public final class ExchangeGachaCeilingScRspOuterClass {
      * @return this
      */
     public ExchangeGachaCeilingScRsp setTransferItemList(final ItemListOuterClass.ItemList value) {
-      bitField0_ |= 0x00000008;
+      bitField0_ |= 0x00000010;
       transferItemList.copyFrom(value);
-      return this;
-    }
-
-    /**
-     * <code>optional .GachaCeiling gacha_ceiling = 6;</code>
-     * @return whether the gachaCeiling field is set
-     */
-    public boolean hasGachaCeiling() {
-      return (bitField0_ & 0x00000010) != 0;
-    }
-
-    /**
-     * <code>optional .GachaCeiling gacha_ceiling = 6;</code>
-     * @return this
-     */
-    public ExchangeGachaCeilingScRsp clearGachaCeiling() {
-      bitField0_ &= ~0x00000010;
-      gachaCeiling.clear();
-      return this;
-    }
-
-    /**
-     * <code>optional .GachaCeiling gacha_ceiling = 6;</code>
-     *
-     * This method returns the internal storage object without modifying any has state.
-     * The returned object should not be modified and be treated as read-only.
-     *
-     * Use {@link #getMutableGachaCeiling()} if you want to modify it.
-     *
-     * @return internal storage object for reading
-     */
-    public GachaCeilingOuterClass.GachaCeiling getGachaCeiling() {
-      return gachaCeiling;
-    }
-
-    /**
-     * <code>optional .GachaCeiling gacha_ceiling = 6;</code>
-     *
-     * This method returns the internal storage object and sets the corresponding
-     * has state. The returned object will become part of this message and its
-     * contents may be modified as long as the has state is not cleared.
-     *
-     * @return internal storage object for modifications
-     */
-    public GachaCeilingOuterClass.GachaCeiling getMutableGachaCeiling() {
-      bitField0_ |= 0x00000010;
-      return gachaCeiling;
-    }
-
-    /**
-     * <code>optional .GachaCeiling gacha_ceiling = 6;</code>
-     * @param value the gachaCeiling to set
-     * @return this
-     */
-    public ExchangeGachaCeilingScRsp setGachaCeiling(
-        final GachaCeilingOuterClass.GachaCeiling value) {
-      bitField0_ |= 0x00000010;
-      gachaCeiling.copyFrom(value);
       return this;
     }
 
@@ -284,11 +284,11 @@ public final class ExchangeGachaCeilingScRspOuterClass {
       cachedSize = other.cachedSize;
       if ((bitField0_ | other.bitField0_) != 0) {
         bitField0_ = other.bitField0_;
-        retcode = other.retcode;
         gachaType = other.gachaType;
         avatarId = other.avatarId;
-        transferItemList.copyFrom(other.transferItemList);
+        retcode = other.retcode;
         gachaCeiling.copyFrom(other.gachaCeiling);
+        transferItemList.copyFrom(other.transferItemList);
       }
       return this;
     }
@@ -299,20 +299,20 @@ public final class ExchangeGachaCeilingScRspOuterClass {
         return this;
       }
       cachedSize = -1;
-      if (other.hasRetcode()) {
-        setRetcode(other.retcode);
-      }
       if (other.hasGachaType()) {
         setGachaType(other.gachaType);
       }
       if (other.hasAvatarId()) {
         setAvatarId(other.avatarId);
       }
-      if (other.hasTransferItemList()) {
-        getMutableTransferItemList().mergeFrom(other.transferItemList);
+      if (other.hasRetcode()) {
+        setRetcode(other.retcode);
       }
       if (other.hasGachaCeiling()) {
         getMutableGachaCeiling().mergeFrom(other.gachaCeiling);
+      }
+      if (other.hasTransferItemList()) {
+        getMutableTransferItemList().mergeFrom(other.transferItemList);
       }
       return this;
     }
@@ -324,11 +324,11 @@ public final class ExchangeGachaCeilingScRspOuterClass {
       }
       cachedSize = -1;
       bitField0_ = 0;
-      retcode = 0;
       gachaType = 0;
       avatarId = 0;
-      transferItemList.clear();
+      retcode = 0;
       gachaCeiling.clear();
+      transferItemList.clear();
       return this;
     }
 
@@ -339,8 +339,8 @@ public final class ExchangeGachaCeilingScRspOuterClass {
       }
       cachedSize = -1;
       bitField0_ = 0;
-      transferItemList.clearQuick();
       gachaCeiling.clearQuick();
+      transferItemList.clearQuick();
       return this;
     }
 
@@ -354,34 +354,34 @@ public final class ExchangeGachaCeilingScRspOuterClass {
       }
       ExchangeGachaCeilingScRsp other = (ExchangeGachaCeilingScRsp) o;
       return bitField0_ == other.bitField0_
-        && (!hasRetcode() || retcode == other.retcode)
         && (!hasGachaType() || gachaType == other.gachaType)
         && (!hasAvatarId() || avatarId == other.avatarId)
-        && (!hasTransferItemList() || transferItemList.equals(other.transferItemList))
-        && (!hasGachaCeiling() || gachaCeiling.equals(other.gachaCeiling));
+        && (!hasRetcode() || retcode == other.retcode)
+        && (!hasGachaCeiling() || gachaCeiling.equals(other.gachaCeiling))
+        && (!hasTransferItemList() || transferItemList.equals(other.transferItemList));
     }
 
     @Override
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeRawByte((byte) 16);
-        output.writeUInt32NoTag(retcode);
+        output.writeRawByte((byte) 48);
+        output.writeUInt32NoTag(gachaType);
       }
       if ((bitField0_ & 0x00000002) != 0) {
         output.writeRawByte((byte) 64);
-        output.writeUInt32NoTag(gachaType);
-      }
-      if ((bitField0_ & 0x00000004) != 0) {
-        output.writeRawByte((byte) 72);
         output.writeUInt32NoTag(avatarId);
       }
+      if ((bitField0_ & 0x00000004) != 0) {
+        output.writeRawByte((byte) 112);
+        output.writeUInt32NoTag(retcode);
+      }
       if ((bitField0_ & 0x00000008) != 0) {
-        output.writeRawByte((byte) 26);
-        output.writeMessageNoTag(transferItemList);
+        output.writeRawByte((byte) 18);
+        output.writeMessageNoTag(gachaCeiling);
       }
       if ((bitField0_ & 0x00000010) != 0) {
-        output.writeRawByte((byte) 50);
-        output.writeMessageNoTag(gachaCeiling);
+        output.writeRawByte((byte) 26);
+        output.writeMessageNoTag(transferItemList);
       }
     }
 
@@ -389,19 +389,19 @@ public final class ExchangeGachaCeilingScRspOuterClass {
     protected int computeSerializedSize() {
       int size = 0;
       if ((bitField0_ & 0x00000001) != 0) {
-        size += 1 + ProtoSink.computeUInt32SizeNoTag(retcode);
-      }
-      if ((bitField0_ & 0x00000002) != 0) {
         size += 1 + ProtoSink.computeUInt32SizeNoTag(gachaType);
       }
-      if ((bitField0_ & 0x00000004) != 0) {
+      if ((bitField0_ & 0x00000002) != 0) {
         size += 1 + ProtoSink.computeUInt32SizeNoTag(avatarId);
       }
+      if ((bitField0_ & 0x00000004) != 0) {
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(retcode);
+      }
       if ((bitField0_ & 0x00000008) != 0) {
-        size += 1 + ProtoSink.computeMessageSizeNoTag(transferItemList);
+        size += 1 + ProtoSink.computeMessageSizeNoTag(gachaCeiling);
       }
       if ((bitField0_ & 0x00000010) != 0) {
-        size += 1 + ProtoSink.computeMessageSizeNoTag(gachaCeiling);
+        size += 1 + ProtoSink.computeMessageSizeNoTag(transferItemList);
       }
       return size;
     }
@@ -413,9 +413,9 @@ public final class ExchangeGachaCeilingScRspOuterClass {
       int tag = input.readTag();
       while (true) {
         switch (tag) {
-          case 16: {
-            // retcode
-            retcode = input.readUInt32();
+          case 48: {
+            // gachaType
+            gachaType = input.readUInt32();
             bitField0_ |= 0x00000001;
             tag = input.readTag();
             if (tag != 64) {
@@ -423,18 +423,27 @@ public final class ExchangeGachaCeilingScRspOuterClass {
             }
           }
           case 64: {
-            // gachaType
-            gachaType = input.readUInt32();
+            // avatarId
+            avatarId = input.readUInt32();
             bitField0_ |= 0x00000002;
             tag = input.readTag();
-            if (tag != 72) {
+            if (tag != 112) {
               break;
             }
           }
-          case 72: {
-            // avatarId
-            avatarId = input.readUInt32();
+          case 112: {
+            // retcode
+            retcode = input.readUInt32();
             bitField0_ |= 0x00000004;
+            tag = input.readTag();
+            if (tag != 18) {
+              break;
+            }
+          }
+          case 18: {
+            // gachaCeiling
+            input.readMessage(gachaCeiling);
+            bitField0_ |= 0x00000008;
             tag = input.readTag();
             if (tag != 26) {
               break;
@@ -443,15 +452,6 @@ public final class ExchangeGachaCeilingScRspOuterClass {
           case 26: {
             // transferItemList
             input.readMessage(transferItemList);
-            bitField0_ |= 0x00000008;
-            tag = input.readTag();
-            if (tag != 50) {
-              break;
-            }
-          }
-          case 50: {
-            // gachaCeiling
-            input.readMessage(gachaCeiling);
             bitField0_ |= 0x00000010;
             tag = input.readTag();
             if (tag != 0) {
@@ -476,19 +476,19 @@ public final class ExchangeGachaCeilingScRspOuterClass {
     public void writeTo(final JsonSink output) throws IOException {
       output.beginObject();
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeUInt32(FieldNames.retcode, retcode);
-      }
-      if ((bitField0_ & 0x00000002) != 0) {
         output.writeUInt32(FieldNames.gachaType, gachaType);
       }
-      if ((bitField0_ & 0x00000004) != 0) {
+      if ((bitField0_ & 0x00000002) != 0) {
         output.writeUInt32(FieldNames.avatarId, avatarId);
       }
+      if ((bitField0_ & 0x00000004) != 0) {
+        output.writeUInt32(FieldNames.retcode, retcode);
+      }
       if ((bitField0_ & 0x00000008) != 0) {
-        output.writeMessage(FieldNames.transferItemList, transferItemList);
+        output.writeMessage(FieldNames.gachaCeiling, gachaCeiling);
       }
       if ((bitField0_ & 0x00000010) != 0) {
-        output.writeMessage(FieldNames.gachaCeiling, gachaCeiling);
+        output.writeMessage(FieldNames.transferItemList, transferItemList);
       }
       output.endObject();
     }
@@ -500,23 +500,12 @@ public final class ExchangeGachaCeilingScRspOuterClass {
       }
       while (!input.isAtEnd()) {
         switch (input.readFieldHash()) {
-          case 1097936398: {
-            if (input.isAtField(FieldNames.retcode)) {
-              if (!input.trySkipNullValue()) {
-                retcode = input.readUInt32();
-                bitField0_ |= 0x00000001;
-              }
-            } else {
-              input.skipUnknownField();
-            }
-            break;
-          }
           case 802848732:
           case -871474217: {
             if (input.isAtField(FieldNames.gachaType)) {
               if (!input.trySkipNullValue()) {
                 gachaType = input.readUInt32();
-                bitField0_ |= 0x00000002;
+                bitField0_ |= 0x00000001;
               }
             } else {
               input.skipUnknownField();
@@ -528,19 +517,18 @@ public final class ExchangeGachaCeilingScRspOuterClass {
             if (input.isAtField(FieldNames.avatarId)) {
               if (!input.trySkipNullValue()) {
                 avatarId = input.readUInt32();
-                bitField0_ |= 0x00000004;
+                bitField0_ |= 0x00000002;
               }
             } else {
               input.skipUnknownField();
             }
             break;
           }
-          case -997597348:
-          case 263056118: {
-            if (input.isAtField(FieldNames.transferItemList)) {
+          case 1097936398: {
+            if (input.isAtField(FieldNames.retcode)) {
               if (!input.trySkipNullValue()) {
-                input.readMessage(transferItemList);
-                bitField0_ |= 0x00000008;
+                retcode = input.readUInt32();
+                bitField0_ |= 0x00000004;
               }
             } else {
               input.skipUnknownField();
@@ -552,6 +540,18 @@ public final class ExchangeGachaCeilingScRspOuterClass {
             if (input.isAtField(FieldNames.gachaCeiling)) {
               if (!input.trySkipNullValue()) {
                 input.readMessage(gachaCeiling);
+                bitField0_ |= 0x00000008;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case -997597348:
+          case 263056118: {
+            if (input.isAtField(FieldNames.transferItemList)) {
+              if (!input.trySkipNullValue()) {
+                input.readMessage(transferItemList);
                 bitField0_ |= 0x00000010;
               }
             } else {
@@ -612,15 +612,15 @@ public final class ExchangeGachaCeilingScRspOuterClass {
      * Contains name constants used for serializing JSON
      */
     static class FieldNames {
-      static final FieldName retcode = FieldName.forField("retcode");
-
       static final FieldName gachaType = FieldName.forField("gachaType", "gacha_type");
 
       static final FieldName avatarId = FieldName.forField("avatarId", "avatar_id");
 
-      static final FieldName transferItemList = FieldName.forField("transferItemList", "transfer_item_list");
+      static final FieldName retcode = FieldName.forField("retcode");
 
       static final FieldName gachaCeiling = FieldName.forField("gachaCeiling", "gacha_ceiling");
+
+      static final FieldName transferItemList = FieldName.forField("transferItemList", "transfer_item_list");
     }
   }
 }

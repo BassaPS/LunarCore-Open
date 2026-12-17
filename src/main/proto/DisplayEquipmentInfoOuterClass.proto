@@ -1,0 +1,14 @@
+// Generated candidate. Install only after API and wire checks.
+syntax = "proto2";
+
+option java_package = "emu.lunarcore.proto";
+option java_outer_classname = "DisplayEquipmentInfoOuterClass";
+option java_multiple_files = false;
+
+message DisplayEquipmentInfo {
+  optional uint32 level = 1;
+  optional uint32 exp = 5;
+  optional uint32 promotion = 6;
+  optional uint32 tid = 11;
+  optional uint32 rank = 13;
+}

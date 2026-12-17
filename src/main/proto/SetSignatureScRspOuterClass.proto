@@ -1,0 +1,11 @@
+// Generated candidate. Install only after API and wire checks.
+syntax = "proto2";
+
+option java_package = "emu.lunarcore.proto";
+option java_outer_classname = "SetSignatureScRspOuterClass";
+option java_multiple_files = false;
+
+message SetSignatureScRsp {
+  optional uint32 retcode = 9;
+  optional string signature = 10;
+}

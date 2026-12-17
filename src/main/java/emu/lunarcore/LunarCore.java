@@ -225,21 +225,38 @@ public class LunarCore {
         } catch (Exception e) {
             LunarCore.hotfixData = null;
         }
-        
+
         if (LunarCore.hotfixData == null) {
             LunarCore.hotfixData = new HotfixData();
-            
-            // Save hotfix data
-            Gson gson = new GsonBuilder()
-                    .setPrettyPrinting()
-                    .serializeNulls()
-                    .create();
-            
-            try (FileWriter fw = new FileWriter(hotfixFile)) {
-                fw.write(gson.toJson(hotfixData));
-            } catch (Exception ex) {
-                // Ignored
+            LunarCore.hotfixData.ensureInitialized();
+            saveHotfixData();
+        } else {
+            LunarCore.hotfixData.ensureInitialized();
+        }
+    }
+
+    public static synchronized void saveHotfixData() {
+        if (LunarCore.hotfixData == null) {
+            return;
+        }
+        LunarCore.hotfixData.ensureInitialized();
+        Gson gson = new GsonBuilder()
+                .setPrettyPrinting()
+                .serializeNulls()
+                .create();
+        java.nio.file.Path target = hotfixFile.toPath();
+        java.nio.file.Path tmp = target.resolveSibling(hotfixFile.getName() + ".tmp");
+        try {
+            java.nio.file.Files.writeString(tmp, gson.toJson(hotfixData), java.nio.charset.StandardCharsets.UTF_8);
+            try {
+                java.nio.file.Files.move(tmp, target,
+                        java.nio.file.StandardCopyOption.REPLACE_EXISTING,
+                        java.nio.file.StandardCopyOption.ATOMIC_MOVE);
+            } catch (java.nio.file.AtomicMoveNotSupportedException e) {
+                java.nio.file.Files.move(tmp, target, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
             }
+        } catch (Exception ex) {
+            getLogger().warn("Hotfix save error: {}", ex.getMessage());
         }
     }
 
@@ -297,7 +314,7 @@ public class LunarCore {
         return time + timeOffset;
     }
     
-    private static void updateServerTimeOffset() {
+    public static void updateServerTimeOffset() {
         var timeOptions = LunarCore.getConfig().getServerTime();
         if (timeOptions.isSpoofTime() && timeOptions.getSpoofDate() != null) {
             timeOffset = timeOptions.getSpoofDate().getTime() - System.currentTimeMillis();

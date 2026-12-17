@@ -1,0 +1,10 @@
+// Generated candidate. Install only after API and wire checks.
+syntax = "proto2";
+
+option java_package = "emu.lunarcore.proto";
+option java_outer_classname = "GetFarmStageGachaInfoCsReqOuterClass";
+option java_multiple_files = false;
+
+message GetFarmStageGachaInfoCsReq {
+  repeated uint32 farm_stage_gacha_id_list = 10 [packed = true];
+}

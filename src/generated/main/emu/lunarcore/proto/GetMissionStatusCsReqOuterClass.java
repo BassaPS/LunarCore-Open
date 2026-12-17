@@ -20,12 +20,12 @@ public final class GetMissionStatusCsReqOuterClass {
     private static final long serialVersionUID = 0L;
 
     /**
-     * <code>repeated uint32 main_mission_id_list = 5;</code>
+     * <code>repeated uint32 main_mission_id_list = 1 [packed = true];</code>
      */
     private final RepeatedInt mainMissionIdList = RepeatedInt.newEmptyInstance();
 
     /**
-     * <code>repeated uint32 sub_mission_id_list = 13;</code>
+     * <code>repeated uint32 sub_mission_id_list = 13 [packed = true];</code>
      */
     private final RepeatedInt subMissionIdList = RepeatedInt.newEmptyInstance();
 
@@ -40,7 +40,7 @@ public final class GetMissionStatusCsReqOuterClass {
     }
 
     /**
-     * <code>repeated uint32 main_mission_id_list = 5;</code>
+     * <code>repeated uint32 main_mission_id_list = 1 [packed = true];</code>
      * @return whether the mainMissionIdList field is set
      */
     public boolean hasMainMissionIdList() {
@@ -48,7 +48,7 @@ public final class GetMissionStatusCsReqOuterClass {
     }
 
     /**
-     * <code>repeated uint32 main_mission_id_list = 5;</code>
+     * <code>repeated uint32 main_mission_id_list = 1 [packed = true];</code>
      * @return this
      */
     public GetMissionStatusCsReq clearMainMissionIdList() {
@@ -58,7 +58,7 @@ public final class GetMissionStatusCsReqOuterClass {
     }
 
     /**
-     * <code>repeated uint32 main_mission_id_list = 5;</code>
+     * <code>repeated uint32 main_mission_id_list = 1 [packed = true];</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -72,7 +72,7 @@ public final class GetMissionStatusCsReqOuterClass {
     }
 
     /**
-     * <code>repeated uint32 main_mission_id_list = 5;</code>
+     * <code>repeated uint32 main_mission_id_list = 1 [packed = true];</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -86,7 +86,7 @@ public final class GetMissionStatusCsReqOuterClass {
     }
 
     /**
-     * <code>repeated uint32 main_mission_id_list = 5;</code>
+     * <code>repeated uint32 main_mission_id_list = 1 [packed = true];</code>
      * @param value the mainMissionIdList to add
      * @return this
      */
@@ -97,7 +97,7 @@ public final class GetMissionStatusCsReqOuterClass {
     }
 
     /**
-     * <code>repeated uint32 main_mission_id_list = 5;</code>
+     * <code>repeated uint32 main_mission_id_list = 1 [packed = true];</code>
      * @param values the mainMissionIdList to add
      * @return this
      */
@@ -108,7 +108,7 @@ public final class GetMissionStatusCsReqOuterClass {
     }
 
     /**
-     * <code>repeated uint32 sub_mission_id_list = 13;</code>
+     * <code>repeated uint32 sub_mission_id_list = 13 [packed = true];</code>
      * @return whether the subMissionIdList field is set
      */
     public boolean hasSubMissionIdList() {
@@ -116,7 +116,7 @@ public final class GetMissionStatusCsReqOuterClass {
     }
 
     /**
-     * <code>repeated uint32 sub_mission_id_list = 13;</code>
+     * <code>repeated uint32 sub_mission_id_list = 13 [packed = true];</code>
      * @return this
      */
     public GetMissionStatusCsReq clearSubMissionIdList() {
@@ -126,7 +126,7 @@ public final class GetMissionStatusCsReqOuterClass {
     }
 
     /**
-     * <code>repeated uint32 sub_mission_id_list = 13;</code>
+     * <code>repeated uint32 sub_mission_id_list = 13 [packed = true];</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -140,7 +140,7 @@ public final class GetMissionStatusCsReqOuterClass {
     }
 
     /**
-     * <code>repeated uint32 sub_mission_id_list = 13;</code>
+     * <code>repeated uint32 sub_mission_id_list = 13 [packed = true];</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -154,7 +154,7 @@ public final class GetMissionStatusCsReqOuterClass {
     }
 
     /**
-     * <code>repeated uint32 sub_mission_id_list = 13;</code>
+     * <code>repeated uint32 sub_mission_id_list = 13 [packed = true];</code>
      * @param value the subMissionIdList to add
      * @return this
      */
@@ -165,7 +165,7 @@ public final class GetMissionStatusCsReqOuterClass {
     }
 
     /**
-     * <code>repeated uint32 sub_mission_id_list = 13;</code>
+     * <code>repeated uint32 sub_mission_id_list = 13 [packed = true];</code>
      * @param values the subMissionIdList to add
      * @return this
      */
@@ -242,16 +242,12 @@ public final class GetMissionStatusCsReqOuterClass {
     @Override
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
-        for (int i = 0; i < mainMissionIdList.length(); i++) {
-          output.writeRawByte((byte) 40);
-          output.writeUInt32NoTag(mainMissionIdList.array()[i]);
-        }
+        output.writeRawByte((byte) 10);
+        output.writePackedUInt32NoTag(mainMissionIdList);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        for (int i = 0; i < subMissionIdList.length(); i++) {
-          output.writeRawByte((byte) 104);
-          output.writeUInt32NoTag(subMissionIdList.array()[i]);
-        }
+        output.writeRawByte((byte) 106);
+        output.writePackedUInt32NoTag(subMissionIdList);
       }
     }
 
@@ -259,10 +255,12 @@ public final class GetMissionStatusCsReqOuterClass {
     protected int computeSerializedSize() {
       int size = 0;
       if ((bitField0_ & 0x00000001) != 0) {
-        size += (1 * mainMissionIdList.length()) + ProtoSink.computeRepeatedUInt32SizeNoTag(mainMissionIdList);
+        final int dataSize = ProtoSink.computeRepeatedUInt32SizeNoTag(mainMissionIdList);
+        size += 1 + ProtoSink.computeDelimitedSize(dataSize);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        size += (1 * subMissionIdList.length()) + ProtoSink.computeRepeatedUInt32SizeNoTag(subMissionIdList);
+        final int dataSize = ProtoSink.computeRepeatedUInt32SizeNoTag(subMissionIdList);
+        size += 1 + ProtoSink.computeDelimitedSize(dataSize);
       }
       return size;
     }
@@ -274,7 +272,7 @@ public final class GetMissionStatusCsReqOuterClass {
       int tag = input.readTag();
       while (true) {
         switch (tag) {
-          case 42: {
+          case 10: {
             // mainMissionIdList [packed=true]
             input.readPackedUInt32(mainMissionIdList, tag);
             bitField0_ |= 0x00000001;
@@ -302,7 +300,7 @@ public final class GetMissionStatusCsReqOuterClass {
             tag = input.readTag();
             break;
           }
-          case 40: {
+          case 8: {
             // mainMissionIdList [packed=false]
             tag = input.readRepeatedUInt32(mainMissionIdList, tag);
             bitField0_ |= 0x00000001;

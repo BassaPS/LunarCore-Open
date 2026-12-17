@@ -36,6 +36,7 @@ public class RegionInfo {
     public RegionEntry toProto() {
         var proto = RegionEntry.newInstance()
                 .setName(this.getId())
+                .setTitle(this.getName())
                 .setDispatchUrl(this.getGateAddress() + "/query_gateway")
                 .setEnvType("2")
                 .setDisplayName(this.getName());

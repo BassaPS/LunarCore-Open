@@ -1,0 +1,13 @@
+// Generated candidate. Install only after API and wire checks.
+syntax = "proto2";
+
+option java_package = "emu.lunarcore.proto";
+option java_outer_classname = "BlackInfoOuterClass";
+option java_multiple_files = false;
+
+message BlackInfo {
+  optional int64 begin_time = 1;
+  optional int64 end_time = 2;
+  optional uint32 limit_level = 3;
+  optional uint32 ban_type = 4;
+}

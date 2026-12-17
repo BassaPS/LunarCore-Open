@@ -1,0 +1,10 @@
+// Generated candidate. Install only after API and wire checks.
+syntax = "proto2";
+
+option java_package = "emu.lunarcore.proto";
+option java_outer_classname = "GetMainMissionCustomValueCsReqOuterClass";
+option java_multiple_files = false;
+
+message GetMainMissionCustomValueCsReq {
+  repeated uint32 main_mission_id_list = 11 [packed = true];
+}

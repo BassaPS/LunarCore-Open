@@ -1,27 +1,36 @@
 package emu.lunarcore.server.packet.send;
 
 import emu.lunarcore.data.GameData;
+import emu.lunarcore.LunarCore;
+import emu.lunarcore.game.player.Player;
 import emu.lunarcore.proto.GetQuestDataScRspOuterClass.GetQuestDataScRsp;
 import emu.lunarcore.proto.QuestOuterClass.Quest;
 import emu.lunarcore.proto.QuestStatusOuterClass.QuestStatus;
 import emu.lunarcore.server.packet.BasePacket;
 import emu.lunarcore.server.packet.CmdId;
+import emu.lunarcore.server.packet.NativeQuestData4752;
 import it.unimi.dsi.fastutil.ints.IntSet;
 
 public class PacketGetQuestDataScRsp extends BasePacket {
-    @SuppressWarnings("unused")
-    private static IntSet finishedQuests = IntSet.of(2200506, 2200503, 2200504, 2200505, 4080203);
+    // Native Peak entry prerequisites, from ConstValueClient and FinishWay.
+    private static final IntSet peakEntryPrerequisites = IntSet.of(2200506, 2200503, 2200504, 2200505, 4080203);
 
     public PacketGetQuestDataScRsp() {
+        this(null);
+    }
+
+    public PacketGetQuestDataScRsp(Player player) {
         super(CmdId.GetQuestDataScRsp);
 
         int achievements = 0;
+        var activityProgress = player == null ? null : player.getActivityManager().getProgress();
         
         var data = GetQuestDataScRsp.newInstance();
 
         for (var excel : GameData.getQuestExcelMap().values()) {
+            int questId = excel.getQuestID();
             var quest = Quest.newInstance()
-                    .setId(excel.getQuestID())
+                    .setId(questId)
                     .setStatus(QuestStatus.QUEST_DOING);
             
             // Achievement
@@ -31,19 +40,29 @@ public class PacketGetQuestDataScRsp extends BasePacket {
                     .setProgress(1);
                 
                 achievements++;
+            } else if (activityProgress != null) {
+                if (activityProgress.claimedQuestRewardIds.contains(questId)) {
+                    quest.setStatus(QuestStatus.QUEST_CLOSE).setProgress(1);
+                } else if (activityProgress.finishedQuestIds.contains(questId)) {
+                    quest.setStatus(QuestStatus.QUEST_FINISH).setProgress(1);
+                }
             }
             
-            /*
-            if (finishedQuests.contains(excel.getQuestID())) {
+            // The existing private-server unlock policy also opens Peak's client
+            // entry gate. This query-only projection neither saves earned quest
+            // progress nor grants the prerequisite quests' rewards.
+            if (LunarCore.getConfig().getServerOptions().unlockAllChallenges
+                    && peakEntryPrerequisites.contains(questId)) {
                 quest.setStatus(QuestStatus.QUEST_FINISH);
             }
-            */
 
             data.addQuestList(quest);
         }
         
         data.setTotalAchievementExp(achievements);
 
-        this.setData(data);
+        // Native 4.7.52 has no total-achievement scalar in this response.
+        // Preserve the existing query computation and emit the current quest fields.
+        this.setData(NativeQuestData4752.encode(data.getQuestList()));
     }
 }

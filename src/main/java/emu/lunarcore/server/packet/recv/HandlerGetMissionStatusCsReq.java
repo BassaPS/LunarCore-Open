@@ -14,7 +14,7 @@ public class HandlerGetMissionStatusCsReq extends PacketHandler {
     public void handle(GameSession session, byte[] data) throws Exception {
         var req = GetMissionStatusCsReq.parseFrom(data);
 
-        session.send(new PacketGetMissionStatusScRsp(req));
+        session.send(new PacketGetMissionStatusScRsp(req, session.getPlayer()));
     }
 
 }

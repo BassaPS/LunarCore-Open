@@ -4,19 +4,16 @@ import emu.lunarcore.game.battle.Battle;
 import emu.lunarcore.game.inventory.GameItem;
 import emu.lunarcore.proto.ItemListOuterClass.ItemList;
 import emu.lunarcore.proto.PVEBattleResultCsReqOuterClass.PVEBattleResultCsReq;
-import emu.lunarcore.proto.PVEBattleResultScRspOuterClass.PVEBattleResultScRsp;
 import emu.lunarcore.server.packet.BasePacket;
 import emu.lunarcore.server.packet.CmdId;
+import emu.lunarcore.server.packet.NativeBattleResult4752;
 
 public class PacketPVEBattleResultScRsp extends BasePacket {
 
     public PacketPVEBattleResultScRsp() {
         super(CmdId.PVEBattleResultScRsp);
 
-        var data = PVEBattleResultScRsp.newInstance()
-                .setRetcode(1);
-
-        this.setData(data);
+        this.setData(NativeBattleResult4752.encodeFailure());
     }
 
     public PacketPVEBattleResultScRsp(PVEBattleResultCsReq req, Battle battle) {
@@ -30,20 +27,10 @@ public class PacketPVEBattleResultScRsp extends BasePacket {
         }
 
         // Battle result
-        var data = PVEBattleResultScRsp.newInstance()
-                .setDropData(dropData)
-                .setResVersion(Integer.toString(req.getClientResVersion()))
-                .setBinVersion("")
-                .setBattleId(req.getBattleId())
-                .setStageId(req.getStageId())
-                .setEndStatus(req.getEndStatus())
-                .setCheckIdentical(true);
+        byte[] data = NativeBattleResult4752.encodeSuccess(
+                dropData, req.getBattleId(), req.getStageId(), req.getEndStatus().getNumber());
 
         // Set these
-        data.getMutableExtraDropData();
-        data.getMutableUnkItemList2();
-        data.getMutableUnkItemList3();
-
         this.setData(data);
     }
 }

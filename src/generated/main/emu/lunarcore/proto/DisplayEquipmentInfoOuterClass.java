@@ -19,19 +19,19 @@ public final class DisplayEquipmentInfoOuterClass {
     private static final long serialVersionUID = 0L;
 
     /**
-     * <code>optional uint32 exp = 2;</code>
+     * <code>optional uint32 level = 1;</code>
+     */
+    private int level;
+
+    /**
+     * <code>optional uint32 exp = 5;</code>
      */
     private int exp;
 
     /**
-     * <code>optional uint32 rank = 8;</code>
+     * <code>optional uint32 promotion = 6;</code>
      */
-    private int rank;
-
-    /**
-     * <code>optional uint32 level = 9;</code>
-     */
-    private int level;
+    private int promotion;
 
     /**
      * <code>optional uint32 tid = 11;</code>
@@ -39,9 +39,9 @@ public final class DisplayEquipmentInfoOuterClass {
     private int tid;
 
     /**
-     * <code>optional uint32 promotion = 13;</code>
+     * <code>optional uint32 rank = 13;</code>
      */
-    private int promotion;
+    private int rank;
 
     private DisplayEquipmentInfo() {
     }
@@ -54,99 +54,25 @@ public final class DisplayEquipmentInfoOuterClass {
     }
 
     /**
-     * <code>optional uint32 exp = 2;</code>
-     * @return whether the exp field is set
+     * <code>optional uint32 level = 1;</code>
+     * @return whether the level field is set
      */
-    public boolean hasExp() {
+    public boolean hasLevel() {
       return (bitField0_ & 0x00000001) != 0;
     }
 
     /**
-     * <code>optional uint32 exp = 2;</code>
-     * @return this
-     */
-    public DisplayEquipmentInfo clearExp() {
-      bitField0_ &= ~0x00000001;
-      exp = 0;
-      return this;
-    }
-
-    /**
-     * <code>optional uint32 exp = 2;</code>
-     * @return the exp
-     */
-    public int getExp() {
-      return exp;
-    }
-
-    /**
-     * <code>optional uint32 exp = 2;</code>
-     * @param value the exp to set
-     * @return this
-     */
-    public DisplayEquipmentInfo setExp(final int value) {
-      bitField0_ |= 0x00000001;
-      exp = value;
-      return this;
-    }
-
-    /**
-     * <code>optional uint32 rank = 8;</code>
-     * @return whether the rank field is set
-     */
-    public boolean hasRank() {
-      return (bitField0_ & 0x00000002) != 0;
-    }
-
-    /**
-     * <code>optional uint32 rank = 8;</code>
-     * @return this
-     */
-    public DisplayEquipmentInfo clearRank() {
-      bitField0_ &= ~0x00000002;
-      rank = 0;
-      return this;
-    }
-
-    /**
-     * <code>optional uint32 rank = 8;</code>
-     * @return the rank
-     */
-    public int getRank() {
-      return rank;
-    }
-
-    /**
-     * <code>optional uint32 rank = 8;</code>
-     * @param value the rank to set
-     * @return this
-     */
-    public DisplayEquipmentInfo setRank(final int value) {
-      bitField0_ |= 0x00000002;
-      rank = value;
-      return this;
-    }
-
-    /**
-     * <code>optional uint32 level = 9;</code>
-     * @return whether the level field is set
-     */
-    public boolean hasLevel() {
-      return (bitField0_ & 0x00000004) != 0;
-    }
-
-    /**
-     * <code>optional uint32 level = 9;</code>
+     * <code>optional uint32 level = 1;</code>
      * @return this
      */
     public DisplayEquipmentInfo clearLevel() {
-      bitField0_ &= ~0x00000004;
+      bitField0_ &= ~0x00000001;
       level = 0;
       return this;
     }
 
     /**
-     * <code>optional uint32 level = 9;</code>
+     * <code>optional uint32 level = 1;</code>
      * @return the level
      */
     public int getLevel() {
@@ -154,13 +80,87 @@ public final class DisplayEquipmentInfoOuterClass {
     }
 
     /**
-     * <code>optional uint32 level = 9;</code>
+     * <code>optional uint32 level = 1;</code>
      * @param value the level to set
      * @return this
      */
     public DisplayEquipmentInfo setLevel(final int value) {
-      bitField0_ |= 0x00000004;
+      bitField0_ |= 0x00000001;
       level = value;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 exp = 5;</code>
+     * @return whether the exp field is set
+     */
+    public boolean hasExp() {
+      return (bitField0_ & 0x00000002) != 0;
+    }
+
+    /**
+     * <code>optional uint32 exp = 5;</code>
+     * @return this
+     */
+    public DisplayEquipmentInfo clearExp() {
+      bitField0_ &= ~0x00000002;
+      exp = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 exp = 5;</code>
+     * @return the exp
+     */
+    public int getExp() {
+      return exp;
+    }
+
+    /**
+     * <code>optional uint32 exp = 5;</code>
+     * @param value the exp to set
+     * @return this
+     */
+    public DisplayEquipmentInfo setExp(final int value) {
+      bitField0_ |= 0x00000002;
+      exp = value;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 promotion = 6;</code>
+     * @return whether the promotion field is set
+     */
+    public boolean hasPromotion() {
+      return (bitField0_ & 0x00000004) != 0;
+    }
+
+    /**
+     * <code>optional uint32 promotion = 6;</code>
+     * @return this
+     */
+    public DisplayEquipmentInfo clearPromotion() {
+      bitField0_ &= ~0x00000004;
+      promotion = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 promotion = 6;</code>
+     * @return the promotion
+     */
+    public int getPromotion() {
+      return promotion;
+    }
+
+    /**
+     * <code>optional uint32 promotion = 6;</code>
+     * @param value the promotion to set
+     * @return this
+     */
+    public DisplayEquipmentInfo setPromotion(final int value) {
+      bitField0_ |= 0x00000004;
+      promotion = value;
       return this;
     }
 
@@ -202,39 +202,39 @@ public final class DisplayEquipmentInfoOuterClass {
     }
 
     /**
-     * <code>optional uint32 promotion = 13;</code>
-     * @return whether the promotion field is set
+     * <code>optional uint32 rank = 13;</code>
+     * @return whether the rank field is set
      */
-    public boolean hasPromotion() {
+    public boolean hasRank() {
       return (bitField0_ & 0x00000010) != 0;
     }
 
     /**
-     * <code>optional uint32 promotion = 13;</code>
+     * <code>optional uint32 rank = 13;</code>
      * @return this
      */
-    public DisplayEquipmentInfo clearPromotion() {
+    public DisplayEquipmentInfo clearRank() {
       bitField0_ &= ~0x00000010;
-      promotion = 0;
+      rank = 0;
       return this;
     }
 
     /**
-     * <code>optional uint32 promotion = 13;</code>
-     * @return the promotion
+     * <code>optional uint32 rank = 13;</code>
+     * @return the rank
      */
-    public int getPromotion() {
-      return promotion;
+    public int getRank() {
+      return rank;
     }
 
     /**
-     * <code>optional uint32 promotion = 13;</code>
-     * @param value the promotion to set
+     * <code>optional uint32 rank = 13;</code>
+     * @param value the rank to set
      * @return this
      */
-    public DisplayEquipmentInfo setPromotion(final int value) {
+    public DisplayEquipmentInfo setRank(final int value) {
       bitField0_ |= 0x00000010;
-      promotion = value;
+      rank = value;
       return this;
     }
 
@@ -243,11 +243,11 @@ public final class DisplayEquipmentInfoOuterClass {
       cachedSize = other.cachedSize;
       if ((bitField0_ | other.bitField0_) != 0) {
         bitField0_ = other.bitField0_;
-        exp = other.exp;
-        rank = other.rank;
         level = other.level;
-        tid = other.tid;
+        exp = other.exp;
         promotion = other.promotion;
+        tid = other.tid;
+        rank = other.rank;
       }
       return this;
     }
@@ -258,20 +258,20 @@ public final class DisplayEquipmentInfoOuterClass {
         return this;
       }
       cachedSize = -1;
+      if (other.hasLevel()) {
+        setLevel(other.level);
+      }
       if (other.hasExp()) {
         setExp(other.exp);
       }
-      if (other.hasRank()) {
-        setRank(other.rank);
-      }
-      if (other.hasLevel()) {
-        setLevel(other.level);
+      if (other.hasPromotion()) {
+        setPromotion(other.promotion);
       }
       if (other.hasTid()) {
         setTid(other.tid);
       }
-      if (other.hasPromotion()) {
-        setPromotion(other.promotion);
+      if (other.hasRank()) {
+        setRank(other.rank);
       }
       return this;
     }
@@ -283,11 +283,11 @@ public final class DisplayEquipmentInfoOuterClass {
       }
       cachedSize = -1;
       bitField0_ = 0;
-      exp = 0;
-      rank = 0;
       level = 0;
-      tid = 0;
+      exp = 0;
       promotion = 0;
+      tid = 0;
+      rank = 0;
       return this;
     }
 
@@ -311,26 +311,26 @@ public final class DisplayEquipmentInfoOuterClass {
       }
       DisplayEquipmentInfo other = (DisplayEquipmentInfo) o;
       return bitField0_ == other.bitField0_
-        && (!hasExp() || exp == other.exp)
-        && (!hasRank() || rank == other.rank)
         && (!hasLevel() || level == other.level)
+        && (!hasExp() || exp == other.exp)
+        && (!hasPromotion() || promotion == other.promotion)
         && (!hasTid() || tid == other.tid)
-        && (!hasPromotion() || promotion == other.promotion);
+        && (!hasRank() || rank == other.rank);
     }
 
     @Override
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeRawByte((byte) 16);
-        output.writeUInt32NoTag(exp);
+        output.writeRawByte((byte) 8);
+        output.writeUInt32NoTag(level);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        output.writeRawByte((byte) 64);
-        output.writeUInt32NoTag(rank);
+        output.writeRawByte((byte) 40);
+        output.writeUInt32NoTag(exp);
       }
       if ((bitField0_ & 0x00000004) != 0) {
-        output.writeRawByte((byte) 72);
-        output.writeUInt32NoTag(level);
+        output.writeRawByte((byte) 48);
+        output.writeUInt32NoTag(promotion);
       }
       if ((bitField0_ & 0x00000008) != 0) {
         output.writeRawByte((byte) 88);
@@ -338,7 +338,7 @@ public final class DisplayEquipmentInfoOuterClass {
       }
       if ((bitField0_ & 0x00000010) != 0) {
         output.writeRawByte((byte) 104);
-        output.writeUInt32NoTag(promotion);
+        output.writeUInt32NoTag(rank);
       }
     }
 
@@ -346,19 +346,19 @@ public final class DisplayEquipmentInfoOuterClass {
     protected int computeSerializedSize() {
       int size = 0;
       if ((bitField0_ & 0x00000001) != 0) {
-        size += 1 + ProtoSink.computeUInt32SizeNoTag(exp);
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(level);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        size += 1 + ProtoSink.computeUInt32SizeNoTag(rank);
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(exp);
       }
       if ((bitField0_ & 0x00000004) != 0) {
-        size += 1 + ProtoSink.computeUInt32SizeNoTag(level);
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(promotion);
       }
       if ((bitField0_ & 0x00000008) != 0) {
         size += 1 + ProtoSink.computeUInt32SizeNoTag(tid);
       }
       if ((bitField0_ & 0x00000010) != 0) {
-        size += 1 + ProtoSink.computeUInt32SizeNoTag(promotion);
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(rank);
       }
       return size;
     }
@@ -370,27 +370,27 @@ public final class DisplayEquipmentInfoOuterClass {
       int tag = input.readTag();
       while (true) {
         switch (tag) {
-          case 16: {
-            // exp
-            exp = input.readUInt32();
-            bitField0_ |= 0x00000001;
-            tag = input.readTag();
-            if (tag != 64) {
-              break;
-            }
-          }
-          case 64: {
-            // rank
-            rank = input.readUInt32();
-            bitField0_ |= 0x00000002;
-            tag = input.readTag();
-            if (tag != 72) {
-              break;
-            }
-          }
-          case 72: {
+          case 8: {
             // level
             level = input.readUInt32();
+            bitField0_ |= 0x00000001;
+            tag = input.readTag();
+            if (tag != 40) {
+              break;
+            }
+          }
+          case 40: {
+            // exp
+            exp = input.readUInt32();
+            bitField0_ |= 0x00000002;
+            tag = input.readTag();
+            if (tag != 48) {
+              break;
+            }
+          }
+          case 48: {
+            // promotion
+            promotion = input.readUInt32();
             bitField0_ |= 0x00000004;
             tag = input.readTag();
             if (tag != 88) {
@@ -407,8 +407,8 @@ public final class DisplayEquipmentInfoOuterClass {
             }
           }
           case 104: {
-            // promotion
-            promotion = input.readUInt32();
+            // rank
+            rank = input.readUInt32();
             bitField0_ |= 0x00000010;
             tag = input.readTag();
             if (tag != 0) {
@@ -433,19 +433,19 @@ public final class DisplayEquipmentInfoOuterClass {
     public void writeTo(final JsonSink output) throws IOException {
       output.beginObject();
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeUInt32(FieldNames.exp, exp);
+        output.writeUInt32(FieldNames.level, level);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        output.writeUInt32(FieldNames.rank, rank);
+        output.writeUInt32(FieldNames.exp, exp);
       }
       if ((bitField0_ & 0x00000004) != 0) {
-        output.writeUInt32(FieldNames.level, level);
+        output.writeUInt32(FieldNames.promotion, promotion);
       }
       if ((bitField0_ & 0x00000008) != 0) {
         output.writeUInt32(FieldNames.tid, tid);
       }
       if ((bitField0_ & 0x00000010) != 0) {
-        output.writeUInt32(FieldNames.promotion, promotion);
+        output.writeUInt32(FieldNames.rank, rank);
       }
       output.endObject();
     }
@@ -457,10 +457,10 @@ public final class DisplayEquipmentInfoOuterClass {
       }
       while (!input.isAtEnd()) {
         switch (input.readFieldHash()) {
-          case 100893: {
-            if (input.isAtField(FieldNames.exp)) {
+          case 102865796: {
+            if (input.isAtField(FieldNames.level)) {
               if (!input.trySkipNullValue()) {
-                exp = input.readUInt32();
+                level = input.readUInt32();
                 bitField0_ |= 0x00000001;
               }
             } else {
@@ -468,10 +468,10 @@ public final class DisplayEquipmentInfoOuterClass {
             }
             break;
           }
-          case 3492908: {
-            if (input.isAtField(FieldNames.rank)) {
+          case 100893: {
+            if (input.isAtField(FieldNames.exp)) {
               if (!input.trySkipNullValue()) {
-                rank = input.readUInt32();
+                exp = input.readUInt32();
                 bitField0_ |= 0x00000002;
               }
             } else {
@@ -479,10 +479,10 @@ public final class DisplayEquipmentInfoOuterClass {
             }
             break;
           }
-          case 102865796: {
-            if (input.isAtField(FieldNames.level)) {
+          case -799212381: {
+            if (input.isAtField(FieldNames.promotion)) {
               if (!input.trySkipNullValue()) {
-                level = input.readUInt32();
+                promotion = input.readUInt32();
                 bitField0_ |= 0x00000004;
               }
             } else {
@@ -501,10 +501,10 @@ public final class DisplayEquipmentInfoOuterClass {
             }
             break;
           }
-          case -799212381: {
-            if (input.isAtField(FieldNames.promotion)) {
+          case 3492908: {
+            if (input.isAtField(FieldNames.rank)) {
               if (!input.trySkipNullValue()) {
-                promotion = input.readUInt32();
+                rank = input.readUInt32();
                 bitField0_ |= 0x00000010;
               }
             } else {
@@ -565,15 +565,15 @@ public final class DisplayEquipmentInfoOuterClass {
      * Contains name constants used for serializing JSON
      */
     static class FieldNames {
+      static final FieldName level = FieldName.forField("level");
+
       static final FieldName exp = FieldName.forField("exp");
 
-      static final FieldName rank = FieldName.forField("rank");
-
-      static final FieldName level = FieldName.forField("level");
+      static final FieldName promotion = FieldName.forField("promotion");
 
       static final FieldName tid = FieldName.forField("tid");
 
-      static final FieldName promotion = FieldName.forField("promotion");
+      static final FieldName rank = FieldName.forField("rank");
     }
   }
 }

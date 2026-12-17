@@ -32,6 +32,9 @@ public class ItemParam {
     }
 
     public ItemParam(ItemCost itemCost) {
+        if (itemCost.hasBlindBoxPetUid()) {
+            throw new IllegalArgumentException("4.7.52 blind box pet costs are unsupported");
+        }
         if (itemCost.hasPileItem()) {
             this.id = itemCost.getPileItem().getItemId();
             this.count = itemCost.getPileItem().getItemNum();

@@ -4,6 +4,7 @@ import emu.lunarcore.proto.BattlePassInfoNotifyOuterClass.BattlePassInfoNotify;
 import emu.lunarcore.proto.BattlePassInfoNotifyOuterClass.BattlePassInfoNotify.BpTierType;
 import emu.lunarcore.server.packet.BasePacket;
 import emu.lunarcore.server.packet.CmdId;
+import emu.lunarcore.server.packet.NativeInitialization4752;
 
 public class PacketBattlePassInfoNotify extends BasePacket {
 
@@ -23,6 +24,6 @@ public class PacketBattlePassInfoNotify extends BasePacket {
                 .setCurBpId(18) // doesn't matter
                 .setBpTierType(BpTierType.BP_TIER_TYPE_PREMIUM_2);
 
-        this.setData(data);
+        this.setData(NativeInitialization4752.encode(data));
     }
 }

@@ -14,9 +14,11 @@ public class ChallengeExcel extends GameResource {
     private int ID;
     private int GroupID;
     private int MapEntranceID;
+    private int MapEntranceID2;
     private int StageNum;
     private int ChallengeCountDown;
     private int MazeBuffID;
+    private int RewardID;
 
     private int[] ChallengeTargetID;
 
@@ -55,7 +57,7 @@ public class ChallengeExcel extends GameResource {
     public void setBossExcel(ChallengeBossExtraExcel excel) {
         this.type = ChallengeType.BOSS;
         this.bossExcel = excel;
-        this.ChallengeCountDown = 10; // idk
+        // Native AS uses its configured action-value battle targets, not an invented ten-cycle limit.
     }
 
     @Override

@@ -2,6 +2,7 @@ package emu.lunarcore.server.packet;
 
 import java.io.IOException;
 
+import emu.lunarcore.server.game.GameFrameCodec;
 import emu.lunarcore.util.Utils;
 import lombok.Getter;
 import us.hebi.quickbuf.ProtoMessage;
@@ -10,8 +11,8 @@ import us.hebi.quickbuf.ProtoSource;
 
 @Getter
 public class BasePacket {
-    public static final int HEADER_CONST = 0x9d74c714;
-    public static final int TAIL_CONST = 0xd7a152c8;
+    public static final int HEADER_CONST = GameFrameCodec.HEADER_MAGIC;
+    public static final int TAIL_CONST = GameFrameCodec.TAIL_MAGIC;
 
     private int cmdId;
     private ProtoMessage<?> data;
@@ -33,51 +34,23 @@ public class BasePacket {
     }
 
     public byte[] build() {
-        // Setup
-        int protoSize = 0;
-        
-        // Set proto message size
-        if (this.data != null) {
-            protoSize = this.data.getSerializedSize();
-        }
-        
-        // Create proto sink
-        byte[] packet = new byte[16 + protoSize];
-        ProtoSink output = ProtoSink.newInstance(packet, 0, packet.length);
-        
+        return this.build(Utils.EMPTY_BYTE_ARRAY);
+    }
+
+    /** Keep the old empty-head API while supporting native request correlation. */
+    public byte[] build(byte[] header) {
+        int protoSize = this.data == null ? 0 : this.data.getSerializedSize();
+        byte[] packet = GameFrameCodec.allocate(this.cmdId, header, protoSize);
+        int headerLength = header == null ? 0 : header.length;
+        ProtoSink output = ProtoSink.newInstance(packet, GameFrameCodec.HEADER_SIZE + headerLength, protoSize);
         try {
-            // Write packet header
-            this.writeUint32(output, HEADER_CONST);
-            this.writeUint16(output, cmdId);
-            this.writeUint16(output, 0);
-            this.writeUint32(output, protoSize);
-            
-            // Write protobuf message
             if (this.data != null) {
                 this.data.writeTo(output);
             }
-            
-            // Write packet footer
-            this.writeUint32(output, TAIL_CONST);
-        } catch (Exception e) {
-            // Should never happen
+        } catch (IOException e) {
+            throw new IllegalStateException("Could not encode game packet " + this.cmdId, e);
         }
-
         return packet;
-    }
-
-    private void writeUint16(ProtoSink out, int i) throws Exception {
-        // Unsigned short
-        out.writeRawByte((byte) ((i >>> 8) & 0xFF));
-        out.writeRawByte((byte) (i & 0xFF));
-    }
-
-    private void writeUint32(ProtoSink out, int i) throws Exception {
-        // Unsigned int (long)
-        out.writeRawByte((byte) ((i >>> 24) & 0xFF));
-        out.writeRawByte((byte) ((i >>> 16) & 0xFF));
-        out.writeRawByte((byte) ((i >>> 8) & 0xFF));
-        out.writeRawByte((byte) (i & 0xFF));
     }
     
     /**

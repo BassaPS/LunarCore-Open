@@ -3,11 +3,13 @@ package emu.lunarcore.server.packet.recv;
 import emu.lunarcore.game.avatar.GameAvatar;
 import emu.lunarcore.game.battle.skills.MazeSkill;
 import emu.lunarcore.game.player.Player;
+import emu.lunarcore.LunarCore;
 import emu.lunarcore.proto.SceneCastSkillCsReqOuterClass.SceneCastSkillCsReq;
 import emu.lunarcore.server.game.GameSession;
 import emu.lunarcore.server.packet.CmdId;
 import emu.lunarcore.server.packet.Opcodes;
 import emu.lunarcore.server.packet.PacketHandler;
+import emu.lunarcore.server.packet.NativeSceneCast4752;
 import emu.lunarcore.server.packet.send.PacketSceneCastSkillMpUpdateScNotify;
 import emu.lunarcore.server.packet.send.PacketSceneCastSkillScRsp;
 import it.unimi.dsi.fastutil.ints.IntLinkedOpenHashSet;
@@ -37,9 +39,10 @@ public class HandlerSceneCastSkillCsReq extends PacketHandler {
 
             // Check if normal attack or technique was used
             if (req.getSkillIndex() > 0) {
-                if (caster.getAvatarId() != 1308) {
+                boolean alreadyPaid = player.consumeCostMpAlreadyPaid(req.getAttackedGroupId());
+                if (!alreadyPaid && caster.getAvatarId() != 1308) {
                     player.getCurrentLineup().removeMp(1);
-                    // Spend one skill point
+                    player.save();
                 }
                 session.send(new PacketSceneCastSkillMpUpdateScNotify(req.getAttackedGroupId(), player.getCurrentLineup().getMp()));
                 // Cast skill effects
@@ -52,19 +55,21 @@ public class HandlerSceneCastSkillCsReq extends PacketHandler {
             }
         }
 
-        if (req.hasHitTargetEntityIdList()) {
-            // Parse targets efficiently (skips integer boxing)
-            IntSet hitTargets = new IntLinkedOpenHashSet();
-            for (int i = 0; i < req.getHitTargetEntityIdList().length(); i++) {
-                hitTargets.add(req.getHitTargetEntityIdList().get(i));
+        IntSet assistMonsters = NativeSceneCast4752.readAssistTargets(data);
+        for (var assistWave : req.getAssistMonsterWaveList()) {
+            for (int id : assistWave.getEntityIdList()) {
+                assistMonsters.add(id);
             }
+        }
+        // 4.7.52 normal hits may report only assist targets (#9 or nested #2).
+        IntSet hitTargets = new IntLinkedOpenHashSet(assistMonsters);
+        for (int id : req.getHitTargetEntityIdList()) hitTargets.add(id);
 
-            IntSet assistMonsters = new IntLinkedOpenHashSet();
-            for (var assistWave : req.getAssistMonsterWaveList()) {
-                for (int id : assistWave.getEntityIdList()) {
-                    assistMonsters.add(id);
-                }
-            }
+        LunarCore.getLogger().debug("Scene cast source={} cast={} skill={} targets={} assists={}",
+                req.getCasterId(), req.getAttackedGroupId(), req.getSkillIndex(),
+                hitTargets.size(), assistMonsters.size());
+
+        if (!hitTargets.isEmpty()) {
 
             // Start battle
             session.getServer().getBattleService().attack(player, req.getCasterId(), req.getAttackedGroupId(), skill, hitTargets, assistMonsters);

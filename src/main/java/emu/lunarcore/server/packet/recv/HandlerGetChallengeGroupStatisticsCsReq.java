@@ -1,19 +1,19 @@
 package emu.lunarcore.server.packet.recv;
 
-import emu.lunarcore.proto.GetChallengeGroupStatisticsCsReqOuterClass.GetChallengeGroupStatisticsCsReq;
 import emu.lunarcore.server.game.GameSession;
 import emu.lunarcore.server.packet.CmdId;
 import emu.lunarcore.server.packet.Opcodes;
 import emu.lunarcore.server.packet.PacketHandler;
 import emu.lunarcore.server.packet.send.PacketGetChallengeGroupStatisticsScRsp;
+import emu.lunarcore.server.packet.NativeChallenge4752;
 
 @Opcodes(CmdId.GetChallengeGroupStatisticsCsReq)
 public class HandlerGetChallengeGroupStatisticsCsReq extends PacketHandler {
 
     @Override
     public void handle(GameSession session, byte[] data) throws Exception {
-        var req = GetChallengeGroupStatisticsCsReq.parseFrom(data);
-        session.send(new PacketGetChallengeGroupStatisticsScRsp(req.getGroupId()));
+        int groupId = NativeChallenge4752.parseGroup(data, true);
+        session.send(new PacketGetChallengeGroupStatisticsScRsp(groupId));
     }
 
 }

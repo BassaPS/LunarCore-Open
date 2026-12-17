@@ -1,0 +1,15 @@
+// Generated candidate. Install only after API and wire checks.
+syntax = "proto2";
+
+option java_package = "emu.lunarcore.proto";
+option java_outer_classname = "MapInfoGroupOuterClass";
+option java_multiple_files = false;
+
+message MapInfoGroup {
+  map<string, int32> property_map = 2;
+  optional uint32 group_id = 7;
+  optional int64 modify_time = 8;
+  repeated uint32 destory_monster_config_id_list = 14 [packed = true];
+  optional bool is_need_refresh = 15;
+
+}

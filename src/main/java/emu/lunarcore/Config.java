@@ -18,7 +18,7 @@ public class Config {
 
     public KeystoreInfo keystore = new KeystoreInfo();
 
-    public HttpServerConfig httpServer = new HttpServerConfig(80);
+    public HttpServerConfig httpServer = new HttpServerConfig(21000);
     public GameServerConfig gameServer = new GameServerConfig(23301);
     
     public ServerOptions serverOptions = new ServerOptions();
@@ -26,9 +26,18 @@ public class Config {
     public ServerRates serverRates = new ServerRates();
     public LogOptions logOptions = new LogOptions();
     public LoginOptions loginOptions = new LoginOptions();
+    public SrToolsOptions srTools = new SrToolsOptions();
 
     public String resourceDir = "./resources";
     public String dataDir = "./data";
+
+    @Getter
+    public static class SrToolsOptions {
+        public boolean enabled = false;
+        public boolean allowRemote = false;
+        public boolean buildsOnly = true;
+        public String credentialFile = "./data/srtools-access.json";
+    }
 
     @Getter
     public static class DatabaseInfo {
@@ -98,9 +107,9 @@ public class Config {
 
     @Getter
     public static class GameServerConfig extends ServerConfig {
-        public String id = "lunar_rail_test";
+        public String id = "lunar_core";
         public String name = "Lunar Core";
-        public String description = "A LunarCore server";
+        public String description = "A Lunar Core server";
         public int kcpInterval = 40;
         public Integer kcpTimeout = 30;
 
@@ -125,6 +134,8 @@ public class Config {
         public int sceneMaxEntites = 500;
         public int maxCustomRelicLevel = 15; // Maximum level of a relic that the player can create with the /give command
         public boolean unlockAllChallenges = true;
+        // Explicit private-server policy: mark universe-mode tutorials complete without granting their rewards.
+        public boolean completeUniverseTutorials = false;
         public boolean spendStamina = true;
         public int staminaRecoveryRate = 5 * 60;
         public int staminaReserveRecoveryRate = 18 * 60;
@@ -135,6 +146,14 @@ public class Config {
         public int maxPlayers = -1;
         public ServerProfile serverFriendInfo = new ServerProfile();
         public WelcomeMail welcomeMail = new WelcomeMail();
+        public WatermarkConfig watermark = new WatermarkConfig();
+
+        public WatermarkConfig getWatermark() {
+            if (watermark == null) {
+                watermark = new WatermarkConfig();
+            }
+            return watermark;
+        }
         
         public int getStaminaRecoveryRate() {
             return staminaRecoveryRate > 0 ? staminaRecoveryRate : 1;
@@ -146,6 +165,17 @@ public class Config {
     }
     
     @Getter
+    public static class WatermarkConfig {
+        public boolean enabled = true;
+        public String line1Template = "{nickname} | {serverName}";
+        public String line2Template = "{version} | UID:{uid}";
+        public int fontSize = 76;
+        public boolean useGradient = true;
+        public String gradientStartColor = "#54C3F7";
+        public String gradientEndColor = "#C673AA";
+    }
+
+    @Getter
     public static class ServerRates {
         public double exp = 1.0;
         public double credit = 1.0;
@@ -156,12 +186,14 @@ public class Config {
     
     @Getter
     public static class ServerProfile {
-        public String name = "Server";
+        public String name = "Lunar Core";
         public String signature = "Type /help for a list of commands";
-        public int level = 1;
-        public int headIcon = 201001;
-        public int chatBubbleId = 0;
-        public List<ServerDisplayAvatar> displayAvatars = List.of(new ServerDisplayAvatar(1001, 1));
+        public int level = 70;
+        public int headIcon = 200150;
+        public int headIconFrameId = 226004;
+        public int personalCardId = 253003;
+        public int chatBubbleId = 220000;
+        public List<ServerDisplayAvatar> displayAvatars = List.of(new ServerDisplayAvatar(1307, 80), new ServerDisplayAvatar(1217, 80));
         
         @Getter
         public static class ServerDisplayAvatar {
@@ -183,15 +215,16 @@ public class Config {
         public List<ItemParam> attachments;
         
         public WelcomeMail() {
-            this.title = "Welcome to a LunarCore server";
-            this.sender = "Server";
-            this.content = "Welcome to Lunar Core! Please take these items as a starter gift. For a list of commands, type /help in the server chat window. Check out our <a type=OpenURL1 href=https://discord.gg/cfPKJ6N5hw>Discord</a> and <a type=OpenURL1 href=https://github.com/Melledy/LunarCore>Github</a> for more information about the server.";
+            this.title = "Welcome to LunarCore";
+            this.sender = "Lunar Core";
+            this.content = "Welcome to LunarCore (4.7.54).\n\n"
+                    + "Send /help in chat to view available commands.\n"
+                    + "Supports Forgotten Hall, Pure Fiction, Apocalyptic Shadow, Anomaly Arbitration, and SRTools sync.";
             this.attachments = List.of(
                 new ItemParam(2, 1000000),
+                new ItemParam(1, 16000),
                 new ItemParam(101, 100),
-                new ItemParam(102, 100),
-                new ItemParam(1001, 1),
-                new ItemParam(1002, 1)
+                new ItemParam(102, 100)
             );
         }
     }

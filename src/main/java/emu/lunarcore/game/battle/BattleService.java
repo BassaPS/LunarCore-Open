@@ -114,6 +114,9 @@ public class BattleService extends BaseGameService {
             
             // Skip battle if monsters were killed
             if (monsters.stream().filter(m -> m.isAlive()).count() == 0) {
+                if (player.getInstance() != null) {
+                    player.getInstance().onAdventureMonstersDefeated(List.copyOf(monsters));
+                }
                 player.sendPacket(new PacketSceneCastSkillScRsp(attackedGroupId));
                 return;
             }
@@ -263,6 +266,7 @@ public class BattleService extends BaseGameService {
         
         // Get battle object
         Battle battle = player.getBattle();
+        var instance = player.getInstance();
         
         // Set results
         battle.setResult(result);
@@ -308,7 +312,7 @@ public class BattleService extends BaseGameService {
         }
         
         // Check if avatar hp/sp should be updated after a battle
-        if (updateStatus) {
+        if (updateStatus && (instance == null || instance.allowOwnedAvatarBattleUpdates(battle))) {
             // Set health/energy for player avatars
             for (var battleAvatar : stats.getBattleAvatarList()) {
                 GameAvatar avatar = player.getAvatarById(battleAvatar.getId());
@@ -331,7 +335,7 @@ public class BattleService extends BaseGameService {
         }
         
         // Teleport to anchor if player has lost/retreated. On official servers, the player party is teleported to the nearest anchor.
-        if (teleportToAnchor) {
+        if (teleportToAnchor && (instance == null || instance.allowBattleDefeatTeleport(battle))) {
             var anchorProp = player.getScene().getNearestSpring();
             if (anchorProp != null && anchorProp.getPropInfo() != null) {
                 var anchor = player.getScene().getFloorInfo().getAnchorInfo(
@@ -389,5 +393,97 @@ public class BattleService extends BaseGameService {
         
         // Send packet
         player.sendPacket(new PacketReEnterLastElementStageScRsp(battle));
+    }
+
+    public Battle quitBattle(Player player, BattleStatistics stats) {
+        if (!player.isInBattle()) return null;
+        return finishBattle(player, BattleEndStatus.BATTLE_END_QUIT, stats == null ? BattleStatistics.newInstance() : stats);
+    }
+
+    public void reviveAfterRebattle(Player player) {
+        if (player == null) return;
+        var lineup = player.getCurrentLineup();
+        if (lineup != null) {
+            lineup.forEachAvatar(avatar -> {
+                if (avatar.getCurrentHp(lineup) <= 0) {
+                    avatar.setCurrentHp(lineup, 10000);
+                    avatar.save();
+                }
+            });
+            player.sendPacket(new PacketSyncLineupNotify(lineup));
+        }
+    }
+
+    public record SweepResult(int retcode, int id, int multipleDropUsed,
+                              List<emu.lunarcore.game.inventory.GameItem> baseDrops,
+                              List<emu.lunarcore.game.inventory.GameItem> extraDrops) {}
+
+    public SweepResult sweepCocoon(Player player, int cocoonId, int worldLevel) {
+        if (player == null || player.isInBattle()) return new SweepResult(1, cocoonId, 0, List.of(), List.of());
+        int wl = worldLevel > 0 ? worldLevel : player.getWorldLevel();
+        CocoonExcel cocoon = GameData.getCocoonExcelMap().get(cocoonId, wl);
+        if (cocoon == null) return new SweepResult(1, cocoonId, 0, List.of(), List.of());
+        int cost = cocoon.getStaminaCost();
+        if (cost > 0 && player.getStamina() < cost) return new SweepResult(1, cocoonId, 0, List.of(), List.of());
+        var res = getServer().getDropService().rollMappingDrops(player, cocoon.getMappingInfoID(), wl, 1);
+        if (cost > 0) player.spendStamina(cost);
+        if (!res.baseDrops().isEmpty()) player.getInventory().addItems(res.baseDrops());
+        if (!res.extraDrops().isEmpty()) player.getInventory().addItems(res.extraDrops());
+        return new SweepResult(0, cocoonId, res.multipleDropUsed(), res.baseDrops(), res.extraDrops());
+    }
+
+    public SweepResult sweepFarmElement(Player player, int farmElementId, int worldLevel) {
+        if (player == null || player.isInBattle()) return new SweepResult(1, farmElementId, 0, List.of(), List.of());
+        int wl = worldLevel > 0 ? worldLevel : player.getWorldLevel();
+        var excel = GameData.getFarmElementExcelMap().get(farmElementId, wl);
+        if (excel == null) return new SweepResult(1, farmElementId, 0, List.of(), List.of());
+        int cost = excel.getStaminaCost();
+        if (cost > 0 && player.getStamina() < cost) return new SweepResult(1, farmElementId, 0, List.of(), List.of());
+        var res = getServer().getDropService().rollMappingDrops(player, farmElementId, wl, 1);
+        if (cost > 0) player.spendStamina(cost);
+        List<emu.lunarcore.game.inventory.GameItem> combined = new ArrayList<>();
+        combined.addAll(res.baseDrops());
+        combined.addAll(res.extraDrops());
+        if (!combined.isEmpty()) player.getInventory().addItems(combined);
+        return new SweepResult(0, farmElementId, res.multipleDropUsed(), combined, List.of());
+    }
+
+    public Battle startBattleCollege(Player player, int collegeId) {
+        if (player == null || player.isInBattle()) return null;
+        var entry = BattleCollegeGameData.get(collegeId);
+        if (entry == null) return null;
+        StageExcel stage = GameData.getStageExcelMap().get(entry.stageId());
+        if (stage == null) return null;
+
+        Battle battle = new Battle(player, player.getCurrentLineup(), stage);
+        List<GameAvatar> trialAvatars = new ArrayList<>();
+        for (int specialId : entry.trialAvatarIds()) {
+            var trial = player.getTrialManager().createTrialAvatar(specialId);
+            if (trial != null) trialAvatars.add(trial);
+        }
+        if (!trialAvatars.isEmpty()) {
+            battle.setOverrideAvatars(trialAvatars);
+        }
+        for (int aimId : entry.aimIds()) {
+            battle.addBattleTarget(1, aimId, 0);
+        }
+        battle.setOnFinish(finished -> {
+            if (finished.getResult() == BattleEndStatus.BATTLE_END_WIN) {
+                var progress = player.getBattleExtraProgress();
+                boolean newlyCompleted = progress.getFinishedBattleCollegeIds().add(entry.id());
+                if (newlyCompleted && entry.rewardId() > 0) {
+                    var rewardExcel = GameData.getRewardExcelMap().get(entry.rewardId());
+                    if (rewardExcel != null) {
+                        var rewards = rewardExcel.getRewards();
+                        if (rewards != null && rewards.size() > 0) {
+                            player.getInventory().addItems(rewards, true);
+                        }
+                    }
+                }
+                player.save();
+            }
+        });
+        player.setBattle(battle);
+        return battle;
     }
 }

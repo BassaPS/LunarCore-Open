@@ -19,19 +19,19 @@ public final class FinishQuestCsReqOuterClass {
     private static final long serialVersionUID = 0L;
 
     /**
-     * <code>optional uint32 prop_id = 9;</code>
+     * <code>optional uint32 prop_id = 4;</code>
      */
     private int propId;
 
     /**
-     * <code>optional uint32 group_id = 14;</code>
-     */
-    private int groupId;
-
-    /**
-     * <code>optional uint32 quest_id = 15;</code>
+     * <code>optional uint32 quest_id = 8;</code>
      */
     private int questId;
+
+    /**
+     * <code>optional uint32 group_id = 13;</code>
+     */
+    private int groupId;
 
     private FinishQuestCsReq() {
     }
@@ -44,7 +44,7 @@ public final class FinishQuestCsReqOuterClass {
     }
 
     /**
-     * <code>optional uint32 prop_id = 9;</code>
+     * <code>optional uint32 prop_id = 4;</code>
      * @return whether the propId field is set
      */
     public boolean hasPropId() {
@@ -52,7 +52,7 @@ public final class FinishQuestCsReqOuterClass {
     }
 
     /**
-     * <code>optional uint32 prop_id = 9;</code>
+     * <code>optional uint32 prop_id = 4;</code>
      * @return this
      */
     public FinishQuestCsReq clearPropId() {
@@ -62,7 +62,7 @@ public final class FinishQuestCsReqOuterClass {
     }
 
     /**
-     * <code>optional uint32 prop_id = 9;</code>
+     * <code>optional uint32 prop_id = 4;</code>
      * @return the propId
      */
     public int getPropId() {
@@ -70,7 +70,7 @@ public final class FinishQuestCsReqOuterClass {
     }
 
     /**
-     * <code>optional uint32 prop_id = 9;</code>
+     * <code>optional uint32 prop_id = 4;</code>
      * @param value the propId to set
      * @return this
      */
@@ -81,62 +81,25 @@ public final class FinishQuestCsReqOuterClass {
     }
 
     /**
-     * <code>optional uint32 group_id = 14;</code>
-     * @return whether the groupId field is set
+     * <code>optional uint32 quest_id = 8;</code>
+     * @return whether the questId field is set
      */
-    public boolean hasGroupId() {
+    public boolean hasQuestId() {
       return (bitField0_ & 0x00000002) != 0;
     }
 
     /**
-     * <code>optional uint32 group_id = 14;</code>
-     * @return this
-     */
-    public FinishQuestCsReq clearGroupId() {
-      bitField0_ &= ~0x00000002;
-      groupId = 0;
-      return this;
-    }
-
-    /**
-     * <code>optional uint32 group_id = 14;</code>
-     * @return the groupId
-     */
-    public int getGroupId() {
-      return groupId;
-    }
-
-    /**
-     * <code>optional uint32 group_id = 14;</code>
-     * @param value the groupId to set
-     * @return this
-     */
-    public FinishQuestCsReq setGroupId(final int value) {
-      bitField0_ |= 0x00000002;
-      groupId = value;
-      return this;
-    }
-
-    /**
-     * <code>optional uint32 quest_id = 15;</code>
-     * @return whether the questId field is set
-     */
-    public boolean hasQuestId() {
-      return (bitField0_ & 0x00000004) != 0;
-    }
-
-    /**
-     * <code>optional uint32 quest_id = 15;</code>
+     * <code>optional uint32 quest_id = 8;</code>
      * @return this
      */
     public FinishQuestCsReq clearQuestId() {
-      bitField0_ &= ~0x00000004;
+      bitField0_ &= ~0x00000002;
       questId = 0;
       return this;
     }
 
     /**
-     * <code>optional uint32 quest_id = 15;</code>
+     * <code>optional uint32 quest_id = 8;</code>
      * @return the questId
      */
     public int getQuestId() {
@@ -144,13 +107,50 @@ public final class FinishQuestCsReqOuterClass {
     }
 
     /**
-     * <code>optional uint32 quest_id = 15;</code>
+     * <code>optional uint32 quest_id = 8;</code>
      * @param value the questId to set
      * @return this
      */
     public FinishQuestCsReq setQuestId(final int value) {
-      bitField0_ |= 0x00000004;
+      bitField0_ |= 0x00000002;
       questId = value;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 group_id = 13;</code>
+     * @return whether the groupId field is set
+     */
+    public boolean hasGroupId() {
+      return (bitField0_ & 0x00000004) != 0;
+    }
+
+    /**
+     * <code>optional uint32 group_id = 13;</code>
+     * @return this
+     */
+    public FinishQuestCsReq clearGroupId() {
+      bitField0_ &= ~0x00000004;
+      groupId = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 group_id = 13;</code>
+     * @return the groupId
+     */
+    public int getGroupId() {
+      return groupId;
+    }
+
+    /**
+     * <code>optional uint32 group_id = 13;</code>
+     * @param value the groupId to set
+     * @return this
+     */
+    public FinishQuestCsReq setGroupId(final int value) {
+      bitField0_ |= 0x00000004;
+      groupId = value;
       return this;
     }
 
@@ -160,8 +160,8 @@ public final class FinishQuestCsReqOuterClass {
       if ((bitField0_ | other.bitField0_) != 0) {
         bitField0_ = other.bitField0_;
         propId = other.propId;
-        groupId = other.groupId;
         questId = other.questId;
+        groupId = other.groupId;
       }
       return this;
     }
@@ -175,11 +175,11 @@ public final class FinishQuestCsReqOuterClass {
       if (other.hasPropId()) {
         setPropId(other.propId);
       }
-      if (other.hasGroupId()) {
-        setGroupId(other.groupId);
-      }
       if (other.hasQuestId()) {
         setQuestId(other.questId);
+      }
+      if (other.hasGroupId()) {
+        setGroupId(other.groupId);
       }
       return this;
     }
@@ -192,8 +192,8 @@ public final class FinishQuestCsReqOuterClass {
       cachedSize = -1;
       bitField0_ = 0;
       propId = 0;
-      groupId = 0;
       questId = 0;
+      groupId = 0;
       return this;
     }
 
@@ -218,23 +218,23 @@ public final class FinishQuestCsReqOuterClass {
       FinishQuestCsReq other = (FinishQuestCsReq) o;
       return bitField0_ == other.bitField0_
         && (!hasPropId() || propId == other.propId)
-        && (!hasGroupId() || groupId == other.groupId)
-        && (!hasQuestId() || questId == other.questId);
+        && (!hasQuestId() || questId == other.questId)
+        && (!hasGroupId() || groupId == other.groupId);
     }
 
     @Override
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeRawByte((byte) 72);
+        output.writeRawByte((byte) 32);
         output.writeUInt32NoTag(propId);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        output.writeRawByte((byte) 112);
-        output.writeUInt32NoTag(groupId);
+        output.writeRawByte((byte) 64);
+        output.writeUInt32NoTag(questId);
       }
       if ((bitField0_ & 0x00000004) != 0) {
-        output.writeRawByte((byte) 120);
-        output.writeUInt32NoTag(questId);
+        output.writeRawByte((byte) 104);
+        output.writeUInt32NoTag(groupId);
       }
     }
 
@@ -245,10 +245,10 @@ public final class FinishQuestCsReqOuterClass {
         size += 1 + ProtoSink.computeUInt32SizeNoTag(propId);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        size += 1 + ProtoSink.computeUInt32SizeNoTag(groupId);
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(questId);
       }
       if ((bitField0_ & 0x00000004) != 0) {
-        size += 1 + ProtoSink.computeUInt32SizeNoTag(questId);
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(groupId);
       }
       return size;
     }
@@ -260,27 +260,27 @@ public final class FinishQuestCsReqOuterClass {
       int tag = input.readTag();
       while (true) {
         switch (tag) {
-          case 72: {
+          case 32: {
             // propId
             propId = input.readUInt32();
             bitField0_ |= 0x00000001;
             tag = input.readTag();
-            if (tag != 112) {
+            if (tag != 64) {
               break;
             }
           }
-          case 112: {
-            // groupId
-            groupId = input.readUInt32();
-            bitField0_ |= 0x00000002;
-            tag = input.readTag();
-            if (tag != 120) {
-              break;
-            }
-          }
-          case 120: {
+          case 64: {
             // questId
             questId = input.readUInt32();
+            bitField0_ |= 0x00000002;
+            tag = input.readTag();
+            if (tag != 104) {
+              break;
+            }
+          }
+          case 104: {
+            // groupId
+            groupId = input.readUInt32();
             bitField0_ |= 0x00000004;
             tag = input.readTag();
             if (tag != 0) {
@@ -308,10 +308,10 @@ public final class FinishQuestCsReqOuterClass {
         output.writeUInt32(FieldNames.propId, propId);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        output.writeUInt32(FieldNames.groupId, groupId);
+        output.writeUInt32(FieldNames.questId, questId);
       }
       if ((bitField0_ & 0x00000004) != 0) {
-        output.writeUInt32(FieldNames.questId, questId);
+        output.writeUInt32(FieldNames.groupId, groupId);
       }
       output.endObject();
     }
@@ -335,11 +335,11 @@ public final class FinishQuestCsReqOuterClass {
             }
             break;
           }
-          case 293428218:
-          case 506361563: {
-            if (input.isAtField(FieldNames.groupId)) {
+          case 655126941:
+          case -1165879912: {
+            if (input.isAtField(FieldNames.questId)) {
               if (!input.trySkipNullValue()) {
-                groupId = input.readUInt32();
+                questId = input.readUInt32();
                 bitField0_ |= 0x00000002;
               }
             } else {
@@ -347,11 +347,11 @@ public final class FinishQuestCsReqOuterClass {
             }
             break;
           }
-          case 655126941:
-          case -1165879912: {
-            if (input.isAtField(FieldNames.questId)) {
+          case 293428218:
+          case 506361563: {
+            if (input.isAtField(FieldNames.groupId)) {
               if (!input.trySkipNullValue()) {
-                questId = input.readUInt32();
+                groupId = input.readUInt32();
                 bitField0_ |= 0x00000004;
               }
             } else {
@@ -414,9 +414,9 @@ public final class FinishQuestCsReqOuterClass {
     static class FieldNames {
       static final FieldName propId = FieldName.forField("propId", "prop_id");
 
-      static final FieldName groupId = FieldName.forField("groupId", "group_id");
-
       static final FieldName questId = FieldName.forField("questId", "quest_id");
+
+      static final FieldName groupId = FieldName.forField("groupId", "group_id");
     }
   }
 }

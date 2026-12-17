@@ -25,7 +25,7 @@ public class HandlerLeaveChallengeCsReq extends PacketHandler {
 
             // Leave scene
             session.getPlayer().getLineupManager().setCurrentExtraLineup(0, false);
-            session.getPlayer().enterScene(leaveEntryId, 0, true);
+            if (session.getPlayer().enterScene(leaveEntryId, 0, true)) session.getPlayer().setInstance(null);
         }
 
         // Send rsp packet to keep the client happy

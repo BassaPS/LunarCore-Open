@@ -4,6 +4,7 @@ import emu.lunarcore.game.player.Player;
 import emu.lunarcore.proto.GetPetDataScRspOuterClass.GetPetDataScRsp;
 import emu.lunarcore.server.packet.BasePacket;
 import emu.lunarcore.server.packet.CmdId;
+import emu.lunarcore.server.packet.NativeInitialization4752;
 
 public class PacketGetPetDataScRsp extends BasePacket {
 
@@ -17,6 +18,6 @@ public class PacketGetPetDataScRsp extends BasePacket {
             data.addPetIdList(id);
         }
 
-        this.setData(data);
+        this.setData(NativeInitialization4752.encode(data));
     }
 }

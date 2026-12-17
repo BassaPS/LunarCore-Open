@@ -3,13 +3,17 @@ package emu.lunarcore.server.packet.send;
 import emu.lunarcore.proto.ActivityScheduleInfoOuterClass.ActivityScheduleInfo;
 import emu.lunarcore.proto.GetActivityScheduleConfigScRspOuterClass.GetActivityScheduleConfigScRsp;
 import emu.lunarcore.server.packet.BasePacket;
-import emu.lunarcore.server.packet.CacheablePacket;
 import emu.lunarcore.server.packet.CmdId;
+import emu.lunarcore.server.packet.NativeActivitySchedule4752;
+import emu.lunarcore.game.player.Player;
 
-@CacheablePacket
 public class PacketGetActivityScheduleConfigScRsp extends BasePacket {
 
     public PacketGetActivityScheduleConfigScRsp() {
+        this(null);
+    }
+
+    public PacketGetActivityScheduleConfigScRsp(Player player) {
         super(CmdId.GetActivityScheduleConfigScRsp);
 
         var data = GetActivityScheduleConfigScRsp.newInstance();
@@ -44,10 +48,10 @@ public class PacketGetActivityScheduleConfigScRsp extends BasePacket {
         addActivity(data, 20053, 2008007);
         addActivity(data, 20056, 2005401);
         addActivity(data, 20056, 2005501);
-        addActivity(data, 20056, 2005501);
         
         // Add proto
-        this.setData(data);
+        int peakGroupId = player == null ? 0 : player.getChallengePeakManager().currentGroup();
+        this.setData(NativeActivitySchedule4752.encode(data, peakGroupId));
     }
 
     private void addActivity(GetActivityScheduleConfigScRsp data, int panelId, int moduleId) {

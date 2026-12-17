@@ -25,9 +25,9 @@ public final class GetPhoneDataScRspOuterClass {
     private int retcode;
 
     /**
-     * <code>optional uint32 cur_phone_case = 3;</code>
+     * <code>optional uint32 cur_chat_bubble = 2;</code>
      */
-    private int curPhoneCase;
+    private int curChatBubble;
 
     /**
      * <code>optional uint32 cur_phone_theme = 5;</code>
@@ -35,24 +35,24 @@ public final class GetPhoneDataScRspOuterClass {
     private int curPhoneTheme;
 
     /**
-     * <code>optional uint32 cur_chat_bubble = 9;</code>
+     * <code>optional uint32 cur_phone_case = 9;</code>
      */
-    private int curChatBubble;
+    private int curPhoneCase;
 
     /**
-     * <code>repeated uint32 owned_chat_bubbles = 2;</code>
-     */
-    private final RepeatedInt ownedChatBubbles = RepeatedInt.newEmptyInstance();
-
-    /**
-     * <code>repeated uint32 owned_phone_cases = 7;</code>
+     * <code>repeated uint32 owned_phone_cases = 6 [packed = true];</code>
      */
     private final RepeatedInt ownedPhoneCases = RepeatedInt.newEmptyInstance();
 
     /**
-     * <code>repeated uint32 owned_phone_themes = 8;</code>
+     * <code>repeated uint32 owned_phone_themes = 7 [packed = true];</code>
      */
     private final RepeatedInt ownedPhoneThemes = RepeatedInt.newEmptyInstance();
+
+    /**
+     * <code>repeated uint32 owned_chat_bubbles = 15 [packed = true];</code>
+     */
+    private final RepeatedInt ownedChatBubbles = RepeatedInt.newEmptyInstance();
 
     private GetPhoneDataScRsp() {
     }
@@ -102,39 +102,39 @@ public final class GetPhoneDataScRspOuterClass {
     }
 
     /**
-     * <code>optional uint32 cur_phone_case = 3;</code>
-     * @return whether the curPhoneCase field is set
+     * <code>optional uint32 cur_chat_bubble = 2;</code>
+     * @return whether the curChatBubble field is set
      */
-    public boolean hasCurPhoneCase() {
+    public boolean hasCurChatBubble() {
       return (bitField0_ & 0x00000002) != 0;
     }
 
     /**
-     * <code>optional uint32 cur_phone_case = 3;</code>
+     * <code>optional uint32 cur_chat_bubble = 2;</code>
      * @return this
      */
-    public GetPhoneDataScRsp clearCurPhoneCase() {
+    public GetPhoneDataScRsp clearCurChatBubble() {
       bitField0_ &= ~0x00000002;
-      curPhoneCase = 0;
+      curChatBubble = 0;
       return this;
     }
 
     /**
-     * <code>optional uint32 cur_phone_case = 3;</code>
-     * @return the curPhoneCase
+     * <code>optional uint32 cur_chat_bubble = 2;</code>
+     * @return the curChatBubble
      */
-    public int getCurPhoneCase() {
-      return curPhoneCase;
+    public int getCurChatBubble() {
+      return curChatBubble;
     }
 
     /**
-     * <code>optional uint32 cur_phone_case = 3;</code>
-     * @param value the curPhoneCase to set
+     * <code>optional uint32 cur_chat_bubble = 2;</code>
+     * @param value the curChatBubble to set
      * @return this
      */
-    public GetPhoneDataScRsp setCurPhoneCase(final int value) {
+    public GetPhoneDataScRsp setCurChatBubble(final int value) {
       bitField0_ |= 0x00000002;
-      curPhoneCase = value;
+      curChatBubble = value;
       return this;
     }
 
@@ -176,130 +176,62 @@ public final class GetPhoneDataScRspOuterClass {
     }
 
     /**
-     * <code>optional uint32 cur_chat_bubble = 9;</code>
-     * @return whether the curChatBubble field is set
+     * <code>optional uint32 cur_phone_case = 9;</code>
+     * @return whether the curPhoneCase field is set
      */
-    public boolean hasCurChatBubble() {
+    public boolean hasCurPhoneCase() {
       return (bitField0_ & 0x00000008) != 0;
     }
 
     /**
-     * <code>optional uint32 cur_chat_bubble = 9;</code>
+     * <code>optional uint32 cur_phone_case = 9;</code>
      * @return this
      */
-    public GetPhoneDataScRsp clearCurChatBubble() {
+    public GetPhoneDataScRsp clearCurPhoneCase() {
       bitField0_ &= ~0x00000008;
-      curChatBubble = 0;
+      curPhoneCase = 0;
       return this;
     }
 
     /**
-     * <code>optional uint32 cur_chat_bubble = 9;</code>
-     * @return the curChatBubble
+     * <code>optional uint32 cur_phone_case = 9;</code>
+     * @return the curPhoneCase
      */
-    public int getCurChatBubble() {
-      return curChatBubble;
+    public int getCurPhoneCase() {
+      return curPhoneCase;
     }
 
     /**
-     * <code>optional uint32 cur_chat_bubble = 9;</code>
-     * @param value the curChatBubble to set
+     * <code>optional uint32 cur_phone_case = 9;</code>
+     * @param value the curPhoneCase to set
      * @return this
      */
-    public GetPhoneDataScRsp setCurChatBubble(final int value) {
+    public GetPhoneDataScRsp setCurPhoneCase(final int value) {
       bitField0_ |= 0x00000008;
-      curChatBubble = value;
+      curPhoneCase = value;
       return this;
     }
 
     /**
-     * <code>repeated uint32 owned_chat_bubbles = 2;</code>
-     * @return whether the ownedChatBubbles field is set
+     * <code>repeated uint32 owned_phone_cases = 6 [packed = true];</code>
+     * @return whether the ownedPhoneCases field is set
      */
-    public boolean hasOwnedChatBubbles() {
+    public boolean hasOwnedPhoneCases() {
       return (bitField0_ & 0x00000010) != 0;
     }
 
     /**
-     * <code>repeated uint32 owned_chat_bubbles = 2;</code>
-     * @return this
-     */
-    public GetPhoneDataScRsp clearOwnedChatBubbles() {
-      bitField0_ &= ~0x00000010;
-      ownedChatBubbles.clear();
-      return this;
-    }
-
-    /**
-     * <code>repeated uint32 owned_chat_bubbles = 2;</code>
-     *
-     * This method returns the internal storage object without modifying any has state.
-     * The returned object should not be modified and be treated as read-only.
-     *
-     * Use {@link #getMutableOwnedChatBubbles()} if you want to modify it.
-     *
-     * @return internal storage object for reading
-     */
-    public RepeatedInt getOwnedChatBubbles() {
-      return ownedChatBubbles;
-    }
-
-    /**
-     * <code>repeated uint32 owned_chat_bubbles = 2;</code>
-     *
-     * This method returns the internal storage object and sets the corresponding
-     * has state. The returned object will become part of this message and its
-     * contents may be modified as long as the has state is not cleared.
-     *
-     * @return internal storage object for modifications
-     */
-    public RepeatedInt getMutableOwnedChatBubbles() {
-      bitField0_ |= 0x00000010;
-      return ownedChatBubbles;
-    }
-
-    /**
-     * <code>repeated uint32 owned_chat_bubbles = 2;</code>
-     * @param value the ownedChatBubbles to add
-     * @return this
-     */
-    public GetPhoneDataScRsp addOwnedChatBubbles(final int value) {
-      bitField0_ |= 0x00000010;
-      ownedChatBubbles.add(value);
-      return this;
-    }
-
-    /**
-     * <code>repeated uint32 owned_chat_bubbles = 2;</code>
-     * @param values the ownedChatBubbles to add
-     * @return this
-     */
-    public GetPhoneDataScRsp addAllOwnedChatBubbles(final int... values) {
-      bitField0_ |= 0x00000010;
-      ownedChatBubbles.addAll(values);
-      return this;
-    }
-
-    /**
-     * <code>repeated uint32 owned_phone_cases = 7;</code>
-     * @return whether the ownedPhoneCases field is set
-     */
-    public boolean hasOwnedPhoneCases() {
-      return (bitField0_ & 0x00000020) != 0;
-    }
-
-    /**
-     * <code>repeated uint32 owned_phone_cases = 7;</code>
+     * <code>repeated uint32 owned_phone_cases = 6 [packed = true];</code>
      * @return this
      */
     public GetPhoneDataScRsp clearOwnedPhoneCases() {
-      bitField0_ &= ~0x00000020;
+      bitField0_ &= ~0x00000010;
       ownedPhoneCases.clear();
       return this;
     }
 
     /**
-     * <code>repeated uint32 owned_phone_cases = 7;</code>
+     * <code>repeated uint32 owned_phone_cases = 6 [packed = true];</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -313,7 +245,7 @@ public final class GetPhoneDataScRspOuterClass {
     }
 
     /**
-     * <code>repeated uint32 owned_phone_cases = 7;</code>
+     * <code>repeated uint32 owned_phone_cases = 6 [packed = true];</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -322,52 +254,52 @@ public final class GetPhoneDataScRspOuterClass {
      * @return internal storage object for modifications
      */
     public RepeatedInt getMutableOwnedPhoneCases() {
-      bitField0_ |= 0x00000020;
+      bitField0_ |= 0x00000010;
       return ownedPhoneCases;
     }
 
     /**
-     * <code>repeated uint32 owned_phone_cases = 7;</code>
+     * <code>repeated uint32 owned_phone_cases = 6 [packed = true];</code>
      * @param value the ownedPhoneCases to add
      * @return this
      */
     public GetPhoneDataScRsp addOwnedPhoneCases(final int value) {
-      bitField0_ |= 0x00000020;
+      bitField0_ |= 0x00000010;
       ownedPhoneCases.add(value);
       return this;
     }
 
     /**
-     * <code>repeated uint32 owned_phone_cases = 7;</code>
+     * <code>repeated uint32 owned_phone_cases = 6 [packed = true];</code>
      * @param values the ownedPhoneCases to add
      * @return this
      */
     public GetPhoneDataScRsp addAllOwnedPhoneCases(final int... values) {
-      bitField0_ |= 0x00000020;
+      bitField0_ |= 0x00000010;
       ownedPhoneCases.addAll(values);
       return this;
     }
 
     /**
-     * <code>repeated uint32 owned_phone_themes = 8;</code>
+     * <code>repeated uint32 owned_phone_themes = 7 [packed = true];</code>
      * @return whether the ownedPhoneThemes field is set
      */
     public boolean hasOwnedPhoneThemes() {
-      return (bitField0_ & 0x00000040) != 0;
+      return (bitField0_ & 0x00000020) != 0;
     }
 
     /**
-     * <code>repeated uint32 owned_phone_themes = 8;</code>
+     * <code>repeated uint32 owned_phone_themes = 7 [packed = true];</code>
      * @return this
      */
     public GetPhoneDataScRsp clearOwnedPhoneThemes() {
-      bitField0_ &= ~0x00000040;
+      bitField0_ &= ~0x00000020;
       ownedPhoneThemes.clear();
       return this;
     }
 
     /**
-     * <code>repeated uint32 owned_phone_themes = 8;</code>
+     * <code>repeated uint32 owned_phone_themes = 7 [packed = true];</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -381,7 +313,7 @@ public final class GetPhoneDataScRspOuterClass {
     }
 
     /**
-     * <code>repeated uint32 owned_phone_themes = 8;</code>
+     * <code>repeated uint32 owned_phone_themes = 7 [packed = true];</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -390,29 +322,97 @@ public final class GetPhoneDataScRspOuterClass {
      * @return internal storage object for modifications
      */
     public RepeatedInt getMutableOwnedPhoneThemes() {
-      bitField0_ |= 0x00000040;
+      bitField0_ |= 0x00000020;
       return ownedPhoneThemes;
     }
 
     /**
-     * <code>repeated uint32 owned_phone_themes = 8;</code>
+     * <code>repeated uint32 owned_phone_themes = 7 [packed = true];</code>
      * @param value the ownedPhoneThemes to add
      * @return this
      */
     public GetPhoneDataScRsp addOwnedPhoneThemes(final int value) {
-      bitField0_ |= 0x00000040;
+      bitField0_ |= 0x00000020;
       ownedPhoneThemes.add(value);
       return this;
     }
 
     /**
-     * <code>repeated uint32 owned_phone_themes = 8;</code>
+     * <code>repeated uint32 owned_phone_themes = 7 [packed = true];</code>
      * @param values the ownedPhoneThemes to add
      * @return this
      */
     public GetPhoneDataScRsp addAllOwnedPhoneThemes(final int... values) {
-      bitField0_ |= 0x00000040;
+      bitField0_ |= 0x00000020;
       ownedPhoneThemes.addAll(values);
+      return this;
+    }
+
+    /**
+     * <code>repeated uint32 owned_chat_bubbles = 15 [packed = true];</code>
+     * @return whether the ownedChatBubbles field is set
+     */
+    public boolean hasOwnedChatBubbles() {
+      return (bitField0_ & 0x00000040) != 0;
+    }
+
+    /**
+     * <code>repeated uint32 owned_chat_bubbles = 15 [packed = true];</code>
+     * @return this
+     */
+    public GetPhoneDataScRsp clearOwnedChatBubbles() {
+      bitField0_ &= ~0x00000040;
+      ownedChatBubbles.clear();
+      return this;
+    }
+
+    /**
+     * <code>repeated uint32 owned_chat_bubbles = 15 [packed = true];</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableOwnedChatBubbles()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedInt getOwnedChatBubbles() {
+      return ownedChatBubbles;
+    }
+
+    /**
+     * <code>repeated uint32 owned_chat_bubbles = 15 [packed = true];</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedInt getMutableOwnedChatBubbles() {
+      bitField0_ |= 0x00000040;
+      return ownedChatBubbles;
+    }
+
+    /**
+     * <code>repeated uint32 owned_chat_bubbles = 15 [packed = true];</code>
+     * @param value the ownedChatBubbles to add
+     * @return this
+     */
+    public GetPhoneDataScRsp addOwnedChatBubbles(final int value) {
+      bitField0_ |= 0x00000040;
+      ownedChatBubbles.add(value);
+      return this;
+    }
+
+    /**
+     * <code>repeated uint32 owned_chat_bubbles = 15 [packed = true];</code>
+     * @param values the ownedChatBubbles to add
+     * @return this
+     */
+    public GetPhoneDataScRsp addAllOwnedChatBubbles(final int... values) {
+      bitField0_ |= 0x00000040;
+      ownedChatBubbles.addAll(values);
       return this;
     }
 
@@ -422,12 +422,12 @@ public final class GetPhoneDataScRspOuterClass {
       if ((bitField0_ | other.bitField0_) != 0) {
         bitField0_ = other.bitField0_;
         retcode = other.retcode;
-        curPhoneCase = other.curPhoneCase;
-        curPhoneTheme = other.curPhoneTheme;
         curChatBubble = other.curChatBubble;
-        ownedChatBubbles.copyFrom(other.ownedChatBubbles);
+        curPhoneTheme = other.curPhoneTheme;
+        curPhoneCase = other.curPhoneCase;
         ownedPhoneCases.copyFrom(other.ownedPhoneCases);
         ownedPhoneThemes.copyFrom(other.ownedPhoneThemes);
+        ownedChatBubbles.copyFrom(other.ownedChatBubbles);
       }
       return this;
     }
@@ -441,23 +441,23 @@ public final class GetPhoneDataScRspOuterClass {
       if (other.hasRetcode()) {
         setRetcode(other.retcode);
       }
-      if (other.hasCurPhoneCase()) {
-        setCurPhoneCase(other.curPhoneCase);
+      if (other.hasCurChatBubble()) {
+        setCurChatBubble(other.curChatBubble);
       }
       if (other.hasCurPhoneTheme()) {
         setCurPhoneTheme(other.curPhoneTheme);
       }
-      if (other.hasCurChatBubble()) {
-        setCurChatBubble(other.curChatBubble);
-      }
-      if (other.hasOwnedChatBubbles()) {
-        getMutableOwnedChatBubbles().addAll(other.ownedChatBubbles);
+      if (other.hasCurPhoneCase()) {
+        setCurPhoneCase(other.curPhoneCase);
       }
       if (other.hasOwnedPhoneCases()) {
         getMutableOwnedPhoneCases().addAll(other.ownedPhoneCases);
       }
       if (other.hasOwnedPhoneThemes()) {
         getMutableOwnedPhoneThemes().addAll(other.ownedPhoneThemes);
+      }
+      if (other.hasOwnedChatBubbles()) {
+        getMutableOwnedChatBubbles().addAll(other.ownedChatBubbles);
       }
       return this;
     }
@@ -470,12 +470,12 @@ public final class GetPhoneDataScRspOuterClass {
       cachedSize = -1;
       bitField0_ = 0;
       retcode = 0;
-      curPhoneCase = 0;
-      curPhoneTheme = 0;
       curChatBubble = 0;
-      ownedChatBubbles.clear();
+      curPhoneTheme = 0;
+      curPhoneCase = 0;
       ownedPhoneCases.clear();
       ownedPhoneThemes.clear();
+      ownedChatBubbles.clear();
       return this;
     }
 
@@ -486,9 +486,9 @@ public final class GetPhoneDataScRspOuterClass {
       }
       cachedSize = -1;
       bitField0_ = 0;
-      ownedChatBubbles.clear();
       ownedPhoneCases.clear();
       ownedPhoneThemes.clear();
+      ownedChatBubbles.clear();
       return this;
     }
 
@@ -503,12 +503,12 @@ public final class GetPhoneDataScRspOuterClass {
       GetPhoneDataScRsp other = (GetPhoneDataScRsp) o;
       return bitField0_ == other.bitField0_
         && (!hasRetcode() || retcode == other.retcode)
-        && (!hasCurPhoneCase() || curPhoneCase == other.curPhoneCase)
-        && (!hasCurPhoneTheme() || curPhoneTheme == other.curPhoneTheme)
         && (!hasCurChatBubble() || curChatBubble == other.curChatBubble)
-        && (!hasOwnedChatBubbles() || ownedChatBubbles.equals(other.ownedChatBubbles))
+        && (!hasCurPhoneTheme() || curPhoneTheme == other.curPhoneTheme)
+        && (!hasCurPhoneCase() || curPhoneCase == other.curPhoneCase)
         && (!hasOwnedPhoneCases() || ownedPhoneCases.equals(other.ownedPhoneCases))
-        && (!hasOwnedPhoneThemes() || ownedPhoneThemes.equals(other.ownedPhoneThemes));
+        && (!hasOwnedPhoneThemes() || ownedPhoneThemes.equals(other.ownedPhoneThemes))
+        && (!hasOwnedChatBubbles() || ownedChatBubbles.equals(other.ownedChatBubbles));
     }
 
     @Override
@@ -518,8 +518,8 @@ public final class GetPhoneDataScRspOuterClass {
         output.writeUInt32NoTag(retcode);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        output.writeRawByte((byte) 24);
-        output.writeUInt32NoTag(curPhoneCase);
+        output.writeRawByte((byte) 16);
+        output.writeUInt32NoTag(curChatBubble);
       }
       if ((bitField0_ & 0x00000004) != 0) {
         output.writeRawByte((byte) 40);
@@ -527,25 +527,19 @@ public final class GetPhoneDataScRspOuterClass {
       }
       if ((bitField0_ & 0x00000008) != 0) {
         output.writeRawByte((byte) 72);
-        output.writeUInt32NoTag(curChatBubble);
+        output.writeUInt32NoTag(curPhoneCase);
       }
       if ((bitField0_ & 0x00000010) != 0) {
-        for (int i = 0; i < ownedChatBubbles.length(); i++) {
-          output.writeRawByte((byte) 16);
-          output.writeUInt32NoTag(ownedChatBubbles.array()[i]);
-        }
+        output.writeRawByte((byte) 50);
+        output.writePackedUInt32NoTag(ownedPhoneCases);
       }
       if ((bitField0_ & 0x00000020) != 0) {
-        for (int i = 0; i < ownedPhoneCases.length(); i++) {
-          output.writeRawByte((byte) 56);
-          output.writeUInt32NoTag(ownedPhoneCases.array()[i]);
-        }
+        output.writeRawByte((byte) 58);
+        output.writePackedUInt32NoTag(ownedPhoneThemes);
       }
       if ((bitField0_ & 0x00000040) != 0) {
-        for (int i = 0; i < ownedPhoneThemes.length(); i++) {
-          output.writeRawByte((byte) 64);
-          output.writeUInt32NoTag(ownedPhoneThemes.array()[i]);
-        }
+        output.writeRawByte((byte) 122);
+        output.writePackedUInt32NoTag(ownedChatBubbles);
       }
     }
 
@@ -556,22 +550,25 @@ public final class GetPhoneDataScRspOuterClass {
         size += 1 + ProtoSink.computeUInt32SizeNoTag(retcode);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        size += 1 + ProtoSink.computeUInt32SizeNoTag(curPhoneCase);
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(curChatBubble);
       }
       if ((bitField0_ & 0x00000004) != 0) {
         size += 1 + ProtoSink.computeUInt32SizeNoTag(curPhoneTheme);
       }
       if ((bitField0_ & 0x00000008) != 0) {
-        size += 1 + ProtoSink.computeUInt32SizeNoTag(curChatBubble);
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(curPhoneCase);
       }
       if ((bitField0_ & 0x00000010) != 0) {
-        size += (1 * ownedChatBubbles.length()) + ProtoSink.computeRepeatedUInt32SizeNoTag(ownedChatBubbles);
+        final int dataSize = ProtoSink.computeRepeatedUInt32SizeNoTag(ownedPhoneCases);
+        size += 1 + ProtoSink.computeDelimitedSize(dataSize);
       }
       if ((bitField0_ & 0x00000020) != 0) {
-        size += (1 * ownedPhoneCases.length()) + ProtoSink.computeRepeatedUInt32SizeNoTag(ownedPhoneCases);
+        final int dataSize = ProtoSink.computeRepeatedUInt32SizeNoTag(ownedPhoneThemes);
+        size += 1 + ProtoSink.computeDelimitedSize(dataSize);
       }
       if ((bitField0_ & 0x00000040) != 0) {
-        size += (1 * ownedPhoneThemes.length()) + ProtoSink.computeRepeatedUInt32SizeNoTag(ownedPhoneThemes);
+        final int dataSize = ProtoSink.computeRepeatedUInt32SizeNoTag(ownedChatBubbles);
+        size += 1 + ProtoSink.computeDelimitedSize(dataSize);
       }
       return size;
     }
@@ -588,13 +585,13 @@ public final class GetPhoneDataScRspOuterClass {
             retcode = input.readUInt32();
             bitField0_ |= 0x00000001;
             tag = input.readTag();
-            if (tag != 24) {
+            if (tag != 16) {
               break;
             }
           }
-          case 24: {
-            // curPhoneCase
-            curPhoneCase = input.readUInt32();
+          case 16: {
+            // curChatBubble
+            curChatBubble = input.readUInt32();
             bitField0_ |= 0x00000002;
             tag = input.readTag();
             if (tag != 40) {
@@ -611,17 +608,17 @@ public final class GetPhoneDataScRspOuterClass {
             }
           }
           case 72: {
-            // curChatBubble
-            curChatBubble = input.readUInt32();
+            // curPhoneCase
+            curPhoneCase = input.readUInt32();
             bitField0_ |= 0x00000008;
             tag = input.readTag();
-            if (tag != 18) {
+            if (tag != 50) {
               break;
             }
           }
-          case 18: {
-            // ownedChatBubbles [packed=true]
-            input.readPackedUInt32(ownedChatBubbles, tag);
+          case 50: {
+            // ownedPhoneCases [packed=true]
+            input.readPackedUInt32(ownedPhoneCases, tag);
             bitField0_ |= 0x00000010;
             tag = input.readTag();
             if (tag != 58) {
@@ -629,17 +626,17 @@ public final class GetPhoneDataScRspOuterClass {
             }
           }
           case 58: {
-            // ownedPhoneCases [packed=true]
-            input.readPackedUInt32(ownedPhoneCases, tag);
+            // ownedPhoneThemes [packed=true]
+            input.readPackedUInt32(ownedPhoneThemes, tag);
             bitField0_ |= 0x00000020;
             tag = input.readTag();
-            if (tag != 66) {
+            if (tag != 122) {
               break;
             }
           }
-          case 66: {
-            // ownedPhoneThemes [packed=true]
-            input.readPackedUInt32(ownedPhoneThemes, tag);
+          case 122: {
+            // ownedChatBubbles [packed=true]
+            input.readPackedUInt32(ownedChatBubbles, tag);
             bitField0_ |= 0x00000040;
             tag = input.readTag();
             if (tag != 0) {
@@ -656,21 +653,21 @@ public final class GetPhoneDataScRspOuterClass {
             tag = input.readTag();
             break;
           }
-          case 16: {
-            // ownedChatBubbles [packed=false]
-            tag = input.readRepeatedUInt32(ownedChatBubbles, tag);
+          case 48: {
+            // ownedPhoneCases [packed=false]
+            tag = input.readRepeatedUInt32(ownedPhoneCases, tag);
             bitField0_ |= 0x00000010;
             break;
           }
           case 56: {
-            // ownedPhoneCases [packed=false]
-            tag = input.readRepeatedUInt32(ownedPhoneCases, tag);
+            // ownedPhoneThemes [packed=false]
+            tag = input.readRepeatedUInt32(ownedPhoneThemes, tag);
             bitField0_ |= 0x00000020;
             break;
           }
-          case 64: {
-            // ownedPhoneThemes [packed=false]
-            tag = input.readRepeatedUInt32(ownedPhoneThemes, tag);
+          case 120: {
+            // ownedChatBubbles [packed=false]
+            tag = input.readRepeatedUInt32(ownedChatBubbles, tag);
             bitField0_ |= 0x00000040;
             break;
           }
@@ -685,22 +682,22 @@ public final class GetPhoneDataScRspOuterClass {
         output.writeUInt32(FieldNames.retcode, retcode);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        output.writeUInt32(FieldNames.curPhoneCase, curPhoneCase);
+        output.writeUInt32(FieldNames.curChatBubble, curChatBubble);
       }
       if ((bitField0_ & 0x00000004) != 0) {
         output.writeUInt32(FieldNames.curPhoneTheme, curPhoneTheme);
       }
       if ((bitField0_ & 0x00000008) != 0) {
-        output.writeUInt32(FieldNames.curChatBubble, curChatBubble);
+        output.writeUInt32(FieldNames.curPhoneCase, curPhoneCase);
       }
       if ((bitField0_ & 0x00000010) != 0) {
-        output.writeRepeatedUInt32(FieldNames.ownedChatBubbles, ownedChatBubbles);
-      }
-      if ((bitField0_ & 0x00000020) != 0) {
         output.writeRepeatedUInt32(FieldNames.ownedPhoneCases, ownedPhoneCases);
       }
-      if ((bitField0_ & 0x00000040) != 0) {
+      if ((bitField0_ & 0x00000020) != 0) {
         output.writeRepeatedUInt32(FieldNames.ownedPhoneThemes, ownedPhoneThemes);
+      }
+      if ((bitField0_ & 0x00000040) != 0) {
+        output.writeRepeatedUInt32(FieldNames.ownedChatBubbles, ownedChatBubbles);
       }
       output.endObject();
     }
@@ -723,11 +720,11 @@ public final class GetPhoneDataScRspOuterClass {
             }
             break;
           }
-          case 151120734:
-          case -1679681856: {
-            if (input.isAtField(FieldNames.curPhoneCase)) {
+          case 94167140:
+          case 1828957140: {
+            if (input.isAtField(FieldNames.curChatBubble)) {
               if (!input.trySkipNullValue()) {
-                curPhoneCase = input.readUInt32();
+                curChatBubble = input.readUInt32();
                 bitField0_ |= 0x00000002;
               }
             } else {
@@ -747,24 +744,12 @@ public final class GetPhoneDataScRspOuterClass {
             }
             break;
           }
-          case 94167140:
-          case 1828957140: {
-            if (input.isAtField(FieldNames.curChatBubble)) {
+          case 151120734:
+          case -1679681856: {
+            if (input.isAtField(FieldNames.curPhoneCase)) {
               if (!input.trySkipNullValue()) {
-                curChatBubble = input.readUInt32();
+                curPhoneCase = input.readUInt32();
                 bitField0_ |= 0x00000008;
-              }
-            } else {
-              input.skipUnknownField();
-            }
-            break;
-          }
-          case -1579353334:
-          case -1491735846: {
-            if (input.isAtField(FieldNames.ownedChatBubbles)) {
-              if (!input.trySkipNullValue()) {
-                input.readRepeatedUInt32(ownedChatBubbles);
-                bitField0_ |= 0x00000010;
               }
             } else {
               input.skipUnknownField();
@@ -776,7 +761,7 @@ public final class GetPhoneDataScRspOuterClass {
             if (input.isAtField(FieldNames.ownedPhoneCases)) {
               if (!input.trySkipNullValue()) {
                 input.readRepeatedUInt32(ownedPhoneCases);
-                bitField0_ |= 0x00000020;
+                bitField0_ |= 0x00000010;
               }
             } else {
               input.skipUnknownField();
@@ -788,6 +773,18 @@ public final class GetPhoneDataScRspOuterClass {
             if (input.isAtField(FieldNames.ownedPhoneThemes)) {
               if (!input.trySkipNullValue()) {
                 input.readRepeatedUInt32(ownedPhoneThemes);
+                bitField0_ |= 0x00000020;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case -1579353334:
+          case -1491735846: {
+            if (input.isAtField(FieldNames.ownedChatBubbles)) {
+              if (!input.trySkipNullValue()) {
+                input.readRepeatedUInt32(ownedChatBubbles);
                 bitField0_ |= 0x00000040;
               }
             } else {
@@ -850,17 +847,17 @@ public final class GetPhoneDataScRspOuterClass {
     static class FieldNames {
       static final FieldName retcode = FieldName.forField("retcode");
 
-      static final FieldName curPhoneCase = FieldName.forField("curPhoneCase", "cur_phone_case");
+      static final FieldName curChatBubble = FieldName.forField("curChatBubble", "cur_chat_bubble");
 
       static final FieldName curPhoneTheme = FieldName.forField("curPhoneTheme", "cur_phone_theme");
 
-      static final FieldName curChatBubble = FieldName.forField("curChatBubble", "cur_chat_bubble");
-
-      static final FieldName ownedChatBubbles = FieldName.forField("ownedChatBubbles", "owned_chat_bubbles");
+      static final FieldName curPhoneCase = FieldName.forField("curPhoneCase", "cur_phone_case");
 
       static final FieldName ownedPhoneCases = FieldName.forField("ownedPhoneCases", "owned_phone_cases");
 
       static final FieldName ownedPhoneThemes = FieldName.forField("ownedPhoneThemes", "owned_phone_themes");
+
+      static final FieldName ownedChatBubbles = FieldName.forField("ownedChatBubbles", "owned_chat_bubbles");
     }
   }
 }

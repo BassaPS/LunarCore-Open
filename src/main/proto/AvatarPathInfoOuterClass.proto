@@ -1,0 +1,20 @@
+// Generated candidate. Install only after API and wire checks.
+syntax = "proto2";
+
+option java_package = "emu.lunarcore.proto";
+option java_outer_classname = "AvatarPathInfoOuterClass";
+option java_multiple_files = false;
+
+import "AvatarPathSkillTreeOuterClass.proto";
+import "EquipRelicOuterClass.proto";
+
+message AvatarPathInfo {
+  optional uint32 avatar_id = 1;
+  optional uint32 path_equipment_id = 2;
+  repeated .AvatarPathSkillTree skilltree_list = 6;
+  optional uint32 rank = 8;
+  optional uint32 avatar_skin = 10;
+  optional uint32 enhance_id = 11;
+  repeated .EquipRelic equip_relic_list = 15;
+  repeated uint32 ex_rank_id_list = 5 [packed = true];
+}

@@ -3,12 +3,15 @@ package emu.lunarcore.game.challenge;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.TreeMap;
 import java.util.stream.Stream;
 
 import emu.lunarcore.LunarCore;
 import emu.lunarcore.data.GameData;
 import emu.lunarcore.data.GameDepot;
 import emu.lunarcore.data.excel.ChallengeExcel;
+import emu.lunarcore.data.excel.RewardExcel;
+import emu.lunarcore.game.enums.ItemMainType;
 import emu.lunarcore.game.inventory.ItemParamMap;
 import emu.lunarcore.game.player.BasePlayerManager;
 import emu.lunarcore.game.player.Player;
@@ -101,6 +104,7 @@ public class ChallengeManager extends BasePlayerManager {
         getPlayer().getLineupManager().setCurrentExtraLineup(instance.getCurrentExtraLineup(), false);
         
         // Enter scene
+        var previousScene = getPlayer().getScene();
         boolean success = getPlayer().enterScene(excel.getMapEntranceID(), 0, false);
         if (!success) {
             // Reset lineup/instance if entering scene failed
@@ -110,6 +114,7 @@ public class ChallengeManager extends BasePlayerManager {
             getPlayer().sendPacket(new PacketStartChallengeScRsp(Retcode.CHALLENGE_NOT_EXIST));
             return;
         }
+        if (getPlayer().getScene() == previousScene) instance.reloadCurrentStageEntities();
         
         // Save start positions
         instance.getStartPos().set(getPlayer().getPos());
@@ -123,12 +128,10 @@ public class ChallengeManager extends BasePlayerManager {
         this.lastSecondHalfBuff = secondHalfBuff;
         
         // Set story buffs
-        if (excel.getType() != ChallengeType.MEMORY && (firstHalfBuff != 0 || secondHalfBuff != 0)) {
-            // TODO: set story buffs for each stage individually
-            if (firstHalfBuff != 0)
-                instance.addBuff(firstHalfBuff);
-            if (secondHalfBuff != 0)
-                instance.addBuff(secondHalfBuff);
+        if (excel.getType() != ChallengeType.MEMORY) {
+            // Keep both slots even if one is zero; omitting it shifts the other phase's buff.
+            instance.addBuff(firstHalfBuff);
+            instance.addBuff(secondHalfBuff);
         }
 
         // Send packet
@@ -196,11 +199,13 @@ public class ChallengeManager extends BasePlayerManager {
     }
     
     public synchronized void addHistory(int challengeId, int stars, int score, boolean createExtraData) {
-        // Dont write challenge history if the player didnt get any stars
-        if (stars <= 0) return;
+        // A completed zero-star run can still have an earned PF score or clear record.
+        if (stars < 0 || score < 0) return;
         
         // Get history info
         var info = this.getHistory().computeIfAbsent(challengeId, id -> new ChallengeHistory(getPlayer(), id));
+        var excel = GameData.getChallengeExcelMap().get(challengeId);
+        if (excel != null) info.setGroupId(excel.getGroupID());
         
         // Create extra data
         if (createExtraData) {
@@ -209,8 +214,36 @@ public class ChallengeManager extends BasePlayerManager {
 
         // Set
         info.setStars(stars);
-        info.setScore(score);
+        info.setScore(Math.max(info.getScore(), score));
         info.save();
+    }
+
+    /** Compatible additive AS record: update a whole run's node pair only when its total improves. */
+    public synchronized void addBossHistory(ChallengeInstance instance) {
+        addScoredHistory(instance);
+    }
+
+    /** PF uses the same native split-score fields without the AS stage-info union. */
+    public synchronized void addStoryHistory(ChallengeInstance instance) {
+        addScoredHistory(instance);
+    }
+
+    private void addScoredHistory(ChallengeInstance instance) {
+        if (!instance.isWin()) return;
+        int id = instance.getChallengeId();
+        var history = getHistory().computeIfAbsent(id, key -> new ChallengeHistory(getPlayer(), key));
+        history.setGroupId(instance.getExcel().getGroupID());
+        history.setStars(instance.getStars());
+        if (instance.getTotalScore() >= history.getScore()) {
+            history.setScore(instance.getTotalScore());
+            var extra = history.getExtraData();
+            extra.setScore1(instance.getScoreStage1());
+            extra.setScore2(instance.getScoreStage2());
+            extra.setBuff1(instance.getBuffs() != null && instance.getBuffs().size() > 0 ? instance.getBuffs().getInt(0) : 0);
+            extra.setBuff2(instance.getBuffs() != null && instance.getBuffs().size() > 1 ? instance.getBuffs().getInt(1) : 0);
+            extra.setCompleted(true);
+        }
+        history.save();
     }
     
     public synchronized List<TakenChallengeRewardInfo> takeRewards(int groupId) {
@@ -223,57 +256,77 @@ public class ChallengeManager extends BasePlayerManager {
         
         // Get total stars
         int totalStars = 0;
-        for (ChallengeHistory ch : this.getHistory().values()) {
-            // Legacy compatibility
-            if (ch.getGroupId() == 0) {
-                var challengeExcel = GameData.getChallengeExcelMap().get(ch.getChallengeId());
-                if (challengeExcel == null) continue;
-                
-                ch.setGroupId(challengeExcel.getGroupID());
-                ch.save();
-            }
-            
-            // Add total stars
-            if (ch.getGroupId() == groupId) {
-                totalStars += ch.getTotalStars();
-            }
+        // Current resource membership is authoritative. This also reads old groupId=0
+        // documents without migrating them or counting foreign/orphan history entries.
+        for (var challengeExcel : GameData.getChallengeExcelMap().values()) {
+            if (challengeExcel.getGroupID() != groupId) continue;
+            var history = this.getHistory().get(challengeExcel.getId());
+            if (history != null) totalStars += history.getTotalStars();
         }
         
         // Rewards
         List<TakenChallengeRewardInfo> rewardInfos = new ArrayList<>();
         ItemParamMap rewardItems = new ItemParamMap();
+        var eligible = new TreeMap<Integer, RewardExcel>();
+        var taken = this.getTakenRewards().get(groupId);
         
         // Get challenge rewards
         for (var challengeReward : challengeRewardLine) {
+            int starCount = challengeReward.getStarCount();
+            if (starCount < 0 || starCount >= Long.SIZE) {
+                LunarCore.getLogger().error("Invalid challenge reward threshold group={} stars={}", groupId, starCount);
+                return null;
+            }
             // Check if we have enough stars to take this reward
             if (totalStars < challengeReward.getStarCount()) {
                 continue;
             }
             
-            // Get reward info
-            var reward = this.getTakenRewards().computeIfAbsent(groupId, x -> new ChallengeGroupReward(getPlayer(), groupId));
-            
             // Check if reward has been taken
-            if (reward.hasTakenReward(challengeReward.getStarCount())) {
+            if (taken != null && taken.hasTakenReward(starCount)) {
                 continue;
             }
             
-            // Set reward as taken
-            reward.setTakenReward(challengeReward.getStarCount());
-            
             // Get reward excel
             var rewardExcel = GameData.getRewardExcelMap().get(challengeReward.getRewardID());
-            if (rewardExcel == null) continue;
+            if (rewardExcel == null || rewardExcel.getRewards() == null || rewardExcel.getRewards().isEmpty()) {
+                LunarCore.getLogger().warn("Challenge reward unavailable group={} stars={} reward={}",
+                        groupId, starCount, challengeReward.getRewardID());
+                return null;
+            }
+            var previous = eligible.putIfAbsent(starCount, rewardExcel);
+            if (previous != null) {
+                if (previous.getId() != rewardExcel.getId()) {
+                    LunarCore.getLogger().error("Conflicting challenge rewards group={} stars={}", groupId, starCount);
+                    return null;
+                }
+                continue;
+            }
+            for (var entry : rewardExcel.getRewards().int2IntEntrySet()) {
+                var item = GameData.getItemExcelMap().get(entry.getIntKey());
+                if (entry.getIntValue() <= 0 || item == null || item.getItemMainType() == null
+                        || item.getItemMainType() == ItemMainType.Unknown) {
+                    LunarCore.getLogger().warn("Challenge reward item unavailable group={} reward={} item={}",
+                            groupId, rewardExcel.getId(), entry.getIntKey());
+                    return null;
+                }
+            }
+        }
+
+        // Build the entire eligible payload before persisting any claim marker.
+        for (var entry : eligible.entrySet()) {
+            int starCount = entry.getKey();
+            var rewardExcel = entry.getValue();
             
             // Add rewards
             var proto = TakenChallengeRewardInfo.newInstance()
-                    .setStarCount(challengeReward.getStarCount());
+                    .setStarCount(starCount);
             
             // Create item param protos
-            for (var entry : rewardExcel.getRewards().int2IntEntrySet()) {
+            for (var item : rewardExcel.getRewards().int2IntEntrySet()) {
                 Item itemProto = Item.newInstance()
-                        .setItemId(entry.getIntKey())
-                        .setNum(entry.getIntValue());
+                        .setItemId(item.getIntKey())
+                        .setNum(item.getIntValue());
                 
                 proto.getMutableRewardList().addItemList(itemProto);
             }
@@ -281,11 +334,26 @@ public class ChallengeManager extends BasePlayerManager {
             rewardInfos.add(proto);
             
             // Add to reward item param map
-            rewardItems.add(rewardExcel.getRewards());
+            for (var item : rewardExcel.getRewards().int2IntEntrySet()) {
+                int id = item.getIntKey();
+                long amount = (long) rewardItems.get(id) + item.getIntValue();
+                if (amount > Integer.MAX_VALUE) {
+                    LunarCore.getLogger().warn("Challenge reward item total exceeds int32 group={} item={}", groupId, id);
+                    return null;
+                }
+                rewardItems.put(id, (int) amount);
+            }
         }
-        
+
+        if (rewardInfos.isEmpty()) return rewardInfos;
+        var reward = this.getTakenRewards().computeIfAbsent(groupId, x -> new ChallengeGroupReward(getPlayer(), groupId));
+        // Keep the existing claim-before-grant ordering; save the entire batch once.
+        // Inventory and claim documents do not share a database transaction.
+        reward.setTakenRewards(eligible.keySet());
         // Add items to inventory
         getPlayer().getInventory().addItems(rewardItems);
+        // Virtual currencies live on Player, unlike the separately saved material items.
+        getPlayer().save();
         
         // Return reward infos
         return rewardInfos;

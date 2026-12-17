@@ -1,0 +1,17 @@
+// Generated candidate. Install only after API and wire checks.
+syntax = "proto2";
+
+option java_package = "emu.lunarcore.proto";
+option java_outer_classname = "GetBagScRspOuterClass";
+option java_multiple_files = false;
+
+import "EquipmentOuterClass.proto";
+import "MaterialOuterClass.proto";
+import "RelicOuterClass.proto";
+
+message GetBagScRsp {
+  repeated .Equipment equipment_list = 1;
+  repeated .Material material_list = 11;
+  repeated .Relic relic_list = 12;
+  optional uint32 retcode = 14;
+}

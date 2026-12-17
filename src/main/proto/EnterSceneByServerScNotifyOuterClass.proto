@@ -1,0 +1,16 @@
+// Generated candidate. Install only after API and wire checks.
+syntax = "proto2";
+
+option java_package = "emu.lunarcore.proto";
+option java_outer_classname = "EnterSceneByServerScNotifyOuterClass";
+option java_multiple_files = false;
+
+import "EnterSceneReasonOuterClass.proto";
+import "LineupInfoOuterClass.proto";
+import "SceneInfoOuterClass.proto";
+
+message EnterSceneByServerScNotify {
+  optional .EnterSceneReason reason = 8;
+  optional .LineupInfo lineup = 13;
+  optional .SceneInfo scene = 15;
+}

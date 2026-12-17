@@ -1,0 +1,16 @@
+{
+  "upstream_revision": "0861525f0e7cf8b91617c8a3ae8f5e1036306d64",
+  "adapted_via_source_sha256": {
+    "hsr-server-core/src/transport/ec2b.rs": "d73d36bfa2cf1682bdffbe00d3f99fadd1a34ab05944f766c2ebe493b5cd0ce4",
+    "hsr-server-core/src/transport/xor.rs": "2234f0326abf27200d023150138db87dfc0a20bf0d49140c180ff94968528174",
+    "hsr-server-core/third_party/ViaGenshin/LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "hsr-server-core/third_party/ViaGenshin/NOTICE.md": "3ade2e5ec0e9fe4fafa236cd423f9d6bc5435911f308af3f3cadae4c4ff5d014",
+    "hsr-server-core/third_party/ViaGenshin/SOURCE.json": "8781cad6faa4c0eab13d3f71c6674e7a22bd680e76f2a0327fa527af3f9c196c"
+  },
+  "constants_counts": {
+    "round_keys": 176,
+    "key_xor": 16,
+    "inverse_sbox": 256,
+    "inverse_row_order": 16
+  }
+}

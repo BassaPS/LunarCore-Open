@@ -1,0 +1,3416 @@
+// Primary beta4.7.52 wire schema; names from independently verified reference identities.
+syntax = "proto3";
+package lunar.gridfight4752;
+option java_package = "emu.lunarcore.proto.gridfight4752";
+option java_outer_classname = "GridFightProtocol4752";
+
+enum GridFightUpdateSource {
+  GridFightUpdateSource_None = 0;
+  GridFightUpdateSource_Role = 1;
+  GridFightUpdateSource_Equipment = 2;
+  GridFightUpdateSource_Dummy = 3;
+  GridFightUpdateSource_Reserved4 = 4;
+}
+
+message GridFightRoleBattleModeInfo {
+  uint32 mode = 1;
+  uint32 IHHNLLAJAGB = 2;
+}
+
+message ABNBACCKMDL {
+  uint32 MDNAGANGNKK = 2;
+}
+
+message GridFightSyncResultData {
+  GridFightUpdateSrcType update_source = 3;
+  repeated uint32 effect_param_list = 7;
+  repeated GridFightSyncData update_dynamic_list = 8;
+}
+
+message GridFightSectionProgressInfo {
+  repeated JKPOIHGIFFG section_list = 1;
+}
+
+enum AvatarType {
+  AvatarType_None = 0;
+  AvatarType_AvatarTrialType = 1;
+  AvatarType_AvatarLimitType = 2;
+  AvatarType_AvatarFormalType = 3;
+  AvatarType_AvatarAssistType = 4;
+  AvatarType_AvatarAetherDivideType = 5;
+  AvatarType_AvatarUpgradeAvailableType = 6;
+  AvatarType_AvatarGridFightType = 7;
+  AvatarType_AvatarFixedPathType = 8;
+  AvatarType_AvatarReturnAssistType = 9;
+}
+
+enum GridFightEquipCraftSource {
+  GridFightEquipCraftSource_KGridFightEquipCraftSourceNone = 0;
+  GridFightEquipCraftSource_KGridFightEquipCraftSourceManual = 1;
+  GridFightEquipCraftSource_KGridFightEquipCraftSourceTrack = 2;
+  GridFightEquipCraftSource_KGridFightEquipCraftSourceRecommend = 3;
+}
+
+enum ACOKICDKFCI {
+  ACOKICDKFCI_LHLEHMPKDPB = 0;
+  ACOKICDKFCI_LKKKMLMOMDI = 1;
+  ACOKICDKFCI_KJLFGHAFPFP = 2;
+  ACOKICDKFCI_FJDHALMPDAO = 3;
+  ACOKICDKFCI_MJMCGPFLDIM = 4;
+}
+
+message ACPJGBNCGHP {
+  uint32 AMIFDFAHMDM = 1;
+  map<uint32, int32> additional_properties = 7;
+}
+
+message GridFightTraitBattleStatistics {
+  uint32 trait_id = 1;
+  repeated OBIMHNFFLEM MFJCLCJNAFO = 2;
+  double damage = 3;
+  double secondary_damage = 4;
+}
+
+message AEFKMCGKCBJ {
+}
+
+message AFCBKJEFKPG {
+  bool MHBFIGLMLFG = 2;
+  GridFightDropInfo CLHLMNAPLNC = 7;
+  IBBDHFAEFNH status = 11;
+  uint32 progress = 12;
+  repeated uint32 CBACAMKJFMI = 13;
+  uint32 id = 14;
+  BGMLEJCOFPK CCDGGDMHMLF = 15;
+}
+
+message SceneMonster {
+  uint32 cur_hp = 3;
+  uint32 max_hp = 8;
+  GridFightSceneMonsterExtraInfo extra_info = 10;
+  uint32 monster_id = 14;
+}
+
+message AFPJPEABFKH {
+  uint32 EAKBFELDDBF = 15;
+}
+
+message AGGDDAJLAEB {
+  uint32 INLHPJMOOMO = 7;
+  double IDONFFOACIL = 15;
+}
+
+message GridFightUseHackOptionCsReq {
+  uint32 enemy_hp_percent = 1;
+  uint32 option_id = 6;
+}
+
+message GridFightMonsterInfo {
+  uint32 unknown_field_5 = 5;
+  uint32 monster_id = 9;
+  uint32 IMDKLKONINF = 11;
+  uint32 MIPDAFDLJPB = 12;
+  uint32 role_star = 13;
+}
+
+message GridFightRoundBeginActionRequest {
+}
+
+message AKDPLDPGGKF {
+  uint32 role_id = 3;
+  uint32 effect_id = 8;
+  repeated uint32 DAHOEGKELCI = 9;
+  uint32 trait_id = 13;
+}
+
+message AKHEHAMBLEB {
+  int64 start_time = 6;
+  int64 KAHFEFACFIE = 10;
+}
+
+message AMEMKFNABGG {
+  bool GNLMBJCPING = 1;
+  repeated uint32 ILOLFNPALJH = 2;
+  uint32 PIKBPDAMGML = 3;
+  uint32 ODHIDLBAPIG = 4;
+  map<uint32, uint64> HEDHGPKEGBI = 5;
+}
+
+message GridFightConsumableRecommendTargetInfo {
+  uint32 role_unique_id = 6;
+}
+
+message AMFPHALPHMF {
+  uint32 param = 5;
+  FDKAFBBHPFL type = 13;
+}
+
+message AMNAMDLMADK {
+  uint32 DNJCAMKKLPB = 1;
+  uint32 cost = 7;
+}
+
+message AOFMDLLDIHG {
+  uint32 skill_id = 1;
+  double delay = 2;
+  repeated uint32 battle_target_list = 3;
+  double damage = 4;
+  double LHJMDKJDGAH = 5;
+}
+
+message GridFightDropParam {
+  oneof NEBNJDMFELO {
+    uint32 role_star = 101;
+    uint32 PIHGNNMBCEJ = 102;
+  }
+}
+
+message BAAGMMIDHDB {
+  BCCIJHPLJOJ DBIIPEEDBHI = 2;
+}
+
+message BattleGridFigntAvatarCoreRoleInfo {
+  repeated uint32 grid_fight_avatar_list = 1;
+  repeated uint32 LKNGKJCFFBH = 2;
+}
+
+message BBHDDIPACEC {
+}
+
+message BCCIJHPLJOJ {
+  OHMDHKGAEMM param = 3;
+  uint32 DCAHJELNJNP = 10;
+  uint32 section_id = 13;
+}
+
+message GridFightDropEntry {
+  GridFightDropType drop_type = 1;
+  uint32 item_id = 2;
+  uint32 num = 3;
+  GridFightDropParam param = 5;
+}
+
+message GridFightConsumableRemoveTargetInfo {
+  uint32 role_unique_id = 8;
+}
+
+message BDIIMNDEADO {
+  repeated KOCDIMHKAMH BCGOAIPKGIK = 1;
+}
+
+message BDLBHJGNCFM {
+  bool IAJCPLMAACH = 1;
+  repeated FGEOPPMIHJM HPKFKBKOADP = 3;
+  uint32 DLIANLGFMBG = 5;
+  bool ACKOKJBBPKH = 6;
+  bool BKOGIFHEKHH = 9;
+  uint32 GFJDGNKAOFK = 10;
+  uint32 GFGJOKJGGCO = 11;
+  uint32 DOAHJPPPMGM = 12;
+}
+
+message BDNAPDDNGFL {
+  repeated uint32 COEPPADBDIA = 1;
+}
+
+message GridFightConsumableUpgradeTargetInfo {
+  uint32 equipment_unique_id = 13;
+}
+
+message BFMDDFLMAKD {
+  repeated BattleGridFightEquipInfo grid_fight_equipment_list = 1;
+  map<uint32, uint32> additional_properties = 2;
+  uint32 PHEHJENMMII = 3;
+}
+
+message BGABEIOCONI {
+  uint32 HAFOKMHCGFM = 13;
+}
+
+enum BGMLEJCOFPK {
+  BGMLEJCOFPK_NLCDGIPGFDJ = 0;
+  BGMLEJCOFPK_ENPLACDLJGA = 1;
+  BGMLEJCOFPK_DACEMIDFHOG = 2;
+  BGMLEJCOFPK_CLKHDBBDHFJ = 3;
+  BGMLEJCOFPK_NCMIMINMBDM = 4;
+}
+
+message BJALEHOMFKH {
+  uint32 trait_id = 8;
+  repeated uint32 OLPPMEAMFFO = 13;
+  uint32 effect_id = 15;
+}
+
+message BJFLPMNPFFK {
+  uint32 MDNAGANGNKK = 10;
+}
+
+message GridFightEmptyGameItemInfo {
+}
+
+message BKAKHDGJLFO {
+  uint32 BCIGPPFMLJB = 5;
+}
+
+message BKIKOGNAECK {
+  uint32 DNMFNFCLOOM = 12;
+  uint32 PEBCBLBLMPH = 14;
+}
+
+message BLJEJFMKEII {
+  oneof MMCGBGDJIPN {
+    CJHPPLHFNAB FODLGHIFJGC = 1;
+    FHOHCAIFHNA GLDHCIBNBAG = 2;
+  }
+}
+
+message BMBBPPJKALE {
+  uint32 effect_id = 3;
+  uint32 trait_id = 5;
+  repeated uint32 BKGAFMHHIHI = 7;
+  uint32 CBKPBAIKCCC = 9;
+}
+
+message BMHEAGKIILO {
+  OGEIHMPCFKA LDLDLHBCFCF = 11;
+  bool BJDOINAHDLN = 13;
+}
+
+message BODGPACJIDJ {
+  uint32 AFEDCLCMIPE = 4;
+}
+
+message GridFightRarityWeightEntry {
+  uint32 rarity = 3;
+  uint32 weight = 14;
+}
+
+message BPENENIMEFE {
+  GridFightDropInfo GHBBCIIPHKJ = 2;
+  uint32 quest_id = 7;
+  bool IJJDEHIPOEL = 9;
+}
+
+message BattleAvatar {
+  AvatarType avatar_type = 1;
+  uint32 id = 2;
+  uint32 level = 3;
+  uint32 rank = 4;
+  uint32 index = 5;
+  repeated AvatarSkillTree skilltree_list = 6;
+  repeated BattleEquipment equipment_list = 7;
+  uint32 hp = 8;
+  uint32 promotion = 10;
+  repeated BattleRelic relic_list = 11;
+  uint32 world_level = 12;
+  uint32 assist_uid = 13;
+  AMEMKFNABGG ALNJENINBPN = 15;
+  SpBarInfo sp_bar = 16;
+  uint32 GDIMKFNECOK = 17;
+  repeated AvatarSkillTree CHEFGGPEJKL = 18;
+  uint32 enhanced_id = 19;
+  repeated uint32 IGDEHGIKFJA = 20;
+}
+
+message BattleEventBattleInfo {
+  uint32 battle_event_id = 1;
+  BattleEventProperty status = 2;
+  repeated AOFMDLLDIHG skill_info = 3;
+  double NEMOMKPCCMG = 4;
+  double LIOCBCEJAIF = 5;
+  double total_damage = 6;
+  double GPPOHBEGNNO = 7;
+  double DOGFPDEIECH = 8;
+  double DHHEBNINHDE = 9;
+}
+
+message BattleGridFightEquipInfo {
+  uint32 grid_fight_equipment_id = 2;
+  map<uint32, uint32> convert_property_to_fixpoint = 4;
+  uint32 unique_id = 5;
+  map<uint32, double> OPEMKBPFFDN = 6;
+  NKAFNCBDJAH PMAEBPKJCLL = 8;
+}
+
+message BattleGridFightSpecialBattleInfo {
+  uint32 cur_level_id = 1;
+  uint32 PFBDNGHMBII = 2;
+  uint32 rogue_money = 3;
+  repeated GFNAPELNFIC ICOPGAJFKHE = 4;
+  repeated GFNAPELNFIC OMCLLCNKAHE = 5;
+  repeated uint32 LLIFKMANADH = 6;
+  EAENAFJCEFD HPHJGIEKMAA = 7;
+  repeated uint32 FPONJJMJFAE = 8;
+  uint32 grid_fight_cur_level_exp = 9;
+  uint32 LJGPHGDDBKE = 11;
+  repeated uint32 DCKIGAHCNMJ = 12;
+  uint32 cur_wave = 14;
+  repeated OEMOIGDNPNP LONFKFCFDND = 17;
+  repeated HLFOOKANNDE HNJPIDFKNIK = 18;
+  repeated uint32 BLLKCBJGAEB = 19;
+  bool CHKBOLNIPMO = 20;
+  uint32 GMBPGBIJGGE = 21;
+  IDJIAGLCAPE INPNMBJNPPK = 22;
+  uint32 NBKKKKKEMEH = 23;
+  repeated uint32 PMLEEGOGPIF = 25;
+  repeated PMNLJEJKLOD GMGPFAIONNG = 26;
+  uint32 LJHKBJIBCGK = 27;
+}
+
+message BattleGridFightTraitEffectInfo {
+  uint32 effect_id = 1;
+  oneof NEBNJDMFELO {
+    BattleGridFightTraitCoreRoleInfo trait_core_role = 101;
+    BattleGridFigntAvatarCoreRoleInfo avatar_core_info = 102;
+    GridFightTraitEffectLevelInfo trait_effect_level_info = 103;
+    KFMKBMJPEIC JLCLHAKNMLL = 104;
+    CPMNHNHKLBK LFIDNOAECMN = 105;
+    MOGMLBIJMEH FLDEMEJEODJ = 106;
+    BFMDDFLMAKD IFDICIIOHHI = 107;
+    BDIIMNDEADO GIKNCJMJLFE = 108;
+    GHCEOIMHKJI MCCMPFENGCD = 109;
+    LFNNCOMFBMD KDBKIPPHMFI = 110;
+    CPNNACGJFHC MBFPDONDIEM = 111;
+  }
+}
+
+message GridFightBuyGoodsScRsp {
+  uint32 retcode = 1;
+  repeated uint32 goods_index_list = 3;
+}
+
+message CAMIICJDOBO {
+  oneof FFBBOFAGGDI {
+    MLAENDOFBCK NCGOOEMOBIC = 13;
+    EFIEAIJBHIB ECDACDNDHGO = 15;
+  }
+}
+
+message GridFightGetFormationCsReq {
+}
+
+message CCKPBIKOIBB {
+  uint32 LKMEMKLGIIK = 1;
+}
+
+message CDEFMKKDEHH {
+  uint32 role_id = 5;
+}
+
+message CEGNNCDOEPL {
+  repeated uint32 HJIOELDCANJ = 7;
+}
+
+message CEHDAMJJFOE {
+  uint32 JNJBMFJHBHD = 4;
+  uint32 ENNOJCBAJEN = 6;
+  uint32 MDNAGANGNKK = 12;
+}
+
+message CEHMHNJPDGC {
+  repeated uint32 PNHBEHLICFL = 6;
+  uint32 COPNJMBGNDO = 12;
+  uint32 MOEACNEIGJK = 13;
+}
+
+message CENBJOMMJGD {
+  uint32 item_count = 2;
+  uint32 item_type = 11;
+}
+
+message CFFDCICDAKK {
+  repeated BPENENIMEFE EKBOGBMPAPJ = 4;
+}
+
+message CGLCHFIKLPJ {
+  oneof FFBBOFAGGDI {
+    IFJHBKDGDAG HJJPILGEFKK = 1;
+    HGGGKJMCJOO HCDIBHEDDEC = 10;
+  }
+}
+
+message CGNAHGDKAFC {
+  repeated MLGNKOCLDCO BCGOAIPKGIK = 1;
+  uint32 EMLBKOKEAOH = 6;
+  bool FACDMAKFOCH = 9;
+}
+
+message CHAIHAICBCE {
+  HOIDGPICBOJ type = 4;
+}
+
+message CHDNPFMOKKI {
+  uint32 item_id = 7;
+  uint32 DNJCAMKKLPB = 12;
+}
+
+message GridFightKilledMonsterInfo {
+  uint32 monster_index = 1;
+  uint32 monster_id = 2;
+}
+
+message CJHPPLHFNAB {
+  EMLFDPFAPJP BJMJBLCMPAL = 1;
+  repeated KCIEGDGJMBE AHBOCLNGFNM = 2;
+}
+
+message GridFightInvestmentSelectActionRequest {
+  uint32 augment_id = 10;
+}
+
+message GridFightPermanentGameInfo {
+  GridFightTalentInfo talent = 6;
+  map<uint32, GLHCHCJMFGA> FBJMBJKMAJA = 12;
+  bool PMFHAPIFFPO = 14;
+}
+
+message GridFightContextData {
+  repeated uint32 initial_equipment_id_list = 5;
+}
+
+message CLKKNDMGLPP {
+  repeated uint32 LKNGKJCFFBH = 8;
+}
+
+message GridFightDropInfo {
+  repeated GridFightDropEntry drop_list = 1;
+}
+
+message CNBHPJFFLEF {
+  repeated uint32 OJNEFBJHCCK = 1;
+  bool is_effect = 4;
+}
+
+message GridFightRecommendEquipmentActionInfo {
+  repeated uint32 equipment_id_list = 4;
+}
+
+message BattleTarget {
+  uint32 id = 1;
+  uint32 progress = 2;
+  uint32 total_progress = 3;
+}
+
+message CONKAFGLHFE {
+  uint32 PLAIPMBIHGJ = 1;
+  uint32 IANFMIJBKAF = 10;
+}
+
+message CPMNHNHKLBK {
+  uint32 role_id = 1;
+}
+
+message GridFightRoleBattleStatistics {
+  uint32 role_id = 1;
+  double damage = 2;
+  double secondary_damage = 5;
+  map<uint32, double> ICECCHMAGNO = 6;
+  uint32 CAKAOJGILMG = 7;
+  uint32 OKMHKBOJBOB = 8;
+}
+
+message CPNNACGJFHC {
+  uint32 JHJJPIAPPHO = 1;
+}
+
+message CPOHGANENDF {
+  uint32 GOIIFKKGGBJ = 1;
+  uint32 JGEHHFCJOCL = 12;
+}
+
+message GridFightSingleValueItemInfo {
+  uint32 KHHFIEPDHHD = 1;
+}
+
+message DDGEFKPIJJJ {
+  repeated uint32 DDIFKADGIBO = 9;
+  uint32 DLFMGAGIFOH = 11;
+  uint32 FEGDEOEHLFD = 12;
+  uint32 KKIOBDHKPPK = 15;
+}
+
+message DFIIJBMPKIE {
+  uint32 FJLIFIIJGPH = 5;
+}
+
+enum GridFightUpdateGlobalHpReason {
+  GridFightUpdateGlobalHpReason_KUpdateGlobalHpNone = 0;
+  GridFightUpdateGlobalHpReason_KSubGlobalHpBaseCost = 1;
+  GridFightUpdateGlobalHpReason_KSubGlobalHpExtraCost = 2;
+  GridFightUpdateGlobalHpReason_KSubGlobalHpThresholdCost = 3;
+  GridFightUpdateGlobalHpReason_KSubGlobalHpEffectCost = 4;
+  GridFightUpdateGlobalHpReason_KSubGlobalHpAugment = 5;
+  GridFightUpdateGlobalHpReason_KSubGlobalHpPrayQuest = 6;
+  GridFightUpdateGlobalHpReason_KSubGlobalHpEquip = 7;
+  GridFightUpdateGlobalHpReason_AHNGEPIENDG = 8;
+  GridFightUpdateGlobalHpReason_KAddGlobalHpTalent = 101;
+  GridFightUpdateGlobalHpReason_KAddGlobalHpAugment = 102;
+  GridFightUpdateGlobalHpReason_KAddGlobalHpFinalBattleTurn = 103;
+  GridFightUpdateGlobalHpReason_KSetGlobalHpRevive = 201;
+}
+
+message DFJMFJHEHLN {
+  repeated uint32 PNJIPHJJONG = 14;
+}
+
+message BattleTargetList {
+  repeated BattleTarget battle_target_list = 1;
+}
+
+message GridFightSupplyRerollActionRequest {
+}
+
+enum DFNHMOGNJGJ {
+  DFNHMOGNJGJ_NCOCLMJIIEH = 0;
+  DFNHMOGNJGJ_HPKIIGODDFO = 1;
+  DFNHMOGNJGJ_LANDHEPBBAD = 2;
+}
+
+message DFOFPKEOPEH {
+  repeated BCCIJHPLJOJ OJOHFAHBKGE = 10;
+}
+
+message GridFightEliteBranchRerollActionRequest {
+}
+
+message AvatarSkillTree {
+  uint32 point_id = 1;
+  uint32 level = 2;
+}
+
+message DKMMDJAOBHG {
+  HOIDGPICBOJ type = 13;
+}
+
+message DKPHAFPGDLO {
+  uint32 JGDOICIEMAH = 1;
+  uint32 IOEAFFEEDFM = 2;
+}
+
+enum GridFightEquipDressSource {
+  GridFightEquipDressSource_None = 0;
+  GridFightEquipDressSource_Manual = 1;
+  GridFightEquipDressSource_Recommend = 2;
+}
+
+message DNHFCHGALDA {
+  uint32 PEBCBLBLMPH = 7;
+  map<uint32, uint32> NFNAEEMPGKN = 10;
+}
+
+message DOMKCMJFAID {
+  uint32 KHHFIEPDHHD = 15;
+}
+
+message GridFightRoundBeginActionInfo {
+}
+
+message DPMFDKPNHDA {
+  DPMFDKPNHDA_CIFHNDPEOJA_ADONMICAGJF op_type = 1;
+}
+
+enum DPMFDKPNHDA_CIFHNDPEOJA_ADONMICAGJF {
+  ADONMICAGJF_EEFPODDLKLJ = 0;
+  ADONMICAGJF_PBHKKAHPKGB = 1;
+}
+
+message EAENAFJCEFD {
+  repeated uint32 MMGPKJOJIPM = 1;
+  repeated uint32 FGPGOPOCAPN = 2;
+}
+
+message EBBJLHBAGCJ {
+  uint32 ODPELJAIPHL = 1;
+  repeated uint32 GLNPAOLFPDI = 2;
+}
+
+message EBBKABIIOJB {
+  uint32 role_id = 1;
+  uint32 IEOGEFBLNEL = 2;
+  uint32 MDNAGANGNKK = 6;
+}
+
+message EDCFKACPFNB {
+  uint32 CKGJIKJDHCJ = 1;
+}
+
+message EDJFEKPHLFN {
+}
+
+message EEODAFPJLFE {
+  repeated uint32 PNHBEHLICFL = 5;
+  uint32 effect_id = 13;
+  uint32 trait_id = 15;
+}
+
+message EFDODBOLHGK {
+  uint32 ACNHOEDFDEM = 10;
+}
+
+message EFIEAIJBHIB {
+}
+
+message EHALAAICMKI {
+  uint32 IIJHFJFPIHK = 8;
+}
+
+message EJEFKJGAKOO {
+  uint32 trait_id = 12;
+  uint32 MENFBEDCBHB = 13;
+  uint32 effect_id = 14;
+}
+
+message ELBEHADNLBB {
+  uint32 LPFGIGJDLFM = 4;
+  repeated uint32 KBECJMLLCEJ = 8;
+}
+
+message BattleRelic {
+  uint32 id = 1;
+  uint32 level = 2;
+  uint32 main_affix_id = 3;
+  repeated RelicAffix sub_affix_list = 4;
+  uint32 unique_id = 5;
+  uint32 set_id = 6;
+  uint32 type = 7;
+  uint32 rarity = 8;
+}
+
+message GridFightForgeEquipmentInfo {
+  uint32 grid_fight_equipment_id = 7;
+}
+
+message GridFightSpecialGoodsInfo {
+  uint32 special_goods_id = 4;
+}
+
+message BattleEquipment {
+  uint32 id = 1;
+  uint32 level = 2;
+  uint32 promotion = 3;
+  uint32 rank = 4;
+}
+
+message ELPPDAHKLBE {
+}
+
+message GridFightUseHackOptionScRsp {
+  uint32 retcode = 8;
+}
+
+message EMLFDPFAPJP {
+  uint32 NAEAGNLBKAM = 1;
+  uint32 MHPPIKLBNMD = 2;
+}
+
+message EMOGKOKPCAC {
+  uint32 GAACGAMLFDN = 9;
+  uint32 GLKHAHHNPPA = 10;
+}
+
+message EPELDFBCCEK {
+  uint32 priority = 7;
+  uint32 BGFFICLCKHE = 13;
+}
+
+message GridFightPortalBuffRerollAction {
+}
+
+message GridFightSavedValueUpdate {
+  map<string, uint32> saved_values = 11;
+}
+
+message FAEAEFEECCA {
+}
+
+message FAFBDGCEAHD {
+  uint32 trait_id = 7;
+  uint32 AFKKLDMAEDJ = 13;
+}
+
+message FBDLJKEBPHM {
+  uint32 role_id = 8;
+  uint32 MDNAGANGNKK = 9;
+  map<uint32, uint32> JPIHLKGCBPC = 14;
+}
+
+message FBFBMMAAFCP {
+  uint32 EMFCEMPHOPI = 5;
+  uint32 NBPFMFMKJHI = 12;
+}
+
+message FBKIFPOEGGO {
+  repeated LKHAJCACPBH BBEEGMDAMIB = 5;
+}
+
+message FCABIGNMAPL {
+  uint32 CKKDAEMFDPA = 7;
+}
+
+message FCPHBDPJCLK {
+  repeated uint32 KBECJMLLCEJ = 6;
+}
+
+message FDGKFJFICDN {
+  uint32 OCPEPEMNNEK = 1;
+  double delay = 2;
+}
+
+message GridFightUpdateGameRefScRsp {
+  uint32 retcode = 2;
+  string EGCPAOEAGLF = 8;
+  string PEOODHOAJMP = 15;
+}
+
+enum FDKAFBBHPFL {
+  FDKAFBBHPFL_NLCDGIPGFDJ = 0;
+  FDKAFBBHPFL_GIKNCJMJLFE = 1;
+  FDKAFBBHPFL_MCKHGIEJLHM = 2;
+  FDKAFBBHPFL_NMPABPJHGPE = 3;
+}
+
+message FFECECBAEEH {
+  repeated OGEIHMPCFKA DKEIDONNDCJ = 13;
+}
+
+message FGEOPPMIHJM {
+  uint32 IHHNLLAJAGB = 12;
+}
+
+message GridFightForgeRoleActionInfo {
+  uint32 LCLPEJHEAID = 3;
+  repeated PGECGKEKFNC CKJAKKNOHEK = 13;
+}
+
+message FHBHIHJAOPB {
+  uint32 DCAHJELNJNP = 5;
+  uint32 ODDKKGOJHFO = 7;
+  uint32 DMLFGGDECDN = 11;
+}
+
+message FHCEIOHLADG {
+  uint32 pos = 1;
+  uint32 LHHONKJPPDC = 2;
+  uint32 KFGOKFKHOPB = 3;
+  uint32 LLLOOKPGGGG = 4;
+}
+
+message FHKKPNDLLLO {
+  uint32 portal_buff_id = 1;
+}
+
+message FHOHCAIFHNA {
+  uint32 HILINOJPLGA = 1;
+  double difficulty_ratio = 2;
+  uint32 PGGDEHKKINP = 11;
+  uint32 style_level = 12;
+  uint32 style_exp = 13;
+}
+
+message GridFightContextValueInfo {
+  map<uint32, uint32> DKMNOPCJDDC = 3;
+  uint32 FMNPBOJGLFI = 5;
+  uint32 context_value_version = 7;
+  map<string, uint32> context_value_map = 9;
+}
+
+enum FKGIEPHGACD {
+  FKGIEPHGACD_EJKDKAJPDCO = 0;
+  FKGIEPHGACD_MPLMPPCDJGF = 1;
+}
+
+message FKILNIGOKBF {
+  uint32 role_id = 4;
+}
+
+message FKJMGFOPHHN {
+  uint32 LCLPEJHEAID = 5;
+  repeated FLFHACPLDJE CKJAKKNOHEK = 8;
+}
+
+message FLFHACPLDJE {
+  oneof OFJBCEDFLKL {
+    uint32 gold = 8;
+    PGECGKEKFNC BDPIMPJOJBK = 13;
+  }
+}
+
+message FMBACDOFCAL {
+  bool ELBPNDIENDL = 1;
+  uint32 unique_id = 8;
+  repeated uint64 PHDNJGJLPOP = 9;
+  uint32 IHHNLLAJAGB = 11;
+  uint32 role_id = 12;
+  uint32 MDNAGANGNKK = 15;
+}
+
+message GridFightLineupHpSyncInfo {
+  uint32 current_hp = 6;
+  uint32 max_hp = 11;
+}
+
+message GridFightTraitEffectLevelInfo {
+  uint32 trait_effect_level_exp = 1;
+  map<uint32, GridFightDropInfo> trait_effect_level_reward = 2;
+}
+
+message FNNFHNKHIDD {
+  uint32 PFIKCNFBGHE = 9;
+}
+
+message FOCOJIDPAGO {
+  uint32 effect_id = 2;
+  repeated uint32 EGJDILDEAKP = 7;
+  uint32 trait_id = 12;
+}
+
+message FPGNLIEPKCA {
+  uint32 FMNPBOJGLFI = 2;
+  map<string, uint32> POCKGKDFLKK = 6;
+}
+
+message FPHPFJLAJDK {
+  uint32 LKMEMKLGIIK = 1;
+  uint32 pos = 2;
+  uint32 unique_id = 5;
+}
+
+message BattleGridFightTraitCoreRoleInfo {
+  uint32 role_id = 1;
+  uint32 unique_id = 2;
+}
+
+message GridFightBattleStatisticsInfo {
+  GridFightDamageSttInfo damage_statistics = 1;
+  repeated GridFightSectionRecordInfo FNJNKKMNKIM = 10;
+}
+
+message GridFightConsumableCopyTargetInfo {
+  uint32 role_unique_id = 3;
+}
+
+message GridFightOpenOrbResultScNotify {
+  GridFightDropInfo drop_info = 10;
+  uint32 unique_id = 12;
+}
+
+message GridFightLevelUpdateInfo {
+  GridFightLevelDisplayInfo current_level_info = 3;
+  uint32 added_exp = 10;
+  GridFightLevelDisplayInfo previous_level_info = 14;
+}
+
+message GEIBJKJDOHO {
+  uint32 trait_id = 5;
+  repeated uint32 FJBFGEIGMHF = 6;
+  uint32 effect_id = 11;
+}
+
+message GFNAPELNFIC {
+  uint32 CLFBBAPEPML = 1;
+  bool is_locked = 2;
+  DKPHAFPGDLO JBNMAOFOFPE = 3;
+}
+
+message GFOMAIAIDFA {
+  uint32 IEOGEFBLNEL = 9;
+}
+
+message GGFHGKGJOOB {
+  map<uint32, uint32> OBHKKOFDEFG = 8;
+  uint32 MJIGJEGMCML = 11;
+  repeated AMNAMDLMADK OGDKJPDFFAI = 13;
+}
+
+message GGHAADPCOAA {
+  uint32 OKFEMIMJLME = 7;
+  uint32 CAAKCKEPMEK = 14;
+}
+
+message GHCEOIMHKJI {
+  uint32 EIMIIHEDKFM = 1;
+}
+
+message GHKEBIOFDHI {
+  uint32 progress = 5;
+  uint32 target = 6;
+  uint32 trait_id = 12;
+}
+
+message GHMKAOJPAPO {
+  uint32 IHHNLLAJAGB = 6;
+}
+
+message GHMLCIMANAM {
+  ACOKICDKFCI BGEAMGMALCL = 6;
+  repeated uint32 GEJEJNNMGGP = 8;
+  uint32 HDCJFJNBNBA = 9;
+}
+
+message GILMFECEBFE {
+  uint32 PEBCBLBLMPH = 6;
+  uint32 EOPHMLBEPGK = 12;
+}
+
+message GridFightInvestmentRerollActionRequest {
+  uint32 augment_id = 13;
+}
+
+message GKLDOELMEIN {
+  uint32 unique_id = 13;
+}
+
+message GLHCHCJMFGA {
+  uint32 MPJPLKKJNGE = 5;
+  uint32 EABKMELHIML = 10;
+  uint32 GDAKCOICIDA = 11;
+}
+
+message GLIBGKGGEJL {
+  repeated uint32 PDABDEJBPEL = 1;
+  uint32 NKDDBPGDAEE = 2;
+}
+
+message GridFightSeasonExpInfo {
+  uint32 exp = 3;
+  uint32 level = 11;
+}
+
+message GridFightSettleAvatarInfo {
+  repeated uint32 grid_fight_avatar_list = 7;
+}
+
+message GridFightLockInfo {
+  GridFightLockType lock_type = 1;
+  GridFightLockReason lock_reason = 5;
+}
+
+message BattleBuff {
+  uint32 id = 1;
+  uint32 level = 2;
+  uint32 owner_index = 3;
+  uint32 wave_flag = 4;
+  repeated uint32 target_index_list = 5;
+  map<string, float> dynamic_values = 6;
+}
+
+message GNIIDINFPDO {
+  repeated uint32 JHGCJKCHNCO = 4;
+  repeated uint32 MOOIOOBHGKB = 5;
+}
+
+message GNOBLNOCEHA {
+  bool IJCOONGGKNF = 1;
+  repeated OGEIHMPCFKA DKEIDONNDCJ = 4;
+  uint32 GLKHAHHNPPA = 7;
+  repeated uint32 HJIOELDCANJ = 8;
+  uint32 GAACGAMLFDN = 10;
+  uint32 GOIIFKKGGBJ = 11;
+  repeated FMBACDOFCAL FNNEPMAPOOF = 12;
+  uint32 JGEHHFCJOCL = 14;
+}
+
+message GridFightSettleBasicInfo {
+  repeated uint32 FMEOHKHGMJM = 1;
+  uint32 route_id = 3;
+  uint32 section_id = 4;
+  uint32 max_lineup_hp = 5;
+  uint32 division_id = 11;
+  uint32 battles_finished = 13;
+  uint32 chapter_id = 14;
+  uint32 lineup_hp = 15;
+}
+
+message GPCFHMLMDHC {
+  uint32 unique_id = 12;
+}
+
+message GridFightArchiveData {
+  bool IECKKCHJMLP = 5;
+  uint32 LJNGPCKPJLF = 8;
+  uint32 GEGMHOMNBDG = 9;
+  int64 OBNEAIPKGKL = 11;
+  GridFightFinishInfo BFLLJJBHLDF = 12;
+  uint32 BAAGDILLLME = 13;
+  uint32 PMBNKEFCICH = 14;
+}
+
+message GridFightAugmentInfo {
+  uint32 augment_id = 1;
+}
+
+message GridFightBackToPrepareCsReq {
+}
+
+message LFDIMJCMNDJ {
+  uint32 PLDKENJLKME = 4;
+}
+
+message GridFightBuyExpCsReq {
+}
+
+message GridFightBuyExpScRsp {
+  uint32 retcode = 3;
+}
+
+message GridFightBuyGoodsCsReq {
+  repeated uint32 goods_index_list = 13;
+  bool buy_all = 15;
+}
+
+message GridFightConsumableInfo {
+  uint32 num = 1;
+  uint32 round_cnt = 2;
+  uint32 group_id = 5;
+  uint32 item_id = 6;
+  uint32 source = 9;
+  oneof NEBNJDMFELO {
+    HODMAGEMEJD EFAKDFMPKCE = 1161;
+  }
+}
+
+message GridFightConsumableTargetInfo {
+  oneof NEBNJDMFELO {
+    DFIIJBMPKIE CEBGLMPKPDC = 318;
+    GridFightConsumableRecommendTargetInfo recommend_target = 593;
+    GridFightConsumableUpgradeTargetInfo upgrade_target = 1176;
+    IGLKPANBNBN GGDGOBFGDBD = 1310;
+    GridFightConsumableCopyTargetInfo copy_target = 1472;
+    GridFightConsumableRemoveTargetInfo remove_target = 1483;
+    GridFightConsumableRollTargetInfo roll_target = 1485;
+    ABNBACCKMDL DECONIENEJG = 1506;
+  }
+}
+
+message GridFightConsumableUpdateInfo {
+  int32 item_stack_count = 5;
+  uint32 group_id = 7;
+  uint32 round_cnt = 8;
+  uint32 num = 11;
+  GridFightConsumableInfo MCKHGIEJLHM = 12;
+  uint32 item_id = 14;
+  oneof NEBNJDMFELO {
+    HODMAGEMEJD EFAKDFMPKCE = 4;
+  }
+}
+
+message GridFightCurrentInfo {
+  GridFightGameData game_data = 2;
+  uint32 division_id = 3;
+  GridFightPendingAction pending_action = 4;
+  uint32 season = 6;
+  GridFightContextData context_data = 8;
+  uint32 unique_id = 9;
+  bool is_overlock = 10;
+  MNJAPPADDIC HHHHDNAKEGE = 12;
+  repeated GridFightGameInfo game_info_list = 13;
+  uint32 MPJPLKKJNGE = 14;
+}
+
+message GridFightCurrentTask {
+  uint32 progress = 3;
+  uint32 NLIDEKJOFMG = 14;
+}
+
+message GridFightDamageSttInfo {
+  repeated GridFightRoleDamageStatistics role_statistics = 2;
+  repeated GridFightTraitDamageStatistics trait_statistics = 6;
+  repeated GridFightAugmentDamageStatistics augment_statistics = 12;
+}
+
+message GridFightDestroyWeeklyRewardCsReq {
+  repeated uint32 GDCFLPLFJCI = 4;
+}
+
+message GridFightDestroyWeeklyRewardScRsp {
+  uint32 retcode = 5;
+  NDLNIKCCALK MGBNEAHCDMA = 13;
+}
+
+message GridFightEncounterInfo {
+  repeated GridFightMonsterWaveInfo monster_wave_list = 2;
+  GridFightDropInfo drop_info = 4;
+  uint32 encounter_id = 5;
+  uint32 penalty_rule_id = 7;
+  uint32 enemy_difficulty_add = 11;
+}
+
+message GridFightEndBattleStageNotify {
+  uint32 keep_win_gold = 2;
+  uint32 chapter_id = 3;
+  uint32 route_id = 4;
+  uint32 interest_gold = 5;
+  uint32 keep_win_count = 6;
+  uint32 progress_percent = 8;
+  GridFightDamageSttInfo damage_statistics = 9;
+  uint32 section_id = 11;
+  map<uint32, GridFightDropInfo> drop_item_map = 12;
+  bool is_perfect_finish = 15;
+  uint32 lineup_hp_after = 93;
+  OEJKAOKHPPL reason = 334;
+  uint32 previous_keep_win_count = 526;
+  uint32 basic_gold = 643;
+  GridFightLevelUpdateInfo level_update_info = 645;
+  uint32 max_lineup_hp = 960;
+  uint32 dead_line_percent = 1830;
+  uint32 lineup_hp_before = 1882;
+  repeated GridFightHpModifyInfo hp_modify_list = 1967;
+}
+
+message GridFightEnterBattleStageCsReq {
+}
+
+message GridFightEnterBattleStageScRsp {
+  SceneBattleInfo battle_info = 13;
+  uint32 retcode = 15;
+}
+
+message GridFightEnterBonfireCsReq {
+}
+
+message KHPBBLLNJEF {
+  uint32 retcode = 9;
+}
+
+message GridFightEquipCraftCsReq {
+  uint32 target_equipment_id = 2;
+  GridFightEquipCraftSource source = 4;
+  repeated uint32 material_unique_id_list = 10;
+  uint32 track_id = 11;
+}
+
+message GridFightEquipCraftScRsp {
+  uint32 retcode = 10;
+}
+
+message GridFightEquipDressCsReq {
+  GridFightEquipDressSource source = 1;
+  uint32 equipment_unique_id = 2;
+  uint32 role_unique_id = 10;
+}
+
+message GridFightEquipDressScRsp {
+  uint32 retcode = 7;
+}
+
+message GridFightEquipmentInfo {
+  uint32 unique_id = 1;
+  bool HLHGALNKHAL = 5;
+  uint32 grid_fight_equipment_id = 8;
+  uint32 source = 9;
+  uint32 MCGHFJCBBMK = 10;
+  bool IODIJBEHEGF = 11;
+  bool KGGHEHCBMGA = 13;
+  map<uint32, uint32> convert_property_to_fixpoint = 15;
+}
+
+message GridFightFinishTutorialCsReq {
+  uint32 EGAPEGCKDFJ = 3;
+}
+
+message GridFightFinishTutorialScRsp {
+  uint32 retcode = 11;
+}
+
+message GridFightGameAugmentAdd {
+  GridGameAugmentInfo update_augment_info = 14;
+}
+
+message GridFightGameAugmentSync {
+  repeated GridGameAugmentInfo sync_augment_info = 5;
+}
+
+message GridFightGameAugmentUpdate {
+  GridGameAugmentInfo update_augment_info = 15;
+}
+
+message GridFightGameBasicInfo {
+  uint32 max_avatar_count = 1;
+  repeated RoleTrackEquipmentInfo MIIDIMOCPEB = 2;
+  repeated uint32 ONHDKLIMLNM = 3;
+  uint32 buy_exp_cost = 4;
+  uint32 lineup_hp = 5;
+  uint32 max_active_role_count = 6;
+  uint32 keep_win_count = 7;
+  uint32 max_interest_gold = 8;
+  uint32 CPKLHPJMMDO = 9;
+  uint32 max_lineup_hp = 10;
+  uint32 player_level = 11;
+  uint32 off_field_max_count = 12;
+  uint32 level_exp = 13;
+  uint32 gold = 14;
+  uint32 max_player_level = 15;
+  GridFightLockInfo lock_info = 23;
+  string GBGOBPOOPGO = 92;
+  repeated uint32 JCMCCGHFIAN = 338;
+  repeated uint32 module_id_list = 1429;
+  string ANIBGAAIAHF = 1933;
+  GridFightSyncCurrentTaskInfo current_task_info = 2023;
+}
+
+message GridFightGameData {
+  repeated GridFightGameItemInfo game_item_list = 3;
+}
+
+message GridFightGameInfo {
+  oneof LEOIAOFBBFA {
+    GridFightGameItemsInfo items_info = 2;
+    GridFightGameShopInfo shop_info = 3;
+    GridFightGameOrbInfo orb_info = 5;
+    GridFightGameAugmentSync augment_info = 6;
+    GridFightLevelInfo level_info = 9;
+    GridFightGameTraitInfo trait_info = 10;
+    GridFightGameBasicInfo basic_info = 11;
+    GridFightGameTeamInfo team_info = 13;
+    GridFightPrayQuestInfo pray_quest_info = 14;
+    GridFightContextValueInfo context_value_info = 15;
+    FBKIFPOEGGO OGKMAKNOPOD = 1003;
+    GNOBLNOCEHA LEGMAJLHBLA = 1218;
+  }
+}
+
+message GridFightGameItemInfo {
+  uint32 unique_id = 6;
+  GridFightGameItemDescriptor descriptor = 9;
+  bool PNJCLPNFIGA = 13;
+  oneof FMEKLFFDPGG {
+    NCGOAFOBAFJ MGHJGHMNBAH = 94;
+    KJJGLJEHPJE IJNOAEIAGEP = 103;
+    DFOFPKEOPEH AOCBIJJLGML = 159;
+    HLBNJJNHCIE EPKCCOPBDDA = 189;
+    GFOMAIAIDFA PDADFOGABLJ = 214;
+    JABJGAJAMPN EPPKKHMNHBN = 264;
+    ICJOOGHDGDC POPELGJEIFP = 282;
+    IEOMGIBLHJB INDGPPMDFND = 337;
+    LHMLIGPHOKP LJBBFDMAEOH = 347;
+    NCPLNIMCJGO IIKHFCNBAHD = 384;
+    CONKAFGLHFE ONKMJAGNECC = 429;
+    KBEKJKNCMCL KPHBBLHOPHF = 430;
+    GridFightCountItemInfo count_info = 490;
+    GridFightEmptyGameItemInfo empty_info = 522;
+    ILDEFHMIDKP LBFBINFMGNF = 560;
+    PIFMLFKCOOG GBHONNJKEHL = 601;
+    NCPKKIAJKHJ CJJGFHCBONB = 625;
+    PPBJJJMJOBN IBNBALOPKMM = 646;
+    FHBHIHJAOPB GLGPBLLICAG = 649;
+    HPMNCENLCAB KHNNNFBIAMA = 651;
+    AGGDDAJLAEB CLFNPNNIFGE = 667;
+    KPMOCBIIMHH NIOCABOLGLO = 702;
+    HCIFBGJCPDM OAJOEEODJAO = 707;
+    PEGMFOHNNFL LKKIMPILMNC = 714;
+    IDGNEKJDCMJ FOJGMIIPKNO = 741;
+    HEHOBDGMMJM INHGPDPNILL = 786;
+    FAFBDGCEAHD FKBIGANCEPD = 848;
+    KCLMHIOBNLA BLKNIKDBHHK = 871;
+    GridFightHackStateInfo hack_state_info = 919;
+    ONLFOIONDAF CHHEGLGPCCH = 991;
+    ILEPGGBNADM GLLNPIHFOFP = 1024;
+    AKHEHAMBLEB FHKFMFKNMCH = 1044;
+    FBDLJKEBPHM AOGFFCECKPK = 1051;
+    CEHDAMJJFOE PGCBFHOPLEP = 1058;
+    PIKKAEBHIKF NPHCPBDKLCH = 1065;
+    EBBKABIIOJB PKKEMDFHBCD = 1076;
+    OPJALEIKFAC EJEEHDPBHLI = 1171;
+    DNHFCHGALDA FEBKDLAFODG = 1258;
+    BKIKOGNAECK KEHCIIEOLMD = 1272;
+    GridFightSingleValueItemInfo single_value_info = 1310;
+    EHALAAICMKI ALEIDFMKMHD = 1312;
+    IFGCHHHMFNE GBIBJIIDAKM = 1324;
+    ELPPDAHKLBE DNLGBJLPDCE = 1396;
+    AEFKMCGKCBJ KJJFBPOJCPJ = 1429;
+    NAEGCNHKCAB POKDMODKGPA = 1563;
+    CNBHPJFFLEF PDHEDGGOPGL = 1583;
+    DOMKCMJFAID PPIIBIANJEC = 1611;
+    FCABIGNMAPL FLELIBAJPEC = 1612;
+    GHMLCIMANAM BKAFGJDFMLF = 1617;
+    GridFightRoleHistoryInfo role_history_info = 1637;
+    HDOLIECDHAO BBGLCDJPLMF = 1652;
+    HPAJCFPNKAJ LOLMNJLLNKO = 1668;
+    FBFBMMAAFCP IJAFFOCBKJI = 1713;
+    CDEFMKKDEHH KCPCJHHEBCH = 1736;
+    ACPJGBNCGHP PGOEHADDMAF = 1761;
+    OHBLOLLNHIC CMBMNLHAECG = 1766;
+    HHNBCLPNDFI LFBGLMMDMCD = 1836;
+    EDJFEKPHLFN DDCOCJIEBLL = 1879;
+    GridFightPlayerLevelProgressionInfo player_level_progression = 1917;
+    IDEDIHLMEHL GEKCCCPGBGJ = 1935;
+    MNMNOBGOFJD OACLADDIPNO = 1967;
+    GILMFECEBFE PNMLHBJOABC = 2003;
+    MMKFIDNBEBI FGELIOCIHKK = 2022;
+    MDBELHLNMEO LAMPKAPPPPE = 2024;
+  }
+}
+
+message GridFightGameItemSyncInfo {
+  repeated GridFightEquipmentInfo grid_fight_equipment_list = 8;
+  repeated GridFightConsumableUpdateInfo update_grid_fight_consumable_list = 10;
+}
+
+message GridFightGameItemsInfo {
+  repeated GridFightEquipmentInfo grid_fight_equipment_list = 5;
+  repeated GridFightConsumableInfo grid_fight_consumable_list = 12;
+}
+
+message GridFightGameOrbInfo {
+  repeated PFBCBNMKFAK ODCMJGHEOMG = 14;
+  repeated GridGameOrbInfo grid_game_orb_list = 15;
+}
+
+message GridFightGamePortalBuffInfo {
+  uint32 portal_buff_id = 2;
+}
+
+message GridFightGameShopInfo {
+  uint32 refresh_cost = 1;
+  uint32 shop_id = 2;
+  repeated GridFightShopGoodsInfo goods_list = 3;
+  repeated uint32 role_pool_list = 6;
+  bool locked = 10;
+  GridFightRarityWeightInfo rarity_weight_info = 15;
+}
+
+message GridFightGameTeamInfo {
+  repeated uint32 PLEIPHJGFIE = 2;
+  repeated GridGameForgeItemInfo forge_item_list = 3;
+  repeated GridGameNpcInfo grid_game_npc_list = 10;
+  repeated FPHPFJLAJDK KCOMPKMJCMC = 11;
+  repeated GridGameRoleInfo grid_game_role_list = 14;
+}
+
+message GridFightGameTraitInfo {
+  repeated GridFightRoleSwitchEntry role_switch_list = 12;
+  repeated GridGameTraitInfo grid_fight_trait_info = 14;
+}
+
+message GridFightGetArchiveCsReq {
+  MLJIILDNDPL type = 4;
+}
+
+message GridFightGetArchiveScRsp {
+  uint32 retcode = 9;
+  repeated GridFightArchiveData MCGGPONOCKC = 13;
+  MLJIILDNDPL type = 15;
+}
+
+message GridFightGetDataCsReq {
+}
+
+message GridFightGetDataScRsp {
+  GridFightCurrentInfo current_info = 5;
+  GridFightSystemInfo system_info = 6;
+  uint32 retcode = 8;
+}
+
+message GridFightHandBookAugmentInfo {
+  repeated uint32 unlocked_augment_id_list = 6;
+  repeated uint32 seen_augment_id_list = 7;
+}
+
+message GridFightHandBookEquipInfo {
+  repeated uint32 grid_fight_item_list = 9;
+}
+
+message GridFightHandBookInfo {
+  ODKODPBCDKD NNIJIFGJJJA = 1;
+  GridFightHandBookAugmentInfo augment_info = 3;
+  GNIIDINFPDO KJIJEGAHLGB = 6;
+  GridFightHandBookMonsterInfo monster_info = 8;
+  GridFightHandBookEquipInfo equip_info = 10;
+  GridFightHandBookRoleInfo role_info = 13;
+  GridFightHandBookPortalInfo portal_info = 14;
+  LLBMKOILIDN EECJFCNKKMB = 15;
+}
+
+message GridFightHandBookMonsterInfo {
+  repeated uint32 monster_id_list = 1;
+}
+
+message GridFightHandBookPortalInfo {
+  repeated uint32 seen_portal_id_list = 6;
+  repeated uint32 unlocked_portal_id_list = 13;
+}
+
+message GridFightHandBookRoleInfo {
+  repeated uint32 role_id_list = 15;
+}
+
+message GridFightHandlePendingActionScRsp {
+  uint32 queue_position = 2;
+  uint32 retcode = 13;
+}
+
+message GridFightHandlePendingActionCsReq {
+  uint32 queue_position = 1;
+  oneof FGLIODAJFML {
+    GridFightPortalBuffRerollAction portal_reroll_action = 133;
+    LFONAPFHAOB HHNHGJMOGDD = 136;
+    GridFightReturnPreparationActionRequest return_preparation_action = 172;
+    GridFightEliteBranchRerollActionRequest elite_branch_reroll_action = 303;
+    PGGJPHKJJON FKEAHOKGDPO = 333;
+    GridFightPortalBuffSelectAction portal_select_action = 343;
+    DPMFDKPNHDA FMHPKKDEHNC = 472;
+    GridFightRoundBeginActionRequest round_begin_action = 481;
+    JKNGGJGFFPN BMFKPELKAJF = 503;
+    EJEFKJGAKOO LAJGNNBOLDG = 586;
+    GridFightEliteBranchSelectActionRequest elite_branch_select_action = 619;
+    GridFightRecommendEquipmentSelectActionRequest recommend_equipment_select_action = 700;
+    PFGCMKIJBBH PLJBPFHFAHL = 728;
+    PDKGKIDCBKA HOKCPPPLJIO = 885;
+    HBKDINBIIGK JMJOAOCJAAG = 922;
+    NIJPHAAONFB DKDFDGJGIHM = 941;
+    FNNFHNKHIDD CFDIPFKBFJB = 991;
+    GridFightSupplyRerollActionRequest supply_reroll_action = 1036;
+    OCABBNOOBJL CPDDOGMLFLA = 1105;
+    GHMKAOJPAPO PBEJCFAJLGE = 1140;
+    KCCPHHGCPMP IOHJGOENAPF = 1165;
+    LPHPNIEAMLL MHBGJCOIMPA = 1340;
+    GridFightInvestmentSelectActionRequest investment_select_action = 1377;
+    LPAENEHIBJP DPBFGOMKGMB = 1407;
+    PIGDLDBFEMI FJGGFOJBAKF = 1430;
+    MGHGMNKNJAE KDGAJCHDFOK = 1441;
+    GKLDOELMEIN PKHJLKNGCGH = 1471;
+    IDOJADMFGKF NFBJINKLLLK = 1486;
+    FKILNIGOKBF LFIDNOAECMN = 1515;
+    BKAKHDGJLFO EJHBPFJOBKB = 1535;
+    BGABEIOCONI PFEBKFJOGKO = 1570;
+    JGHCHCCMCBM JACEOLDFKDD = 1608;
+    GridFightInvestmentRerollActionRequest investment_reroll_action = 1671;
+    IBLPDLHBAMO GEPGMIEPBMB = 1684;
+    NNFPCAPDENH KEBDKGKEJDD = 1705;
+    PDDMLHPGOOL DPKFJEEJABC = 1716;
+    GridFightTraitEffectSelectEnhanceActionRequest trait_effect_select_enhance_action = 1727;
+    EFDODBOLHGK ENMJFJGIOEM = 1900;
+    DKMMDJAOBHG OKPMJOCEKBC = 1911;
+    CAMIICJDOBO IIDBLCFAAPC = 1936;
+    GridFightSupplySelectActionRequest supply_select_action = 1975;
+  }
+}
+
+message GridFightHpModifyInfo {
+  uint32 change_value = 1;
+  int32 current_hp = 6;
+  GridFightUpdateGlobalHpReason reason = 7;
+  uint32 source_id = 8;
+  int32 previous_hp = 12;
+}
+
+message GridFightInfo {
+  repeated BattleAvatar background_avatar_list = 1;
+  uint32 battle_wave_id = 2;
+  uint32 grid_fight_lineup_hp = 3;
+  uint32 max_active_role_count = 4;
+  repeated GridFightTraitInfo grid_fight_trait_info = 7;
+  repeated GridFightRoleInfo grid_game_role_list = 8;
+  uint32 penalty_bonus_rule_id = 9;
+  repeated GridFightAugmentInfo sync_augment_info = 10;
+  GridFightNodeInfo node_info = 11;
+  uint32 enemy_difficulty_level = 12;
+  uint32 season = 13;
+  repeated GridFightPortalInfo grid_fight_portal_buff_list = 14;
+  bool is_overlock = 15;
+  uint32 division_id = 16;
+  repeated GridFightNPCInfo grid_game_npc_list = 17;
+  repeated GridFightProjectionInfo KCOMPKMJCMC = 18;
+  uint32 active_role_count = 19;
+  map<string, uint32> role_saved_values = 20;
+  uint32 enemy_hp_percent = 21;
+  bool MEHFNAEMMFE = 22;
+  KJFEHJMAIAA NJBNOFIEDDE = 23;
+}
+
+message GridFightLayerInfo {
+  bool completed = 8;
+  oneof EFECLPJFOCM {
+    GridFightLayerData data = 1768;
+  }
+}
+
+message GridFightLevelInfo {
+  repeated BCCIJHPLJOJ OOMMIIKPHBC = 1;
+  GridFightLayerInfo layer_info = 3;
+  uint32 route_id = 4;
+  repeated GridFightAffixInfo affix_info_list = 5;
+  repeated GridFightCampInfo camp_info_list = 6;
+  repeated GridFightGamePortalBuffInfo grid_fight_portal_buff_list = 8;
+  GridFightSectionProgressInfo section_progress_info = 9;
+  GridFightBattleStatisticsInfo battle_statistics_info = 10;
+  GridFightBossInfo boss_info = 11;
+  KOMPNJAMLPM ANJBLBEOJND = 12;
+  uint32 section_id = 13;
+  uint32 chapter_id = 14;
+}
+
+message GridFightLevelSyncInfo {
+  uint32 chapter_id = 4;
+  GridFightLayerInfo layer_info = 6;
+  uint32 section_id = 10;
+}
+
+enum GridFightLockReason {
+  GridFightLockReason_None = 0;
+  GridFightLockReason_Reserved1 = 1;
+  GridFightLockReason_Reserved2 = 2;
+  GridFightLockReason_PendingAction = 3;
+  GridFightLockReason_IPHCCJFGFEK = 4;
+}
+
+message GridFightLockShopCsReq {
+  bool is_lock = 4;
+}
+
+message GridFightLockShopScRsp {
+  uint32 retcode = 12;
+}
+
+enum GridFightLockType {
+  GridFightLockType_None = 0;
+  GridFightLockType_Gameplay = 6;
+  GridFightLockType_Reserved7 = 7;
+  GridFightLockType_Reserved8 = 8;
+  GridFightLockType_KBGPCLEPFPN = 9;
+}
+
+message GridFightNPCInfo {
+  uint32 unique_id = 1;
+  uint32 npc_id = 2;
+  uint32 pos = 3;
+  repeated BattleGridFightEquipInfo grid_fight_equipment_list = 4;
+}
+
+message GridFightOrbSyncInfo {
+  uint32 unique_id = 8;
+  uint32 orb_item_id = 10;
+}
+
+message GridFightPendingAction {
+  OEJKAOKHPPL reason = 5;
+  uint32 queue_position = 7;
+  oneof FGLIODAJFML {
+    OEGLNPAMFNH JACEOLDFKDD = 150;
+    HADBACOKEJN FMHPKKDEHNC = 202;
+    GridFightRoundBeginActionInfo round_begin_action = 265;
+    GridFightSupplyActionInfo supply_action = 270;
+    FOCOJIDPAGO PFEBKFJOGKO = 434;
+    HFCFMFONGIE DPBFGOMKGMB = 490;
+    CHAIHAICBCE OKPMJOCEKBC = 568;
+    BMBBPPJKALE KDGAJCHDFOK = 569;
+    GridFightPortalBuffActionInfo portal_action = 601;
+    AKDPLDPGGKF GEPGMIEPBMB = 667;
+    MHJIOJNNPDM HOKCPPPLJIO = 683;
+    EEODAFPJLFE DPKFJEEJABC = 876;
+    GridFightForgeRoleActionInfo HHNHGJMOGDD = 888;
+    BDLBHJGNCFM EEKMIAMGHFL = 903;
+    MMFBHOGIAML JMJOAOCJAAG = 1047;
+    GridFightRecommendEquipmentActionInfo recommend_equipment_action = 1159;
+    CFFDCICDAKK IOHJGOENAPF = 1297;
+    FCPHBDPJCLK EJHBPFJOBKB = 1352;
+    NGNKIIOHBAI PKHJLKNGCGH = 1430;
+    GridFightEliteBranchActionInfo elite_branch_action = 1469;
+    GridFightAugmentActionInfo investment_action = 1522;
+    NCEPOLNLNKH IIDBLCFAAPC = 1566;
+    GEIBJKJDOHO LAJGNNBOLDG = 1664;
+    INGKACKDMMK FJGGFOJBAKF = 1714;
+    GridFightReturnPreparationActionInfo return_preparation_action = 1720;
+    ELBEHADNLBB PLJBPFHFAHL = 1764;
+    CEHMHNJPDGC BMFKPELKAJF = 1840;
+    GridFightTraitEffectSelectEnhanceActionInfo trait_effect_select_enhance_action = 1881;
+    BJALEHOMFKH LFIDNOAECMN = 1887;
+    FKJMGFOPHHN CFDIPFKBFJB = 1920;
+    IPGOPLALEJG FKEAHOKGDPO = 2014;
+  }
+}
+
+message GridFightPendingAugmentInfo {
+  uint32 reroll_count = 3;
+  uint32 free_reroll_count = 9;
+  uint32 augment_id = 12;
+}
+
+message GridFightPermanentTalentEnableCsReq {
+  uint32 FGCLPKIDGFK = 2;
+}
+
+message GridFightPermanentTalentEnableScRsp {
+  uint32 retcode = 6;
+  uint32 CKHCLKOALKE = 10;
+}
+
+message GridFightPermanentTalentResetCsReq {
+}
+
+message GridFightPermanentTalentResetScRsp {
+  uint32 retcode = 15;
+}
+
+message GridFightPlayerLevelSyncInfo {
+  uint32 level = 10;
+  uint32 max_level = 11;
+  uint32 exp = 13;
+}
+
+message GridFightPortalBuffActionInfo {
+  uint32 free_reroll_count = 1;
+  uint32 reroll_count = 2;
+  uint32 select_count = 7;
+  repeated uint32 portal_id_list = 8;
+}
+
+message GridFightPortalInfo {
+  uint32 portal_buff_id = 1;
+}
+
+message GridFightProjectionInfo {
+  uint32 unique_id = 1;
+  uint32 LKMEMKLGIIK = 2;
+  uint32 pos = 3;
+}
+
+message GridFightQuitLeaveGamePlayCsReq {
+}
+
+message GridFightQuitLeaveGamePlayScRsp {
+  uint32 retcode = 2;
+}
+
+message GridFightQuitSettleCsReq {
+}
+
+message GridFightQuitSettleScRsp {
+  uint32 retcode = 7;
+}
+
+message GridFightRecycleItemCsReq {
+  uint32 PEBCBLBLMPH = 8;
+}
+
+message GridFightRecycleItemScRsp {
+  uint32 retcode = 11;
+}
+
+message GridFightRecycleRoleCsReq {
+  uint32 unique_id = 6;
+}
+
+message GridFightRecycleRoleScRsp {
+  uint32 retcode = 9;
+}
+
+message GridFightRefreshShopCsReq {
+}
+
+message GridFightRefreshShopScRsp {
+  uint32 retcode = 12;
+}
+
+message GridFightResumeGamePlayCsReq {
+  uint32 unique_id = 3;
+}
+
+message GridFightResumeGamePlayScRsp {
+  uint32 retcode = 3;
+}
+
+message GridFightRoleInfo {
+  uint32 role_id = 1;
+  uint32 role_star = 2;
+  uint32 pos = 3;
+  repeated BattleGridFightEquipInfo role_equipment_list = 7;
+  uint32 avatar_id = 8;
+  map<uint32, uint32> convert_property_to_fixpoint = 10;
+  uint32 unique_id = 11;
+  GridFightRoleBattleExtInfo battle_ext_info = 12;
+  bool EMFAOCLIONC = 13;
+  map<string, uint32> BABNHPDGNGB = 14;
+}
+
+message GridFightSeasonHandBookNotify {
+  oneof KKNBOACNCON {
+    ODKODPBCDKD IJIEAHHOEBG = 277;
+    GridFightHandBookAugmentInfo ODEJBBALEOA = 451;
+    GridFightHandBookPortalInfo HLHCCONOKCL = 676;
+    GridFightHandBookMonsterInfo monster_info = 699;
+    GNIIDINFPDO JAKIKEAGHAM = 912;
+    GridFightHandBookEquipInfo LNLDBNIGODI = 970;
+    GridFightHandBookRoleInfo role_info = 1442;
+    LLBMKOILIDN PGCBJOHMGNK = 1797;
+  }
+}
+
+message GridFightSeasonTalentEnableCsReq {
+  uint32 FGCLPKIDGFK = 6;
+}
+
+message GridFightSeasonTalentEnableScRsp {
+  uint32 CKHCLKOALKE = 3;
+  uint32 retcode = 6;
+}
+
+message GridFightSeasonTalentResetCsReq {
+}
+
+message GridFightSeasonTalentResetScRsp {
+  uint32 retcode = 1;
+}
+
+message GridFightSectionRecordInfo {
+  uint32 section_id = 6;
+  uint32 chapter_id = 12;
+  uint32 node_type = 14;
+  oneof MMHKPJJNHDK {
+    KEEPBBDICFN GFCEGEPFCDB = 1499;
+  }
+}
+
+message GridFightSettleNotify {
+  uint32 KEJGCDOGEDD = 1;
+  uint32 EDHKHJAPMKA = 3;
+  uint32 season_exp = 6;
+  uint32 division_id = 7;
+  uint32 GEBGGMAGDJB = 10;
+  uint32 highest_division_id = 11;
+  uint32 MNNKKEPCPPL = 1206;
+  uint32 CGKNDIJMOCJ = 1460;
+  GridFightFinishInfo finish_info = 1646;
+}
+
+enum GridFightSettleReason {
+  GridFightSettleReason_Unknown = 0;
+  GridFightSettleReason_Quit = 1;
+  GridFightSettleReason_Defeat = 2;
+  GridFightSettleReason_Victory = 3;
+  GridFightSettleReason_Complete = 4;
+  GridFightSettleReason_CFPDDLEOLKJ = 5;
+}
+
+message GridFightShopGoodsInfo {
+  bool sold_out = 1;
+  uint32 price = 11;
+  FKGIEPHGACD source = 14;
+  oneof AELHFLGJMJN {
+    CCKPBIKOIBB INBCCAIFHNL = 380;
+    GridFightRoleGoodsInfo role_goods_info = 713;
+    CHDNPFMOKKI IFDICIIOHHI = 1181;
+    GridFightSpecialGoodsInfo special_goods_info = 1209;
+    FAEAEFEECCA EPKLGNNBPGM = 1892;
+  }
+}
+
+message GridFightShopSyncInfo {
+  GridFightRarityWeightInfo rarity_weight_info = 2;
+  bool ABGEKPJHHIA = 9;
+  uint32 shop_id = 10;
+  repeated GridFightShopGoodsInfo goods_list = 13;
+  uint32 refresh_cost = 15;
+}
+
+message NLMAAHDFLGC {
+}
+
+message GridFightSpotLightEnterScRsp {
+  uint32 retcode = 8;
+}
+
+message LLIKPBNDNAG {
+  uint32 unique_id = 3;
+}
+
+message GridFightSpotLightReplaceScRsp {
+  uint32 retcode = 4;
+}
+
+message GridFightStartGamePlayCsReq {
+  uint32 division_id = 5;
+  uint32 season = 13;
+  bool is_overlock = 14;
+  uint32 MPJPLKKJNGE = 15;
+}
+
+message GridFightStartGamePlayScRsp {
+  uint32 retcode = 13;
+  GridFightCurrentInfo current_info = 15;
+}
+
+message GridFightStaticGameInfo {
+  GridFightTalentInfo season_talent = 1;
+  uint32 sub_season = 3;
+  uint32 division_id = 5;
+  GridFightSeasonExpInfo exp = 7;
+  GridFightHandBookInfo handbook = 8;
+  uint32 tutorial_completion = 10;
+  uint32 weekly_progress = 11;
+  uint32 season = 14;
+}
+
+message GridFightSummonProjectionCsReq {
+  uint32 LKMEMKLGIIK = 11;
+}
+
+message GridFightSummonProjectionScRsp {
+  uint32 retcode = 15;
+}
+
+message GridFightSupplyRoleInfo {
+  uint32 role_id = 1;
+  repeated uint32 grid_fight_item_list = 9;
+  repeated GridFightDropEntry DHLBEFLOOPM = 11;
+  GridFightDropEntry OPPFPECOBEF = 12;
+}
+
+message GridFightSyncCurrentTaskInfo {
+  GridFightCurrentTask ONPCDAELHGP = 1;
+  repeated uint32 CAMMIIJDEKP = 15;
+}
+
+message GridFightSyncData {
+  oneof MNLCHEJKDHO {
+    GridFightOrbSyncInfo orb_info = 88;
+    uint32 JLOCMDIDPCI = 100;
+    GridFightPendingAction pending_action = 109;
+    GridFightPlayerLevelSyncInfo player_level = 180;
+    uint32 keep_win_count = 186;
+    uint32 remove_forge_unique_id = 247;
+    CPOHGANENDF DPJKDMKADCD = 253;
+    GridFightEliteBranchSyncInfo elite_branch_sync_info = 298;
+    uint32 LOGJNAICJPA = 380;
+    GridFightLockInfo lock_info = 399;
+    JPGKBLDLADF LDKDJAEJMPA = 416;
+    BAAGMMIDHDB KBHOBGHKIBA = 477;
+    EMOGKOKPCAC JNIGCDNHHLK = 482;
+    uint32 NJCEFEJBEOP = 501;
+    uint32 DEKGKLGIDGI = 509;
+    GridFightSettleAvatarInfo PPJFPNMIFHL = 555;
+    FMBACDOFCAL OHHBBOGFDON = 586;
+    uint32 remove_role_unique_id = 593;
+    GridFightGameItemSyncInfo update_game_item_info = 618;
+    HJCAJKHNCDH CKNDFNACIPO = 648;
+    uint32 KNFOCCPOJEA = 669;
+    GridFightTraitSyncInfo trait_info = 715;
+    NNJDFDOFCCL NHILDPKAAHO = 726;
+    GridFightSavedValueUpdate saved_value_update = 743;
+    FMBACDOFCAL PHNKDPMDONM = 776;
+    uint32 remove_orb_unique_id = 794;
+    GridFightLineupHpSyncInfo lineup_hp = 805;
+    GridFightSectionRecordInfo section_record = 818;
+    uint32 OOAGJADOJNB = 831;
+    GridFightGameItemInfo game_data_item_info = 840;
+    GridFightAffixInfo MHFOELCFJGK = 846;
+    uint32 MDDKJGPJOAF = 854;
+    uint32 MICEOJBAKGN = 868;
+    uint32 item_value = 869;
+    uint32 DGEOHFLHAHI = 1003;
+    FMBACDOFCAL DEHEDLNDGND = 1038;
+    FFECECBAEEH POLBMPCKFDO = 1058;
+    GridFightLevelSyncInfo level_info = 1085;
+    FPHPFJLAJDK CPCJGHCGLIJ = 1158;
+    uint32 CDKJHJNFDIH = 1166;
+    GridFightGameAugmentAdd add_augment_info = 1172;
+    GridFightRoleSwitchInfo role_switch_info = 1218;
+    uint32 max_active_role_count = 1224;
+    uint32 KALKCJFFJIK = 1281;
+    uint32 finish_pending_action_pos = 1296;
+    GridGameNpcInfo DHLEOLKNAMI = 1304;
+    GridFightShopSyncInfo shop_info = 1314;
+    uint32 LDPPDHGNCHL = 1325;
+    GridGameNpcInfo EJMDHDJCGDI = 1367;
+    GridFightGameItemSyncInfo remove_game_item_info = 1372;
+    uint32 CPKLHPJMMDO = 1378;
+    GridGameRoleInfo add_role_info = 1414;
+    PFBCBNMKFAK AHMMHGHNHMI = 1425;
+    GridFightGameAugmentUpdate LEADDFOJFKD = 1442;
+    uint32 FMNPBOJGLFI = 1500;
+    FPHPFJLAJDK GOJINGMMAIL = 1511;
+    CEGNNCDOEPL FKIEANINPCJ = 1567;
+    GridFightTraitTrackSyncInfo HGNDMOODNKF = 1617;
+    LAIKGBIIFIH KKHHIEKJAGE = 1624;
+    KOMPNJAMLPM CEDMLOEDPEH = 1651;
+    GridGameForgeItemInfo update_forge_item_info = 1683;
+    GridFightPortalBuffUpdateInfo portal_update = 1703;
+    GridFightGameItemSyncInfo add_game_item_info = 1715;
+    GridGameForgeItemInfo add_forge_item_info = 1752;
+    bool IJCOONGGKNF = 1784;
+    MDKHMNKAECP BMGFDIKDOBE = 1792;
+    GridGameRoleInfo update_role_info = 1934;
+    GridFightDamageSttInfo damage_stat = 1961;
+    uint32 BEPMODICONA = 2022;
+  }
+}
+
+message GridFightSyncKeepWinCntNotify {
+  uint32 keep_win_count = 5;
+}
+
+message GridFightSyncTutorialProgressIdScNotify {
+  uint32 MPJPLKKJNGE = 1;
+  uint32 LJNGPCKPJLF = 15;
+}
+
+message GridFightSyncUpdateResultScNotify {
+  repeated GridFightSyncResultData result_list = 8;
+}
+
+message GridFightSyncVirtualItemNotify {
+  repeated CENBJOMMJGD item_list = 11;
+}
+
+message GridFightSystemInfo {
+  GridFightPermanentGameInfo permanent_info = 1;
+  GridFightStaticGameInfo static_info = 4;
+}
+
+message GridFightTakeWeeklyRewardCsReq {
+  repeated uint32 JKCEBHFIENI = 15;
+}
+
+message GridFightTakeWeeklyRewardScRsp {
+  repeated uint32 NGKOFMBBGNL = 2;
+  uint32 retcode = 3;
+  ItemList ENGHMIAMPLG = 6;
+  NDLNIKCCALK MGBNEAHCDMA = 15;
+}
+
+message GridFightTalentInfo {
+  repeated uint32 talent_id_list = 5;
+}
+
+message GridFightTraitEffectInfo {
+  uint32 effect_id = 5;
+  oneof NEBNJDMFELO {
+    BODGPACJIDJ BMFKPELKAJF = 79;
+    MCEDNANGIJJ MCCMPFENGCD = 250;
+    GridFightTraitElationEffectUpdate JLCLHAKNMLL = 282;
+    DFJMFJHEHLN NMHCBKFEOMM = 458;
+    CLKKNDMGLPP FLDEMEJEODJ = 506;
+    uint32 ECEMNCJBFOP = 637;
+    LDMNIHIFDFG KOEPOCADLDI = 686;
+    MAKPILEOKNC CPGCCCAKACO = 724;
+    uint32 IJBCFCMIJNK = 842;
+    JBGJFECBCCL PFEBKFJOGKO = 893;
+    HJCFNEPJKDM KJFIOEPKOBM = 919;
+    NBPEJFHIKJL avatar_core_info = 1035;
+    CGNAHGDKAFC GIKNCJMJLFE = 1078;
+    BJFLPMNPFFK MPHGIPCONLF = 1106;
+    GGFHGKGJOOB KDBKIPPHMFI = 1234;
+    GGHAADPCOAA AMOIMOHMBEM = 1304;
+    LIAMDCIDHLO MBFPDONDIEM = 1533;
+    LCMAKEBBBDL GEPGMIEPBMB = 1559;
+    JADHHGHGMPH GDAMHENIIDJ = 1642;
+    HDCJJFDLHIO IFDICIIOHHI = 1941;
+    uint32 trait_core_role = 2011;
+    IKGOIPNFDBB DPKFJEEJABC = 2035;
+  }
+}
+
+message GridFightTraitElationEffectUpdate {
+  repeated FHCEIOHLADG POJGKJENENA = 5;
+  uint32 DNNCAGJIOAP = 8;
+  map<uint32, uint32> BANBECDCDHG = 9;
+}
+
+message GridFightTraitInfo {
+  uint32 trait_id = 1;
+  uint32 layer = 2;
+  repeated BattleGridFightTraitEffectInfo trait_effect_list = 3;
+  repeated GridFightTraitMemberInfo member_list = 5;
+  uint32 BPJKHDNBPOE = 6;
+  uint32 AFKKLDMAEDJ = 7;
+  uint32 ADONFGKMCMM = 8;
+}
+
+message GridFightTraitSyncInfo {
+  bool is_recover = 1;
+  uint32 trait_id = 2;
+  GridFightTraitEffectInfo trait_effect_info = 14;
+}
+
+message GridFightTraitTrackSyncInfo {
+  bool GHJLDDEDJLI = 2;
+  repeated uint32 ONHDKLIMLNM = 12;
+}
+
+message GridFightTraitUpdateCsReq {
+  uint32 effect_id = 11;
+  uint32 trait_id = 15;
+  oneof NEBNJDMFELO {
+    GPCFHMLMDHC FFBEPFLBHPL = 85;
+    KDGHLGHJDMC KDBKIPPHMFI = 108;
+    KMPNJFLNBJG IJBCFCMIJNK = 231;
+    CGLCHFIKLPJ IFDICIIOHHI = 649;
+    NMDCNICFKGF MCCMPFENGCD = 785;
+    MFKKOIFLDCH GEPGMIEPBMB = 822;
+    AFPJPEABFKH JLCLHAKNMLL = 1116;
+    OOBHMHFHLDA BMFKPELKAJF = 1426;
+    MHKNPBJDFIC LFIDNOAECMN = 1477;
+    OEPOFNDAMMB GDAMHENIIDJ = 1592;
+    ODPMEJGOOMB DPKFJEEJABC = 1652;
+    JNKMLCAKGND FLDEMEJEODJ = 1851;
+  }
+}
+
+message GridFightTraitUpdateScRsp {
+  uint32 retcode = 3;
+}
+
+message GridFightUpdateEliteBranchSelectCsReq {
+  uint32 elite_branch_id = 2;
+}
+
+message GridFightUpdateEliteBranchSelectScRsp {
+  uint32 retcode = 5;
+}
+
+message GridFightUpdateEquipTrackCsReq {
+  GridFightEquipTrackSource source = 9;
+  repeated HLHHLIGPNOM DKEIDONNDCJ = 13;
+}
+
+message GridFightUpdateEquipTrackPriorityCsReq {
+  repeated EPELDFBCCEK BFCMLCJMLOL = 6;
+}
+
+message GridFightUpdateEquipTrackPriorityScRsp {
+  uint32 retcode = 10;
+}
+
+message GridFightUpdateEquipTrackScRsp {
+  uint32 retcode = 12;
+}
+
+message GridFightUpdatePosCsReq {
+  repeated GridFightPosInfo pos_info_list = 10;
+}
+
+message GridFightUpdatePosScRsp {
+  repeated GridFightPosInfo pos_info_list = 9;
+  uint32 retcode = 10;
+}
+
+message GridFightUpdateSpotLightTrackCsReq {
+  repeated BMHEAGKIILO ACCFJKBOJIJ = 2;
+  DFNHMOGNJGJ source = 5;
+}
+
+message OCNEDLGLLEA {
+  uint32 retcode = 1;
+}
+
+message GridFightUseForgeCsReq {
+  uint32 forge_target_index = 1;
+  uint32 unique_id = 14;
+}
+
+message GridFightUseForgeScRsp {
+  uint32 retcode = 7;
+}
+
+message GridFightWeeklyExtraSeasonExpScRsp {
+  uint32 ACDOIGCBGEB = 13;
+}
+
+message GridGameAugmentInfo {
+  bool is_active = 3;
+  bool NEKJGIDPCAI = 6;
+  uint32 augment_id = 8;
+}
+
+message GridGameForgeItemInfo {
+  uint32 forge_item_id = 1;
+  uint32 source = 9;
+  uint32 pos = 11;
+  repeated GridFightForgeGoodsInfo forge_goods_list = 13;
+  uint32 unique_id = 14;
+}
+
+message GridGameNpcInfo {
+  uint32 id = 8;
+  uint32 pos = 9;
+  repeated uint32 PNJIPHJJONG = 12;
+  uint32 unique_id = 15;
+}
+
+message GridGameRoleInfo {
+  map<string, uint32> BABNHPDGNGB = 1;
+  repeated uint32 equipped_equipment_unique_id_list = 6;
+  uint32 pos = 7;
+  uint32 unique_id = 8;
+  uint32 role_star = 9;
+  map<string, uint32> grid_fight_value_init_component = 10;
+  map<uint32, uint32> convert_property_to_fixpoint = 11;
+  uint32 id = 14;
+}
+
+message GridGameTraitInfo {
+  uint32 layer = 2;
+  uint32 CGIEODOGAIE = 3;
+  repeated GridFightTraitEffectInfo trait_effect_list = 6;
+  uint32 trait_id = 9;
+  repeated uint32 member_role_unique_id_list = 11;
+  uint32 AFKKLDMAEDJ = 15;
+}
+
+message HADBACOKEJN {
+  uint32 JOMDKGINNEK = 5;
+  uint32 IDADELLGOJI = 7;
+  int32 AAIODNCLAIP = 9;
+  repeated GridFightDropEntry NMGIABHIJJB = 12;
+  GridFightUpdateSrcType LOAJNBCBAEM = 13;
+}
+
+message HBKDINBIIGK {
+  bool MLKBOBIEAPL = 7;
+  uint32 OBPJLMEMFHA = 12;
+}
+
+message HCIFBGJCPDM {
+}
+
+message HDCJJFDLHIO {
+  repeated JHCEEAPHHGK POJGKJENENA = 1;
+  map<uint32, uint32> additional_properties = 2;
+}
+
+message HDOLIECDHAO {
+}
+
+message HEHOBDGMMJM {
+  repeated uint32 grid_fight_avatar_list = 1;
+  uint32 trait_id = 10;
+  bool GLJPGNPPAFP = 13;
+}
+
+message HENDEHGPKMF {
+  uint32 dice_slot_id = 1;
+  string name = 2;
+  string KFPMJKCOJAJ = 4;
+  bytes JLFIAFKGCOJ = 5;
+  string MILBDIPBJGP = 6;
+}
+
+message HFCFMFONGIE {
+  repeated uint32 MDGKNEIKGIJ = 2;
+}
+
+message GridFightAugmentBattleStatistics {
+  uint32 augment_id = 1;
+  double damage = 3;
+  double secondary_damage = 4;
+}
+
+message HGGGKJMCJOO {
+  uint32 AMIFDFAHMDM = 6;
+}
+
+message HHNBCLPNDFI {
+  repeated uint32 DIKFEBAJMEK = 4;
+}
+
+message HJCAJKHNCDH {
+  oneof MNLCHEJKDHO {
+    AFCBKJEFKPG JNIOBAPDKLN = 10;
+    AFCBKJEFKPG AIGPJLHBNEH = 15;
+  }
+}
+
+message HJCFNEPJKDM {
+  repeated uint32 JMLAMKFMKON = 2;
+}
+
+message GridFightReturnPreparationActionInfo {
+}
+
+message HLBNJJNHCIE {
+  uint32 pos = 1;
+  uint32 KGHDNKONLNH = 2;
+}
+
+message HLFOOKANNDE {
+  uint32 JGDOICIEMAH = 1;
+  double damage = 2;
+  double KADNIAEJACG = 3;
+}
+
+message HLHHLIGPNOM {
+  GridFightEquipTrackSource source = 3;
+  repeated uint32 MCJMHBIECMN = 4;
+  repeated uint32 grid_fight_item_list = 5;
+  bool BJDOINAHDLN = 7;
+  uint32 priority = 8;
+  uint32 BGFFICLCKHE = 10;
+}
+
+message SceneMonsterWaveParam {
+  uint32 level = 2;
+  uint32 monster_world_level = 5;
+  uint32 hard_level_group = 9;
+  uint32 elite_group = 14;
+  uint32 supplemental_elite_group = 15;
+}
+
+message GridFightSupplySelectActionRequest {
+  repeated uint32 select_supply_indexes = 3;
+}
+
+message GridFightMonsterBattleInfo {
+  uint32 role_star = 5;
+  repeated BDNAPDDNGFL LNGPEJNADAH = 6;
+  repeated GridFightDropEntry drop_list = 12;
+  uint32 ININNFJHJCM = 14;
+}
+
+message GridFightEliteBranchActionInfo {
+  uint32 free_reroll_count = 9;
+  uint32 reroll_count = 14;
+}
+
+message HODMAGEMEJD {
+  uint32 BJDCACBLEBN = 2;
+  uint32 IHHKFADNADN = 5;
+  uint32 total_progress = 15;
+}
+
+message GridFightRoleSwitchInfo {
+  repeated GridFightRoleSwitchEntry role_switch_list = 2;
+}
+
+enum HOIDGPICBOJ {
+  HOIDGPICBOJ_PBLLGELFECN = 0;
+  HOIDGPICBOJ_EIAGAFFGJLH = 1;
+  HOIDGPICBOJ_JPHAKJKAPEI = 2;
+}
+
+message HOMMPJIOPGI {
+  uint32 wave = 1;
+  uint32 score_id = 2;
+  uint32 GMKFBAMNDEA = 3;
+  repeated DKPHAFPGDLO CBLOAJFJKKI = 4;
+  float delay = 5;
+}
+
+message HPAJCFPNKAJ {
+  uint32 role_id = 12;
+}
+
+message GridFightConsumableRollTargetInfo {
+  uint32 role_unique_id = 7;
+  uint32 equipment_unique_id = 10;
+}
+
+message BattleEventProperty {
+  SpBarInfo sp_bar = 2;
+}
+
+message HPMNCENLCAB {
+  uint32 role_id = 5;
+}
+
+message GridFightSupplyActionInfo {
+  uint32 select_count = 1;
+  uint32 IONLFBNMOFP = 2;
+  repeated GridFightSupplyRoleInfo supply_role_info_list = 3;
+  uint32 free_reroll_count = 12;
+  uint32 reroll_count = 15;
+}
+
+enum IBBDHFAEFNH {
+  IBBDHFAEFNH_NLCDGIPGFDJ = 0;
+  IBBDHFAEFNH_BMOOGBNPEAA = 1;
+  IBBDHFAEFNH_CIHFGJDCHIA = 2;
+  IBBDHFAEFNH_PJPFIHFAHGO = 3;
+}
+
+message IBLPDLHBAMO {
+  uint32 KJMFHCDACEK = 13;
+}
+
+message GridGameOrbInfo {
+  uint32 unique_id = 3;
+  uint32 orb_item_id = 4;
+}
+
+message ICJOOGHDGDC {
+}
+
+enum GridFightTraitMemberType {
+  GridFightTraitMemberType_None = 0;
+  GridFightTraitMemberType_Role = 1;
+  GridFightTraitMemberType_Reserved2 = 2;
+}
+
+message IDEDIHLMEHL {
+  repeated GHKEBIOFDHI grid_fight_trait_info = 4;
+}
+
+message IDGNEKJDCMJ {
+  repeated uint32 BKKHEPMMFJO = 4;
+}
+
+message IDJIAGLCAPE {
+  uint32 IPCFGIEFBKH = 1;
+  repeated HOMMPJIOPGI DCMAHKHAFEH = 2;
+  repeated FDGKFJFICDN OJBMGEJCILM = 3;
+}
+
+message IDOJADMFGKF {
+  uint32 ratio = 5;
+}
+
+message GridFightRoleHistoryInfo {
+  repeated IFPAJBFOHLN ICDHAPACGEH = 7;
+}
+
+message IEOMGIBLHJB {
+  uint32 NFFHCBDFABA = 14;
+  uint32 IIJHFJFPIHK = 15;
+}
+
+message IFGCHHHMFNE {
+}
+
+message IFJHBKDGDAG {
+  uint32 group_id = 4;
+  uint32 CBKPBAIKCCC = 5;
+}
+
+message IFPAJBFOHLN {
+  uint32 section_id = 8;
+  uint32 DCAHJELNJNP = 10;
+  uint32 role_id = 15;
+}
+
+message GridFightRoleSwitchEntry {
+  repeated uint32 role_id_list = 4;
+  uint32 current_role_id = 10;
+}
+
+message IGLKPANBNBN {
+  uint32 FJLIFIIJGPH = 3;
+}
+
+enum GridFightEquipTrackSource {
+  GridFightEquipTrackSource_KGridFightEquipTrackSourceNone = 0;
+  GridFightEquipTrackSource_KGridFightEquipTrackSourceRecommend = 1;
+  GridFightEquipTrackSource_KGridFightEquipTrackSourceGuide = 2;
+  GridFightEquipTrackSource_KGridFightEquipTrackSourceTraitEffect = 3;
+}
+
+message GridFightTrackTraitScRsp {
+  uint32 retcode = 11;
+}
+
+message IJLEFNJPFKP {
+  uint32 rogue_mode = 1;
+}
+
+message IKGOIPNFDBB {
+  repeated uint32 HLFIOPJFHDJ = 3;
+}
+
+message GridFightGetOrbCsReq {
+  bool take_all = 2;
+  repeated uint32 orb_unique_id_list = 14;
+}
+
+message ILDEFHMIDKP {
+  uint32 CKKDAEMFDPA = 5;
+}
+
+message ILEPGGBNADM {
+  repeated uint32 DFIGICBDAGH = 7;
+}
+
+message INGKACKDMMK {
+  uint32 MOEACNEIGJK = 5;
+  uint32 COPNJMBGNDO = 6;
+}
+
+message GridFightAugmentActionInfo {
+  bool AABLMNPFBCO = 8;
+  repeated GridFightPendingAugmentInfo pending_investment_list = 12;
+}
+
+message IPGOPLALEJG {
+  repeated uint32 OHNELAIOCMP = 1;
+  uint32 effect_id = 2;
+  uint32 trait_id = 3;
+  uint32 FKDNAMOIODL = 10;
+}
+
+message Item {
+  uint32 unique_id = 4;
+  uint32 num = 5;
+  uint32 promotion = 10;
+  uint32 rank = 11;
+  uint32 main_affix_id = 13;
+  uint32 level = 14;
+  uint32 item_id = 15;
+  oneof extra_info {
+    LHCBKDNHGCG blind_box_pet_extra_info = 1715;
+  }
+}
+
+message ItemList {
+  repeated Item ItemList_ = 10;
+}
+
+message JABJGAJAMPN {
+  uint32 section_id = 4;
+  uint32 DCAHJELNJNP = 8;
+  uint32 show_type = 14;
+}
+
+message JADHHGHGMPH {
+  bool BCDFCFMBCCG = 4;
+  bool KPMKFGCFMHC = 9;
+  repeated LNDHKMMGBGC OGDKJPDFFAI = 13;
+}
+
+message JBGJFECBCCL {
+  repeated NJGBAAOPAOI EMAGFIBLNCJ = 12;
+}
+
+enum GridFightGameItemCategory {
+  JDCAPBNPOOK_NLCDGIPGFDJ = 0;
+  JDCAPBNPOOK_ENPLACDLJGA = 1;
+  JDCAPBNPOOK_NMEEOHMGPKD = 2;
+  JDCAPBNPOOK_OMKPENOHLII = 4;
+  GridFightGameItemCategory_Type5 = 5;
+  JDCAPBNPOOK_MCPIKEHDMND = 101;
+  JDCAPBNPOOK_LDPMDPAGCHM = 102;
+  JDCAPBNPOOK_EGCGFGDILBC = 103;
+  JDCAPBNPOOK_HAEHIHOCLJD = 104;
+  GridFightGameItemCategory_Type105 = 105;
+  JDCAPBNPOOK_MLOMHPFOMLO = 106;
+  GridFightGameItemCategory_Type107 = 107;
+  JDCAPBNPOOK_GGMPEGMEHPD = 108;
+  GridFightGameItemCategory_HackConsole = 109;
+  JDCAPBNPOOK_ONPNOPLOAGH = 110;
+  GridFightGameItemCategory_Type111 = 111;
+  JDCAPBNPOOK_DICKKDIAEND = 112;
+  JDCAPBNPOOK_LKPOOOLNAJC = 113;
+  CLKHDBBDHFJ = 201;
+  DECONIENEJG = 202;
+  IJBCFCMIJNK = 203;
+  DJGAKCGLDLP = 204;
+  CBNLALMEPAA = 205;
+  NCMIMINMBDM = 206;
+  LPMLNCOJHDB = 207;
+  GIKNCJMJLFE = 208;
+}
+
+message GridFightPlayerLevelProgressionInfo {
+  map<uint32, uint32> level_up_exp_by_level = 14;
+}
+
+message JGHCHCCMCBM {
+  uint32 ACNHOEDFDEM = 1;
+}
+
+message JHCEEAPHHGK {
+  uint32 ACAPGLCONJH = 2;
+  uint32 NHLBAOGCIAN = 5;
+  bool is_unlock = 8;
+  uint32 pos = 9;
+}
+
+enum GridFightUpdateSrcType {
+  GridFightUpdateSrcType_KGridFightSrcNone = 0;
+  GridFightUpdateSrcType_KGridFightSrcUseOrb = 1;
+  GridFightUpdateSrcType_KGridFightSrcInitialSupplySelect = 2;
+  GridFightUpdateSrcType_KGridFightSrcSelectPortalBuff = 3;
+  GridFightUpdateSrcType_KGridFightSrcSelectAugment = 4;
+  GridFightUpdateSrcType_KGridFightSrcTraitEffectUpdate = 5;
+  GridFightUpdateSrcType_KGridFightSrcEnterNode = 6;
+  GridFightUpdateSrcType_KGridFightSrcManualRefreshGoods = 7;
+  GridFightUpdateSrcType_KGridFightSrcBuyGoods = 8;
+  GridFightUpdateSrcType_KGridFightSrcMergeRole = 9;
+  GridFightUpdateSrcType_KGridFightSrcAugment = 10;
+  GridFightUpdateSrcType_KGridFightSrcPortalBuff = 11;
+  GridFightUpdateSrcType_KGridFightSrcTalent = 12;
+  GridFightUpdateSrcType_KGridFightSrcCraftEquip = 13;
+  GridFightUpdateSrcType_KGridFightSrcDressEquip = 14;
+  GridFightUpdateSrcType_KGridFightSrcAffix = 15;
+  GridFightUpdateSrcType_KGridFightSrcUseForge = 16;
+  GridFightUpdateSrcType_KGridFightSrcSelectSupply = 17;
+  GridFightUpdateSrcType_KGridFightSrcBattleEnd = 18;
+  GridFightUpdateSrcType_KGridFightSrcEliteBranchBattleBonus = 19;
+  GridFightUpdateSrcType_KGridFightSrcCopyRole = 20;
+  GridFightUpdateSrcType_KGridFightSrcDivision = 21;
+  GridFightUpdateSrcType_KGridFightSrcSpecialGoods = 22;
+  GridFightUpdateSrcType_KGridFightSrcEquipModifier = 23;
+  GridFightUpdateSrcType_KGridFightSrcPreInitialSupplySelect = 24;
+  GridFightUpdateSrcType_KGridFightSrcRecycleRole = 25;
+  GridFightUpdateSrcType_KGridFightSrcUseConsumable = 26;
+  GridFightUpdateSrcType_KGridFightSrcAddCrown = 27;
+  GridFightUpdateSrcType_KGridFightSrcBuyExp = 28;
+  GridFightUpdateSrcType_KGridFightSrcTraitEffectSelectEnhance = 29;
+  GridFightUpdateSrcType_KGridFightSrcTutorial = 30;
+  GridFightUpdateSrcType_KGridFightSrcActivityModule = 31;
+  GridFightUpdateSrcType_KGridFightSrcPresent = 32;
+  GridFightUpdateSrcType_KGridFightSrcSpecialCraftEquip = 33;
+  GridFightUpdateSrcType_KGridFightSrcPrayQuest = 34;
+  GridFightUpdateSrcType_KGridFightSrcPrayQuestAccept = 35;
+  GridFightUpdateSrcType_KGridFightSrcPrayQuestFinish = 36;
+  GridFightUpdateSrcType_BIMBMLIAHAM = 37;
+  GridFightUpdateSrcType_LIHFMJOAMNJ = 38;
+  GridFightUpdateSrcType_DEMBMCAMMPF = 39;
+  GridFightUpdateSrcType_MHHHNGCJOEO = 40;
+  GridFightUpdateSrcType_CDFDEMOKKIH = 41;
+  GridFightUpdateSrcType_HLHFIMGHHNO = 42;
+  GridFightUpdateSrcType_HGOOJJCEPID = 43;
+  GridFightUpdateSrcType_HHOEEBFGJDN = 44;
+  GridFightUpdateSrcType_OGGDFDIGDOI = 45;
+  GridFightUpdateSrcType_KMIAFDJNAPN = 46;
+  GridFightUpdateSrcType_LGDFFIOMNJO = 47;
+  GridFightUpdateSrcType_LDOBCCJEGNF = 48;
+  GridFightUpdateSrcType_FNMIGJOABNB = 49;
+  GridFightUpdateSrcType_GNEDIKBELIJ = 50;
+}
+
+message GridFightRoleBattleExtInfo {
+  GridFightRoleBattleModeInfo mode_info = 101;
+  GridFightRoleBattleStateInfo state_info = 102;
+}
+
+message JKNGGJGFFPN {
+  uint32 KGHDNKONLNH = 7;
+}
+
+message JKPOIHGIFFG {
+  uint32 section_id = 10;
+  uint32 DCAHJELNJNP = 11;
+}
+
+message JNKMLCAKGND {
+  repeated uint32 LKNGKJCFFBH = 8;
+}
+
+message JPAIOFMJEPM {
+  uint32 BBHBAKJCGLC = 1;
+}
+
+message JPGKBLDLADF {
+  oneof MNLCHEJKDHO {
+    uint32 CEPEHNEOIOH = 1;
+    uint32 AOKPCNJJBAO = 4;
+    GridFightCurrentTask KBBOAJPMNCN = 6;
+  }
+}
+
+message JPHFANMNHJP {
+  oneof KKNBOACNCON {
+    JPAIOFMJEPM FECDNCFJGFK = 1;
+    uint32 EEOBGNFGKFN = 2;
+  }
+}
+
+message GridFightUseConsumableScRsp {
+  uint32 retcode = 13;
+}
+
+message KBEKJKNCMCL {
+  repeated uint32 CAOADMAKKPM = 1;
+}
+
+message KCCPHHGCPMP {
+  uint32 JLLFIDAMBCN = 12;
+}
+
+message KCIEGDGJMBE {
+  uint32 GCAHKLNGFCK = 1;
+  repeated OJMPKMNINGK HIILDALHIMD = 2;
+  uint32 level = 3;
+  map<uint32, uint32> HCPNPDLJKGF = 4;
+}
+
+message KCLMHIOBNLA {
+  repeated uint32 LINPOFNJHHA = 13;
+}
+
+message KDGHLGHJDMC {
+  uint32 pos = 11;
+}
+
+message KEEPBBDICFN {
+  uint32 PDIAOLDMBLL = 3;
+  uint32 LOGHLGKIFEN = 9;
+}
+
+message GridFightEliteBranchSyncInfo {
+  uint32 elite_branch_id = 11;
+}
+
+message KFMKBMJPEIC {
+  uint32 DNNCAGJIOAP = 1;
+  repeated uint32 IHCDDIPNJKO = 2;
+  repeated BattleGridFightEquipInfo grid_fight_equipment_list = 3;
+  map<uint32, uint32> BANBECDCDHG = 4;
+  repeated FHCEIOHLADG POJGKJENENA = 5;
+}
+
+message GridFightBossInfo {
+  repeated GridFightMonsterInfo monster_list = 2;
+}
+
+message KIAICMELIMM {
+  map<uint32, uint32> AOKECJBFMCN = 1;
+  uint32 CDBGPMABMGM = 2;
+  uint32 FGOHMOMLEBG = 3;
+  uint32 enemy_hp_multiplier = 4;
+}
+
+message GridFightTraitDamageStatistics {
+  uint32 trait_id = 6;
+  uint32 layer = 9;
+  double damage = 15;
+}
+
+message KJFEHJMAIAA {
+  uint32 FMNPBOJGLFI = 1;
+  uint32 OEIKJGLIANN = 2;
+}
+
+message KJJGLJEHPJE {
+  uint32 PGEBCGLDNMN = 15;
+}
+
+message GridFightHackStateInfo {
+  uint32 enhance_option_id = 5;
+  repeated uint32 remaining_action_count_list = 6;
+  uint32 minimum_enemy_hp_percent = 8;
+  uint32 maximum_enemy_hp_percent = 11;
+  uint32 AMIFDFAHMDM = 12;
+  uint32 enemy_hp_percent = 13;
+}
+
+message SpBarInfo {
+  uint32 cur_sp = 1;
+  uint32 max_sp = 2;
+}
+
+enum KMJMHDPPAKH {
+  KMJMHDPPAKH_POMADDDKFHN = 0;
+  KMJMHDPPAKH_HLLKDFFMIEN = 1;
+  KMJMHDPPAKH_BGENLPCJGJF = 2;
+}
+
+message KMPNJFLNBJG {
+  uint32 unique_id = 6;
+}
+
+message KOCDIMHKAMH {
+  uint32 FGECDDFBFOJ = 1;
+  uint32 role_star = 2;
+  uint32 role_id = 3;
+}
+
+message KOMPNJAMLPM {
+  map<uint32, int32> PIFNOKAMBLL = 6;
+  uint32 PIJBPDPEODG = 12;
+}
+
+message GridFightCountItemInfo {
+  uint32 count = 13;
+}
+
+message KPMOCBIIMHH {
+  uint32 MDNAGANGNKK = 1;
+  uint32 IEOGEFBLNEL = 3;
+  uint32 role_id = 13;
+}
+
+message GridFightAffixInfo {
+  bool PNJCLPNFIGA = 2;
+  uint32 affix_id = 9;
+}
+
+message LAIKGBIIFIH {
+  repeated BCCIJHPLJOJ OJOHFAHBKGE = 4;
+}
+
+message GridFightPortalBuffSelectAction {
+  uint32 portal_id = 11;
+}
+
+message LCMAKEBBBDL {
+  uint32 role_id = 4;
+  repeated uint32 CKHHAPGAAOH = 8;
+}
+
+message LDJOCEMPFBJ {
+  uint32 event_id = 1;
+  uint32 HAFOKMHCGFM = 9;
+}
+
+message LDMNIHIFDFG {
+  uint32 BPJKHDNBPOE = 9;
+}
+
+message GridFightTraitEffectSelectEnhanceActionInfo {
+  repeated uint32 enhance_option_id_list = 4;
+  repeated uint32 enhance_index_list = 6;
+  bool is_optional = 9;
+  uint32 effect_id = 10;
+  uint32 trait_id = 14;
+}
+
+message GridFightWaveKilledMonsterInfo {
+  uint32 wave_index = 1;
+  repeated GridFightKilledMonsterInfo kill_monster_list = 2;
+}
+
+message LFNNCOMFBMD {
+  uint32 MJIGJEGMCML = 1;
+}
+
+message LFONAPFHAOB {
+  uint32 PFIKCNFBGHE = 11;
+}
+
+message BattleRogueMagicInfo {
+  IJLEFNJPFKP OOPCPMANCBO = 1;
+  BLJEJFMKEII detail_info = 2;
+}
+
+message LHCBKDNHGCG {
+  uint64 EBAAFDHEPLO = 8;
+}
+
+message LHMLIGPHOKP {
+  map<uint32, uint32> additional_properties = 11;
+  repeated uint32 DIKFEBAJMEK = 15;
+}
+
+message GridFightCampInfo {
+  uint32 camp_id = 2;
+}
+
+message LIAMDCIDHLO {
+  uint32 JHJJPIAPPHO = 11;
+}
+
+message LKHAJCACPBH {
+  uint32 OKGGFNJJLNG = 3;
+  bool MOCLKEPPIGA = 7;
+  uint32 NDAHDHKGNBG = 13;
+}
+
+message LLBMKOILIDN {
+  repeated uint32 HKKNDJJPAPI = 5;
+}
+
+message LNDHKMMGBGC {
+  GridFightDropInfo NMGIABHIJJB = 5;
+  uint32 slot_id = 9;
+  uint32 DNJCAMKKLPB = 15;
+}
+
+message LPAENEHIBJP {
+  uint32 IGFAEJMKPAE = 5;
+}
+
+message LPHPNIEAMLL {
+}
+
+message GetGameFormationScRsp {
+  uint32 DACKJGDGMLN = 4;
+  uint32 retcode = 5;
+  repeated HENDEHGPKMF FEBFMFMLHPO = 14;
+}
+
+message MAKPILEOKNC {
+  uint32 NBDNMNBPCHB = 5;
+  uint32 INHOMJEKBCO = 6;
+  uint32 DCICMKFAOBC = 7;
+  bool DKDFBABKLCM = 11;
+  bool ILIMKMBPEHH = 14;
+}
+
+message GridFightForgeGoodsInfo {
+  oneof OFJBCEDFLKL {
+    GridFightForgeEquipmentInfo equipment_goods_info = 11;
+  }
+}
+
+message GridFightTrackTraitCsReq {
+  bool BJDOINAHDLN = 1;
+  uint32 COPNJMBGNDO = 11;
+}
+
+message MCEDNANGIJJ {
+  uint32 EKEDBOFGNII = 7;
+  bool GFFGMNFADBE = 12;
+}
+
+message GridFightPrayQuestInfo {
+  repeated AFCBKJEFKPG quest_list = 12;
+}
+
+message MDBELHLNMEO {
+  uint32 trait_id = 2;
+}
+
+message GridFightLayerData {
+  uint32 fight_camp_id = 1;
+  repeated GridFightEncounterInfo encounter_list = 2;
+  uint32 selected_elite_branch_id = 11;
+}
+
+message MDKHMNKAECP {
+  repeated RoleTrackEquipmentInfo MIIDIMOCPEB = 11;
+}
+
+message MFKKOIFLDCH {
+  uint32 KJMFHCDACEK = 12;
+}
+
+message MGHGMNKNJAE {
+  uint32 OBPJLMEMFHA = 15;
+}
+
+message GridFightBattleResultStatistics {
+  uint32 progress_percent = 1;
+  uint32 NBPFMFMKJHI = 2;
+  repeated GridFightTraitBattleStatistics trait_statistics = 3;
+  repeated GridFightAugmentBattleStatistics augment_statistics = 4;
+  repeated GridFightDropEntry ODMCMPIDJNH = 5;
+  repeated GridFightWaveKilledMonsterInfo wave_killed_monster_info_list = 6;
+  repeated GridFightRoleBattleStatistics role_statistics = 8;
+  uint32 dead_line_percent = 9;
+  repeated FHKKPNDLLLO JHBJNKCJINO = 10;
+  double NDKJJIFIFNJ = 11;
+  double FLFEAJFNPAP = 12;
+  double COCOMFHNEHF = 13;
+  uint32 FKMINAMFFAN = 14;
+  repeated JPHFANMNHJP OPJPKFEFPKA = 15;
+  map<string, uint32> POCKGKDFLKK = 16;
+}
+
+message MHCOIBONODA {
+  uint32 event_id = 2;
+  repeated GridFightDropEntry NMGIABHIJJB = 3;
+  uint32 GOFDNCIPKFH = 6;
+  uint32 IMCOGBJLOFP = 12;
+  uint32 HAFOKMHCGFM = 13;
+}
+
+message GridFightPosInfo {
+  uint32 unique_id = 1;
+  uint32 pos = 12;
+}
+
+message GridFightTraitMemberInfo {
+  uint32 member_role_unique_id = 1;
+  GridFightTraitMemberType member_type = 2;
+  uint32 member_role_id = 3;
+  GridFightUpdateSource update_source = 4;
+}
+
+message MHJIOJNNPDM {
+  repeated uint32 KBECJMLLCEJ = 9;
+}
+
+message MHKNPBJDFIC {
+  uint32 role_id = 2;
+}
+
+message GridFightNodeInfo {
+  uint32 route_id = 1;
+  uint32 chapter_id = 2;
+  uint32 section_id = 3;
+  uint32 node_type = 4;
+}
+
+message GridFightGameItemDescriptor {
+  repeated uint32 parameter_list = 3;
+  GridFightGameItemCategory category = 4;
+}
+
+enum GridFightDropType {
+  GridFightDropType_None = 0;
+  GridFightDropType_Coin = 1;
+  GridFightDropType_Exp = 2;
+  GridFightDropType_Refresh = 3;
+  GridFightDropType_Role = 4;
+  GridFightDropType_Item = 5;
+  GridFightDropType_Orb = 6;
+  GridFightDropType_RoleWithEquip = 7;
+  GridFightDropType_FHDHONIPNOF = 8;
+  GridFightDropType_MCPIKEHDMND = 9;
+  GridFightDropType_IGKMFIMONMO = 10;
+  GridFightDropType_JFOHCKOLFGC = 11;
+  GridFightDropType_GDBEGAIOPKL = 12;
+  GridFightDropType_PKANAKAEJBF = 13;
+  GridFightDropType_FHIEKHIMOLE = 14;
+}
+
+message MLAENDOFBCK {
+  oneof FFBBOFAGGDI {
+    bool LGAJNMNOAEM = 4;
+    LDJOCEMPFBJ ALEGIFEHGLH = 6;
+  }
+}
+
+message MLGNKOCLDCO {
+  uint32 role_star = 5;
+  uint32 FGECDDFBFOJ = 13;
+  uint32 unique_id = 15;
+}
+
+enum MLJIILDNDPL {
+  MLJIILDNDPL_LAHJFEFDOBC = 0;
+  MLJIILDNDPL_NJOBADDLBGK = 1;
+  MLJIILDNDPL_FAGECPGMPEH = 2;
+}
+
+message MMFBHOGIAML {
+  uint32 PLPJNCDKMAD = 1;
+  uint32 effect_id = 8;
+  uint32 trait_id = 13;
+  repeated AMFPHALPHMF OGDKJPDFFAI = 15;
+}
+
+message MMKFIDNBEBI {
+  repeated uint32 DIKFEBAJMEK = 4;
+}
+
+message GridFightSceneMonsterExtraInfo {
+  oneof AOKGBOOKMFP {
+    GridFightMonsterBattleInfo grid_fight_info = 251;
+  }
+}
+
+message MNJAPPADDIC {
+  oneof OMKBBOCIJFG {
+    NDAPFIGHKMO JHEBFHEGNPG = 1;
+    BBHDDIPACEC CBFAICAGDGO = 11;
+  }
+}
+
+message MNMNOBGOFJD {
+  uint32 role_id = 11;
+}
+
+message GridFightPortalBuffUpdateInfo {
+  uint32 portal_buff_id = 11;
+}
+
+message MOGMLBIJMEH {
+  repeated uint32 HLFIOPJFHDJ = 1;
+}
+
+enum MOHNIMLCODA {
+  MOHNIMLCODA_NLCDGIPGFDJ = 0;
+  MOHNIMLCODA_DMJKCOJLFCL = 1;
+  MOHNIMLCODA_ANEIGHKMJKB = 2;
+  MOHNIMLCODA_MGMPDHKJFIM = 3;
+  MOHNIMLCODA_MAIBAOAOGID = 4;
+  MOHNIMLCODA_EGCGFGDILBC = 5;
+  MOHNIMLCODA_KEEIBDBEJLH = 6;
+  MOHNIMLCODA_level = 7;
+  MOHNIMLCODA_DIMIFCJPHME = 8;
+  MOHNIMLCODA_PEEDCBADBHJ = 9;
+}
+
+message GridFightUseConsumableCsReq {
+  uint32 group_id = 4;
+  GridFightConsumableTargetInfo target = 12;
+}
+
+message GridFightRarityWeightInfo {
+  repeated GridFightRarityWeightEntry entry_list = 10;
+}
+
+message NAEGCNHKCAB {
+  uint32 progress = 6;
+}
+
+message NAODPHAPKOA {
+  DFNHMOGNJGJ source = 9;
+  repeated uint32 JHGCJKCHNCO = 11;
+}
+
+message NBPEJFHIKJL {
+  repeated uint32 OLPPMEAMFFO = 14;
+}
+
+message NCEPOLNLNKH {
+  uint32 AHJJJNBOMPG = 4;
+  uint32 DANCNIMJOLE = 6;
+  uint32 BCMNCBHNADN = 8;
+  repeated GridFightDropEntry DJOBNPIAEJP = 9;
+  KMJMHDPPAKH phase = 10;
+  uint32 EIFICNFGGHI = 11;
+  uint32 DFNJFFDNLJF = 13;
+  repeated MHCOIBONODA KFNMIEMBJGD = 14;
+}
+
+message NCGOAFOBAFJ {
+  uint32 GOLPAJOAGFE = 12;
+}
+
+message NCPKKIAJKHJ {
+  repeated uint32 DGAPHMMGJDC = 15;
+}
+
+message NCPLNIMCJGO {
+  bool HCOFMFKFMDK = 12;
+  uint32 JFNDJEPDJDC = 14;
+}
+
+message NDAPFIGHKMO {
+}
+
+message NDLNIKCCALK {
+  int64 end_time = 5;
+  int64 start_time = 8;
+  repeated uint32 OPLNKCOLCKJ = 13;
+  uint32 EDHKHJAPMKA = 14;
+  bool BPFFFCMMMCH = 15;
+}
+
+message GridFightReturnPreparationActionRequest {
+}
+
+message GridFightAugmentDamageStatistics {
+  double damage = 1;
+  double secondary_damage = 2;
+  uint32 augment_id = 15;
+}
+
+message GridFightLevelDisplayInfo {
+  uint32 exp = 7;
+  uint32 level = 11;
+  uint32 max_exp = 14;
+}
+
+message NGNKIIOHBAI {
+  repeated uint32 OLPPMEAMFFO = 2;
+  uint32 effect_id = 13;
+  uint32 trait_id = 15;
+}
+
+message GridFightTraitEffectSelectEnhanceActionRequest {
+  uint32 enhance_option_id = 1;
+}
+
+message NIFPICHIDLJ {
+  MOHNIMLCODA type = 1;
+  uint32 config_id = 2;
+  uint32 unique_id = 3;
+  uint32 level = 4;
+  repeated OEBBNFANHLK switch_list = 5;
+}
+
+message NIJPHAAONFB {
+  uint32 IHHNLLAJAGB = 6;
+  uint32 role_id = 15;
+}
+
+enum NIMFANHLFNJ {
+  NIMFANHLFNJ_FAAFEKOFGBL = 0;
+  NIMFANHLFNJ_AMCJDDIPLJN = 1;
+  NIMFANHLFNJ_BNNNGLNGCHL = 2;
+  NIMFANHLFNJ_DIBHICHMJFE = 3;
+  NIMFANHLFNJ_LKDDACHPOAM = 4;
+}
+
+message GridFightRoleGoodsInfo {
+  uint32 role_id = 3;
+  uint32 role_star = 14;
+}
+
+message NJGBAAOPAOI {
+  uint32 num = 4;
+  uint32 IGOHOJEJIGP = 9;
+}
+
+message GridFightRoleBattleStateInfo {
+  oneof BHGKHELCPGO {
+    uint32 value = 1;
+    uint32 EJIEPKFMIGC = 2;
+  }
+}
+
+enum NKAFNCBDJAH {
+  NKAFNCBDJAH_FFEDLLJAILE = 0;
+  NKAFNCBDJAH_GPIALFOJHAC = 1;
+  NKAFNCBDJAH_FDEMMIICBPB = 2;
+  NKAFNCBDJAH_KLBCIPJFEGK = 3;
+  NKAFNCBDJAH_PFBJBFBCPLF = 4;
+}
+
+message NMDCNICFKGF {
+  uint32 MDNAGANGNKK = 14;
+}
+
+message NNFPCAPDENH {
+}
+
+message NNJDFDOFCCL {
+  LKHAJCACPBH CLKHDBBDHFJ = 15;
+}
+
+message OBIMHNFFLEM {
+  uint32 effect_id = 1;
+  repeated uint32 switch_list = 2;
+  map<uint32, GridFightDropInfo> trait_effect_level_reward = 5;
+}
+
+message OCABBNOOBJL {
+}
+
+message ODKODPBCDKD {
+  repeated uint32 FLMPNGCJCAI = 7;
+}
+
+message ODPMEJGOOMB {
+  uint32 role_id = 12;
+}
+
+message OEBBNFANHLK {
+  uint32 JBPNBECLGKN = 1;
+  double AALPICLABCO = 2;
+}
+
+message GridFightFinishInfo {
+  repeated GridGameTraitInfo grid_fight_trait_info = 9;
+  uint32 settle_rank = 10;
+  GridFightSettleBasicInfo basic = 11;
+  repeated GridFightGamePortalBuffInfo portal_buff_info_list = 12;
+  repeated GridFightRoleDamageStatistics role_statistics = 14;
+  repeated GridGameAugmentInfo sync_augment_info = 15;
+  repeated GridFightAffixInfo affix_info_list = 36;
+  repeated uint32 MHLBIBGKIOB = 179;
+  GridFightSettleAvatarInfo avatar_info = 212;
+  bool is_overlock = 298;
+  repeated GridGameRoleInfo grid_game_role_list = 479;
+  repeated FPHPFJLAJDK KCOMPKMJCMC = 522;
+  repeated GridFightEquipmentInfo grid_fight_equipment_list = 877;
+  repeated GridFightAugmentDamageStatistics augment_statistics = 1219;
+  repeated LKHAJCACPBH BBEEGMDAMIB = 1242;
+  uint32 MBMJNEDIFFC = 1271;
+  GridFightContextData context_data = 1278;
+  repeated AFCBKJEFKPG IBBKKFGEEPH = 1311;
+  FPGNLIEPKCA FFCBOJAACMD = 1328;
+  uint32 AKEGLJLCFPH = 1387;
+  repeated GridFightTraitDamageStatistics trait_statistics = 1553;
+  GridFightBossInfo boss_info = 1746;
+  repeated GridGameNpcInfo grid_game_npc_list = 1794;
+  repeated uint32 HGAGKFEKBDA = 1807;
+  GridFightSettleReason reason = 1923;
+  repeated FMBACDOFCAL FNNEPMAPOOF = 1928;
+  bool DBODGPBOIHC = 1986;
+}
+
+message OEGLNPAMFNH {
+  repeated DDGEFKPIJJJ KFNMIEMBJGD = 14;
+}
+
+message OEJKAOKHPPL {
+  oneof MNIMLAPCGFJ {
+    uint32 OKGGFNJJLNG = 1679;
+  }
+}
+
+message OEMOIGDNPNP {
+  uint32 card_id = 1;
+  double param = 2;
+  bool is_enable = 3;
+  repeated double switch_list = 4;
+}
+
+message OEPOFNDAMMB {
+  oneof FFBBOFAGGDI {
+    uint32 EAKAGIKFENM = 8;
+    bool AHAIBDAJAIB = 13;
+  }
+}
+
+message OGEIHMPCFKA {
+  uint32 priority = 1;
+  repeated NAODPHAPKOA DKEIDONNDCJ = 11;
+  uint32 role_id = 15;
+}
+
+message GridFightEliteBranchSelectActionRequest {
+  uint32 elite_branch_id = 6;
+}
+
+message OHBLOLLNHIC {
+  uint32 trait_id = 4;
+  bool ANDIPJEDGMG = 6;
+  uint32 role_id = 7;
+  uint32 HOHDOFKJJDJ = 10;
+}
+
+message OHMDHKGAEMM {
+  uint32 JBDIJLBNDHC = 1;
+  bool HPNNLMBHOPF = 2;
+  uint32 stage_id = 3;
+  uint32 PFEMDGNFHNH = 5;
+  repeated OEJKAOKHPPL HOEKDPEPLIF = 7;
+  uint32 PICMDONCKCO = 8;
+  bool FCNNBODJNIK = 9;
+  uint32 IFIIOIIKJHO = 10;
+  uint32 DLPLMJFCENM = 11;
+  repeated uint32 param_list = 12;
+  repeated uint32 HKKLNENEPNE = 13;
+  uint32 node_type = 14;
+  uint32 CKOOPDFFALE = 15;
+}
+
+message OJMPKMNINGK {
+  uint32 CFKKKPNKHEL = 1;
+  uint32 level = 2;
+  bool is_locked = 3;
+  uint32 dice_slot_id = 4;
+  map<uint32, uint32> AAABHNMAENN = 5;
+}
+
+message ONLFOIONDAF {
+  uint32 JJNGGKPAKME = 2;
+  uint32 interval = 4;
+  bool JMCJKPPKAIF = 6;
+  int64 start_time = 10;
+  uint32 PNFOOPNCDCH = 12;
+}
+
+message OOBHMHFHLDA {
+  uint32 KGHDNKONLNH = 12;
+}
+
+message OPJALEIKFAC {
+}
+
+message GridFightRecommendEquipmentSelectActionRequest {
+  uint32 equipment_id = 12;
+}
+
+message PDDMLHPGOOL {
+  uint32 role_id = 13;
+}
+
+message PDKGKIDCBKA {
+  uint32 BCIGPPFMLJB = 11;
+}
+
+message PEGMFOHNNFL {
+  uint32 NODKEBKBGAN = 2;
+  uint32 role_id = 5;
+}
+
+message PFBCBNMKFAK {
+  uint32 CMEHHMEEKPO = 1;
+  uint32 DOJDFBENBEC = 12;
+  uint32 unique_id = 14;
+}
+
+message PFGCMKIJBBH {
+  uint32 BCIGPPFMLJB = 8;
+}
+
+message PGECGKEKFNC {
+  uint32 LPFGIGJDLFM = 3;
+  uint32 role_id = 5;
+}
+
+message PGGJPHKJJON {
+  repeated uint32 MLNHFIKMAMP = 1;
+}
+
+message GridFightUpdateGameRefCsReq {
+  string EGCPAOEAGLF = 6;
+  string PEOODHOAJMP = 7;
+}
+
+message PIFMLFKCOOG {
+  uint32 MJGCDMOFALP = 5;
+}
+
+message PIGDLDBFEMI {
+  uint32 PECPBEOHOJC = 15;
+}
+
+message PIKKAEBHIKF {
+  uint32 PGEBCGLDNMN = 4;
+}
+
+message PKPFAHEBJIO {
+  repeated NIFPICHIDLJ message_datas = 1;
+  map<uint32, uint32> FGGPANADLKM = 2;
+  repeated EBBJLHBAGCJ FPMBJMDNPBM = 3;
+  uint32 area_id = 4;
+  uint32 difficulty = 5;
+}
+
+message GridFightRoleDamageStatistics {
+  bool is_trial_role = 2;
+  uint32 role_star = 4;
+  repeated uint32 grid_fight_equipment_list = 6;
+  double total_damage = 8;
+  uint32 role_id = 9;
+  bool is_back_position = 12;
+}
+
+message PMNLJEJKLOD {
+  NIMFANHLFNJ type = 1;
+  uint32 count = 2;
+}
+
+message GridFightMonsterWaveInfo {
+  repeated GridFightMonsterInfo monster_list = 11;
+  uint32 wave_id = 14;
+}
+
+message GridFightGetOrbScRsp {
+  uint32 retcode = 3;
+}
+
+message PPBJJJMJOBN {
+  uint32 BINKJCPGOAB = 2;
+  uint32 BLAEAAFANBM = 14;
+}
+
+message RelicAffix {
+  uint32 affix_id = 1;
+  uint32 cnt = 2;
+  uint32 step = 3;
+}
+
+message RoleTrackEquipmentInfo {
+  uint32 priority = 3;
+  uint32 BGFFICLCKHE = 9;
+  GridFightEquipTrackSource source = 13;
+  repeated uint32 grid_fight_item_list = 14;
+  repeated uint32 MCJMHBIECMN = 15;
+}
+
+message SceneBattleInfo {
+  uint32 stage_id = 1;
+  repeated BattleAvatar battle_avatar_list = 2;
+  uint32 monster_wave_length = 3;
+  uint32 logic_random_seed = 5;
+  repeated BattleBuff buff_list = 6;
+  uint32 battle_id = 8;
+  uint32 world_level = 11;
+  bool encrypt_result = 12;
+  uint32 rounds_limit = 13;
+  repeated SceneMonsterWave monster_wave_list = 14;
+  GLIBGKGGEJL battle_fate_rin_data = 35;
+  map<uint32, BattleTargetList> battle_target_info = 567;
+  EDCFKACPFNB battle_action_event_id = 647;
+  BattleGridFightSpecialBattleInfo battle_evolve_build_data = 976;
+  KIAICMELIMM battle_sword_training_data = 1380;
+  repeated BattleAvatar FFMMNDGMKMO = 1557;
+  repeated BattleEventBattleInfo battle_event = 1601;
+  GridFightInfo battle_grid_fight_data = 1651;
+  BattleRogueMagicInfo battle_rogue_magic_info = 1789;
+  PKPFAHEBJIO battle_fate_data = 1805;
+}
+
+message SceneMonsterWave {
+  uint32 battle_stage_id = 1;
+  uint32 battle_wave_id = 7;
+  repeated ItemList NMGIABHIJJB = 10;
+  SceneMonsterWaveParam monster_param = 13;
+  repeated SceneMonster monster_list = 15;
+}

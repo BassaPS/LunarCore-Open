@@ -15,13 +15,6 @@ public class PacketGetShopListScRsp extends BasePacket {
         var data = GetShopListScRsp.newInstance()
                 .setShopType(shopType);
 
-        Shop shopRecharge = Shop.newInstance()
-                .setShopId(988)
-                .setCityLevel(1)
-                .setEndTime(Integer.MAX_VALUE);
-
-        data.addShopList(shopRecharge);
-
         for (ShopExcel shopExcel : GameData.getShopExcelMap().values()) {
             if (shopExcel.getShopType() != shopType || shopExcel.getGoods().size() == 0) {
                 continue;
@@ -32,11 +25,19 @@ public class PacketGetShopListScRsp extends BasePacket {
                     .setCityLevel(1)
                     .setEndTime(Integer.MAX_VALUE);
 
+            int added = 0;
             for (var goodsExcel : shopExcel.getGoods().values()) {
+                int effectiveItemId = goodsExcel.getEffectiveItemID();
+                if (effectiveItemId <= 0 || !GameData.getItemExcelMap().containsKey(effectiveItemId)) {
+                    continue;
+                }
                 shop.addGoodsList(goodsExcel.toProto());
+                added++;
             }
 
-            data.addShopList(shop);
+            if (added > 0) {
+                data.addShopList(shop);
+            }
         }
 
         this.setData(data);

@@ -10,6 +10,7 @@ import us.hebi.quickbuf.MessageFactory;
 import us.hebi.quickbuf.ProtoMessage;
 import us.hebi.quickbuf.ProtoSink;
 import us.hebi.quickbuf.ProtoSource;
+import us.hebi.quickbuf.RepeatedInt;
 import us.hebi.quickbuf.RepeatedMessage;
 
 public final class BattleAvatarOuterClass {
@@ -73,6 +74,11 @@ public final class BattleAvatarOuterClass {
      * <code>optional .SpBarInfo sp_bar = 16;</code>
      */
     private final SpBarInfoOuterClass.SpBarInfo spBar = SpBarInfoOuterClass.SpBarInfo.newInstance();
+
+    /**
+     * <code>repeated uint32 ex_rank_id_list = 20 [packed = true];</code>
+     */
+    private final RepeatedInt exRankIdList = RepeatedInt.newEmptyInstance();
 
     /**
      * <code>repeated .AvatarSkillTree skilltree_list = 6;</code>
@@ -552,11 +558,79 @@ public final class BattleAvatarOuterClass {
     }
 
     /**
+     * <code>repeated uint32 ex_rank_id_list = 20 [packed = true];</code>
+     * @return whether the exRankIdList field is set
+     */
+    public boolean hasExRankIdList() {
+      return (bitField0_ & 0x00000800) != 0;
+    }
+
+    /**
+     * <code>repeated uint32 ex_rank_id_list = 20 [packed = true];</code>
+     * @return this
+     */
+    public BattleAvatar clearExRankIdList() {
+      bitField0_ &= ~0x00000800;
+      exRankIdList.clear();
+      return this;
+    }
+
+    /**
+     * <code>repeated uint32 ex_rank_id_list = 20 [packed = true];</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableExRankIdList()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedInt getExRankIdList() {
+      return exRankIdList;
+    }
+
+    /**
+     * <code>repeated uint32 ex_rank_id_list = 20 [packed = true];</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedInt getMutableExRankIdList() {
+      bitField0_ |= 0x00000800;
+      return exRankIdList;
+    }
+
+    /**
+     * <code>repeated uint32 ex_rank_id_list = 20 [packed = true];</code>
+     * @param value the exRankIdList to add
+     * @return this
+     */
+    public BattleAvatar addExRankIdList(final int value) {
+      bitField0_ |= 0x00000800;
+      exRankIdList.add(value);
+      return this;
+    }
+
+    /**
+     * <code>repeated uint32 ex_rank_id_list = 20 [packed = true];</code>
+     * @param values the exRankIdList to add
+     * @return this
+     */
+    public BattleAvatar addAllExRankIdList(final int... values) {
+      bitField0_ |= 0x00000800;
+      exRankIdList.addAll(values);
+      return this;
+    }
+
+    /**
      * <code>repeated .AvatarSkillTree skilltree_list = 6;</code>
      * @return whether the skilltreeList field is set
      */
     public boolean hasSkilltreeList() {
-      return (bitField0_ & 0x00000800) != 0;
+      return (bitField0_ & 0x00001000) != 0;
     }
 
     /**
@@ -564,7 +638,7 @@ public final class BattleAvatarOuterClass {
      * @return this
      */
     public BattleAvatar clearSkilltreeList() {
-      bitField0_ &= ~0x00000800;
+      bitField0_ &= ~0x00001000;
       skilltreeList.clear();
       return this;
     }
@@ -593,7 +667,7 @@ public final class BattleAvatarOuterClass {
      * @return internal storage object for modifications
      */
     public RepeatedMessage<AvatarSkillTreeOuterClass.AvatarSkillTree> getMutableSkilltreeList() {
-      bitField0_ |= 0x00000800;
+      bitField0_ |= 0x00001000;
       return skilltreeList;
     }
 
@@ -603,7 +677,7 @@ public final class BattleAvatarOuterClass {
      * @return this
      */
     public BattleAvatar addSkilltreeList(final AvatarSkillTreeOuterClass.AvatarSkillTree value) {
-      bitField0_ |= 0x00000800;
+      bitField0_ |= 0x00001000;
       skilltreeList.add(value);
       return this;
     }
@@ -615,7 +689,7 @@ public final class BattleAvatarOuterClass {
      */
     public BattleAvatar addAllSkilltreeList(
         final AvatarSkillTreeOuterClass.AvatarSkillTree... values) {
-      bitField0_ |= 0x00000800;
+      bitField0_ |= 0x00001000;
       skilltreeList.addAll(values);
       return this;
     }
@@ -625,7 +699,7 @@ public final class BattleAvatarOuterClass {
      * @return whether the equipmentList field is set
      */
     public boolean hasEquipmentList() {
-      return (bitField0_ & 0x00001000) != 0;
+      return (bitField0_ & 0x00002000) != 0;
     }
 
     /**
@@ -633,7 +707,7 @@ public final class BattleAvatarOuterClass {
      * @return this
      */
     public BattleAvatar clearEquipmentList() {
-      bitField0_ &= ~0x00001000;
+      bitField0_ &= ~0x00002000;
       equipmentList.clear();
       return this;
     }
@@ -662,7 +736,7 @@ public final class BattleAvatarOuterClass {
      * @return internal storage object for modifications
      */
     public RepeatedMessage<BattleEquipmentOuterClass.BattleEquipment> getMutableEquipmentList() {
-      bitField0_ |= 0x00001000;
+      bitField0_ |= 0x00002000;
       return equipmentList;
     }
 
@@ -672,7 +746,7 @@ public final class BattleAvatarOuterClass {
      * @return this
      */
     public BattleAvatar addEquipmentList(final BattleEquipmentOuterClass.BattleEquipment value) {
-      bitField0_ |= 0x00001000;
+      bitField0_ |= 0x00002000;
       equipmentList.add(value);
       return this;
     }
@@ -684,7 +758,7 @@ public final class BattleAvatarOuterClass {
      */
     public BattleAvatar addAllEquipmentList(
         final BattleEquipmentOuterClass.BattleEquipment... values) {
-      bitField0_ |= 0x00001000;
+      bitField0_ |= 0x00002000;
       equipmentList.addAll(values);
       return this;
     }
@@ -694,7 +768,7 @@ public final class BattleAvatarOuterClass {
      * @return whether the relicList field is set
      */
     public boolean hasRelicList() {
-      return (bitField0_ & 0x00002000) != 0;
+      return (bitField0_ & 0x00004000) != 0;
     }
 
     /**
@@ -702,7 +776,7 @@ public final class BattleAvatarOuterClass {
      * @return this
      */
     public BattleAvatar clearRelicList() {
-      bitField0_ &= ~0x00002000;
+      bitField0_ &= ~0x00004000;
       relicList.clear();
       return this;
     }
@@ -731,7 +805,7 @@ public final class BattleAvatarOuterClass {
      * @return internal storage object for modifications
      */
     public RepeatedMessage<BattleRelicOuterClass.BattleRelic> getMutableRelicList() {
-      bitField0_ |= 0x00002000;
+      bitField0_ |= 0x00004000;
       return relicList;
     }
 
@@ -741,7 +815,7 @@ public final class BattleAvatarOuterClass {
      * @return this
      */
     public BattleAvatar addRelicList(final BattleRelicOuterClass.BattleRelic value) {
-      bitField0_ |= 0x00002000;
+      bitField0_ |= 0x00004000;
       relicList.add(value);
       return this;
     }
@@ -752,7 +826,7 @@ public final class BattleAvatarOuterClass {
      * @return this
      */
     public BattleAvatar addAllRelicList(final BattleRelicOuterClass.BattleRelic... values) {
-      bitField0_ |= 0x00002000;
+      bitField0_ |= 0x00004000;
       relicList.addAll(values);
       return this;
     }
@@ -773,6 +847,7 @@ public final class BattleAvatarOuterClass {
         avatarEnhanceId = other.avatarEnhanceId;
         avatarType = other.avatarType;
         spBar.copyFrom(other.spBar);
+        exRankIdList.copyFrom(other.exRankIdList);
         skilltreeList.copyFrom(other.skilltreeList);
         equipmentList.copyFrom(other.equipmentList);
         relicList.copyFrom(other.relicList);
@@ -819,6 +894,9 @@ public final class BattleAvatarOuterClass {
       if (other.hasSpBar()) {
         getMutableSpBar().mergeFrom(other.spBar);
       }
+      if (other.hasExRankIdList()) {
+        getMutableExRankIdList().addAll(other.exRankIdList);
+      }
       if (other.hasSkilltreeList()) {
         getMutableSkilltreeList().addAll(other.skilltreeList);
       }
@@ -849,6 +927,7 @@ public final class BattleAvatarOuterClass {
       avatarEnhanceId = 0;
       avatarType = 0;
       spBar.clear();
+      exRankIdList.clear();
       skilltreeList.clear();
       equipmentList.clear();
       relicList.clear();
@@ -863,6 +942,7 @@ public final class BattleAvatarOuterClass {
       cachedSize = -1;
       bitField0_ = 0;
       spBar.clearQuick();
+      exRankIdList.clear();
       skilltreeList.clearQuick();
       equipmentList.clearQuick();
       relicList.clearQuick();
@@ -890,6 +970,7 @@ public final class BattleAvatarOuterClass {
         && (!hasAvatarEnhanceId() || avatarEnhanceId == other.avatarEnhanceId)
         && (!hasAvatarType() || avatarType == other.avatarType)
         && (!hasSpBar() || spBar.equals(other.spBar))
+        && (!hasExRankIdList() || exRankIdList.equals(other.exRankIdList))
         && (!hasSkilltreeList() || skilltreeList.equals(other.skilltreeList))
         && (!hasEquipmentList() || equipmentList.equals(other.equipmentList))
         && (!hasRelicList() || relicList.equals(other.relicList));
@@ -942,18 +1023,22 @@ public final class BattleAvatarOuterClass {
         output.writeMessageNoTag(spBar);
       }
       if ((bitField0_ & 0x00000800) != 0) {
+        output.writeRawLittleEndian16((short) 418);
+        output.writePackedUInt32NoTag(exRankIdList);
+      }
+      if ((bitField0_ & 0x00001000) != 0) {
         for (int i = 0; i < skilltreeList.length(); i++) {
           output.writeRawByte((byte) 50);
           output.writeMessageNoTag(skilltreeList.get(i));
         }
       }
-      if ((bitField0_ & 0x00001000) != 0) {
+      if ((bitField0_ & 0x00002000) != 0) {
         for (int i = 0; i < equipmentList.length(); i++) {
           output.writeRawByte((byte) 58);
           output.writeMessageNoTag(equipmentList.get(i));
         }
       }
-      if ((bitField0_ & 0x00002000) != 0) {
+      if ((bitField0_ & 0x00004000) != 0) {
         for (int i = 0; i < relicList.length(); i++) {
           output.writeRawByte((byte) 90);
           output.writeMessageNoTag(relicList.get(i));
@@ -998,12 +1083,16 @@ public final class BattleAvatarOuterClass {
         size += 2 + ProtoSink.computeMessageSizeNoTag(spBar);
       }
       if ((bitField0_ & 0x00000800) != 0) {
-        size += (1 * skilltreeList.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(skilltreeList);
+        final int dataSize = ProtoSink.computeRepeatedUInt32SizeNoTag(exRankIdList);
+        size += 2 + ProtoSink.computeDelimitedSize(dataSize);
       }
       if ((bitField0_ & 0x00001000) != 0) {
-        size += (1 * equipmentList.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(equipmentList);
+        size += (1 * skilltreeList.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(skilltreeList);
       }
       if ((bitField0_ & 0x00002000) != 0) {
+        size += (1 * equipmentList.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(equipmentList);
+      }
+      if ((bitField0_ & 0x00004000) != 0) {
         size += (1 * relicList.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(relicList);
       }
       return size;
@@ -1114,6 +1203,15 @@ public final class BattleAvatarOuterClass {
             input.readMessage(spBar);
             bitField0_ |= 0x00000400;
             tag = input.readTag();
+            if (tag != 162) {
+              break;
+            }
+          }
+          case 162: {
+            // exRankIdList [packed=true]
+            input.readPackedUInt32(exRankIdList, tag);
+            bitField0_ |= 0x00000800;
+            tag = input.readTag();
             if (tag != 50) {
               break;
             }
@@ -1121,7 +1219,7 @@ public final class BattleAvatarOuterClass {
           case 50: {
             // skilltreeList
             tag = input.readRepeatedMessage(skilltreeList, tag);
-            bitField0_ |= 0x00000800;
+            bitField0_ |= 0x00001000;
             if (tag != 58) {
               break;
             }
@@ -1129,7 +1227,7 @@ public final class BattleAvatarOuterClass {
           case 58: {
             // equipmentList
             tag = input.readRepeatedMessage(equipmentList, tag);
-            bitField0_ |= 0x00001000;
+            bitField0_ |= 0x00002000;
             if (tag != 90) {
               break;
             }
@@ -1137,7 +1235,7 @@ public final class BattleAvatarOuterClass {
           case 90: {
             // relicList
             tag = input.readRepeatedMessage(relicList, tag);
-            bitField0_ |= 0x00002000;
+            bitField0_ |= 0x00004000;
             if (tag != 0) {
               break;
             }
@@ -1150,6 +1248,12 @@ public final class BattleAvatarOuterClass {
               return this;
             }
             tag = input.readTag();
+            break;
+          }
+          case 160: {
+            // exRankIdList [packed=false]
+            tag = input.readRepeatedUInt32(exRankIdList, tag);
+            bitField0_ |= 0x00000800;
             break;
           }
         }
@@ -1193,12 +1297,15 @@ public final class BattleAvatarOuterClass {
         output.writeMessage(FieldNames.spBar, spBar);
       }
       if ((bitField0_ & 0x00000800) != 0) {
-        output.writeRepeatedMessage(FieldNames.skilltreeList, skilltreeList);
+        output.writeRepeatedUInt32(FieldNames.exRankIdList, exRankIdList);
       }
       if ((bitField0_ & 0x00001000) != 0) {
-        output.writeRepeatedMessage(FieldNames.equipmentList, equipmentList);
+        output.writeRepeatedMessage(FieldNames.skilltreeList, skilltreeList);
       }
       if ((bitField0_ & 0x00002000) != 0) {
+        output.writeRepeatedMessage(FieldNames.equipmentList, equipmentList);
+      }
+      if ((bitField0_ & 0x00004000) != 0) {
         output.writeRepeatedMessage(FieldNames.relicList, relicList);
       }
       output.endObject();
@@ -1342,12 +1449,24 @@ public final class BattleAvatarOuterClass {
             }
             break;
           }
+          case -2098104136:
+          case -1927072709: {
+            if (input.isAtField(FieldNames.exRankIdList)) {
+              if (!input.trySkipNullValue()) {
+                input.readRepeatedUInt32(exRankIdList);
+                bitField0_ |= 0x00000800;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
           case 1549763245:
           case 815647086: {
             if (input.isAtField(FieldNames.skilltreeList)) {
               if (!input.trySkipNullValue()) {
                 input.readRepeatedMessage(skilltreeList);
-                bitField0_ |= 0x00000800;
+                bitField0_ |= 0x00001000;
               }
             } else {
               input.skipUnknownField();
@@ -1359,7 +1478,7 @@ public final class BattleAvatarOuterClass {
             if (input.isAtField(FieldNames.equipmentList)) {
               if (!input.trySkipNullValue()) {
                 input.readRepeatedMessage(equipmentList);
-                bitField0_ |= 0x00001000;
+                bitField0_ |= 0x00002000;
               }
             } else {
               input.skipUnknownField();
@@ -1371,7 +1490,7 @@ public final class BattleAvatarOuterClass {
             if (input.isAtField(FieldNames.relicList)) {
               if (!input.trySkipNullValue()) {
                 input.readRepeatedMessage(relicList);
-                bitField0_ |= 0x00002000;
+                bitField0_ |= 0x00004000;
               }
             } else {
               input.skipUnknownField();
@@ -1451,6 +1570,8 @@ public final class BattleAvatarOuterClass {
       static final FieldName avatarType = FieldName.forField("avatarType", "avatar_type");
 
       static final FieldName spBar = FieldName.forField("spBar", "sp_bar");
+
+      static final FieldName exRankIdList = FieldName.forField("exRankIdList", "ex_rank_id_list");
 
       static final FieldName skilltreeList = FieldName.forField("skilltreeList", "skilltree_list");
 

@@ -12,7 +12,8 @@ public enum AvatarBaseType {
     Warlock (5),
     Knight (6),
     Priest (7),
-    Memory (8);
+    Memory (8),
+    Elation (9);
 
     private final int val;
 

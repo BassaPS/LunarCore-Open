@@ -2,12 +2,14 @@ package emu.lunarcore.game.inventory;
 
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.LinkedHashMap;
 import java.util.List;
 
 import emu.lunarcore.GameConstants;
 import emu.lunarcore.data.GameData;
 import emu.lunarcore.data.GameDepot;
 import emu.lunarcore.data.common.ItemParam;
+import emu.lunarcore.data.common.ItemParam.ItemParamType;
 import emu.lunarcore.data.excel.*;
 import emu.lunarcore.data.excel.ItemComposeExcel.FormulaType;
 import emu.lunarcore.game.avatar.GameAvatar;
@@ -275,15 +277,31 @@ public class InventoryService extends BaseGameService {
     // === Equipment ===
 
     public List<GameItem> levelUpEquipment(Player player, int equipId, Collection<ItemParam> items) {
+        if (player == null) return null;
+        synchronized (player) {
+            synchronized (player.getInventory()) {
+                try {
+                    return levelUpEquipmentLocked(player, equipId, items);
+                } catch (ArithmeticException invalidCost) {
+                    return null;
+                }
+            }
+        }
+    }
+
+    private List<GameItem> levelUpEquipmentLocked(Player player, int equipId, Collection<ItemParam> items) {
         // Get equipment
         GameItem equip = player.getInventory().getItemByUid(equipId);
 
-        if (equip == null || !equip.getExcel().isEquipment()) {
+        if (equip == null || equip.getExcel() == null || !equip.getExcel().isEquipment()) {
             return null;
         }
 
         EquipmentPromotionExcel promoteData = GameData.getEquipmentPromotionExcelMap().get(equip.getItemId(), equip.getPromotion());
         if (promoteData == null) return null;
+        if (equip.getLevel() < 1 || equip.getLevel() >= promoteData.getMaxLevel() || equip.getExp() < 0) return null;
+        items = normalizeEnhancementCosts(player.getInventory(), equip, items);
+        if (items == null) return null;
 
         // Exp gain
         int cost = 0;
@@ -292,14 +310,14 @@ public class InventoryService extends BaseGameService {
         // Verify items
         for (ItemParam param : items) {
             GameItem item = player.getInventory().getItemByParam(param);
-            if (item == null || item.isLocked() || item.getCount() < param.getCount()) {
+            if (item.getExcel().getEquipmentExp() <= 0 || item.getExcel().getEquipmentExpCost() < 0) {
                 return null;
             }
 
-            if (item.getExcel().getEquipmentExp() > 0) {
-                amount += item.getExcel().getEquipmentExp() * param.getCount();
-                cost += item.getExcel().getEquipmentExpCost() * param.getCount();
-            }
+            var experience = EquipmentExperienceData.providedExperience(item);
+            if (experience.isEmpty()) return null;
+            amount = Math.addExact(amount, Math.multiplyExact(experience.getAsInt(), param.getCount()));
+            cost = Math.addExact(cost, Math.multiplyExact(item.getExcel().getEquipmentExpCost(), param.getCount()));
         }
 
         // Verify credits
@@ -307,15 +325,12 @@ public class InventoryService extends BaseGameService {
             return null;
         }
 
-        // Pay items
-        player.getInventory().removeItemsByParams(items);
-        player.addSCoin(-cost);
-
         // Level up
         int maxLevel = promoteData.getMaxLevel();
         int level = equip.getLevel();
         int exp = equip.getExp();
         int reqExp = GameData.getEquipmentExpRequired(equip.getExcel().getEquipmentExcel().getExpType(), level);
+        if (reqExp <= 0 || exp >= reqExp) return null;
 
         while (amount > 0 && reqExp > 0 && level < maxLevel) {
             // Do calculations
@@ -331,6 +346,11 @@ public class InventoryService extends BaseGameService {
                 reqExp = GameData.getEquipmentExpRequired(equip.getExcel().getEquipmentExcel().getExpType(), level);
             }
         }
+        if (amount > 0 && level < maxLevel && reqExp <= 0) return null;
+
+        // Pay items only after validation and the level calculation have succeeded.
+        player.getInventory().removeItemsByParams(items);
+        player.addSCoin(-cost);
 
         // Done
         equip.setLevel(level);
@@ -345,9 +365,10 @@ public class InventoryService extends BaseGameService {
         while (GameDepot.getEquipmentExpExcels().size() > 0) {
             int oldAmount = amount;
             for (var expExcel : GameDepot.getEquipmentExpExcels()) {
-                if (amount >= expExcel.getExpProvide()) {
-                    leftoverItems.put(expExcel.getItemID(), leftoverItems.get(expExcel.getItemID()) + 1);
-                    amount -= expExcel.getExpProvide();
+                if (expExcel.getExpProvide() > 0 && amount >= expExcel.getExpProvide()) {
+                    int count = amount / expExcel.getExpProvide();
+                    leftoverItems.put(expExcel.getItemID(), leftoverItems.get(expExcel.getItemID()) + count);
+                    amount -= expExcel.getExpProvide() * count;
                     break;
                 }
             }
@@ -405,12 +426,28 @@ public class InventoryService extends BaseGameService {
     }
 
     public boolean rankUpEquipment(Player player, int equipId, List<ItemParam> items) {
+        if (player == null) return false;
+        synchronized (player) {
+            synchronized (player.getInventory()) {
+                try {
+                    return rankUpEquipmentLocked(player, equipId, items);
+                } catch (ArithmeticException invalidCost) {
+                    return false;
+                }
+            }
+        }
+    }
+
+    private boolean rankUpEquipmentLocked(Player player, int equipId, Collection<ItemParam> items) {
         // Get avatar
         GameItem equip = player.getInventory().getItemByUid(equipId);
 
-        if (equip == null || !equip.getExcel().isEquipment() || equip.getRank() >= equip.getExcel().getEquipmentExcel().getMaxRank()) {
+        if (equip == null || equip.getExcel() == null || !equip.getExcel().isEquipment()
+                || equip.getRank() < 1 || equip.getRank() >= equip.getExcel().getEquipmentExcel().getMaxRank()) {
             return false;
         }
+        items = normalizeEnhancementCosts(player.getInventory(), equip, items);
+        if (items == null) return false;
         
         // Rank up amount
         int amount = 0;
@@ -418,18 +455,23 @@ public class InventoryService extends BaseGameService {
         // Verify items
         for (ItemParam param : items) {
             GameItem item = player.getInventory().getItemByParam(param);
-            if (item == null || !equip.getExcel().getEquipmentExcel().isRankUpItem(item) || item.getCount() < param.getCount()) {
+            if (!equip.getExcel().getEquipmentExcel().isRankUpItem(item)) {
                 return false;
             }
-            
-            amount += item.getRank();
+
+            // The native selection UI adds rank for equipment and count for configured pile materials.
+            int gain = item.getExcel().isEquipment() ? item.getRank() : param.getCount();
+            if (gain <= 0 || (param.getType() == ItemParamType.UNIQUE && !item.getExcel().isEquipment())) return false;
+            amount = Math.addExact(amount, gain);
         }
+
+        int rank = Math.min(Math.addExact(equip.getRank(), amount), equip.getExcel().getEquipmentExcel().getMaxRank());
 
         // Pay items
         player.getInventory().removeItemsByParams(items);
 
         // Add rank
-        equip.setRank(Math.min(equip.getRank() + amount, equip.getExcel().getEquipmentExcel().getMaxRank()));
+        equip.setRank(rank);
         equip.save();
 
         // Send packets
@@ -440,12 +482,29 @@ public class InventoryService extends BaseGameService {
     // === Relic ===
 
     public List<GameItem> levelUpRelic(Player player, int equipId, Collection<ItemParam> items) {
+        if (player == null) return null;
+        synchronized (player) {
+            synchronized (player.getInventory()) {
+                try {
+                    return levelUpRelicLocked(player, equipId, items);
+                } catch (ArithmeticException invalidCost) {
+                    return null;
+                }
+            }
+        }
+    }
+
+    private List<GameItem> levelUpRelicLocked(Player player, int equipId, Collection<ItemParam> items) {
         // Get relic
         GameItem equip = player.getInventory().getItemByUid(equipId);
 
-        if (equip == null || !equip.getExcel().isRelic()) {
+        if (equip == null || equip.getExcel() == null || !equip.getExcel().isRelic()) {
             return null;
         }
+        if (equip.getLevel() < 0 || equip.getLevel() >= equip.getExcel().getRelicExcel().getMaxLevel()
+                || equip.getExp() < 0 || equip.getTotalExp() < 0) return null;
+        items = normalizeEnhancementCosts(player.getInventory(), equip, items);
+        if (items == null) return null;
 
         // Exp gain
         int cost = 0;
@@ -454,17 +513,15 @@ public class InventoryService extends BaseGameService {
         // Verify items
         for (ItemParam param : items) {
             GameItem item = player.getInventory().getItemByParam(param);
-            if (item == null || item.isLocked() || item.getCount() < param.getCount()) {
+            if (item.getExcel().getRelicExp() <= 0 || item.getExcel().getRelicExpCost() < 0 || item.getTotalExp() < 0) {
                 return null;
             }
 
-            if (item.getExcel().getRelicExp() > 0) {
-                amount += item.getExcel().getRelicExp() * param.getCount();
-                cost += item.getExcel().getRelicExpCost() * param.getCount();
-            }
+            amount = Math.addExact(amount, Math.multiplyExact(item.getExcel().getRelicExp(), param.getCount()));
+            cost = Math.addExact(cost, Math.multiplyExact(item.getExcel().getRelicExpCost(), param.getCount()));
 
             if (item.getTotalExp() > 0) {
-                amount += (int) Math.floor(item.getTotalExp() * 0.80D);
+                amount = Math.addExact(amount, (int) Math.floor(item.getTotalExp() * 0.80D));
             }
         }
 
@@ -473,10 +530,6 @@ public class InventoryService extends BaseGameService {
             return null;
         }
 
-        // Pay items
-        player.getInventory().removeItemsByParams(items);
-        player.addSCoin(-cost);
-
         // Level up
         int maxLevel = equip.getExcel().getRelicExcel().getMaxLevel();
         int level = equip.getLevel();
@@ -484,12 +537,13 @@ public class InventoryService extends BaseGameService {
         int totalExp = equip.getTotalExp();
         int upgrades = 0;
         int reqExp = GameData.getRelicExpRequired(equip.getExcel().getRelicExcel().getExpType(), level);
+        if (reqExp <= 0 || exp >= reqExp) return null;
 
         while (amount > 0 && reqExp > 0 && level < maxLevel) {
             // Do calculations
             int toGain = Math.min(amount, reqExp - exp);
             exp += toGain;
-            totalExp += toGain;
+            totalExp = Math.addExact(totalExp, toGain);
             amount -= toGain;
             // Level up
             if (exp >= reqExp) {
@@ -504,6 +558,11 @@ public class InventoryService extends BaseGameService {
                 reqExp = GameData.getRelicExpRequired(equip.getExcel().getRelicExcel().getExpType(), level);
             }
         }
+        if (amount > 0 && level < maxLevel && reqExp <= 0) return null;
+
+        // Pay items only after validation and the level calculation have succeeded.
+        player.getInventory().removeItemsByParams(items);
+        player.addSCoin(-cost);
 
         // Add affixes
         if (upgrades > 0) {
@@ -524,9 +583,10 @@ public class InventoryService extends BaseGameService {
         while (GameDepot.getRelicExpExcels().size() > 0) {
             int oldAmount = amount;
             for (var expExcel : GameDepot.getRelicExpExcels()) {
-                if (amount >= expExcel.getExpProvide()) {
-                    leftoverItems.put(expExcel.getItemID(), leftoverItems.get(expExcel.getItemID()) + 1);
-                    amount -= expExcel.getExpProvide();
+                if (expExcel.getExpProvide() > 0 && amount >= expExcel.getExpProvide()) {
+                    int count = amount / expExcel.getExpProvide();
+                    leftoverItems.put(expExcel.getItemID(), leftoverItems.get(expExcel.getItemID()) + count);
+                    amount -= expExcel.getExpProvide() * count;
                     break;
                 }
             }
@@ -539,6 +599,33 @@ public class InventoryService extends BaseGameService {
         // Send packets
         player.sendPacket(new PacketPlayerSyncScNotify(equip));
         return returnItems;
+    }
+
+    /** Validate the complete cost set under player -> inventory locks before any mutation. */
+    private List<ItemParam> normalizeEnhancementCosts(Inventory inventory, GameItem target, Collection<ItemParam> items) {
+        if (items == null || items.isEmpty()) return null;
+        var unique = new IntOpenHashSet();
+        var piles = new LinkedHashMap<Integer, Integer>();
+        var normalized = new ArrayList<ItemParam>(items.size());
+        for (ItemParam param : items) {
+            if (param == null || param.getId() <= 0 || param.getCount() <= 0) return null;
+            if (param.getType() == ItemParamType.UNIQUE) {
+                if (param.getCount() != 1 || !unique.add(param.getId())) return null;
+                normalized.add(new ItemParam(ItemParamType.UNIQUE, param.getId(), 1));
+            } else if (param.getType() == ItemParamType.PILE) {
+                piles.put(param.getId(), Math.addExact(piles.getOrDefault(param.getId(), 0), param.getCount()));
+            } else {
+                return null;
+            }
+        }
+        for (var pile : piles.entrySet()) normalized.add(new ItemParam(pile.getKey(), pile.getValue()));
+        for (ItemParam param : normalized) {
+            GameItem item = inventory.getItemByParam(param);
+            if (item == null || item == target || item.getExcel() == null || item.getCount() < param.getCount()
+                    || item.isLocked() || item.isEquipped() || item.getEquipAvatar() != null || item.getEquipAvatarExcelId() != 0) return null;
+            if ((param.getType() == ItemParamType.PILE) == item.getExcel().isEquippable()) return null;
+        }
+        return normalized;
     }
     
     public void reforgeRelic(Player player, int relicUniqueId) {
@@ -744,6 +831,12 @@ public class InventoryService extends BaseGameService {
     }
     
     public List<GameItem> composeRelic(Player player, int composeId, int relicId, int count, int mainAffix, RepeatedInt subAffixList) {
+        int[] subs = new int[subAffixList != null ? subAffixList.length() : 0];
+        for (int i = 0; i < subs.length; i++) subs[i] = subAffixList.get(i);
+        return composeRelic(player, composeId, relicId, count, mainAffix, subs);
+    }
+
+    public List<GameItem> composeRelic(Player player, int composeId, int relicId, int count, int mainAffix, int[] subAffixIds) {
         // Sanity check
         if (count <= 0) return null;
         
@@ -768,16 +861,19 @@ public class InventoryService extends BaseGameService {
         
         // Check main affix
         if (mainAffix > 0) {
-            // TODO verify main affix on item
-            
             // Add special material cost
             for (int specialId : excel.getSpecialMaterialCost()) {
                 costItems.add(new ItemParam(specialId, 1));
             }
         }
         
-        // Check sub affixes
-        var subAffixes = new IntOpenHashSet(subAffixList.array());
+        // Check sub affixes (filter strictly positive IDs to avoid QuickBuf trailing-zero bug)
+        var subAffixes = new IntOpenHashSet();
+        if (subAffixIds != null) {
+            for (int sid : subAffixIds) {
+                if (sid > 0) subAffixes.add(sid);
+            }
+        }
         if (subAffixes.size() == 1) {
             costItems.add(new ItemParam(GameConstants.RELIC_COMPOSE_SUB_AFFIX_ITEM, 1));
         } else if (subAffixes.size() == 2) {

@@ -1,5 +1,8 @@
 package emu.lunarcore.game.avatar;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import dev.morphia.annotations.Entity;
 import emu.lunarcore.data.GameData;
 import emu.lunarcore.data.excel.AvatarExcel;
@@ -23,6 +26,15 @@ public class AvatarData {
     private Int2IntMap skillTree;   // Skill tree
     private int skinId;             // Avatar skin id
     private int enhanceId;          // Enhance state
+    private List<Integer> exRankIdList = new ArrayList<>();
+
+    public List<Integer> getExRankIdList() {
+        return exRankIdList == null ? List.of() : List.copyOf(exRankIdList);
+    }
+
+    void replaceExRankIds(List<Integer> ids) {
+        this.exRankIdList = new ArrayList<>(ids);
+    }
     
     @Deprecated
     private Int2IntMap skills;      // Skill tree (old)

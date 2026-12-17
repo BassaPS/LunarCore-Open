@@ -20,7 +20,7 @@ public final class GetMainMissionCustomValueCsReqOuterClass {
     private static final long serialVersionUID = 0L;
 
     /**
-     * <code>repeated uint32 main_mission_id_list = 4;</code>
+     * <code>repeated uint32 main_mission_id_list = 11 [packed = true];</code>
      */
     private final RepeatedInt mainMissionIdList = RepeatedInt.newEmptyInstance();
 
@@ -35,7 +35,7 @@ public final class GetMainMissionCustomValueCsReqOuterClass {
     }
 
     /**
-     * <code>repeated uint32 main_mission_id_list = 4;</code>
+     * <code>repeated uint32 main_mission_id_list = 11 [packed = true];</code>
      * @return whether the mainMissionIdList field is set
      */
     public boolean hasMainMissionIdList() {
@@ -43,7 +43,7 @@ public final class GetMainMissionCustomValueCsReqOuterClass {
     }
 
     /**
-     * <code>repeated uint32 main_mission_id_list = 4;</code>
+     * <code>repeated uint32 main_mission_id_list = 11 [packed = true];</code>
      * @return this
      */
     public GetMainMissionCustomValueCsReq clearMainMissionIdList() {
@@ -53,7 +53,7 @@ public final class GetMainMissionCustomValueCsReqOuterClass {
     }
 
     /**
-     * <code>repeated uint32 main_mission_id_list = 4;</code>
+     * <code>repeated uint32 main_mission_id_list = 11 [packed = true];</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -67,7 +67,7 @@ public final class GetMainMissionCustomValueCsReqOuterClass {
     }
 
     /**
-     * <code>repeated uint32 main_mission_id_list = 4;</code>
+     * <code>repeated uint32 main_mission_id_list = 11 [packed = true];</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -81,7 +81,7 @@ public final class GetMainMissionCustomValueCsReqOuterClass {
     }
 
     /**
-     * <code>repeated uint32 main_mission_id_list = 4;</code>
+     * <code>repeated uint32 main_mission_id_list = 11 [packed = true];</code>
      * @param value the mainMissionIdList to add
      * @return this
      */
@@ -92,7 +92,7 @@ public final class GetMainMissionCustomValueCsReqOuterClass {
     }
 
     /**
-     * <code>repeated uint32 main_mission_id_list = 4;</code>
+     * <code>repeated uint32 main_mission_id_list = 11 [packed = true];</code>
      * @param values the mainMissionIdList to add
      * @return this
      */
@@ -162,10 +162,8 @@ public final class GetMainMissionCustomValueCsReqOuterClass {
     @Override
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
-        for (int i = 0; i < mainMissionIdList.length(); i++) {
-          output.writeRawByte((byte) 32);
-          output.writeUInt32NoTag(mainMissionIdList.array()[i]);
-        }
+        output.writeRawByte((byte) 90);
+        output.writePackedUInt32NoTag(mainMissionIdList);
       }
     }
 
@@ -173,7 +171,8 @@ public final class GetMainMissionCustomValueCsReqOuterClass {
     protected int computeSerializedSize() {
       int size = 0;
       if ((bitField0_ & 0x00000001) != 0) {
-        size += (1 * mainMissionIdList.length()) + ProtoSink.computeRepeatedUInt32SizeNoTag(mainMissionIdList);
+        final int dataSize = ProtoSink.computeRepeatedUInt32SizeNoTag(mainMissionIdList);
+        size += 1 + ProtoSink.computeDelimitedSize(dataSize);
       }
       return size;
     }
@@ -185,7 +184,7 @@ public final class GetMainMissionCustomValueCsReqOuterClass {
       int tag = input.readTag();
       while (true) {
         switch (tag) {
-          case 34: {
+          case 90: {
             // mainMissionIdList [packed=true]
             input.readPackedUInt32(mainMissionIdList, tag);
             bitField0_ |= 0x00000001;
@@ -204,7 +203,7 @@ public final class GetMainMissionCustomValueCsReqOuterClass {
             tag = input.readTag();
             break;
           }
-          case 32: {
+          case 88: {
             // mainMissionIdList [packed=false]
             tag = input.readRepeatedUInt32(mainMissionIdList, tag);
             bitField0_ |= 0x00000001;

@@ -4,6 +4,7 @@ import emu.lunarcore.game.challenge.ChallengeInstance;
 import emu.lunarcore.proto.ChallengeSettleNotifyOuterClass.ChallengeSettleNotify;
 import emu.lunarcore.server.packet.BasePacket;
 import emu.lunarcore.server.packet.CmdId;
+import emu.lunarcore.server.packet.NativeChallenge4752;
 
 public class PacketChallengeSettleNotify extends BasePacket {
 
@@ -20,6 +21,6 @@ public class PacketChallengeSettleNotify extends BasePacket {
         // Set empty rewards
         data.getMutableRewardList();
 
-        this.setData(data);
+        this.setData(NativeChallenge4752.encode(data));
     }
 }

@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "policy_id": "m7h-derived-combat-circuit-v1",
+  "reference_commit": "445ac346d0232a1cf3c94988d6a50877fb6c16cd",
+  "description": "Private compatibility circuit derived from M7H Tourn3 geometry. Combat-only first milestone; not official DU generation or complete Persona mechanics.",
+  "available_area_ids": [103,401],
+  "monster_pool_id": 302001,
+  "initial_cosmic_fragments": 50,
+  "cosmic_fragments_per_monster": 5,
+  "planes": [
+    {"plane_id":80703,"room_types":[3,2,3,1],"room_levels":[3,1,1,1],"original_m7h_room_types":[3,2,3,1]},
+    {"plane_id":80702,"room_types":[3,3,3,2,1],"room_levels":[4,2,4,2,1],"original_m7h_room_types":[3,5,3,2,1]},
+    {"plane_id":80703,"room_types":[3,3,2,1],"room_levels":[4,2,1,1],"original_m7h_room_types":[3,6,10,1]}
+  ],
+  "private_scoring":{"score_per_finished_combat_room":20,"exp_per_score":10},
+  "unsupported":["original event/coin/respite room interactions","Persona style/gift/equation rules","talent purchases","Ornament extraction costs/archive consumption"]
+}

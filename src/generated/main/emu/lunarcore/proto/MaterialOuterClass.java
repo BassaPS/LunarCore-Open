@@ -19,12 +19,17 @@ public final class MaterialOuterClass {
     private static final long serialVersionUID = 0L;
 
     /**
-     * <code>optional uint32 tid = 11;</code>
+     * <code>optional uint64 expire_time = 12;</code>
+     */
+    private long expireTime;
+
+    /**
+     * <code>optional uint32 tid = 2;</code>
      */
     private int tid;
 
     /**
-     * <code>optional uint32 num = 12;</code>
+     * <code>optional uint32 num = 8;</code>
      */
     private int num;
 
@@ -39,25 +44,62 @@ public final class MaterialOuterClass {
     }
 
     /**
-     * <code>optional uint32 tid = 11;</code>
-     * @return whether the tid field is set
+     * <code>optional uint64 expire_time = 12;</code>
+     * @return whether the expireTime field is set
      */
-    public boolean hasTid() {
+    public boolean hasExpireTime() {
       return (bitField0_ & 0x00000001) != 0;
     }
 
     /**
-     * <code>optional uint32 tid = 11;</code>
+     * <code>optional uint64 expire_time = 12;</code>
+     * @return this
+     */
+    public Material clearExpireTime() {
+      bitField0_ &= ~0x00000001;
+      expireTime = 0L;
+      return this;
+    }
+
+    /**
+     * <code>optional uint64 expire_time = 12;</code>
+     * @return the expireTime
+     */
+    public long getExpireTime() {
+      return expireTime;
+    }
+
+    /**
+     * <code>optional uint64 expire_time = 12;</code>
+     * @param value the expireTime to set
+     * @return this
+     */
+    public Material setExpireTime(final long value) {
+      bitField0_ |= 0x00000001;
+      expireTime = value;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 tid = 2;</code>
+     * @return whether the tid field is set
+     */
+    public boolean hasTid() {
+      return (bitField0_ & 0x00000002) != 0;
+    }
+
+    /**
+     * <code>optional uint32 tid = 2;</code>
      * @return this
      */
     public Material clearTid() {
-      bitField0_ &= ~0x00000001;
+      bitField0_ &= ~0x00000002;
       tid = 0;
       return this;
     }
 
     /**
-     * <code>optional uint32 tid = 11;</code>
+     * <code>optional uint32 tid = 2;</code>
      * @return the tid
      */
     public int getTid() {
@@ -65,36 +107,36 @@ public final class MaterialOuterClass {
     }
 
     /**
-     * <code>optional uint32 tid = 11;</code>
+     * <code>optional uint32 tid = 2;</code>
      * @param value the tid to set
      * @return this
      */
     public Material setTid(final int value) {
-      bitField0_ |= 0x00000001;
+      bitField0_ |= 0x00000002;
       tid = value;
       return this;
     }
 
     /**
-     * <code>optional uint32 num = 12;</code>
+     * <code>optional uint32 num = 8;</code>
      * @return whether the num field is set
      */
     public boolean hasNum() {
-      return (bitField0_ & 0x00000002) != 0;
+      return (bitField0_ & 0x00000004) != 0;
     }
 
     /**
-     * <code>optional uint32 num = 12;</code>
+     * <code>optional uint32 num = 8;</code>
      * @return this
      */
     public Material clearNum() {
-      bitField0_ &= ~0x00000002;
+      bitField0_ &= ~0x00000004;
       num = 0;
       return this;
     }
 
     /**
-     * <code>optional uint32 num = 12;</code>
+     * <code>optional uint32 num = 8;</code>
      * @return the num
      */
     public int getNum() {
@@ -102,12 +144,12 @@ public final class MaterialOuterClass {
     }
 
     /**
-     * <code>optional uint32 num = 12;</code>
+     * <code>optional uint32 num = 8;</code>
      * @param value the num to set
      * @return this
      */
     public Material setNum(final int value) {
-      bitField0_ |= 0x00000002;
+      bitField0_ |= 0x00000004;
       num = value;
       return this;
     }
@@ -117,6 +159,7 @@ public final class MaterialOuterClass {
       cachedSize = other.cachedSize;
       if ((bitField0_ | other.bitField0_) != 0) {
         bitField0_ = other.bitField0_;
+        expireTime = other.expireTime;
         tid = other.tid;
         num = other.num;
       }
@@ -129,6 +172,9 @@ public final class MaterialOuterClass {
         return this;
       }
       cachedSize = -1;
+      if (other.hasExpireTime()) {
+        setExpireTime(other.expireTime);
+      }
       if (other.hasTid()) {
         setTid(other.tid);
       }
@@ -145,6 +191,7 @@ public final class MaterialOuterClass {
       }
       cachedSize = -1;
       bitField0_ = 0;
+      expireTime = 0L;
       tid = 0;
       num = 0;
       return this;
@@ -170,6 +217,7 @@ public final class MaterialOuterClass {
       }
       Material other = (Material) o;
       return bitField0_ == other.bitField0_
+        && (!hasExpireTime() || expireTime == other.expireTime)
         && (!hasTid() || tid == other.tid)
         && (!hasNum() || num == other.num);
     }
@@ -177,11 +225,15 @@ public final class MaterialOuterClass {
     @Override
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeRawByte((byte) 88);
-        output.writeUInt32NoTag(tid);
+        output.writeRawByte((byte) 96);
+        output.writeUInt64NoTag(expireTime);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        output.writeRawByte((byte) 96);
+        output.writeRawByte((byte) 16);
+        output.writeUInt32NoTag(tid);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        output.writeRawByte((byte) 64);
         output.writeUInt32NoTag(num);
       }
     }
@@ -190,9 +242,12 @@ public final class MaterialOuterClass {
     protected int computeSerializedSize() {
       int size = 0;
       if ((bitField0_ & 0x00000001) != 0) {
-        size += 1 + ProtoSink.computeUInt32SizeNoTag(tid);
+        size += 1 + ProtoSink.computeUInt64SizeNoTag(expireTime);
       }
       if ((bitField0_ & 0x00000002) != 0) {
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(tid);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
         size += 1 + ProtoSink.computeUInt32SizeNoTag(num);
       }
       return size;
@@ -205,19 +260,28 @@ public final class MaterialOuterClass {
       int tag = input.readTag();
       while (true) {
         switch (tag) {
-          case 88: {
-            // tid
-            tid = input.readUInt32();
+          case 96: {
+            // expireTime
+            expireTime = input.readUInt64();
             bitField0_ |= 0x00000001;
             tag = input.readTag();
-            if (tag != 96) {
+            if (tag != 16) {
               break;
             }
           }
-          case 96: {
+          case 16: {
+            // tid
+            tid = input.readUInt32();
+            bitField0_ |= 0x00000002;
+            tag = input.readTag();
+            if (tag != 64) {
+              break;
+            }
+          }
+          case 64: {
             // num
             num = input.readUInt32();
-            bitField0_ |= 0x00000002;
+            bitField0_ |= 0x00000004;
             tag = input.readTag();
             if (tag != 0) {
               break;
@@ -241,9 +305,12 @@ public final class MaterialOuterClass {
     public void writeTo(final JsonSink output) throws IOException {
       output.beginObject();
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeUInt32(FieldNames.tid, tid);
+        output.writeUInt64(FieldNames.expireTime, expireTime);
       }
       if ((bitField0_ & 0x00000002) != 0) {
+        output.writeUInt32(FieldNames.tid, tid);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
         output.writeUInt32(FieldNames.num, num);
       }
       output.endObject();
@@ -256,11 +323,23 @@ public final class MaterialOuterClass {
       }
       while (!input.isAtEnd()) {
         switch (input.readFieldHash()) {
+          case -834724724:
+          case -96179731: {
+            if (input.isAtField(FieldNames.expireTime)) {
+              if (!input.trySkipNullValue()) {
+                expireTime = input.readUInt64();
+                bitField0_ |= 0x00000001;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
           case 114831: {
             if (input.isAtField(FieldNames.tid)) {
               if (!input.trySkipNullValue()) {
                 tid = input.readUInt32();
-                bitField0_ |= 0x00000001;
+                bitField0_ |= 0x00000002;
               }
             } else {
               input.skipUnknownField();
@@ -271,7 +350,7 @@ public final class MaterialOuterClass {
             if (input.isAtField(FieldNames.num)) {
               if (!input.trySkipNullValue()) {
                 num = input.readUInt32();
-                bitField0_ |= 0x00000002;
+                bitField0_ |= 0x00000004;
               }
             } else {
               input.skipUnknownField();
@@ -330,6 +409,8 @@ public final class MaterialOuterClass {
      * Contains name constants used for serializing JSON
      */
     static class FieldNames {
+      static final FieldName expireTime = FieldName.forField("expireTime", "expire_time");
+
       static final FieldName tid = FieldName.forField("tid");
 
       static final FieldName num = FieldName.forField("num");

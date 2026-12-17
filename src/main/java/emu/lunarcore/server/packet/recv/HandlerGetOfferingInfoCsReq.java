@@ -13,7 +13,9 @@ public class HandlerGetOfferingInfoCsReq extends PacketHandler {
     @Override
     public void handle(GameSession session, byte[] data) throws Exception {
         var req = GetOfferingInfoCsReq.parseFrom(data);
-        session.send(new PacketGetOfferingInfoScRsp(req.getOfferingIdList()));
+        synchronized(session.getPlayer()) {
+            session.send(new PacketGetOfferingInfoScRsp(req.getOfferingIdList(),session.getPlayer()));
+        }
     }
 
 }

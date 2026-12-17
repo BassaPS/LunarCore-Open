@@ -21,14 +21,19 @@ public final class PVEBattleResultCsReqOuterClass {
     private static final long serialVersionUID = 0L;
 
     /**
-     * <code>optional uint32 cost_time = 4;</code>
+     * <code>optional uint32 client_res_version = 7;</code>
+     */
+    private int clientResVersion;
+
+    /**
+     * <code>optional uint32 cost_time = 11;</code>
      */
     private int costTime;
 
     /**
-     * <code>optional uint32 client_res_version = 12;</code>
+     * <code>optional uint32 battle_id = 13;</code>
      */
-    private int clientResVersion;
+    private int battleId;
 
     /**
      * <code>optional uint32 stage_id = 14;</code>
@@ -36,19 +41,9 @@ public final class PVEBattleResultCsReqOuterClass {
     private int stageId;
 
     /**
-     * <code>optional uint32 battle_id = 15;</code>
-     */
-    private int battleId;
-
-    /**
-     * <code>optional .BattleEndStatus end_status = 8;</code>
+     * <code>optional .BattleEndStatus end_status = 15;</code>
      */
     private int endStatus;
-
-    /**
-     * <code>optional bool is_ai_consider_ultra_skill = 9;</code>
-     */
-    private boolean isAiConsiderUltraSkill;
 
     /**
      * <code>optional .BattleStatistics stt = 3;</code>
@@ -56,12 +51,12 @@ public final class PVEBattleResultCsReqOuterClass {
     private final BattleStatisticsOuterClass.BattleStatistics stt = BattleStatisticsOuterClass.BattleStatistics.newInstance();
 
     /**
-     * <code>optional bytes turn_snapshot_hash = 13;</code>
+     * <code>optional bytes turn_snapshot_hash = 8;</code>
      */
     private final RepeatedByte turnSnapshotHash = RepeatedByte.newEmptyInstance();
 
     /**
-     * <code>repeated .BattleOp op_list = 2;</code>
+     * <code>repeated .BattleOp op_list = 9;</code>
      */
     private final RepeatedMessage<BattleOpOuterClass.BattleOp> opList = RepeatedMessage.newEmptyInstance(BattleOpOuterClass.BattleOp.getFactory());
 
@@ -76,62 +71,25 @@ public final class PVEBattleResultCsReqOuterClass {
     }
 
     /**
-     * <code>optional uint32 cost_time = 4;</code>
-     * @return whether the costTime field is set
+     * <code>optional uint32 client_res_version = 7;</code>
+     * @return whether the clientResVersion field is set
      */
-    public boolean hasCostTime() {
+    public boolean hasClientResVersion() {
       return (bitField0_ & 0x00000001) != 0;
     }
 
     /**
-     * <code>optional uint32 cost_time = 4;</code>
-     * @return this
-     */
-    public PVEBattleResultCsReq clearCostTime() {
-      bitField0_ &= ~0x00000001;
-      costTime = 0;
-      return this;
-    }
-
-    /**
-     * <code>optional uint32 cost_time = 4;</code>
-     * @return the costTime
-     */
-    public int getCostTime() {
-      return costTime;
-    }
-
-    /**
-     * <code>optional uint32 cost_time = 4;</code>
-     * @param value the costTime to set
-     * @return this
-     */
-    public PVEBattleResultCsReq setCostTime(final int value) {
-      bitField0_ |= 0x00000001;
-      costTime = value;
-      return this;
-    }
-
-    /**
-     * <code>optional uint32 client_res_version = 12;</code>
-     * @return whether the clientResVersion field is set
-     */
-    public boolean hasClientResVersion() {
-      return (bitField0_ & 0x00000002) != 0;
-    }
-
-    /**
-     * <code>optional uint32 client_res_version = 12;</code>
+     * <code>optional uint32 client_res_version = 7;</code>
      * @return this
      */
     public PVEBattleResultCsReq clearClientResVersion() {
-      bitField0_ &= ~0x00000002;
+      bitField0_ &= ~0x00000001;
       clientResVersion = 0;
       return this;
     }
 
     /**
-     * <code>optional uint32 client_res_version = 12;</code>
+     * <code>optional uint32 client_res_version = 7;</code>
      * @return the clientResVersion
      */
     public int getClientResVersion() {
@@ -139,13 +97,87 @@ public final class PVEBattleResultCsReqOuterClass {
     }
 
     /**
-     * <code>optional uint32 client_res_version = 12;</code>
+     * <code>optional uint32 client_res_version = 7;</code>
      * @param value the clientResVersion to set
      * @return this
      */
     public PVEBattleResultCsReq setClientResVersion(final int value) {
-      bitField0_ |= 0x00000002;
+      bitField0_ |= 0x00000001;
       clientResVersion = value;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 cost_time = 11;</code>
+     * @return whether the costTime field is set
+     */
+    public boolean hasCostTime() {
+      return (bitField0_ & 0x00000002) != 0;
+    }
+
+    /**
+     * <code>optional uint32 cost_time = 11;</code>
+     * @return this
+     */
+    public PVEBattleResultCsReq clearCostTime() {
+      bitField0_ &= ~0x00000002;
+      costTime = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 cost_time = 11;</code>
+     * @return the costTime
+     */
+    public int getCostTime() {
+      return costTime;
+    }
+
+    /**
+     * <code>optional uint32 cost_time = 11;</code>
+     * @param value the costTime to set
+     * @return this
+     */
+    public PVEBattleResultCsReq setCostTime(final int value) {
+      bitField0_ |= 0x00000002;
+      costTime = value;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 battle_id = 13;</code>
+     * @return whether the battleId field is set
+     */
+    public boolean hasBattleId() {
+      return (bitField0_ & 0x00000004) != 0;
+    }
+
+    /**
+     * <code>optional uint32 battle_id = 13;</code>
+     * @return this
+     */
+    public PVEBattleResultCsReq clearBattleId() {
+      bitField0_ &= ~0x00000004;
+      battleId = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 battle_id = 13;</code>
+     * @return the battleId
+     */
+    public int getBattleId() {
+      return battleId;
+    }
+
+    /**
+     * <code>optional uint32 battle_id = 13;</code>
+     * @param value the battleId to set
+     * @return this
+     */
+    public PVEBattleResultCsReq setBattleId(final int value) {
+      bitField0_ |= 0x00000004;
+      battleId = value;
       return this;
     }
 
@@ -154,7 +186,7 @@ public final class PVEBattleResultCsReqOuterClass {
      * @return whether the stageId field is set
      */
     public boolean hasStageId() {
-      return (bitField0_ & 0x00000004) != 0;
+      return (bitField0_ & 0x00000008) != 0;
     }
 
     /**
@@ -162,7 +194,7 @@ public final class PVEBattleResultCsReqOuterClass {
      * @return this
      */
     public PVEBattleResultCsReq clearStageId() {
-      bitField0_ &= ~0x00000004;
+      bitField0_ &= ~0x00000008;
       stageId = 0;
       return this;
     }
@@ -181,50 +213,13 @@ public final class PVEBattleResultCsReqOuterClass {
      * @return this
      */
     public PVEBattleResultCsReq setStageId(final int value) {
-      bitField0_ |= 0x00000004;
+      bitField0_ |= 0x00000008;
       stageId = value;
       return this;
     }
 
     /**
-     * <code>optional uint32 battle_id = 15;</code>
-     * @return whether the battleId field is set
-     */
-    public boolean hasBattleId() {
-      return (bitField0_ & 0x00000008) != 0;
-    }
-
-    /**
-     * <code>optional uint32 battle_id = 15;</code>
-     * @return this
-     */
-    public PVEBattleResultCsReq clearBattleId() {
-      bitField0_ &= ~0x00000008;
-      battleId = 0;
-      return this;
-    }
-
-    /**
-     * <code>optional uint32 battle_id = 15;</code>
-     * @return the battleId
-     */
-    public int getBattleId() {
-      return battleId;
-    }
-
-    /**
-     * <code>optional uint32 battle_id = 15;</code>
-     * @param value the battleId to set
-     * @return this
-     */
-    public PVEBattleResultCsReq setBattleId(final int value) {
-      bitField0_ |= 0x00000008;
-      battleId = value;
-      return this;
-    }
-
-    /**
-     * <code>optional .BattleEndStatus end_status = 8;</code>
+     * <code>optional .BattleEndStatus end_status = 15;</code>
      * @return whether the endStatus field is set
      */
     public boolean hasEndStatus() {
@@ -232,7 +227,7 @@ public final class PVEBattleResultCsReqOuterClass {
     }
 
     /**
-     * <code>optional .BattleEndStatus end_status = 8;</code>
+     * <code>optional .BattleEndStatus end_status = 15;</code>
      * @return this
      */
     public PVEBattleResultCsReq clearEndStatus() {
@@ -242,7 +237,7 @@ public final class PVEBattleResultCsReqOuterClass {
     }
 
     /**
-     * <code>optional .BattleEndStatus end_status = 8;</code>
+     * <code>optional .BattleEndStatus end_status = 15;</code>
      * @return the endStatus
      */
     public BattleEndStatusOuterClass.BattleEndStatus getEndStatus() {
@@ -275,7 +270,7 @@ public final class PVEBattleResultCsReqOuterClass {
     }
 
     /**
-     * <code>optional .BattleEndStatus end_status = 8;</code>
+     * <code>optional .BattleEndStatus end_status = 15;</code>
      * @param value the endStatus to set
      * @return this
      */
@@ -287,48 +282,11 @@ public final class PVEBattleResultCsReqOuterClass {
     }
 
     /**
-     * <code>optional bool is_ai_consider_ultra_skill = 9;</code>
-     * @return whether the isAiConsiderUltraSkill field is set
-     */
-    public boolean hasIsAiConsiderUltraSkill() {
-      return (bitField0_ & 0x00000020) != 0;
-    }
-
-    /**
-     * <code>optional bool is_ai_consider_ultra_skill = 9;</code>
-     * @return this
-     */
-    public PVEBattleResultCsReq clearIsAiConsiderUltraSkill() {
-      bitField0_ &= ~0x00000020;
-      isAiConsiderUltraSkill = false;
-      return this;
-    }
-
-    /**
-     * <code>optional bool is_ai_consider_ultra_skill = 9;</code>
-     * @return the isAiConsiderUltraSkill
-     */
-    public boolean getIsAiConsiderUltraSkill() {
-      return isAiConsiderUltraSkill;
-    }
-
-    /**
-     * <code>optional bool is_ai_consider_ultra_skill = 9;</code>
-     * @param value the isAiConsiderUltraSkill to set
-     * @return this
-     */
-    public PVEBattleResultCsReq setIsAiConsiderUltraSkill(final boolean value) {
-      bitField0_ |= 0x00000020;
-      isAiConsiderUltraSkill = value;
-      return this;
-    }
-
-    /**
      * <code>optional .BattleStatistics stt = 3;</code>
      * @return whether the stt field is set
      */
     public boolean hasStt() {
-      return (bitField0_ & 0x00000040) != 0;
+      return (bitField0_ & 0x00000020) != 0;
     }
 
     /**
@@ -336,7 +294,7 @@ public final class PVEBattleResultCsReqOuterClass {
      * @return this
      */
     public PVEBattleResultCsReq clearStt() {
-      bitField0_ &= ~0x00000040;
+      bitField0_ &= ~0x00000020;
       stt.clear();
       return this;
     }
@@ -365,7 +323,7 @@ public final class PVEBattleResultCsReqOuterClass {
      * @return internal storage object for modifications
      */
     public BattleStatisticsOuterClass.BattleStatistics getMutableStt() {
-      bitField0_ |= 0x00000040;
+      bitField0_ |= 0x00000020;
       return stt;
     }
 
@@ -375,31 +333,31 @@ public final class PVEBattleResultCsReqOuterClass {
      * @return this
      */
     public PVEBattleResultCsReq setStt(final BattleStatisticsOuterClass.BattleStatistics value) {
-      bitField0_ |= 0x00000040;
+      bitField0_ |= 0x00000020;
       stt.copyFrom(value);
       return this;
     }
 
     /**
-     * <code>optional bytes turn_snapshot_hash = 13;</code>
+     * <code>optional bytes turn_snapshot_hash = 8;</code>
      * @return whether the turnSnapshotHash field is set
      */
     public boolean hasTurnSnapshotHash() {
-      return (bitField0_ & 0x00000080) != 0;
+      return (bitField0_ & 0x00000040) != 0;
     }
 
     /**
-     * <code>optional bytes turn_snapshot_hash = 13;</code>
+     * <code>optional bytes turn_snapshot_hash = 8;</code>
      * @return this
      */
     public PVEBattleResultCsReq clearTurnSnapshotHash() {
-      bitField0_ &= ~0x00000080;
+      bitField0_ &= ~0x00000040;
       turnSnapshotHash.clear();
       return this;
     }
 
     /**
-     * <code>optional bytes turn_snapshot_hash = 13;</code>
+     * <code>optional bytes turn_snapshot_hash = 8;</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -413,7 +371,7 @@ public final class PVEBattleResultCsReqOuterClass {
     }
 
     /**
-     * <code>optional bytes turn_snapshot_hash = 13;</code>
+     * <code>optional bytes turn_snapshot_hash = 8;</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -422,63 +380,63 @@ public final class PVEBattleResultCsReqOuterClass {
      * @return internal storage object for modifications
      */
     public RepeatedByte getMutableTurnSnapshotHash() {
-      bitField0_ |= 0x00000080;
+      bitField0_ |= 0x00000040;
       return turnSnapshotHash;
     }
 
     /**
-     * <code>optional bytes turn_snapshot_hash = 13;</code>
+     * <code>optional bytes turn_snapshot_hash = 8;</code>
      * @param value the turnSnapshotHash to add
      * @return this
      */
     public PVEBattleResultCsReq addTurnSnapshotHash(final byte value) {
-      bitField0_ |= 0x00000080;
+      bitField0_ |= 0x00000040;
       turnSnapshotHash.add(value);
       return this;
     }
 
     /**
-     * <code>optional bytes turn_snapshot_hash = 13;</code>
+     * <code>optional bytes turn_snapshot_hash = 8;</code>
      * @param values the turnSnapshotHash to add
      * @return this
      */
     public PVEBattleResultCsReq addAllTurnSnapshotHash(final byte... values) {
-      bitField0_ |= 0x00000080;
+      bitField0_ |= 0x00000040;
       turnSnapshotHash.addAll(values);
       return this;
     }
 
     /**
-     * <code>optional bytes turn_snapshot_hash = 13;</code>
+     * <code>optional bytes turn_snapshot_hash = 8;</code>
      * @param values the turnSnapshotHash to set
      * @return this
      */
     public PVEBattleResultCsReq setTurnSnapshotHash(final byte... values) {
-      bitField0_ |= 0x00000080;
+      bitField0_ |= 0x00000040;
       turnSnapshotHash.copyFrom(values);
       return this;
     }
 
     /**
-     * <code>repeated .BattleOp op_list = 2;</code>
+     * <code>repeated .BattleOp op_list = 9;</code>
      * @return whether the opList field is set
      */
     public boolean hasOpList() {
-      return (bitField0_ & 0x00000100) != 0;
+      return (bitField0_ & 0x00000080) != 0;
     }
 
     /**
-     * <code>repeated .BattleOp op_list = 2;</code>
+     * <code>repeated .BattleOp op_list = 9;</code>
      * @return this
      */
     public PVEBattleResultCsReq clearOpList() {
-      bitField0_ &= ~0x00000100;
+      bitField0_ &= ~0x00000080;
       opList.clear();
       return this;
     }
 
     /**
-     * <code>repeated .BattleOp op_list = 2;</code>
+     * <code>repeated .BattleOp op_list = 9;</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -492,7 +450,7 @@ public final class PVEBattleResultCsReqOuterClass {
     }
 
     /**
-     * <code>repeated .BattleOp op_list = 2;</code>
+     * <code>repeated .BattleOp op_list = 9;</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -501,28 +459,28 @@ public final class PVEBattleResultCsReqOuterClass {
      * @return internal storage object for modifications
      */
     public RepeatedMessage<BattleOpOuterClass.BattleOp> getMutableOpList() {
-      bitField0_ |= 0x00000100;
+      bitField0_ |= 0x00000080;
       return opList;
     }
 
     /**
-     * <code>repeated .BattleOp op_list = 2;</code>
+     * <code>repeated .BattleOp op_list = 9;</code>
      * @param value the opList to add
      * @return this
      */
     public PVEBattleResultCsReq addOpList(final BattleOpOuterClass.BattleOp value) {
-      bitField0_ |= 0x00000100;
+      bitField0_ |= 0x00000080;
       opList.add(value);
       return this;
     }
 
     /**
-     * <code>repeated .BattleOp op_list = 2;</code>
+     * <code>repeated .BattleOp op_list = 9;</code>
      * @param values the opList to add
      * @return this
      */
     public PVEBattleResultCsReq addAllOpList(final BattleOpOuterClass.BattleOp... values) {
-      bitField0_ |= 0x00000100;
+      bitField0_ |= 0x00000080;
       opList.addAll(values);
       return this;
     }
@@ -532,12 +490,11 @@ public final class PVEBattleResultCsReqOuterClass {
       cachedSize = other.cachedSize;
       if ((bitField0_ | other.bitField0_) != 0) {
         bitField0_ = other.bitField0_;
-        costTime = other.costTime;
         clientResVersion = other.clientResVersion;
-        stageId = other.stageId;
+        costTime = other.costTime;
         battleId = other.battleId;
+        stageId = other.stageId;
         endStatus = other.endStatus;
-        isAiConsiderUltraSkill = other.isAiConsiderUltraSkill;
         stt.copyFrom(other.stt);
         turnSnapshotHash.copyFrom(other.turnSnapshotHash);
         opList.copyFrom(other.opList);
@@ -551,23 +508,20 @@ public final class PVEBattleResultCsReqOuterClass {
         return this;
       }
       cachedSize = -1;
-      if (other.hasCostTime()) {
-        setCostTime(other.costTime);
-      }
       if (other.hasClientResVersion()) {
         setClientResVersion(other.clientResVersion);
       }
-      if (other.hasStageId()) {
-        setStageId(other.stageId);
+      if (other.hasCostTime()) {
+        setCostTime(other.costTime);
       }
       if (other.hasBattleId()) {
         setBattleId(other.battleId);
       }
+      if (other.hasStageId()) {
+        setStageId(other.stageId);
+      }
       if (other.hasEndStatus()) {
         setEndStatusValue(other.endStatus);
-      }
-      if (other.hasIsAiConsiderUltraSkill()) {
-        setIsAiConsiderUltraSkill(other.isAiConsiderUltraSkill);
       }
       if (other.hasStt()) {
         getMutableStt().mergeFrom(other.stt);
@@ -588,12 +542,11 @@ public final class PVEBattleResultCsReqOuterClass {
       }
       cachedSize = -1;
       bitField0_ = 0;
-      costTime = 0;
       clientResVersion = 0;
-      stageId = 0;
+      costTime = 0;
       battleId = 0;
+      stageId = 0;
       endStatus = 0;
-      isAiConsiderUltraSkill = false;
       stt.clear();
       turnSnapshotHash.clear();
       opList.clear();
@@ -623,12 +576,11 @@ public final class PVEBattleResultCsReqOuterClass {
       }
       PVEBattleResultCsReq other = (PVEBattleResultCsReq) o;
       return bitField0_ == other.bitField0_
-        && (!hasCostTime() || costTime == other.costTime)
         && (!hasClientResVersion() || clientResVersion == other.clientResVersion)
-        && (!hasStageId() || stageId == other.stageId)
+        && (!hasCostTime() || costTime == other.costTime)
         && (!hasBattleId() || battleId == other.battleId)
+        && (!hasStageId() || stageId == other.stageId)
         && (!hasEndStatus() || endStatus == other.endStatus)
-        && (!hasIsAiConsiderUltraSkill() || isAiConsiderUltraSkill == other.isAiConsiderUltraSkill)
         && (!hasStt() || stt.equals(other.stt))
         && (!hasTurnSnapshotHash() || turnSnapshotHash.equals(other.turnSnapshotHash))
         && (!hasOpList() || opList.equals(other.opList));
@@ -637,40 +589,36 @@ public final class PVEBattleResultCsReqOuterClass {
     @Override
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeRawByte((byte) 32);
-        output.writeUInt32NoTag(costTime);
-      }
-      if ((bitField0_ & 0x00000002) != 0) {
-        output.writeRawByte((byte) 96);
+        output.writeRawByte((byte) 56);
         output.writeUInt32NoTag(clientResVersion);
       }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeRawByte((byte) 88);
+        output.writeUInt32NoTag(costTime);
+      }
       if ((bitField0_ & 0x00000004) != 0) {
+        output.writeRawByte((byte) 104);
+        output.writeUInt32NoTag(battleId);
+      }
+      if ((bitField0_ & 0x00000008) != 0) {
         output.writeRawByte((byte) 112);
         output.writeUInt32NoTag(stageId);
       }
-      if ((bitField0_ & 0x00000008) != 0) {
-        output.writeRawByte((byte) 120);
-        output.writeUInt32NoTag(battleId);
-      }
       if ((bitField0_ & 0x00000010) != 0) {
-        output.writeRawByte((byte) 64);
+        output.writeRawByte((byte) 120);
         output.writeEnumNoTag(endStatus);
       }
       if ((bitField0_ & 0x00000020) != 0) {
-        output.writeRawByte((byte) 72);
-        output.writeBoolNoTag(isAiConsiderUltraSkill);
-      }
-      if ((bitField0_ & 0x00000040) != 0) {
         output.writeRawByte((byte) 26);
         output.writeMessageNoTag(stt);
       }
-      if ((bitField0_ & 0x00000080) != 0) {
-        output.writeRawByte((byte) 106);
+      if ((bitField0_ & 0x00000040) != 0) {
+        output.writeRawByte((byte) 66);
         output.writeBytesNoTag(turnSnapshotHash);
       }
-      if ((bitField0_ & 0x00000100) != 0) {
+      if ((bitField0_ & 0x00000080) != 0) {
         for (int i = 0; i < opList.length(); i++) {
-          output.writeRawByte((byte) 18);
+          output.writeRawByte((byte) 74);
           output.writeMessageNoTag(opList.get(i));
         }
       }
@@ -680,30 +628,27 @@ public final class PVEBattleResultCsReqOuterClass {
     protected int computeSerializedSize() {
       int size = 0;
       if ((bitField0_ & 0x00000001) != 0) {
-        size += 1 + ProtoSink.computeUInt32SizeNoTag(costTime);
-      }
-      if ((bitField0_ & 0x00000002) != 0) {
         size += 1 + ProtoSink.computeUInt32SizeNoTag(clientResVersion);
       }
+      if ((bitField0_ & 0x00000002) != 0) {
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(costTime);
+      }
       if ((bitField0_ & 0x00000004) != 0) {
-        size += 1 + ProtoSink.computeUInt32SizeNoTag(stageId);
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(battleId);
       }
       if ((bitField0_ & 0x00000008) != 0) {
-        size += 1 + ProtoSink.computeUInt32SizeNoTag(battleId);
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(stageId);
       }
       if ((bitField0_ & 0x00000010) != 0) {
         size += 1 + ProtoSink.computeEnumSizeNoTag(endStatus);
       }
       if ((bitField0_ & 0x00000020) != 0) {
-        size += 2;
-      }
-      if ((bitField0_ & 0x00000040) != 0) {
         size += 1 + ProtoSink.computeMessageSizeNoTag(stt);
       }
-      if ((bitField0_ & 0x00000080) != 0) {
+      if ((bitField0_ & 0x00000040) != 0) {
         size += 1 + ProtoSink.computeBytesSizeNoTag(turnSnapshotHash);
       }
-      if ((bitField0_ & 0x00000100) != 0) {
+      if ((bitField0_ & 0x00000080) != 0) {
         size += (1 * opList.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(opList);
       }
       return size;
@@ -716,19 +661,28 @@ public final class PVEBattleResultCsReqOuterClass {
       int tag = input.readTag();
       while (true) {
         switch (tag) {
-          case 32: {
-            // costTime
-            costTime = input.readUInt32();
+          case 56: {
+            // clientResVersion
+            clientResVersion = input.readUInt32();
             bitField0_ |= 0x00000001;
             tag = input.readTag();
-            if (tag != 96) {
+            if (tag != 88) {
               break;
             }
           }
-          case 96: {
-            // clientResVersion
-            clientResVersion = input.readUInt32();
+          case 88: {
+            // costTime
+            costTime = input.readUInt32();
             bitField0_ |= 0x00000002;
+            tag = input.readTag();
+            if (tag != 104) {
+              break;
+            }
+          }
+          case 104: {
+            // battleId
+            battleId = input.readUInt32();
+            bitField0_ |= 0x00000004;
             tag = input.readTag();
             if (tag != 112) {
               break;
@@ -737,37 +691,19 @@ public final class PVEBattleResultCsReqOuterClass {
           case 112: {
             // stageId
             stageId = input.readUInt32();
-            bitField0_ |= 0x00000004;
+            bitField0_ |= 0x00000008;
             tag = input.readTag();
             if (tag != 120) {
               break;
             }
           }
           case 120: {
-            // battleId
-            battleId = input.readUInt32();
-            bitField0_ |= 0x00000008;
-            tag = input.readTag();
-            if (tag != 64) {
-              break;
-            }
-          }
-          case 64: {
             // endStatus
             final int value = input.readInt32();
             if (BattleEndStatusOuterClass.BattleEndStatus.forNumber(value) != null) {
               endStatus = value;
               bitField0_ |= 0x00000010;
             }
-            tag = input.readTag();
-            if (tag != 72) {
-              break;
-            }
-          }
-          case 72: {
-            // isAiConsiderUltraSkill
-            isAiConsiderUltraSkill = input.readBool();
-            bitField0_ |= 0x00000020;
             tag = input.readTag();
             if (tag != 26) {
               break;
@@ -776,25 +712,25 @@ public final class PVEBattleResultCsReqOuterClass {
           case 26: {
             // stt
             input.readMessage(stt);
-            bitField0_ |= 0x00000040;
+            bitField0_ |= 0x00000020;
             tag = input.readTag();
-            if (tag != 106) {
+            if (tag != 66) {
               break;
             }
           }
-          case 106: {
+          case 66: {
             // turnSnapshotHash
             input.readBytes(turnSnapshotHash);
-            bitField0_ |= 0x00000080;
+            bitField0_ |= 0x00000040;
             tag = input.readTag();
-            if (tag != 18) {
+            if (tag != 74) {
               break;
             }
           }
-          case 18: {
+          case 74: {
             // opList
             tag = input.readRepeatedMessage(opList, tag);
-            bitField0_ |= 0x00000100;
+            bitField0_ |= 0x00000080;
             if (tag != 0) {
               break;
             }
@@ -817,30 +753,27 @@ public final class PVEBattleResultCsReqOuterClass {
     public void writeTo(final JsonSink output) throws IOException {
       output.beginObject();
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeUInt32(FieldNames.costTime, costTime);
-      }
-      if ((bitField0_ & 0x00000002) != 0) {
         output.writeUInt32(FieldNames.clientResVersion, clientResVersion);
       }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeUInt32(FieldNames.costTime, costTime);
+      }
       if ((bitField0_ & 0x00000004) != 0) {
-        output.writeUInt32(FieldNames.stageId, stageId);
+        output.writeUInt32(FieldNames.battleId, battleId);
       }
       if ((bitField0_ & 0x00000008) != 0) {
-        output.writeUInt32(FieldNames.battleId, battleId);
+        output.writeUInt32(FieldNames.stageId, stageId);
       }
       if ((bitField0_ & 0x00000010) != 0) {
         output.writeEnum(FieldNames.endStatus, endStatus, BattleEndStatusOuterClass.BattleEndStatus.converter());
       }
       if ((bitField0_ & 0x00000020) != 0) {
-        output.writeBool(FieldNames.isAiConsiderUltraSkill, isAiConsiderUltraSkill);
-      }
-      if ((bitField0_ & 0x00000040) != 0) {
         output.writeMessage(FieldNames.stt, stt);
       }
-      if ((bitField0_ & 0x00000080) != 0) {
+      if ((bitField0_ & 0x00000040) != 0) {
         output.writeBytes(FieldNames.turnSnapshotHash, turnSnapshotHash);
       }
-      if ((bitField0_ & 0x00000100) != 0) {
+      if ((bitField0_ & 0x00000080) != 0) {
         output.writeRepeatedMessage(FieldNames.opList, opList);
       }
       output.endObject();
@@ -853,11 +786,11 @@ public final class PVEBattleResultCsReqOuterClass {
       }
       while (!input.isAtEnd()) {
         switch (input.readFieldHash()) {
-          case -424687558:
-          case -269929473: {
-            if (input.isAtField(FieldNames.costTime)) {
+          case -2005674429:
+          case -349907515: {
+            if (input.isAtField(FieldNames.clientResVersion)) {
               if (!input.trySkipNullValue()) {
-                costTime = input.readUInt32();
+                clientResVersion = input.readUInt32();
                 bitField0_ |= 0x00000001;
               }
             } else {
@@ -865,24 +798,12 @@ public final class PVEBattleResultCsReqOuterClass {
             }
             break;
           }
-          case -2005674429:
-          case -349907515: {
-            if (input.isAtField(FieldNames.clientResVersion)) {
+          case -424687558:
+          case -269929473: {
+            if (input.isAtField(FieldNames.costTime)) {
               if (!input.trySkipNullValue()) {
-                clientResVersion = input.readUInt32();
+                costTime = input.readUInt32();
                 bitField0_ |= 0x00000002;
-              }
-            } else {
-              input.skipUnknownField();
-            }
-            break;
-          }
-          case -1897528135:
-          case 1306191356: {
-            if (input.isAtField(FieldNames.stageId)) {
-              if (!input.trySkipNullValue()) {
-                stageId = input.readUInt32();
-                bitField0_ |= 0x00000004;
               }
             } else {
               input.skipUnknownField();
@@ -894,6 +815,18 @@ public final class PVEBattleResultCsReqOuterClass {
             if (input.isAtField(FieldNames.battleId)) {
               if (!input.trySkipNullValue()) {
                 battleId = input.readUInt32();
+                bitField0_ |= 0x00000004;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case -1897528135:
+          case 1306191356: {
+            if (input.isAtField(FieldNames.stageId)) {
+              if (!input.trySkipNullValue()) {
+                stageId = input.readUInt32();
                 bitField0_ |= 0x00000008;
               }
             } else {
@@ -918,23 +851,11 @@ public final class PVEBattleResultCsReqOuterClass {
             }
             break;
           }
-          case -792003792:
-          case 524172826: {
-            if (input.isAtField(FieldNames.isAiConsiderUltraSkill)) {
-              if (!input.trySkipNullValue()) {
-                isAiConsiderUltraSkill = input.readBool();
-                bitField0_ |= 0x00000020;
-              }
-            } else {
-              input.skipUnknownField();
-            }
-            break;
-          }
           case 114227: {
             if (input.isAtField(FieldNames.stt)) {
               if (!input.trySkipNullValue()) {
                 input.readMessage(stt);
-                bitField0_ |= 0x00000040;
+                bitField0_ |= 0x00000020;
               }
             } else {
               input.skipUnknownField();
@@ -946,7 +867,7 @@ public final class PVEBattleResultCsReqOuterClass {
             if (input.isAtField(FieldNames.turnSnapshotHash)) {
               if (!input.trySkipNullValue()) {
                 input.readBytes(turnSnapshotHash);
-                bitField0_ |= 0x00000080;
+                bitField0_ |= 0x00000040;
               }
             } else {
               input.skipUnknownField();
@@ -958,7 +879,7 @@ public final class PVEBattleResultCsReqOuterClass {
             if (input.isAtField(FieldNames.opList)) {
               if (!input.trySkipNullValue()) {
                 input.readRepeatedMessage(opList);
-                bitField0_ |= 0x00000100;
+                bitField0_ |= 0x00000080;
               }
             } else {
               input.skipUnknownField();
@@ -1018,17 +939,15 @@ public final class PVEBattleResultCsReqOuterClass {
      * Contains name constants used for serializing JSON
      */
     static class FieldNames {
-      static final FieldName costTime = FieldName.forField("costTime", "cost_time");
-
       static final FieldName clientResVersion = FieldName.forField("clientResVersion", "client_res_version");
 
-      static final FieldName stageId = FieldName.forField("stageId", "stage_id");
+      static final FieldName costTime = FieldName.forField("costTime", "cost_time");
 
       static final FieldName battleId = FieldName.forField("battleId", "battle_id");
 
-      static final FieldName endStatus = FieldName.forField("endStatus", "end_status");
+      static final FieldName stageId = FieldName.forField("stageId", "stage_id");
 
-      static final FieldName isAiConsiderUltraSkill = FieldName.forField("isAiConsiderUltraSkill", "is_ai_consider_ultra_skill");
+      static final FieldName endStatus = FieldName.forField("endStatus", "end_status");
 
       static final FieldName stt = FieldName.forField("stt");
 

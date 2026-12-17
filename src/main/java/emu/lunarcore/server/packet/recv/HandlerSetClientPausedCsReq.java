@@ -1,6 +1,7 @@
 package emu.lunarcore.server.packet.recv;
 
 import emu.lunarcore.proto.SetClientPausedCsReqOuterClass.SetClientPausedCsReq;
+import emu.lunarcore.server.game.ClientLuaService;
 import emu.lunarcore.server.game.GameSession;
 import emu.lunarcore.server.packet.CmdId;
 import emu.lunarcore.server.packet.Opcodes;
@@ -16,6 +17,9 @@ public class HandlerSetClientPausedCsReq extends PacketHandler {
         
         session.getPlayer().setPaused(req.getPaused());
         session.send(new PacketSetClientPausedScRsp(session.getPlayer()));
+        if (!req.getPaused()) {
+            ClientLuaService.sendLoginScriptsOnSceneReady(session, "SetClientPausedCsReq(false)");
+        }
     }
 
 }

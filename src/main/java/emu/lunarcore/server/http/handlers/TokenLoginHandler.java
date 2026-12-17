@@ -30,16 +30,19 @@ public class TokenLoginHandler implements Handler {
         if (req == null) {
             res.retcode = -202;
             res.message = "Error logging in";
+            ctx.contentType(ContentType.APPLICATION_JSON);
+            ctx.result(JsonUtils.encode(res));
             return;
         }
 
         // Login
         Account account = LunarCore.getAccountDatabase().getObjectByField(Account.class, "_id", req.uid);
 
-        if (account == null || !account.getDispatchToken().equals(req.token)) {
+        if (account == null || account.getDispatchToken() == null || !account.getDispatchToken().equals(req.token)) {
             res.retcode = -201;
             res.message = "Game account cache information error";
         } else {
+            res.retcode = 0;
             res.message = "OK";
             res.data = new VerifyData(account.getUid(), account.getEmail(), req.token);
         }

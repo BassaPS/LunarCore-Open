@@ -1,5 +1,6 @@
 package emu.lunarcore.server.packet.recv;
 
+import emu.lunarcore.GameConstants;
 import emu.lunarcore.game.player.Player;
 import emu.lunarcore.proto.GetPlayerDetailInfoCsReqOuterClass.GetPlayerDetailInfoCsReq;
 import emu.lunarcore.server.game.GameSession;
@@ -15,6 +16,10 @@ public class HandlerGetPlayerDetailInfoCsReq extends PacketHandler {
     public void handle(GameSession session, byte[] data) throws Exception {
         var req = GetPlayerDetailInfoCsReq.parseFrom(data);
 
+        if (req.getUid() == GameConstants.SERVER_CONSOLE_UID) {
+            session.send(PacketGetPlayerDetailInfoScRsp.forBot());
+            return;
+        }
         Player player = session.getServer().getPlayerByUid(req.getUid(), true);
         session.send(new PacketGetPlayerDetailInfoScRsp(player));
     }

@@ -1,0 +1,27 @@
+// Generated candidate. Install only after API and wire checks.
+syntax = "proto2";
+
+option java_package = "emu.lunarcore.proto";
+option java_outer_classname = "SceneEntityInfoOuterClass";
+option java_multiple_files = false;
+
+import "MotionInfoOuterClass.proto";
+import "SceneActorInfoOuterClass.proto";
+import "SceneNpcInfoOuterClass.proto";
+import "SceneNpcMonsterInfoOuterClass.proto";
+import "ScenePropInfoOuterClass.proto";
+import "SceneSummonUnitInfoOuterClass.proto";
+
+message SceneEntityInfo {
+  optional uint32 entity_id = 1;
+  oneof entity {
+    .SceneActorInfo actor = 2;
+    .SceneNpcInfo npc = 3;
+    .ScenePropInfo prop = 4;
+    .SceneSummonUnitInfo summon_unit = 9;
+    .SceneNpcMonsterInfo npc_monster = 11;
+  }
+  optional uint32 group_id = 5;
+  optional .MotionInfo motion = 13;
+  optional uint32 inst_id = 14;
+}

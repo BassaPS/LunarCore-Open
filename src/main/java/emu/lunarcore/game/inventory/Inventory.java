@@ -90,6 +90,26 @@ public class Inventory extends BasePlayerManager {
         return this.getTab(InventoryTabType.MATERIAL).getItemById(id);
     }
 
+    /** Persist a pile reward and its receipt together; publish only after the whole claim completes. */
+    public synchronized GameItem grantTierceMaterial(int groupId, int itemId, int amount) {
+        var excel = GameData.getItemExcelMap().get(itemId);
+        if (excel == null || excel.getItemMainType().getTabType() != InventoryTabType.MATERIAL)
+            throw new IllegalArgumentException("Invalid Tierce material");
+        var tab = getTab(InventoryTabType.MATERIAL);
+        var item = tab.getItemById(itemId);
+        if (item == null) {
+            if (tab.getSize() >= tab.getMaxCapacity()) throw new IllegalStateException("Material inventory full");
+            item = new GameItem(excel, 0);
+            item.setOwner(getPlayer());
+            item.grantTierceReward(groupId, amount);
+            getItems().put(item.getInternalUid(), item);
+            tab.onAddItem(item);
+        } else {
+            item.grantTierceReward(groupId, amount);
+        }
+        return item;
+    }
+
     public GameItem getItemByParam(ItemParam param) {
         if (param.getType() == ItemParamType.PILE) {
             return this.getMaterialByItemId(param.getId());
@@ -249,6 +269,9 @@ public class Inventory extends BasePlayerManager {
                     getPlayer().addAvatar(new GameAvatar(avatarExcel));
                 }
                 return null;
+            case Pet:
+                getPlayer().getUnlocks().addPet(item.getItemId());
+                return item;
             case Usable:
                 // Add usable
                 switch (subType) {
@@ -268,22 +291,34 @@ public class Inventory extends BasePlayerManager {
                         getPlayer().getUnlocks().addPhoneTheme(item.getItemId());
                         return item;
                     }
+                    case PhoneCase -> {
+                        getPlayer().getUnlocks().addPhoneCase(item.getItemId());
+                        return item;
+                    }
                     case AvatarSkin -> {
                         getPlayer().getUnlocks().addAvatarSkin(item.getItemId());
                         return item;
                     }
+                    case PlayerOutfit -> {
+                        getPlayer().getUnlocks().addPlayerOutfit(item.getItemId());
+                        return item;
+                    }
+                    case PersonalCard -> {
+                        getPlayer().getPriorityAManager().unlockPersonalCard(item.getItemId());
+                        getPlayer().sendPacket(new emu.lunarcore.server.packet.send.PacketGetPlayerBoardDataScRsp(getPlayer()));
+                        return item;
+                    }
+                    case PamSkin -> {
+                        getPlayer().sendPacket(new emu.lunarcore.server.packet.send.PacketGetPamSkinDataScRsp(getPlayer()));
+                        return item;
+                    }
+                    case Food, Gift, ForceOpitonalGift, Book, MusicAlbum, Formula, FindChest, RogueMedal, TravelBrochurePaster, ChessRogueDiceSurface, PlatformBoundGift -> {
+                        // Fall through to store in MATERIAL tab
+                    }
                     default -> {
-                        // Skip
+                        return null;
                     }
                 }
-                
-                // Skip if not food item
-                if (subType != ItemSubType.Food) {
-                    return null;
-                }
-            case Pet:
-                getPlayer().getUnlocks().addPet(item.getItemId());
-                return item;
             default:
                 if (tab == null) {
                     return null;
@@ -366,8 +401,12 @@ public class Inventory extends BasePlayerManager {
                     getPlayer().addSCoin(-param.getCount() * multiplier);
                     continue;
                 } else if (param.getId() == GameConstants.MATERIAL_HCOIN_ID) {
-                    // Remove credits
+                    // Remove jades
                     getPlayer().addHCoin(-param.getCount() * multiplier);
+                    continue;
+                } else if (param.getId() == 3) {
+                    // Remove Oneiric Shards
+                    getPlayer().addMCoin(-param.getCount() * multiplier);
                     continue;
                 }
             }
@@ -453,7 +492,7 @@ public class Inventory extends BasePlayerManager {
             item.setCount(Utils.safeSubtract(item.getCount(), count));
         }
 
-        if (item.getCount() <= 0) {
+        if (item.getCount() <= 0 && !item.retainsTierceReceipts()) {
             // Remove from inventory tab too
             InventoryTab tab = null;
             if (item.getExcel() != null) {
@@ -500,6 +539,9 @@ public class Inventory extends BasePlayerManager {
                 } else if (itemId == GameConstants.MATERIAL_HCOIN_ID) {
                     // Check jades
                     yield this.getPlayer().getHcoin() >= count;
+                } else if (itemId == 3) {
+                    // Check Oneiric Shards
+                    yield this.getPlayer().getMcoin() >= count;
                 } else if (itemId == GameConstants.ROGUE_TALENT_COIN_ID) {
                     // Check rogue talents
                     yield this.getPlayer().getTalentPoints() >= count;

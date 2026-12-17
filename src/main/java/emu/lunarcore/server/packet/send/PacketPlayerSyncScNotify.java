@@ -57,26 +57,7 @@ public class PacketPlayerSyncScNotify extends BasePacket {
 
     public PacketPlayerSyncScNotify(Map<Integer, MissionStatusType> ongoing, int mainMissionId) {
         this();
-        var missionSync = MissionSync.newInstance();
-
-        ongoing.forEach((missionId, status) -> {
-
-            var m = Mission.newInstance()
-                    .setId(missionId)
-                    .setStatus(MissionStatus.valueOf(status.name()));
-
-            if(status == MissionStatusType.MISSION_FINISH){
-                m.setProgress(1);
-            }
-
-            missionSync.addMissionList(m);
-        });
-
-        missionSync.addMainMissionId(mainMissionId);
-
-        var data = PlayerSyncScNotify.newInstance().setMissionSync(missionSync);
-        LunarCore.getLogger().warn("PacketPlayerSyncScNotify sync {}", data.toString());
-        this.setData(data);
+        throw new UnsupportedOperationException("4.7.52 main mission ID synchronization has no verified native field");
     }
 
     public PacketPlayerSyncScNotify(Map<Integer, MissionStatusType> ongoing) {
@@ -155,21 +136,7 @@ public class PacketPlayerSyncScNotify extends BasePacket {
 
     public PacketPlayerSyncScNotify(int mainMissionId, int subMissionId, MissionStatus missionStatus) {
         this();
-
-        var missionList = Mission.newInstance()
-                .setId(subMissionId)
-                .setStatus(missionStatus);
-
-        var missionSync = MissionSync.newInstance()
-                .addMissionList(missionList)
-                .addMainMissionId(mainMissionId);
-
-        var data = PlayerSyncScNotify.newInstance()
-                .setMissionSync(missionSync);
-
-        LunarCore.getLogger().warn("PacketPlayerSyncScNotify main and sub {}",data.toString());
-
-        this.setData(data);
+        throw new UnsupportedOperationException("4.7.52 main mission ID synchronization has no verified native field");
     }
 
 

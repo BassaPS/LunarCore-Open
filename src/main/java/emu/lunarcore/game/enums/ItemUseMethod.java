@@ -8,9 +8,11 @@ public enum ItemUseMethod {
     FixedRewardGift (101),
     RandomRewardGift (102),
     PlayerSelectedReward (103),
+    PlayerSelectedRewardPack (104),
     TeamFoodBenefit (201),
     TeamSpecificFoodBenefit (202),
     ExternalSystemFoodBenefit (203),
+    FindChest (204),
     PlayerSelectedDropGift (301),
     TreasureMap (401),
     Recipe (501),
@@ -23,7 +25,11 @@ public enum ItemUseMethod {
     TravelBrochureUse (901),
     TravelBrochurePasterUse (902),
     PetSummonRecall (1001),
-    FightFestMemorialPaper (2501);
+    ClientGoto (1101),
+    FightFestMemorialPaper (2501),
+    Anniv3rdLiveItem (4201),
+    AsatPramadDiceItem (4701),
+    BangbooDriveDisc (4801);
     
     private int val;
 

@@ -1,0 +1,15 @@
+// Generated candidate. Install only after API and wire checks.
+syntax = "proto2";
+
+option java_package = "emu.lunarcore.proto";
+option java_outer_classname = "SceneEntityRefreshInfoOuterClass";
+option java_multiple_files = false;
+
+import "SceneEntityInfoOuterClass.proto";
+
+message SceneEntityRefreshInfo {
+  oneof GDAKHEKABFD {
+    uint32 del_entity = 4;
+    .SceneEntityInfo add_entity = 5;
+  }
+}

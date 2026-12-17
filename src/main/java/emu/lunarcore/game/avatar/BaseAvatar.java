@@ -48,6 +48,9 @@ public abstract class BaseAvatar implements Syncable {
 
         // Check if other avatars have this item equipped
         BaseAvatar otherAvatar = item.getEquipAvatar();
+        if (otherAvatar == this) {
+            return true;
+        }
         if (otherAvatar != null) {
             // Unequip this item from the other avatar
             if (otherAvatar.unequipItem(slot) != null) {

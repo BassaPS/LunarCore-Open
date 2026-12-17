@@ -22,8 +22,9 @@ public class ChallengeEntityLoader extends SceneEntityLoader {
         ChallengeInstance instance = scene.getPlayer().getInstance(ChallengeInstance.class);
         if (instance == null) return;
         
-        // Setup first stage
-        scene.loadGroup(instance.getExcel().getMazeGroupID1());
+        // Native AS can enter a separate map for phase two, including the same group ID in both maps.
+        scene.loadGroup(instance.getCurrentStage() == 1
+                ? instance.getExcel().getMazeGroupID1() : instance.getExcel().getMazeGroupID2());
         
         // Set leave entry
         int leaveEntryId = switch (instance.getType()) {
@@ -56,9 +57,9 @@ public class ChallengeEntityLoader extends SceneEntityLoader {
         
         // Get current stage monster infos
         Int2ObjectMap<ExcelMonsterParam> challengeMonsters = null;
-        if (instance.getExcel().getMazeGroupID1() == group.getId()) {
+        if (instance.getCurrentStage() == 1 && instance.getExcel().getMazeGroupID1() == group.getId()) {
             challengeMonsters = instance.getExcel().getChallengeMonsters1();
-        } else if (instance.getExcel().getMazeGroupID2() == group.getId()) {
+        } else if (instance.getCurrentStage() == 2 && instance.getExcel().getMazeGroupID2() == group.getId()) {
             challengeMonsters = instance.getExcel().getChallengeMonsters2();
         } else {
             return null;

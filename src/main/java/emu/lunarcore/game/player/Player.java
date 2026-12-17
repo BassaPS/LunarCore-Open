@@ -23,10 +23,18 @@ import emu.lunarcore.game.avatar.AvatarStorage;
 import emu.lunarcore.game.avatar.GameAvatar;
 import emu.lunarcore.game.avatar.AvatarMultiPath;
 import emu.lunarcore.game.battle.Battle;
+import emu.lunarcore.game.battle.BattleExtraProgress;
+import emu.lunarcore.game.prioritya.PriorityAManager;
+import emu.lunarcore.game.prioritya.PriorityAProgress;
+import emu.lunarcore.game.misc.MiscSystemsManager;
+import emu.lunarcore.game.misc.MiscSystemsProgress;
 import emu.lunarcore.game.challenge.ChallengeGroupReward;
 import emu.lunarcore.game.challenge.ChallengeHistory;
 import emu.lunarcore.game.challenge.ChallengeInstance;
 import emu.lunarcore.game.challenge.ChallengeManager;
+import emu.lunarcore.game.challenge.peak.ChallengePeakInstance;
+import emu.lunarcore.game.challenge.peak.ChallengePeakManager;
+import emu.lunarcore.game.challenge.peak.ChallengePeakProgress;
 import emu.lunarcore.game.chat.ChatManager;
 import emu.lunarcore.game.chat.ChatMessage;
 import emu.lunarcore.game.enums.PlaneType;
@@ -46,6 +54,10 @@ import emu.lunarcore.game.scene.Scene;
 import emu.lunarcore.game.scene.SceneBuff;
 import emu.lunarcore.game.scene.entity.EntityProp;
 import emu.lunarcore.game.scene.entity.GameEntity;
+import emu.lunarcore.game.activity.ActivityManager;
+import emu.lunarcore.game.activity.ActivityProgress;
+import emu.lunarcore.game.mission.MissionManager;
+import emu.lunarcore.game.mission.MissionProgress;
 import emu.lunarcore.game.trial.TrialInstance;
 import emu.lunarcore.game.trial.TrialManager;
 import emu.lunarcore.proto.PlayerDisplayInfoOuterClass.PlayerDisplayInfo;
@@ -65,6 +77,7 @@ import emu.lunarcore.server.game.Syncable;
 import emu.lunarcore.server.game.Tickable;
 import emu.lunarcore.server.packet.BasePacket;
 import emu.lunarcore.server.packet.CmdId;
+import emu.lunarcore.server.packet.NativeHeadFrame4752;
 import emu.lunarcore.server.packet.send.*;
 import emu.lunarcore.util.Location;
 import emu.lunarcore.util.Position;
@@ -93,7 +106,7 @@ public class Player implements Tickable, Syncable {
     @Setter private int currentPamSkinId;
     @Setter private int petId;
     private Map<Integer, Integer> curAvatarPaths;
-    private PlayerGender gender;
+    @Setter private PlayerGender gender;
     
     private int level;
     private int exp; // Total exp
@@ -109,6 +122,8 @@ public class Player implements Tickable, Syncable {
 
     private transient Battle battle;
     private transient Scene scene;
+    private transient int lastCostMpGroupId = -1;
+    private transient long lastCostMpTimeMs = 0L;
     private Position pos;
     private Position rot;
     private int planeId;
@@ -133,6 +148,17 @@ public class Player implements Tickable, Syncable {
     // Database persistent data
     private LineupManager lineupManager;
     private PlayerGachaInfo gachaInfo;
+    private ChallengePeakProgress challengePeakProgress;
+    private transient ChallengePeakManager challengePeakManager;
+    private MissionProgress missionProgress;
+    private transient MissionManager missionManager;
+    private ActivityProgress activityProgress;
+    private transient ActivityManager activityManager;
+    private BattleExtraProgress battleExtraProgress;
+    private MiscSystemsProgress miscSystemsProgress;
+    private transient MiscSystemsManager miscSystemsManager;
+    private PriorityAProgress priorityAProgress;
+    private transient PriorityAManager priorityAManager;
     private List<ObjectId> assistAvatars;
     private List<ObjectId> displayAvatars;
 
@@ -209,6 +235,62 @@ public class Player implements Tickable, Syncable {
 
     public GameServer getServer() {
         return session.getServer();
+    }
+
+    // Additive embedded data: existing player documents need no migration.
+    public synchronized ChallengePeakProgress getChallengePeakProgress() {
+        if (this.challengePeakProgress == null) this.challengePeakProgress = new ChallengePeakProgress();
+        return this.challengePeakProgress;
+    }
+
+    public synchronized ChallengePeakManager getChallengePeakManager() {
+        if (this.challengePeakManager == null) this.challengePeakManager = new ChallengePeakManager(this);
+        return this.challengePeakManager;
+    }
+
+    public synchronized MissionProgress getMissionProgress() {
+        if (this.missionProgress == null) this.missionProgress = new MissionProgress();
+        return this.missionProgress;
+    }
+
+    public synchronized MissionManager getMissionManager() {
+        if (this.missionManager == null) this.missionManager = new MissionManager(this, getMissionProgress());
+        return this.missionManager;
+    }
+
+    public synchronized ActivityProgress getActivityProgress() {
+        if (this.activityProgress == null) this.activityProgress = new ActivityProgress();
+        return this.activityProgress;
+    }
+
+    public synchronized ActivityManager getActivityManager() {
+        if (this.activityManager == null) this.activityManager = new ActivityManager(this, getActivityProgress());
+        return this.activityManager;
+    }
+
+    public synchronized BattleExtraProgress getBattleExtraProgress() {
+        if (this.battleExtraProgress == null) this.battleExtraProgress = new BattleExtraProgress();
+        return this.battleExtraProgress;
+    }
+
+    public synchronized MiscSystemsProgress getMiscSystemsProgress() {
+        if (this.miscSystemsProgress == null) this.miscSystemsProgress = new MiscSystemsProgress();
+        return this.miscSystemsProgress;
+    }
+
+    public synchronized MiscSystemsManager getMiscSystemsManager() {
+        if (this.miscSystemsManager == null) this.miscSystemsManager = new MiscSystemsManager(this, getMiscSystemsProgress());
+        return this.miscSystemsManager;
+    }
+
+    public synchronized PriorityAProgress getPriorityAProgress() {
+        if (this.priorityAProgress == null) this.priorityAProgress = new PriorityAProgress();
+        return this.priorityAProgress;
+    }
+
+    public synchronized PriorityAManager getPriorityAManager() {
+        if (this.priorityAManager == null) this.priorityAManager = new PriorityAManager(this, getPriorityAProgress());
+        return this.priorityAManager;
     }
     
     public Account getAccount() {
@@ -348,6 +430,52 @@ public class Player implements Tickable, Syncable {
             if (this.isLoggedIn()) {
                 this.save();
             }
+            return true;
+        }
+        return false;
+    }
+
+    public boolean setHeadIconFrame(int id) {
+        if (id == 0) {
+            this.headIconFrame = 0;
+            if (this.isLoggedIn()) {
+                this.save();
+            }
+            return true;
+        }
+        if (this.getUnlocks().getHeadIconFrames().contains(id)) {
+            this.headIconFrame = id;
+            if (this.isLoggedIn()) {
+                this.save();
+            }
+            return true;
+        }
+        return false;
+    }
+
+    public boolean setPhoneCase(int id) {
+        if (id > 0 && (this.getUnlocks().getPhoneCases().contains(id)
+                || emu.lunarcore.game.prioritya.PriorityAGameData.get().validPhoneCaseIds().contains(id))) {
+            this.getUnlocks().addPhoneCase(id);
+            this.phoneCase = id;
+            if (this.isLoggedIn()) {
+                this.save();
+            }
+            return true;
+        }
+        return false;
+    }
+
+    public void markCostMpPaid(int attackedGroupId) {
+        this.lastCostMpGroupId = attackedGroupId;
+        this.lastCostMpTimeMs = System.currentTimeMillis();
+    }
+
+    public boolean consumeCostMpAlreadyPaid(int attackedGroupId) {
+        long now = System.currentTimeMillis();
+        if (this.lastCostMpGroupId == attackedGroupId && (now - this.lastCostMpTimeMs) <= 10_000L) {
+            this.lastCostMpGroupId = -1;
+            this.lastCostMpTimeMs = 0L;
             return true;
         }
         return false;
@@ -664,20 +792,17 @@ public class Player implements Tickable, Syncable {
         
         // Get interact handler
         InteractExcel interactExcel = GameData.getInteractExcelMap().get(interactId);
-        if (interactExcel == null) {
-            return prop;
-        }
-        
-        // Validate
-        /*
-        if (interactExcel.getSrcState() != null && prop.getState() != interactExcel.getSrcState()) {
-            return prop;
-        }
-        */
-        
-        // Save old state
         PropState oldState = prop.getState();
-        PropState newState = interactExcel.getTargetState();
+        PropState candidateState = interactExcel != null ? interactExcel.getTargetState() : null;
+        if (candidateState == null) {
+            if (prop.getExcel().getPropType() == PropType.PROP_TREASURE_CHEST
+                    && (oldState == PropState.ChestClosed || oldState == PropState.Closed)) {
+                candidateState = PropState.ChestUsed;
+            } else {
+                return prop;
+            }
+        }
+        final PropState newState = candidateState;
         
         // Set group and prop state
         this.sendPacket(new PacketGroupStateChangeScNotify(getEntryId(), prop.getGroupId(), newState));
@@ -694,9 +819,15 @@ public class Player implements Tickable, Syncable {
                 }
             }
             case PROP_TREASURE_CHEST -> {
-                if (oldState == PropState.ChestClosed && newState == PropState.ChestUsed) {
+                if ((oldState == PropState.ChestClosed || oldState == PropState.Closed)
+                        && (newState == PropState.ChestUsed || newState == PropState.Open)) {
                     // Handle drops
                     var drops = this.getServer().getDropService().calculateChestDrops(getScene().getWorldId(), prop.getPropId());
+                    if (drops == null || drops.isEmpty()) {
+                        drops = new emu.lunarcore.game.inventory.ItemParamMap();
+                        drops.add(GameConstants.MATERIAL_HCOIN_ID, 5);
+                        drops.add(GameConstants.MATERIAL_COIN_ID, 1000);
+                    }
                     this.getScene().removeAllMapPropDefInfo();
                     this.sendPacket(new PacketMarkChestChangedScNotify(new ArrayList<>()));
                     this.getInventory().addItems(drops, true);
@@ -812,6 +943,34 @@ public class Player implements Tickable, Syncable {
     }
 
     public boolean loadScene(int planeId, int floorId, int entryId, Position pos, Position rot, boolean sendPacket) {
+        return loadScene(planeId, floorId, entryId, pos, rot, sendPacket, true);
+    }
+
+    /** Commit a prepared mode exit and its normal scene in one player save, before any scene packet. */
+    public synchronized boolean loadSceneAndSave(int planeId, int floorId, int entryId, Position pos, Position rot) {
+        var previousScene = this.scene;
+        int previousPlane = this.planeId, previousFloor = this.floorId, previousEntry = this.entryId, previousWorld = this.worldId;
+        var previousPos = this.getPos().clone(); var previousRot = this.getRot().clone();
+        var entityIds = new IdentityHashMap<GameAvatar, Integer>();
+        for (var avatar : this.getAvatars().getAvatars().values()) entityIds.put(avatar, avatar.getEntityId());
+        boolean committed = false;
+        try {
+            if (!loadScene(planeId, floorId, entryId, pos, rot, false, false)) return false;
+            this.save();
+            committed = true;
+            return true;
+        } finally {
+            if (!committed) {
+                this.scene = previousScene;
+                this.planeId = previousPlane; this.floorId = previousFloor; this.entryId = previousEntry; this.worldId = previousWorld;
+                this.getPos().set(previousPos); this.getRot().set(previousRot);
+                if (previousScene != null) previousScene.setEntryId(previousEntry);
+                entityIds.forEach(GameAvatar::setEntityId);
+            }
+        }
+    }
+
+    private boolean loadScene(int planeId, int floorId, int entryId, Position pos, Position rot, boolean sendPacket, boolean persistLocation) {
         // Get maze plane excel
         MazePlaneExcel planeExcel = GameData.getMazePlaneExcelMap().get(planeId);
         if (planeExcel == null) return false;
@@ -819,7 +978,8 @@ public class Player implements Tickable, Syncable {
         // Unstuck check
         switch (planeExcel.getPlaneType()) {
             case Challenge:
-                if (this.getInstance(ChallengeInstance.class) == null) {
+                if (this.getInstance(ChallengeInstance.class) == null
+                        && this.getInstance(ChallengePeakInstance.class) == null) {
                     return enterScene(GameConstants.CHALLENGE_ENTRANCE, 0, false);
                 }
                 break;
@@ -837,7 +997,11 @@ public class Player implements Tickable, Syncable {
         // Get scene that we want to enter
         Scene nextScene = null;
         
-        if (getScene() != null && getScene().getPlaneId() == planeId && getScene().getFloorId() == floorId && getScene().getPlaneType() != PlaneType.Rogue) {
+        if (getScene() != null && getScene().getPlaneId() == planeId && getScene().getFloorId() == floorId
+                && getScene().getPlaneType() != PlaneType.Rogue
+                // Challenge loaders and actor entities depend on the active phase and lineup.
+                && getScene().getPlaneType() != PlaneType.Challenge
+                && this.getInstance(ChallengePeakInstance.class) == null) {
             // Don't create a new scene if were already in the one we want to teleport to
             nextScene = this.scene;
         } else {
@@ -863,7 +1027,7 @@ public class Player implements Tickable, Syncable {
             this.planeId = planeId;
             this.floorId = floorId;
             this.entryId = entryId;
-            this.save();
+            if (persistLocation) this.save();
         }
         
         // Set player scene
@@ -975,14 +1139,13 @@ public class Player implements Tickable, Syncable {
             this.worldId = GameConstants.DEFAULT_WORLD_ID;
         }
         
-        // Set default world id if we don't have it
-        if (this.worldId == 0) {
-            this.worldId = GameConstants.DEFAULT_WORLD_ID;
-        }
-        
-        // Unstuck check, dont load player into raid scenes
+        // Rebind a valid saved Peak run before constructing its challenge scene.
+        this.getChallengePeakManager().restoreBeforeScene();
+
+        // A suspended/unsupported run keeps its progress, but cannot load an unbound Rogue floor.
         MazePlaneExcel planeExcel = GameData.getMazePlaneExcelMap().get(planeId);
-        if (planeExcel == null || planeExcel.getPlaneType().getVal() >= PlaneType.Raid.getVal()) {
+        if (planeExcel == null || planeExcel.getPlaneType().getVal() >= PlaneType.Raid.getVal()
+                || (planeExcel.getPlaneType() == PlaneType.Rogue && this.getInstance() == null)) {
             this.resetPosition();
         }
         
@@ -1219,18 +1382,19 @@ public class Player implements Tickable, Syncable {
     
     public BoardDataSync toBoardData() {
         var proto = BoardDataSync.newInstance()
-                .setSignature(this.getSignature());
+                .setSignature(this.getSignature() != null ? this.getSignature() : "");
         
         for (int id : this.getUnlocks().getHeadIcons()) {
+            if (!PlayerUnlockData.isValidHeadIcon(id)) continue;
             proto.addUnlockedHeadIconList(HeadIcon.newInstance().setId(id));
         }
         
-        for (int id : this.getUnlocks().getHeadIconFrames()) {
-            proto.addAllUnlockedHeadIconFrameIdList(id);
+        int frameId = this.getHeadIconFrame();
+        proto.setHeadIconFrameInfo(NativeHeadFrame4752.selectedFrameInfo(frameId, GameData.getItemExcelMap()));
+        if (frameId != 0 && !this.getUnlocks().getHeadIconFrames().contains(frameId)) {
+            LunarCore.getLogger().warn("Selected head frame {} is absent from legacy ownership; keeping selection without granting ownership",
+                    Integer.toUnsignedString(frameId));
         }
-        
-        proto.getMutableHeadIconFrameInfo()
-            .setHeadIconFrameId(this.getHeadIconFrame());
         
         return proto;
     }

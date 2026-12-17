@@ -1,23 +1,23 @@
 package emu.lunarcore.server.packet.send;
 
 import emu.lunarcore.game.player.Player;
-import emu.lunarcore.proto.GetPlayerDetailInfoScRspOuterClass.GetPlayerDetailInfoScRsp;
 import emu.lunarcore.server.packet.BasePacket;
 import emu.lunarcore.server.packet.CmdId;
+import emu.lunarcore.server.packet.NativeGameplay4752;
 
 public class PacketGetPlayerDetailInfoScRsp extends BasePacket {
 
     public PacketGetPlayerDetailInfoScRsp(Player player) {
         super(CmdId.GetPlayerDetailInfoScRsp);
+        this.setData(NativeGameplay4752.encodeGetPlayerDetailInfoScRsp(player));
+    }
 
-        var data = GetPlayerDetailInfoScRsp.newInstance();
+    private PacketGetPlayerDetailInfoScRsp(byte[] rawData) {
+        super(CmdId.GetPlayerDetailInfoScRsp);
+        this.setData(rawData);
+    }
 
-        if (player != null) {
-            data.setPlayerDetailInfo(player.toDetailInfo());
-        } else {
-            data.setRetcode(1);
-        }
-
-        this.setData(data);
+    public static PacketGetPlayerDetailInfoScRsp forBot() {
+        return new PacketGetPlayerDetailInfoScRsp(NativeGameplay4752.encodeBotPlayerDetailInfoScRsp());
     }
 }

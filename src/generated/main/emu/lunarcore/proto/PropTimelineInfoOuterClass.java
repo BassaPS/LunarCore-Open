@@ -20,14 +20,14 @@ public final class PropTimelineInfoOuterClass {
     private static final long serialVersionUID = 0L;
 
     /**
-     * <code>optional bool KBFLIKKFOEG = 3;</code>
+     * <code>optional bool is_inited = 13;</code>
      */
-    private boolean kBFLIKKFOEG;
+    private boolean isInited;
 
     /**
-     * <code>optional bytes COOGIPJIPIA = 12;</code>
+     * <code>optional bytes CBFCAGNBEJB = 15;</code>
      */
-    private final RepeatedByte cOOGIPJIPIA = RepeatedByte.newEmptyInstance();
+    private final RepeatedByte cBFCAGNBEJB = RepeatedByte.newEmptyInstance();
 
     private PropTimelineInfo() {
     }
@@ -40,76 +40,76 @@ public final class PropTimelineInfoOuterClass {
     }
 
     /**
-     * <code>optional bool KBFLIKKFOEG = 3;</code>
-     * @return whether the kBFLIKKFOEG field is set
+     * <code>optional bool is_inited = 13;</code>
+     * @return whether the isInited field is set
      */
-    public boolean hasKBFLIKKFOEG() {
+    public boolean hasIsInited() {
       return (bitField0_ & 0x00000001) != 0;
     }
 
     /**
-     * <code>optional bool KBFLIKKFOEG = 3;</code>
+     * <code>optional bool is_inited = 13;</code>
      * @return this
      */
-    public PropTimelineInfo clearKBFLIKKFOEG() {
+    public PropTimelineInfo clearIsInited() {
       bitField0_ &= ~0x00000001;
-      kBFLIKKFOEG = false;
+      isInited = false;
       return this;
     }
 
     /**
-     * <code>optional bool KBFLIKKFOEG = 3;</code>
-     * @return the kBFLIKKFOEG
+     * <code>optional bool is_inited = 13;</code>
+     * @return the isInited
      */
-    public boolean getKBFLIKKFOEG() {
-      return kBFLIKKFOEG;
+    public boolean getIsInited() {
+      return isInited;
     }
 
     /**
-     * <code>optional bool KBFLIKKFOEG = 3;</code>
-     * @param value the kBFLIKKFOEG to set
+     * <code>optional bool is_inited = 13;</code>
+     * @param value the isInited to set
      * @return this
      */
-    public PropTimelineInfo setKBFLIKKFOEG(final boolean value) {
+    public PropTimelineInfo setIsInited(final boolean value) {
       bitField0_ |= 0x00000001;
-      kBFLIKKFOEG = value;
+      isInited = value;
       return this;
     }
 
     /**
-     * <code>optional bytes COOGIPJIPIA = 12;</code>
-     * @return whether the cOOGIPJIPIA field is set
+     * <code>optional bytes CBFCAGNBEJB = 15;</code>
+     * @return whether the cBFCAGNBEJB field is set
      */
-    public boolean hasCOOGIPJIPIA() {
+    public boolean hasCBFCAGNBEJB() {
       return (bitField0_ & 0x00000002) != 0;
     }
 
     /**
-     * <code>optional bytes COOGIPJIPIA = 12;</code>
+     * <code>optional bytes CBFCAGNBEJB = 15;</code>
      * @return this
      */
-    public PropTimelineInfo clearCOOGIPJIPIA() {
+    public PropTimelineInfo clearCBFCAGNBEJB() {
       bitField0_ &= ~0x00000002;
-      cOOGIPJIPIA.clear();
+      cBFCAGNBEJB.clear();
       return this;
     }
 
     /**
-     * <code>optional bytes COOGIPJIPIA = 12;</code>
+     * <code>optional bytes CBFCAGNBEJB = 15;</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
      *
-     * Use {@link #getMutableCOOGIPJIPIA()} if you want to modify it.
+     * Use {@link #getMutableCBFCAGNBEJB()} if you want to modify it.
      *
      * @return internal storage object for reading
      */
-    public RepeatedByte getCOOGIPJIPIA() {
-      return cOOGIPJIPIA;
+    public RepeatedByte getCBFCAGNBEJB() {
+      return cBFCAGNBEJB;
     }
 
     /**
-     * <code>optional bytes COOGIPJIPIA = 12;</code>
+     * <code>optional bytes CBFCAGNBEJB = 15;</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -117,41 +117,41 @@ public final class PropTimelineInfoOuterClass {
      *
      * @return internal storage object for modifications
      */
-    public RepeatedByte getMutableCOOGIPJIPIA() {
+    public RepeatedByte getMutableCBFCAGNBEJB() {
       bitField0_ |= 0x00000002;
-      return cOOGIPJIPIA;
+      return cBFCAGNBEJB;
     }
 
     /**
-     * <code>optional bytes COOGIPJIPIA = 12;</code>
-     * @param value the cOOGIPJIPIA to add
+     * <code>optional bytes CBFCAGNBEJB = 15;</code>
+     * @param value the cBFCAGNBEJB to add
      * @return this
      */
-    public PropTimelineInfo addCOOGIPJIPIA(final byte value) {
+    public PropTimelineInfo addCBFCAGNBEJB(final byte value) {
       bitField0_ |= 0x00000002;
-      cOOGIPJIPIA.add(value);
+      cBFCAGNBEJB.add(value);
       return this;
     }
 
     /**
-     * <code>optional bytes COOGIPJIPIA = 12;</code>
-     * @param values the cOOGIPJIPIA to add
+     * <code>optional bytes CBFCAGNBEJB = 15;</code>
+     * @param values the cBFCAGNBEJB to add
      * @return this
      */
-    public PropTimelineInfo addAllCOOGIPJIPIA(final byte... values) {
+    public PropTimelineInfo addAllCBFCAGNBEJB(final byte... values) {
       bitField0_ |= 0x00000002;
-      cOOGIPJIPIA.addAll(values);
+      cBFCAGNBEJB.addAll(values);
       return this;
     }
 
     /**
-     * <code>optional bytes COOGIPJIPIA = 12;</code>
-     * @param values the cOOGIPJIPIA to set
+     * <code>optional bytes CBFCAGNBEJB = 15;</code>
+     * @param values the cBFCAGNBEJB to set
      * @return this
      */
-    public PropTimelineInfo setCOOGIPJIPIA(final byte... values) {
+    public PropTimelineInfo setCBFCAGNBEJB(final byte... values) {
       bitField0_ |= 0x00000002;
-      cOOGIPJIPIA.copyFrom(values);
+      cBFCAGNBEJB.copyFrom(values);
       return this;
     }
 
@@ -160,8 +160,8 @@ public final class PropTimelineInfoOuterClass {
       cachedSize = other.cachedSize;
       if ((bitField0_ | other.bitField0_) != 0) {
         bitField0_ = other.bitField0_;
-        kBFLIKKFOEG = other.kBFLIKKFOEG;
-        cOOGIPJIPIA.copyFrom(other.cOOGIPJIPIA);
+        isInited = other.isInited;
+        cBFCAGNBEJB.copyFrom(other.cBFCAGNBEJB);
       }
       return this;
     }
@@ -172,11 +172,11 @@ public final class PropTimelineInfoOuterClass {
         return this;
       }
       cachedSize = -1;
-      if (other.hasKBFLIKKFOEG()) {
-        setKBFLIKKFOEG(other.kBFLIKKFOEG);
+      if (other.hasIsInited()) {
+        setIsInited(other.isInited);
       }
-      if (other.hasCOOGIPJIPIA()) {
-        getMutableCOOGIPJIPIA().copyFrom(other.cOOGIPJIPIA);
+      if (other.hasCBFCAGNBEJB()) {
+        getMutableCBFCAGNBEJB().copyFrom(other.cBFCAGNBEJB);
       }
       return this;
     }
@@ -188,8 +188,8 @@ public final class PropTimelineInfoOuterClass {
       }
       cachedSize = -1;
       bitField0_ = 0;
-      kBFLIKKFOEG = false;
-      cOOGIPJIPIA.clear();
+      isInited = false;
+      cBFCAGNBEJB.clear();
       return this;
     }
 
@@ -200,7 +200,7 @@ public final class PropTimelineInfoOuterClass {
       }
       cachedSize = -1;
       bitField0_ = 0;
-      cOOGIPJIPIA.clear();
+      cBFCAGNBEJB.clear();
       return this;
     }
 
@@ -214,19 +214,19 @@ public final class PropTimelineInfoOuterClass {
       }
       PropTimelineInfo other = (PropTimelineInfo) o;
       return bitField0_ == other.bitField0_
-        && (!hasKBFLIKKFOEG() || kBFLIKKFOEG == other.kBFLIKKFOEG)
-        && (!hasCOOGIPJIPIA() || cOOGIPJIPIA.equals(other.cOOGIPJIPIA));
+        && (!hasIsInited() || isInited == other.isInited)
+        && (!hasCBFCAGNBEJB() || cBFCAGNBEJB.equals(other.cBFCAGNBEJB));
     }
 
     @Override
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeRawByte((byte) 24);
-        output.writeBoolNoTag(kBFLIKKFOEG);
+        output.writeRawByte((byte) 104);
+        output.writeBoolNoTag(isInited);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        output.writeRawByte((byte) 98);
-        output.writeBytesNoTag(cOOGIPJIPIA);
+        output.writeRawByte((byte) 122);
+        output.writeBytesNoTag(cBFCAGNBEJB);
       }
     }
 
@@ -237,7 +237,7 @@ public final class PropTimelineInfoOuterClass {
         size += 2;
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        size += 1 + ProtoSink.computeBytesSizeNoTag(cOOGIPJIPIA);
+        size += 1 + ProtoSink.computeBytesSizeNoTag(cBFCAGNBEJB);
       }
       return size;
     }
@@ -249,18 +249,18 @@ public final class PropTimelineInfoOuterClass {
       int tag = input.readTag();
       while (true) {
         switch (tag) {
-          case 24: {
-            // kBFLIKKFOEG
-            kBFLIKKFOEG = input.readBool();
+          case 104: {
+            // isInited
+            isInited = input.readBool();
             bitField0_ |= 0x00000001;
             tag = input.readTag();
-            if (tag != 98) {
+            if (tag != 122) {
               break;
             }
           }
-          case 98: {
-            // cOOGIPJIPIA
-            input.readBytes(cOOGIPJIPIA);
+          case 122: {
+            // cBFCAGNBEJB
+            input.readBytes(cBFCAGNBEJB);
             bitField0_ |= 0x00000002;
             tag = input.readTag();
             if (tag != 0) {
@@ -285,10 +285,10 @@ public final class PropTimelineInfoOuterClass {
     public void writeTo(final JsonSink output) throws IOException {
       output.beginObject();
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeBool(FieldNames.kBFLIKKFOEG, kBFLIKKFOEG);
+        output.writeBool(FieldNames.isInited, isInited);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        output.writeBytes(FieldNames.cOOGIPJIPIA, cOOGIPJIPIA);
+        output.writeBytes(FieldNames.cBFCAGNBEJB, cBFCAGNBEJB);
       }
       output.endObject();
     }
@@ -300,10 +300,11 @@ public final class PropTimelineInfoOuterClass {
       }
       while (!input.isAtEnd()) {
         switch (input.readFieldHash()) {
-          case -1788643561: {
-            if (input.isAtField(FieldNames.kBFLIKKFOEG)) {
+          case -510042247:
+          case -720037276: {
+            if (input.isAtField(FieldNames.isInited)) {
               if (!input.trySkipNullValue()) {
-                kBFLIKKFOEG = input.readBool();
+                isInited = input.readBool();
                 bitField0_ |= 0x00000001;
               }
             } else {
@@ -311,10 +312,10 @@ public final class PropTimelineInfoOuterClass {
             }
             break;
           }
-          case -1921635522: {
-            if (input.isAtField(FieldNames.cOOGIPJIPIA)) {
+          case -1720295225: {
+            if (input.isAtField(FieldNames.cBFCAGNBEJB)) {
               if (!input.trySkipNullValue()) {
-                input.readBytes(cOOGIPJIPIA);
+                input.readBytes(cBFCAGNBEJB);
                 bitField0_ |= 0x00000002;
               }
             } else {
@@ -375,9 +376,9 @@ public final class PropTimelineInfoOuterClass {
      * Contains name constants used for serializing JSON
      */
     static class FieldNames {
-      static final FieldName kBFLIKKFOEG = FieldName.forField("KBFLIKKFOEG");
+      static final FieldName isInited = FieldName.forField("isInited", "is_inited");
 
-      static final FieldName cOOGIPJIPIA = FieldName.forField("COOGIPJIPIA");
+      static final FieldName cBFCAGNBEJB = FieldName.forField("CBFCAGNBEJB");
     }
   }
 }

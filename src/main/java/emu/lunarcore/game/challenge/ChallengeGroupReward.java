@@ -31,12 +31,34 @@ public class ChallengeGroupReward {
     }
     
     public boolean hasTakenReward(int starCount) {
+        validateStarCount(starCount);
         return (takenStars & (1L << starCount)) != 0;
     }
 
     public void setTakenReward(int starCount) {
-        this.takenStars |= 1L << starCount;
-        this.save();
+        this.setTakenRewards(java.util.List.of(starCount));
+    }
+
+    public void setTakenRewards(Iterable<Integer> starCounts) {
+        long updated = this.takenStars;
+        for (int starCount : starCounts) {
+            validateStarCount(starCount);
+            updated |= 1L << starCount;
+        }
+        long previous = this.takenStars;
+        this.takenStars = updated;
+        try {
+            this.save();
+        } catch (RuntimeException failure) {
+            this.takenStars = previous;
+            throw failure;
+        }
+    }
+
+    private static void validateStarCount(int starCount) {
+        if (starCount < 0 || starCount >= Long.SIZE) {
+            throw new IllegalArgumentException("Challenge reward threshold cannot fit uint64 mask: " + starCount);
+        }
     }
     
     public ChallengeReward toProto() {

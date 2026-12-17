@@ -58,12 +58,10 @@ public class HandlerPlayerGetTokenCsReq extends PacketHandler {
         // Load player data from database
         player.onLogin();
 
-        // Set session state
-        session.setUseSecretKey(true);
+        // The token reply carries the session seed but is still encrypted with
+        // the gateway key. Switch keys only after that reply has been queued.
+        session.completeTokenExchange(new PacketPlayerGetTokenScRsp(session));
         session.setState(SessionState.WAITING_FOR_LOGIN);
-
-        // Finish and send packet
-        session.send(new PacketPlayerGetTokenScRsp(session));
     }
 
     /*

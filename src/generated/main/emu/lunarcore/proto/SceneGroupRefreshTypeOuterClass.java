@@ -22,7 +22,12 @@ public final class SceneGroupRefreshTypeOuterClass {
     /**
      * <code>SCENE_GROUP_REFRESH_TYPE_UNLOAD = 2;</code>
      */
-    SCENE_GROUP_REFRESH_TYPE_UNLOAD("SCENE_GROUP_REFRESH_TYPE_UNLOAD", 2);
+    SCENE_GROUP_REFRESH_TYPE_UNLOAD("SCENE_GROUP_REFRESH_TYPE_UNLOAD", 2),
+
+    /**
+     * <code>SCENE_GROUP_REFRESH_TYPE_OPAQUE_3 = 3;</code>
+     */
+    SCENE_GROUP_REFRESH_TYPE_OPAQUE_3("SCENE_GROUP_REFRESH_TYPE_OPAQUE_3", 3);
 
     /**
      * <code>SCENE_GROUP_REFRESH_TYPE_NONE = 0;</code>
@@ -38,6 +43,11 @@ public final class SceneGroupRefreshTypeOuterClass {
      * <code>SCENE_GROUP_REFRESH_TYPE_UNLOAD = 2;</code>
      */
     public static final int SCENE_GROUP_REFRESH_TYPE_UNLOAD_VALUE = 2;
+
+    /**
+     * <code>SCENE_GROUP_REFRESH_TYPE_OPAQUE_3 = 3;</code>
+     */
+    public static final int SCENE_GROUP_REFRESH_TYPE_OPAQUE_3_VALUE = 3;
 
     private final String name;
 
@@ -92,12 +102,13 @@ public final class SceneGroupRefreshTypeOuterClass {
     enum SceneGroupRefreshTypeConverter implements ProtoEnum.EnumConverter<SceneGroupRefreshType> {
       INSTANCE;
 
-      private static final SceneGroupRefreshType[] lookup = new SceneGroupRefreshType[3];
+      private static final SceneGroupRefreshType[] lookup = new SceneGroupRefreshType[4];
 
       static {
         lookup[0] = SCENE_GROUP_REFRESH_TYPE_NONE;
         lookup[1] = SCENE_GROUP_REFRESH_TYPE_LOADED;
         lookup[2] = SCENE_GROUP_REFRESH_TYPE_UNLOAD;
+        lookup[3] = SCENE_GROUP_REFRESH_TYPE_OPAQUE_3;
       }
 
       @Override
@@ -121,6 +132,11 @@ public final class SceneGroupRefreshTypeOuterClass {
           }
           if (ProtoUtil.isEqual("SCENE_GROUP_REFRESH_TYPE_UNLOAD", value)) {
             return SCENE_GROUP_REFRESH_TYPE_UNLOAD;
+          }
+        }
+        if (value.length() == 33) {
+          if (ProtoUtil.isEqual("SCENE_GROUP_REFRESH_TYPE_OPAQUE_3", value)) {
+            return SCENE_GROUP_REFRESH_TYPE_OPAQUE_3;
           }
         }
         return null;

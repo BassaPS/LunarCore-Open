@@ -40,15 +40,21 @@ public class GachaBanner {
             info.setEndTime(this.getEndTime());
         }
         
-        if (this.getId() == 1001) {
-            info.setGachaCeiling(player.getGachaInfo().toGachaCeiling(player));
-            
-            info.addAllUpInfo(service.getPurpleAvatars());
-            info.addAllUpInfo(service.getYellowAvatars());
-            info.addAllUpInfo(service.getPurpleWeapons());
-            info.addAllUpInfo(service.getYellowWeapons());
-            
-            info.addAllFeatured(service.getDefaultFeaturedIds());
+        if (this.getId() == 1001 || this.getId() == 4001) {
+            if (this.getId() == 1001) {
+                info.setGachaCeiling(player.getGachaInfo().toGachaCeiling(player));
+                info.addAllUpInfo(service.getPurpleAvatars());
+                info.addAllUpInfo(service.getYellowAvatars());
+                info.addAllUpInfo(service.getPurpleWeapons());
+                info.addAllUpInfo(service.getYellowWeapons());
+                // StandardGacha_1001.prefab binds LightConePanel at slot 1 & slots 5-6 and Avatar panels at slots 2-4.
+                info.addAllFeatured(service.getDefaultFeaturedIds());
+            } else {
+                // NoviceGacha_4001.prefab only binds 5-star standard avatars; never put light cones in up_info/featured.
+                info.addAllUpInfo(service.getYellowAvatars());
+                info.addAllUpInfo(service.getPurpleAvatars());
+                info.addAllFeatured(service.getYellowAvatars());
+            }
         } else {
             if (this.getRateUpItems4().length > 0) {
                 info.addAllUpInfo(getRateUpItems4());

@@ -20,7 +20,7 @@ public final class GetOfferingInfoCsReqOuterClass {
     private static final long serialVersionUID = 0L;
 
     /**
-     * <code>repeated uint32 offering_id_list = 12;</code>
+     * <code>repeated uint32 offering_id_list = 1 [packed = true];</code>
      */
     private final RepeatedInt offeringIdList = RepeatedInt.newEmptyInstance();
 
@@ -35,7 +35,7 @@ public final class GetOfferingInfoCsReqOuterClass {
     }
 
     /**
-     * <code>repeated uint32 offering_id_list = 12;</code>
+     * <code>repeated uint32 offering_id_list = 1 [packed = true];</code>
      * @return whether the offeringIdList field is set
      */
     public boolean hasOfferingIdList() {
@@ -43,7 +43,7 @@ public final class GetOfferingInfoCsReqOuterClass {
     }
 
     /**
-     * <code>repeated uint32 offering_id_list = 12;</code>
+     * <code>repeated uint32 offering_id_list = 1 [packed = true];</code>
      * @return this
      */
     public GetOfferingInfoCsReq clearOfferingIdList() {
@@ -53,7 +53,7 @@ public final class GetOfferingInfoCsReqOuterClass {
     }
 
     /**
-     * <code>repeated uint32 offering_id_list = 12;</code>
+     * <code>repeated uint32 offering_id_list = 1 [packed = true];</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -67,7 +67,7 @@ public final class GetOfferingInfoCsReqOuterClass {
     }
 
     /**
-     * <code>repeated uint32 offering_id_list = 12;</code>
+     * <code>repeated uint32 offering_id_list = 1 [packed = true];</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -81,7 +81,7 @@ public final class GetOfferingInfoCsReqOuterClass {
     }
 
     /**
-     * <code>repeated uint32 offering_id_list = 12;</code>
+     * <code>repeated uint32 offering_id_list = 1 [packed = true];</code>
      * @param value the offeringIdList to add
      * @return this
      */
@@ -92,7 +92,7 @@ public final class GetOfferingInfoCsReqOuterClass {
     }
 
     /**
-     * <code>repeated uint32 offering_id_list = 12;</code>
+     * <code>repeated uint32 offering_id_list = 1 [packed = true];</code>
      * @param values the offeringIdList to add
      * @return this
      */
@@ -162,10 +162,8 @@ public final class GetOfferingInfoCsReqOuterClass {
     @Override
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
-        for (int i = 0; i < offeringIdList.length(); i++) {
-          output.writeRawByte((byte) 96);
-          output.writeUInt32NoTag(offeringIdList.array()[i]);
-        }
+        output.writeRawByte((byte) 10);
+        output.writePackedUInt32NoTag(offeringIdList);
       }
     }
 
@@ -173,7 +171,8 @@ public final class GetOfferingInfoCsReqOuterClass {
     protected int computeSerializedSize() {
       int size = 0;
       if ((bitField0_ & 0x00000001) != 0) {
-        size += (1 * offeringIdList.length()) + ProtoSink.computeRepeatedUInt32SizeNoTag(offeringIdList);
+        final int dataSize = ProtoSink.computeRepeatedUInt32SizeNoTag(offeringIdList);
+        size += 1 + ProtoSink.computeDelimitedSize(dataSize);
       }
       return size;
     }
@@ -185,7 +184,7 @@ public final class GetOfferingInfoCsReqOuterClass {
       int tag = input.readTag();
       while (true) {
         switch (tag) {
-          case 98: {
+          case 10: {
             // offeringIdList [packed=true]
             input.readPackedUInt32(offeringIdList, tag);
             bitField0_ |= 0x00000001;
@@ -204,7 +203,7 @@ public final class GetOfferingInfoCsReqOuterClass {
             tag = input.readTag();
             break;
           }
-          case 96: {
+          case 8: {
             // offeringIdList [packed=false]
             tag = input.readRepeatedUInt32(offeringIdList, tag);
             bitField0_ |= 0x00000001;

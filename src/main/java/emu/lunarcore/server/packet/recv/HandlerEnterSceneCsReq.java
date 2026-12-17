@@ -13,8 +13,11 @@ public class HandlerEnterSceneCsReq extends PacketHandler {
     public void handle(GameSession session, byte[] data) throws Exception {
         var req = EnterSceneCsReq.parseFrom(data);
 
-        session.getPlayer().enterScene(req.getEntryId(), req.getTeleportId(), true);
-        session.send(CmdId.EnterSceneScRsp);
+        var player = session.getPlayer();
+        synchronized (player) {
+            player.enterScene(req.getEntryId(), req.getTeleportId(), true);
+            session.send(CmdId.EnterSceneScRsp);
+        }
     }
 
 }

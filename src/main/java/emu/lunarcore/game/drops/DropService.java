@@ -28,8 +28,45 @@ public class DropService extends BaseGameService {
         return relicId;
     }
 
+    public record MappingDropResult(java.util.List<emu.lunarcore.game.inventory.GameItem> baseDrops,
+                                    java.util.List<emu.lunarcore.game.inventory.GameItem> extraDrops,
+                                    int multipleDropUsed) {}
+
+    public MappingDropResult rollMappingDrops(emu.lunarcore.game.player.Player player, int mappingInfoId, int worldLevel, int waves) {
+        var baseMap = new ItemParamMap();
+        var extraMap = new ItemParamMap();
+        int multiUsed = 0;
+        var mapInfoExcel = GameData.getMappingInfoExcelMap().get(mappingInfoId, worldLevel);
+        if (mapInfoExcel != null) {
+            int rolls = Math.max(waves, 1);
+            for (var dropParam : mapInfoExcel.getDropList()) {
+                for (int i = 0; i < rolls; i++) {
+                    dropParam.roll(baseMap);
+                }
+            }
+            if (player != null) {
+                multiUsed = player.getActivityManager().consumeMultipleDropForFarm(mapInfoExcel.getFarmType(), rolls);
+                if (multiUsed > 0) {
+                    for (var dropParam : mapInfoExcel.getDropList()) {
+                        for (int i = 0; i < multiUsed; i++) {
+                            dropParam.roll(extraMap);
+                        }
+                    }
+                }
+            }
+        }
+        var baseDrops = new java.util.ArrayList<emu.lunarcore.game.inventory.GameItem>();
+        var extraDrops = new java.util.ArrayList<emu.lunarcore.game.inventory.GameItem>();
+        baseMap.forEachItem(baseDrops::add);
+        extraMap.forEachItem(extraDrops::add);
+        return new MappingDropResult(baseDrops, extraDrops, multiUsed);
+    }
+
     // TODO this isnt the right way drops are calculated on the official server... but its good enough for now
     public void calculateDrops(Battle battle) {
+        var instance = battle.getPlayer().getInstance();
+        if (instance != null && !instance.allowOrdinaryBattleDrops(battle)) return;
+
         // Setup drop map
         var dropMap = new ItemParamMap();
         
@@ -38,28 +75,20 @@ public class DropService extends BaseGameService {
             monster.calculateDrops(dropMap);
         }
         
-        // Mapping info
+        // Mapping info (with 2x MultipleDrop support when active)
         if (battle.getMappingInfoId() > 0) {
-            var mapInfoExcel = GameData.getMappingInfoExcelMap().get(battle.getMappingInfoId(), battle.getWorldLevel());
-            if (mapInfoExcel != null) {
-                int rolls = Math.max(battle.getCocoonWave(), 1);
-                for (var dropParam : mapInfoExcel.getDropList()) {
-                    for (int i = 0; i < rolls; i++) {
-                        dropParam.roll(dropMap);
-                    }
-                }
-            }
+            var res = rollMappingDrops(battle.getPlayer(), battle.getMappingInfoId(), battle.getWorldLevel(), Math.max(battle.getCocoonWave(), 1));
+            battle.getDrops().addAll(res.baseDrops());
+            battle.getDrops().addAll(res.extraDrops());
         }
         
+        // Create monster drops
+        dropMap.forEachItem(item -> battle.getDrops().add(item));
+
         // Sanity check
-        if (dropMap.size() == 0) {
+        if (battle.getDrops().isEmpty()) {
             return;
         }
-        
-        // Create drops
-        dropMap.forEachItem(item -> {
-            battle.getDrops().add(item);
-        });
         
         // Add to inventory
         battle.getPlayer().getInventory().addItems(battle.getDrops());

@@ -257,10 +257,10 @@ public class GameAvatar extends BaseAvatar implements GameEntity {
             return;
         }
         
-        // Verify skin excel
+        // Verify skin excel (allow baseAvatarId or current multiPath excelId)
         if (skinId != 0) {
             var excel = GameData.getAvatarSkinExcelMap().get(skinId);
-            if (excel == null || excel.getAvatarID() != this.getExcelId()) {
+            if (excel == null || (excel.getAvatarID() != this.getExcelId() && excel.getAvatarID() != this.getAvatarId())) {
                 return;
             }
         }
@@ -332,6 +332,8 @@ public class GameAvatar extends BaseAvatar implements GameEntity {
                 .setAvatarSkin(this.getData().getSkinId())
                 .setEnhanceId(this.getEnhanceId());
 
+        for (int id : AvatarExRank4752.get(this)) proto.addExRankIdList(id);
+
         for (var equip : this.getEquips().values()) {
             if (equip.getItemMainType() == ItemMainType.Relic) {
                 proto.addEquipRelicList(EquipRelic.newInstance().setSlot(equip.getEquipSlot()).setRelicUniqueId(equip.getInternalUid()));
@@ -383,6 +385,8 @@ public class GameAvatar extends BaseAvatar implements GameEntity {
                 .setIndex(index)
                 .setAvatarEnhanceId(this.getEnhanceId())
                 .setWorldLevel(this.getOwner().getWorldLevel());
+
+        for (int id : AvatarExRank4752.get(this)) proto.addExRankIdList(id);
         
         // Set Hp/Sp
         if (lineup != null) {
@@ -446,6 +450,8 @@ public class GameAvatar extends BaseAvatar implements GameEntity {
                 .setExp(this.getExp())
                 .setPromotion(this.getPromotion())
                 .setRank(this.getRank());
+
+        for (int id : AvatarExRank4752.get(this)) proto.addExRankIdList(id);
         
         // Skills
         for (var skill : this.getSkillTree().int2IntEntrySet()) {

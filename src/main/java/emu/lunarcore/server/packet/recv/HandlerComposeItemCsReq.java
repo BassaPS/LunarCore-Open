@@ -22,6 +22,10 @@ public class HandlerComposeItemCsReq extends PacketHandler {
 
         List<ItemParam> costItems = new ArrayList<>(req.getComposeItemList().getItemList().length());
         for (ItemCost cost : req.getComposeItemList().getItemList()) {
+            if (cost.hasBlindBoxPetUid()) {
+                session.send(PacketComposeItemScRsp.unsupportedCost());
+                return;
+            }
             costItems.add(new ItemParam(cost));
         }
 
@@ -33,6 +37,9 @@ public class HandlerComposeItemCsReq extends PacketHandler {
                 );
 
         session.send(new PacketComposeItemScRsp(req.getComposeId(), req.getCount(), returnList));
+        if (returnList != null && !returnList.isEmpty()) {
+            session.getPlayer().getActivityManager().addDailyActivePointAndNotify(100);
+        }
     }
 
 }

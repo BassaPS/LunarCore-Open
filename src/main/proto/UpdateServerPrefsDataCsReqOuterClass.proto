@@ -1,0 +1,12 @@
+// Generated candidate. Install only after API and wire checks.
+syntax = "proto2";
+
+option java_package = "emu.lunarcore.proto";
+option java_outer_classname = "UpdateServerPrefsDataCsReqOuterClass";
+option java_multiple_files = false;
+
+import "ServerPrefsOuterClass.proto";
+
+message UpdateServerPrefsDataCsReq {
+  optional .ServerPrefs server_prefs = 11;
+}

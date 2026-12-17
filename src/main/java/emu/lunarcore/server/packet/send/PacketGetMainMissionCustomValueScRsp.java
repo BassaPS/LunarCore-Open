@@ -6,6 +6,7 @@ import emu.lunarcore.proto.MainMissionDataOuterClass.MainMissionData;
 import emu.lunarcore.proto.MissionStatusOuterClass.MissionStatus;
 import emu.lunarcore.server.packet.BasePacket;
 import emu.lunarcore.server.packet.CmdId;
+import emu.lunarcore.server.packet.NativeMissionQuery4752;
 
 public class PacketGetMainMissionCustomValueScRsp extends BasePacket {
 
@@ -22,6 +23,6 @@ public class PacketGetMainMissionCustomValueScRsp extends BasePacket {
             data.addMainMissionList(info);
         }
 
-        this.setData(data);
+        this.setData(NativeMissionQuery4752.encode(data));
     }
 }

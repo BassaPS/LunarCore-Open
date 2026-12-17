@@ -22,54 +22,39 @@ public final class SceneMapInfoOuterClass {
     private static final long serialVersionUID = 0L;
 
     /**
-     * <code>optional uint32 entry_id = 1;</code>
-     */
-    private int entryId;
-
-    /**
-     * <code>optional uint32 chest_monster_num = 3;</code>
-     */
-    private int chestMonsterNum;
-
-    /**
-     * <code>optional uint32 floor_id = 7;</code>
-     */
-    private int floorId;
-
-    /**
-     * <code>optional uint32 dimension_id = 9;</code>
-     */
-    private int dimensionId;
-
-    /**
-     * <code>optional uint32 retcode = 14;</code>
+     * <code>optional uint32 retcode = 3;</code>
      */
     private int retcode;
 
     /**
-     * <code>optional .SceneIdentifierInfo scene_identifier = 383;</code>
+     * <code>optional uint32 dimension_id = 4;</code>
+     */
+    private int dimensionId;
+
+    /**
+     * <code>optional uint32 entry_id = 13;</code>
+     */
+    private int entryId;
+
+    /**
+     * <code>optional uint32 floor_id = 14;</code>
+     */
+    private int floorId;
+
+    /**
+     * <code>optional .SceneIdentifierInfo scene_identifier = 1013;</code>
      */
     private final SceneIdentifierInfoOuterClass.SceneIdentifierInfo sceneIdentifier = SceneIdentifierInfoOuterClass.SceneIdentifierInfo.newInstance();
 
     /**
-     * <code>repeated uint32 lighten_section_list = 11;</code>
+     * <code>repeated uint32 lighten_section_list = 5 [packed = true];</code>
      */
     private final RepeatedInt lightenSectionList = RepeatedInt.newEmptyInstance();
 
     /**
-     * <code>repeated uint32 unlock_teleport_list = 13;</code>
+     * <code>repeated uint32 unlock_teleport_list = 9 [packed = true];</code>
      */
     private final RepeatedInt unlockTeleportList = RepeatedInt.newEmptyInstance();
-
-    /**
-     * <code>repeated .SceneMapInfo.FloorSavedValueMapEntry floor_saved_value_map = 2;</code>
-     */
-    private final RepeatedMessage<FloorSavedValueMapEntry> floorSavedValueMap = RepeatedMessage.newEmptyInstance(FloorSavedValueMapEntry.getFactory());
-
-    /**
-     * <code>repeated .MapInfoGroup group_list = 5;</code>
-     */
-    private final RepeatedMessage<MapInfoGroupOuterClass.MapInfoGroup> groupList = RepeatedMessage.newEmptyInstance(MapInfoGroupOuterClass.MapInfoGroup.getFactory());
 
     /**
      * <code>repeated .MapPropInfo map_info_prop_list = 6;</code>
@@ -77,9 +62,19 @@ public final class SceneMapInfoOuterClass {
     private final RepeatedMessage<MapPropInfoOuterClass.MapPropInfo> mapInfoPropList = RepeatedMessage.newEmptyInstance(MapPropInfoOuterClass.MapPropInfo.getFactory());
 
     /**
-     * <code>repeated .MazeChest chest_list = 12;</code>
+     * <code>repeated .MapInfoGroup group_list = 8;</code>
+     */
+    private final RepeatedMessage<MapInfoGroupOuterClass.MapInfoGroup> groupList = RepeatedMessage.newEmptyInstance(MapInfoGroupOuterClass.MapInfoGroup.getFactory());
+
+    /**
+     * <code>repeated .MazeChest chest_list = 11;</code>
      */
     private final RepeatedMessage<MazeChestOuterClass.MazeChest> chestList = RepeatedMessage.newEmptyInstance(MazeChestOuterClass.MazeChest.getFactory());
+
+    /**
+     * <code>repeated .SceneMapInfo.FloorSavedValueMapEntry floor_saved_value_map = 12;</code>
+     */
+    private final RepeatedMessage<FloorSavedValueMapEntry> floorSavedValueMap = RepeatedMessage.newEmptyInstance(FloorSavedValueMapEntry.getFactory());
 
     private SceneMapInfo() {
     }
@@ -92,173 +87,25 @@ public final class SceneMapInfoOuterClass {
     }
 
     /**
-     * <code>optional uint32 entry_id = 1;</code>
-     * @return whether the entryId field is set
+     * <code>optional uint32 retcode = 3;</code>
+     * @return whether the retcode field is set
      */
-    public boolean hasEntryId() {
+    public boolean hasRetcode() {
       return (bitField0_ & 0x00000001) != 0;
     }
 
     /**
-     * <code>optional uint32 entry_id = 1;</code>
-     * @return this
-     */
-    public SceneMapInfo clearEntryId() {
-      bitField0_ &= ~0x00000001;
-      entryId = 0;
-      return this;
-    }
-
-    /**
-     * <code>optional uint32 entry_id = 1;</code>
-     * @return the entryId
-     */
-    public int getEntryId() {
-      return entryId;
-    }
-
-    /**
-     * <code>optional uint32 entry_id = 1;</code>
-     * @param value the entryId to set
-     * @return this
-     */
-    public SceneMapInfo setEntryId(final int value) {
-      bitField0_ |= 0x00000001;
-      entryId = value;
-      return this;
-    }
-
-    /**
-     * <code>optional uint32 chest_monster_num = 3;</code>
-     * @return whether the chestMonsterNum field is set
-     */
-    public boolean hasChestMonsterNum() {
-      return (bitField0_ & 0x00000002) != 0;
-    }
-
-    /**
-     * <code>optional uint32 chest_monster_num = 3;</code>
-     * @return this
-     */
-    public SceneMapInfo clearChestMonsterNum() {
-      bitField0_ &= ~0x00000002;
-      chestMonsterNum = 0;
-      return this;
-    }
-
-    /**
-     * <code>optional uint32 chest_monster_num = 3;</code>
-     * @return the chestMonsterNum
-     */
-    public int getChestMonsterNum() {
-      return chestMonsterNum;
-    }
-
-    /**
-     * <code>optional uint32 chest_monster_num = 3;</code>
-     * @param value the chestMonsterNum to set
-     * @return this
-     */
-    public SceneMapInfo setChestMonsterNum(final int value) {
-      bitField0_ |= 0x00000002;
-      chestMonsterNum = value;
-      return this;
-    }
-
-    /**
-     * <code>optional uint32 floor_id = 7;</code>
-     * @return whether the floorId field is set
-     */
-    public boolean hasFloorId() {
-      return (bitField0_ & 0x00000004) != 0;
-    }
-
-    /**
-     * <code>optional uint32 floor_id = 7;</code>
-     * @return this
-     */
-    public SceneMapInfo clearFloorId() {
-      bitField0_ &= ~0x00000004;
-      floorId = 0;
-      return this;
-    }
-
-    /**
-     * <code>optional uint32 floor_id = 7;</code>
-     * @return the floorId
-     */
-    public int getFloorId() {
-      return floorId;
-    }
-
-    /**
-     * <code>optional uint32 floor_id = 7;</code>
-     * @param value the floorId to set
-     * @return this
-     */
-    public SceneMapInfo setFloorId(final int value) {
-      bitField0_ |= 0x00000004;
-      floorId = value;
-      return this;
-    }
-
-    /**
-     * <code>optional uint32 dimension_id = 9;</code>
-     * @return whether the dimensionId field is set
-     */
-    public boolean hasDimensionId() {
-      return (bitField0_ & 0x00000008) != 0;
-    }
-
-    /**
-     * <code>optional uint32 dimension_id = 9;</code>
-     * @return this
-     */
-    public SceneMapInfo clearDimensionId() {
-      bitField0_ &= ~0x00000008;
-      dimensionId = 0;
-      return this;
-    }
-
-    /**
-     * <code>optional uint32 dimension_id = 9;</code>
-     * @return the dimensionId
-     */
-    public int getDimensionId() {
-      return dimensionId;
-    }
-
-    /**
-     * <code>optional uint32 dimension_id = 9;</code>
-     * @param value the dimensionId to set
-     * @return this
-     */
-    public SceneMapInfo setDimensionId(final int value) {
-      bitField0_ |= 0x00000008;
-      dimensionId = value;
-      return this;
-    }
-
-    /**
-     * <code>optional uint32 retcode = 14;</code>
-     * @return whether the retcode field is set
-     */
-    public boolean hasRetcode() {
-      return (bitField0_ & 0x00000010) != 0;
-    }
-
-    /**
-     * <code>optional uint32 retcode = 14;</code>
+     * <code>optional uint32 retcode = 3;</code>
      * @return this
      */
     public SceneMapInfo clearRetcode() {
-      bitField0_ &= ~0x00000010;
+      bitField0_ &= ~0x00000001;
       retcode = 0;
       return this;
     }
 
     /**
-     * <code>optional uint32 retcode = 14;</code>
+     * <code>optional uint32 retcode = 3;</code>
      * @return the retcode
      */
     public int getRetcode() {
@@ -266,36 +113,147 @@ public final class SceneMapInfoOuterClass {
     }
 
     /**
-     * <code>optional uint32 retcode = 14;</code>
+     * <code>optional uint32 retcode = 3;</code>
      * @param value the retcode to set
      * @return this
      */
     public SceneMapInfo setRetcode(final int value) {
-      bitField0_ |= 0x00000010;
+      bitField0_ |= 0x00000001;
       retcode = value;
       return this;
     }
 
     /**
-     * <code>optional .SceneIdentifierInfo scene_identifier = 383;</code>
-     * @return whether the sceneIdentifier field is set
+     * <code>optional uint32 dimension_id = 4;</code>
+     * @return whether the dimensionId field is set
      */
-    public boolean hasSceneIdentifier() {
-      return (bitField0_ & 0x00000020) != 0;
+    public boolean hasDimensionId() {
+      return (bitField0_ & 0x00000002) != 0;
     }
 
     /**
-     * <code>optional .SceneIdentifierInfo scene_identifier = 383;</code>
+     * <code>optional uint32 dimension_id = 4;</code>
+     * @return this
+     */
+    public SceneMapInfo clearDimensionId() {
+      bitField0_ &= ~0x00000002;
+      dimensionId = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 dimension_id = 4;</code>
+     * @return the dimensionId
+     */
+    public int getDimensionId() {
+      return dimensionId;
+    }
+
+    /**
+     * <code>optional uint32 dimension_id = 4;</code>
+     * @param value the dimensionId to set
+     * @return this
+     */
+    public SceneMapInfo setDimensionId(final int value) {
+      bitField0_ |= 0x00000002;
+      dimensionId = value;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 entry_id = 13;</code>
+     * @return whether the entryId field is set
+     */
+    public boolean hasEntryId() {
+      return (bitField0_ & 0x00000004) != 0;
+    }
+
+    /**
+     * <code>optional uint32 entry_id = 13;</code>
+     * @return this
+     */
+    public SceneMapInfo clearEntryId() {
+      bitField0_ &= ~0x00000004;
+      entryId = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 entry_id = 13;</code>
+     * @return the entryId
+     */
+    public int getEntryId() {
+      return entryId;
+    }
+
+    /**
+     * <code>optional uint32 entry_id = 13;</code>
+     * @param value the entryId to set
+     * @return this
+     */
+    public SceneMapInfo setEntryId(final int value) {
+      bitField0_ |= 0x00000004;
+      entryId = value;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 floor_id = 14;</code>
+     * @return whether the floorId field is set
+     */
+    public boolean hasFloorId() {
+      return (bitField0_ & 0x00000008) != 0;
+    }
+
+    /**
+     * <code>optional uint32 floor_id = 14;</code>
+     * @return this
+     */
+    public SceneMapInfo clearFloorId() {
+      bitField0_ &= ~0x00000008;
+      floorId = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 floor_id = 14;</code>
+     * @return the floorId
+     */
+    public int getFloorId() {
+      return floorId;
+    }
+
+    /**
+     * <code>optional uint32 floor_id = 14;</code>
+     * @param value the floorId to set
+     * @return this
+     */
+    public SceneMapInfo setFloorId(final int value) {
+      bitField0_ |= 0x00000008;
+      floorId = value;
+      return this;
+    }
+
+    /**
+     * <code>optional .SceneIdentifierInfo scene_identifier = 1013;</code>
+     * @return whether the sceneIdentifier field is set
+     */
+    public boolean hasSceneIdentifier() {
+      return (bitField0_ & 0x00000010) != 0;
+    }
+
+    /**
+     * <code>optional .SceneIdentifierInfo scene_identifier = 1013;</code>
      * @return this
      */
     public SceneMapInfo clearSceneIdentifier() {
-      bitField0_ &= ~0x00000020;
+      bitField0_ &= ~0x00000010;
       sceneIdentifier.clear();
       return this;
     }
 
     /**
-     * <code>optional .SceneIdentifierInfo scene_identifier = 383;</code>
+     * <code>optional .SceneIdentifierInfo scene_identifier = 1013;</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -309,7 +267,7 @@ public final class SceneMapInfoOuterClass {
     }
 
     /**
-     * <code>optional .SceneIdentifierInfo scene_identifier = 383;</code>
+     * <code>optional .SceneIdentifierInfo scene_identifier = 1013;</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -318,42 +276,42 @@ public final class SceneMapInfoOuterClass {
      * @return internal storage object for modifications
      */
     public SceneIdentifierInfoOuterClass.SceneIdentifierInfo getMutableSceneIdentifier() {
-      bitField0_ |= 0x00000020;
+      bitField0_ |= 0x00000010;
       return sceneIdentifier;
     }
 
     /**
-     * <code>optional .SceneIdentifierInfo scene_identifier = 383;</code>
+     * <code>optional .SceneIdentifierInfo scene_identifier = 1013;</code>
      * @param value the sceneIdentifier to set
      * @return this
      */
     public SceneMapInfo setSceneIdentifier(
         final SceneIdentifierInfoOuterClass.SceneIdentifierInfo value) {
-      bitField0_ |= 0x00000020;
+      bitField0_ |= 0x00000010;
       sceneIdentifier.copyFrom(value);
       return this;
     }
 
     /**
-     * <code>repeated uint32 lighten_section_list = 11;</code>
+     * <code>repeated uint32 lighten_section_list = 5 [packed = true];</code>
      * @return whether the lightenSectionList field is set
      */
     public boolean hasLightenSectionList() {
-      return (bitField0_ & 0x00000040) != 0;
+      return (bitField0_ & 0x00000020) != 0;
     }
 
     /**
-     * <code>repeated uint32 lighten_section_list = 11;</code>
+     * <code>repeated uint32 lighten_section_list = 5 [packed = true];</code>
      * @return this
      */
     public SceneMapInfo clearLightenSectionList() {
-      bitField0_ &= ~0x00000040;
+      bitField0_ &= ~0x00000020;
       lightenSectionList.clear();
       return this;
     }
 
     /**
-     * <code>repeated uint32 lighten_section_list = 11;</code>
+     * <code>repeated uint32 lighten_section_list = 5 [packed = true];</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -367,7 +325,7 @@ public final class SceneMapInfoOuterClass {
     }
 
     /**
-     * <code>repeated uint32 lighten_section_list = 11;</code>
+     * <code>repeated uint32 lighten_section_list = 5 [packed = true];</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -376,52 +334,52 @@ public final class SceneMapInfoOuterClass {
      * @return internal storage object for modifications
      */
     public RepeatedInt getMutableLightenSectionList() {
-      bitField0_ |= 0x00000040;
+      bitField0_ |= 0x00000020;
       return lightenSectionList;
     }
 
     /**
-     * <code>repeated uint32 lighten_section_list = 11;</code>
+     * <code>repeated uint32 lighten_section_list = 5 [packed = true];</code>
      * @param value the lightenSectionList to add
      * @return this
      */
     public SceneMapInfo addLightenSectionList(final int value) {
-      bitField0_ |= 0x00000040;
+      bitField0_ |= 0x00000020;
       lightenSectionList.add(value);
       return this;
     }
 
     /**
-     * <code>repeated uint32 lighten_section_list = 11;</code>
+     * <code>repeated uint32 lighten_section_list = 5 [packed = true];</code>
      * @param values the lightenSectionList to add
      * @return this
      */
     public SceneMapInfo addAllLightenSectionList(final int... values) {
-      bitField0_ |= 0x00000040;
+      bitField0_ |= 0x00000020;
       lightenSectionList.addAll(values);
       return this;
     }
 
     /**
-     * <code>repeated uint32 unlock_teleport_list = 13;</code>
+     * <code>repeated uint32 unlock_teleport_list = 9 [packed = true];</code>
      * @return whether the unlockTeleportList field is set
      */
     public boolean hasUnlockTeleportList() {
-      return (bitField0_ & 0x00000080) != 0;
+      return (bitField0_ & 0x00000040) != 0;
     }
 
     /**
-     * <code>repeated uint32 unlock_teleport_list = 13;</code>
+     * <code>repeated uint32 unlock_teleport_list = 9 [packed = true];</code>
      * @return this
      */
     public SceneMapInfo clearUnlockTeleportList() {
-      bitField0_ &= ~0x00000080;
+      bitField0_ &= ~0x00000040;
       unlockTeleportList.clear();
       return this;
     }
 
     /**
-     * <code>repeated uint32 unlock_teleport_list = 13;</code>
+     * <code>repeated uint32 unlock_teleport_list = 9 [packed = true];</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -435,7 +393,7 @@ public final class SceneMapInfoOuterClass {
     }
 
     /**
-     * <code>repeated uint32 unlock_teleport_list = 13;</code>
+     * <code>repeated uint32 unlock_teleport_list = 9 [packed = true];</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -444,165 +402,29 @@ public final class SceneMapInfoOuterClass {
      * @return internal storage object for modifications
      */
     public RepeatedInt getMutableUnlockTeleportList() {
-      bitField0_ |= 0x00000080;
+      bitField0_ |= 0x00000040;
       return unlockTeleportList;
     }
 
     /**
-     * <code>repeated uint32 unlock_teleport_list = 13;</code>
+     * <code>repeated uint32 unlock_teleport_list = 9 [packed = true];</code>
      * @param value the unlockTeleportList to add
      * @return this
      */
     public SceneMapInfo addUnlockTeleportList(final int value) {
-      bitField0_ |= 0x00000080;
+      bitField0_ |= 0x00000040;
       unlockTeleportList.add(value);
       return this;
     }
 
     /**
-     * <code>repeated uint32 unlock_teleport_list = 13;</code>
+     * <code>repeated uint32 unlock_teleport_list = 9 [packed = true];</code>
      * @param values the unlockTeleportList to add
      * @return this
      */
     public SceneMapInfo addAllUnlockTeleportList(final int... values) {
-      bitField0_ |= 0x00000080;
+      bitField0_ |= 0x00000040;
       unlockTeleportList.addAll(values);
-      return this;
-    }
-
-    /**
-     * <code>repeated .SceneMapInfo.FloorSavedValueMapEntry floor_saved_value_map = 2;</code>
-     * @return whether the floorSavedValueMap field is set
-     */
-    public boolean hasFloorSavedValueMap() {
-      return (bitField0_ & 0x00000100) != 0;
-    }
-
-    /**
-     * <code>repeated .SceneMapInfo.FloorSavedValueMapEntry floor_saved_value_map = 2;</code>
-     * @return this
-     */
-    public SceneMapInfo clearFloorSavedValueMap() {
-      bitField0_ &= ~0x00000100;
-      floorSavedValueMap.clear();
-      return this;
-    }
-
-    /**
-     * <code>repeated .SceneMapInfo.FloorSavedValueMapEntry floor_saved_value_map = 2;</code>
-     *
-     * This method returns the internal storage object without modifying any has state.
-     * The returned object should not be modified and be treated as read-only.
-     *
-     * Use {@link #getMutableFloorSavedValueMap()} if you want to modify it.
-     *
-     * @return internal storage object for reading
-     */
-    public RepeatedMessage<FloorSavedValueMapEntry> getFloorSavedValueMap() {
-      return floorSavedValueMap;
-    }
-
-    /**
-     * <code>repeated .SceneMapInfo.FloorSavedValueMapEntry floor_saved_value_map = 2;</code>
-     *
-     * This method returns the internal storage object and sets the corresponding
-     * has state. The returned object will become part of this message and its
-     * contents may be modified as long as the has state is not cleared.
-     *
-     * @return internal storage object for modifications
-     */
-    public RepeatedMessage<FloorSavedValueMapEntry> getMutableFloorSavedValueMap() {
-      bitField0_ |= 0x00000100;
-      return floorSavedValueMap;
-    }
-
-    /**
-     * <code>repeated .SceneMapInfo.FloorSavedValueMapEntry floor_saved_value_map = 2;</code>
-     * @param value the floorSavedValueMap to add
-     * @return this
-     */
-    public SceneMapInfo addFloorSavedValueMap(final FloorSavedValueMapEntry value) {
-      bitField0_ |= 0x00000100;
-      floorSavedValueMap.add(value);
-      return this;
-    }
-
-    /**
-     * <code>repeated .SceneMapInfo.FloorSavedValueMapEntry floor_saved_value_map = 2;</code>
-     * @param values the floorSavedValueMap to add
-     * @return this
-     */
-    public SceneMapInfo addAllFloorSavedValueMap(final FloorSavedValueMapEntry... values) {
-      bitField0_ |= 0x00000100;
-      floorSavedValueMap.addAll(values);
-      return this;
-    }
-
-    /**
-     * <code>repeated .MapInfoGroup group_list = 5;</code>
-     * @return whether the groupList field is set
-     */
-    public boolean hasGroupList() {
-      return (bitField0_ & 0x00000200) != 0;
-    }
-
-    /**
-     * <code>repeated .MapInfoGroup group_list = 5;</code>
-     * @return this
-     */
-    public SceneMapInfo clearGroupList() {
-      bitField0_ &= ~0x00000200;
-      groupList.clear();
-      return this;
-    }
-
-    /**
-     * <code>repeated .MapInfoGroup group_list = 5;</code>
-     *
-     * This method returns the internal storage object without modifying any has state.
-     * The returned object should not be modified and be treated as read-only.
-     *
-     * Use {@link #getMutableGroupList()} if you want to modify it.
-     *
-     * @return internal storage object for reading
-     */
-    public RepeatedMessage<MapInfoGroupOuterClass.MapInfoGroup> getGroupList() {
-      return groupList;
-    }
-
-    /**
-     * <code>repeated .MapInfoGroup group_list = 5;</code>
-     *
-     * This method returns the internal storage object and sets the corresponding
-     * has state. The returned object will become part of this message and its
-     * contents may be modified as long as the has state is not cleared.
-     *
-     * @return internal storage object for modifications
-     */
-    public RepeatedMessage<MapInfoGroupOuterClass.MapInfoGroup> getMutableGroupList() {
-      bitField0_ |= 0x00000200;
-      return groupList;
-    }
-
-    /**
-     * <code>repeated .MapInfoGroup group_list = 5;</code>
-     * @param value the groupList to add
-     * @return this
-     */
-    public SceneMapInfo addGroupList(final MapInfoGroupOuterClass.MapInfoGroup value) {
-      bitField0_ |= 0x00000200;
-      groupList.add(value);
-      return this;
-    }
-
-    /**
-     * <code>repeated .MapInfoGroup group_list = 5;</code>
-     * @param values the groupList to add
-     * @return this
-     */
-    public SceneMapInfo addAllGroupList(final MapInfoGroupOuterClass.MapInfoGroup... values) {
-      bitField0_ |= 0x00000200;
-      groupList.addAll(values);
       return this;
     }
 
@@ -611,7 +433,7 @@ public final class SceneMapInfoOuterClass {
      * @return whether the mapInfoPropList field is set
      */
     public boolean hasMapInfoPropList() {
-      return (bitField0_ & 0x00000400) != 0;
+      return (bitField0_ & 0x00000080) != 0;
     }
 
     /**
@@ -619,7 +441,7 @@ public final class SceneMapInfoOuterClass {
      * @return this
      */
     public SceneMapInfo clearMapInfoPropList() {
-      bitField0_ &= ~0x00000400;
+      bitField0_ &= ~0x00000080;
       mapInfoPropList.clear();
       return this;
     }
@@ -648,7 +470,7 @@ public final class SceneMapInfoOuterClass {
      * @return internal storage object for modifications
      */
     public RepeatedMessage<MapPropInfoOuterClass.MapPropInfo> getMutableMapInfoPropList() {
-      bitField0_ |= 0x00000400;
+      bitField0_ |= 0x00000080;
       return mapInfoPropList;
     }
 
@@ -658,7 +480,7 @@ public final class SceneMapInfoOuterClass {
      * @return this
      */
     public SceneMapInfo addMapInfoPropList(final MapPropInfoOuterClass.MapPropInfo value) {
-      bitField0_ |= 0x00000400;
+      bitField0_ |= 0x00000080;
       mapInfoPropList.add(value);
       return this;
     }
@@ -669,31 +491,99 @@ public final class SceneMapInfoOuterClass {
      * @return this
      */
     public SceneMapInfo addAllMapInfoPropList(final MapPropInfoOuterClass.MapPropInfo... values) {
-      bitField0_ |= 0x00000400;
+      bitField0_ |= 0x00000080;
       mapInfoPropList.addAll(values);
       return this;
     }
 
     /**
-     * <code>repeated .MazeChest chest_list = 12;</code>
-     * @return whether the chestList field is set
+     * <code>repeated .MapInfoGroup group_list = 8;</code>
+     * @return whether the groupList field is set
      */
-    public boolean hasChestList() {
-      return (bitField0_ & 0x00000800) != 0;
+    public boolean hasGroupList() {
+      return (bitField0_ & 0x00000100) != 0;
     }
 
     /**
-     * <code>repeated .MazeChest chest_list = 12;</code>
+     * <code>repeated .MapInfoGroup group_list = 8;</code>
+     * @return this
+     */
+    public SceneMapInfo clearGroupList() {
+      bitField0_ &= ~0x00000100;
+      groupList.clear();
+      return this;
+    }
+
+    /**
+     * <code>repeated .MapInfoGroup group_list = 8;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableGroupList()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedMessage<MapInfoGroupOuterClass.MapInfoGroup> getGroupList() {
+      return groupList;
+    }
+
+    /**
+     * <code>repeated .MapInfoGroup group_list = 8;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedMessage<MapInfoGroupOuterClass.MapInfoGroup> getMutableGroupList() {
+      bitField0_ |= 0x00000100;
+      return groupList;
+    }
+
+    /**
+     * <code>repeated .MapInfoGroup group_list = 8;</code>
+     * @param value the groupList to add
+     * @return this
+     */
+    public SceneMapInfo addGroupList(final MapInfoGroupOuterClass.MapInfoGroup value) {
+      bitField0_ |= 0x00000100;
+      groupList.add(value);
+      return this;
+    }
+
+    /**
+     * <code>repeated .MapInfoGroup group_list = 8;</code>
+     * @param values the groupList to add
+     * @return this
+     */
+    public SceneMapInfo addAllGroupList(final MapInfoGroupOuterClass.MapInfoGroup... values) {
+      bitField0_ |= 0x00000100;
+      groupList.addAll(values);
+      return this;
+    }
+
+    /**
+     * <code>repeated .MazeChest chest_list = 11;</code>
+     * @return whether the chestList field is set
+     */
+    public boolean hasChestList() {
+      return (bitField0_ & 0x00000200) != 0;
+    }
+
+    /**
+     * <code>repeated .MazeChest chest_list = 11;</code>
      * @return this
      */
     public SceneMapInfo clearChestList() {
-      bitField0_ &= ~0x00000800;
+      bitField0_ &= ~0x00000200;
       chestList.clear();
       return this;
     }
 
     /**
-     * <code>repeated .MazeChest chest_list = 12;</code>
+     * <code>repeated .MazeChest chest_list = 11;</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -707,7 +597,7 @@ public final class SceneMapInfoOuterClass {
     }
 
     /**
-     * <code>repeated .MazeChest chest_list = 12;</code>
+     * <code>repeated .MazeChest chest_list = 11;</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -716,29 +606,97 @@ public final class SceneMapInfoOuterClass {
      * @return internal storage object for modifications
      */
     public RepeatedMessage<MazeChestOuterClass.MazeChest> getMutableChestList() {
-      bitField0_ |= 0x00000800;
+      bitField0_ |= 0x00000200;
       return chestList;
     }
 
     /**
-     * <code>repeated .MazeChest chest_list = 12;</code>
+     * <code>repeated .MazeChest chest_list = 11;</code>
      * @param value the chestList to add
      * @return this
      */
     public SceneMapInfo addChestList(final MazeChestOuterClass.MazeChest value) {
-      bitField0_ |= 0x00000800;
+      bitField0_ |= 0x00000200;
       chestList.add(value);
       return this;
     }
 
     /**
-     * <code>repeated .MazeChest chest_list = 12;</code>
+     * <code>repeated .MazeChest chest_list = 11;</code>
      * @param values the chestList to add
      * @return this
      */
     public SceneMapInfo addAllChestList(final MazeChestOuterClass.MazeChest... values) {
-      bitField0_ |= 0x00000800;
+      bitField0_ |= 0x00000200;
       chestList.addAll(values);
+      return this;
+    }
+
+    /**
+     * <code>repeated .SceneMapInfo.FloorSavedValueMapEntry floor_saved_value_map = 12;</code>
+     * @return whether the floorSavedValueMap field is set
+     */
+    public boolean hasFloorSavedValueMap() {
+      return (bitField0_ & 0x00000400) != 0;
+    }
+
+    /**
+     * <code>repeated .SceneMapInfo.FloorSavedValueMapEntry floor_saved_value_map = 12;</code>
+     * @return this
+     */
+    public SceneMapInfo clearFloorSavedValueMap() {
+      bitField0_ &= ~0x00000400;
+      floorSavedValueMap.clear();
+      return this;
+    }
+
+    /**
+     * <code>repeated .SceneMapInfo.FloorSavedValueMapEntry floor_saved_value_map = 12;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableFloorSavedValueMap()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedMessage<FloorSavedValueMapEntry> getFloorSavedValueMap() {
+      return floorSavedValueMap;
+    }
+
+    /**
+     * <code>repeated .SceneMapInfo.FloorSavedValueMapEntry floor_saved_value_map = 12;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedMessage<FloorSavedValueMapEntry> getMutableFloorSavedValueMap() {
+      bitField0_ |= 0x00000400;
+      return floorSavedValueMap;
+    }
+
+    /**
+     * <code>repeated .SceneMapInfo.FloorSavedValueMapEntry floor_saved_value_map = 12;</code>
+     * @param value the floorSavedValueMap to add
+     * @return this
+     */
+    public SceneMapInfo addFloorSavedValueMap(final FloorSavedValueMapEntry value) {
+      bitField0_ |= 0x00000400;
+      floorSavedValueMap.add(value);
+      return this;
+    }
+
+    /**
+     * <code>repeated .SceneMapInfo.FloorSavedValueMapEntry floor_saved_value_map = 12;</code>
+     * @param values the floorSavedValueMap to add
+     * @return this
+     */
+    public SceneMapInfo addAllFloorSavedValueMap(final FloorSavedValueMapEntry... values) {
+      bitField0_ |= 0x00000400;
+      floorSavedValueMap.addAll(values);
       return this;
     }
 
@@ -747,18 +705,17 @@ public final class SceneMapInfoOuterClass {
       cachedSize = other.cachedSize;
       if ((bitField0_ | other.bitField0_) != 0) {
         bitField0_ = other.bitField0_;
-        entryId = other.entryId;
-        chestMonsterNum = other.chestMonsterNum;
-        floorId = other.floorId;
-        dimensionId = other.dimensionId;
         retcode = other.retcode;
+        dimensionId = other.dimensionId;
+        entryId = other.entryId;
+        floorId = other.floorId;
         sceneIdentifier.copyFrom(other.sceneIdentifier);
         lightenSectionList.copyFrom(other.lightenSectionList);
         unlockTeleportList.copyFrom(other.unlockTeleportList);
-        floorSavedValueMap.copyFrom(other.floorSavedValueMap);
-        groupList.copyFrom(other.groupList);
         mapInfoPropList.copyFrom(other.mapInfoPropList);
+        groupList.copyFrom(other.groupList);
         chestList.copyFrom(other.chestList);
+        floorSavedValueMap.copyFrom(other.floorSavedValueMap);
       }
       return this;
     }
@@ -769,20 +726,17 @@ public final class SceneMapInfoOuterClass {
         return this;
       }
       cachedSize = -1;
-      if (other.hasEntryId()) {
-        setEntryId(other.entryId);
-      }
-      if (other.hasChestMonsterNum()) {
-        setChestMonsterNum(other.chestMonsterNum);
-      }
-      if (other.hasFloorId()) {
-        setFloorId(other.floorId);
+      if (other.hasRetcode()) {
+        setRetcode(other.retcode);
       }
       if (other.hasDimensionId()) {
         setDimensionId(other.dimensionId);
       }
-      if (other.hasRetcode()) {
-        setRetcode(other.retcode);
+      if (other.hasEntryId()) {
+        setEntryId(other.entryId);
+      }
+      if (other.hasFloorId()) {
+        setFloorId(other.floorId);
       }
       if (other.hasSceneIdentifier()) {
         getMutableSceneIdentifier().mergeFrom(other.sceneIdentifier);
@@ -793,17 +747,17 @@ public final class SceneMapInfoOuterClass {
       if (other.hasUnlockTeleportList()) {
         getMutableUnlockTeleportList().addAll(other.unlockTeleportList);
       }
-      if (other.hasFloorSavedValueMap()) {
-        getMutableFloorSavedValueMap().addAll(other.floorSavedValueMap);
+      if (other.hasMapInfoPropList()) {
+        getMutableMapInfoPropList().addAll(other.mapInfoPropList);
       }
       if (other.hasGroupList()) {
         getMutableGroupList().addAll(other.groupList);
       }
-      if (other.hasMapInfoPropList()) {
-        getMutableMapInfoPropList().addAll(other.mapInfoPropList);
-      }
       if (other.hasChestList()) {
         getMutableChestList().addAll(other.chestList);
+      }
+      if (other.hasFloorSavedValueMap()) {
+        getMutableFloorSavedValueMap().addAll(other.floorSavedValueMap);
       }
       return this;
     }
@@ -815,18 +769,17 @@ public final class SceneMapInfoOuterClass {
       }
       cachedSize = -1;
       bitField0_ = 0;
-      entryId = 0;
-      chestMonsterNum = 0;
-      floorId = 0;
-      dimensionId = 0;
       retcode = 0;
+      dimensionId = 0;
+      entryId = 0;
+      floorId = 0;
       sceneIdentifier.clear();
       lightenSectionList.clear();
       unlockTeleportList.clear();
-      floorSavedValueMap.clear();
-      groupList.clear();
       mapInfoPropList.clear();
+      groupList.clear();
       chestList.clear();
+      floorSavedValueMap.clear();
       return this;
     }
 
@@ -840,10 +793,10 @@ public final class SceneMapInfoOuterClass {
       sceneIdentifier.clearQuick();
       lightenSectionList.clear();
       unlockTeleportList.clear();
-      floorSavedValueMap.clearQuick();
-      groupList.clearQuick();
       mapInfoPropList.clearQuick();
+      groupList.clearQuick();
       chestList.clearQuick();
+      floorSavedValueMap.clearQuick();
       return this;
     }
 
@@ -857,80 +810,71 @@ public final class SceneMapInfoOuterClass {
       }
       SceneMapInfo other = (SceneMapInfo) o;
       return bitField0_ == other.bitField0_
-        && (!hasEntryId() || entryId == other.entryId)
-        && (!hasChestMonsterNum() || chestMonsterNum == other.chestMonsterNum)
-        && (!hasFloorId() || floorId == other.floorId)
-        && (!hasDimensionId() || dimensionId == other.dimensionId)
         && (!hasRetcode() || retcode == other.retcode)
+        && (!hasDimensionId() || dimensionId == other.dimensionId)
+        && (!hasEntryId() || entryId == other.entryId)
+        && (!hasFloorId() || floorId == other.floorId)
         && (!hasSceneIdentifier() || sceneIdentifier.equals(other.sceneIdentifier))
         && (!hasLightenSectionList() || lightenSectionList.equals(other.lightenSectionList))
         && (!hasUnlockTeleportList() || unlockTeleportList.equals(other.unlockTeleportList))
-        && (!hasFloorSavedValueMap() || floorSavedValueMap.equals(other.floorSavedValueMap))
-        && (!hasGroupList() || groupList.equals(other.groupList))
         && (!hasMapInfoPropList() || mapInfoPropList.equals(other.mapInfoPropList))
-        && (!hasChestList() || chestList.equals(other.chestList));
+        && (!hasGroupList() || groupList.equals(other.groupList))
+        && (!hasChestList() || chestList.equals(other.chestList))
+        && (!hasFloorSavedValueMap() || floorSavedValueMap.equals(other.floorSavedValueMap));
     }
 
     @Override
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeRawByte((byte) 8);
-        output.writeUInt32NoTag(entryId);
-      }
-      if ((bitField0_ & 0x00000002) != 0) {
         output.writeRawByte((byte) 24);
-        output.writeUInt32NoTag(chestMonsterNum);
-      }
-      if ((bitField0_ & 0x00000004) != 0) {
-        output.writeRawByte((byte) 56);
-        output.writeUInt32NoTag(floorId);
-      }
-      if ((bitField0_ & 0x00000008) != 0) {
-        output.writeRawByte((byte) 72);
-        output.writeUInt32NoTag(dimensionId);
-      }
-      if ((bitField0_ & 0x00000010) != 0) {
-        output.writeRawByte((byte) 112);
         output.writeUInt32NoTag(retcode);
       }
-      if ((bitField0_ & 0x00000020) != 0) {
-        output.writeRawLittleEndian16((short) 6138);
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeRawByte((byte) 32);
+        output.writeUInt32NoTag(dimensionId);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        output.writeRawByte((byte) 104);
+        output.writeUInt32NoTag(entryId);
+      }
+      if ((bitField0_ & 0x00000008) != 0) {
+        output.writeRawByte((byte) 112);
+        output.writeUInt32NoTag(floorId);
+      }
+      if ((bitField0_ & 0x00000010) != 0) {
+        output.writeRawLittleEndian16((short) 16298);
         output.writeMessageNoTag(sceneIdentifier);
       }
+      if ((bitField0_ & 0x00000020) != 0) {
+        output.writeRawByte((byte) 42);
+        output.writePackedUInt32NoTag(lightenSectionList);
+      }
       if ((bitField0_ & 0x00000040) != 0) {
-        for (int i = 0; i < lightenSectionList.length(); i++) {
-          output.writeRawByte((byte) 88);
-          output.writeUInt32NoTag(lightenSectionList.array()[i]);
-        }
+        output.writeRawByte((byte) 74);
+        output.writePackedUInt32NoTag(unlockTeleportList);
       }
       if ((bitField0_ & 0x00000080) != 0) {
-        for (int i = 0; i < unlockTeleportList.length(); i++) {
-          output.writeRawByte((byte) 104);
-          output.writeUInt32NoTag(unlockTeleportList.array()[i]);
-        }
-      }
-      if ((bitField0_ & 0x00000100) != 0) {
-        for (int i = 0; i < floorSavedValueMap.length(); i++) {
-          output.writeRawByte((byte) 18);
-          output.writeMessageNoTag(floorSavedValueMap.get(i));
-        }
-      }
-      if ((bitField0_ & 0x00000200) != 0) {
-        for (int i = 0; i < groupList.length(); i++) {
-          output.writeRawByte((byte) 42);
-          output.writeMessageNoTag(groupList.get(i));
-        }
-      }
-      if ((bitField0_ & 0x00000400) != 0) {
         for (int i = 0; i < mapInfoPropList.length(); i++) {
           output.writeRawByte((byte) 50);
           output.writeMessageNoTag(mapInfoPropList.get(i));
         }
       }
-      if ((bitField0_ & 0x00000800) != 0) {
+      if ((bitField0_ & 0x00000100) != 0) {
+        for (int i = 0; i < groupList.length(); i++) {
+          output.writeRawByte((byte) 66);
+          output.writeMessageNoTag(groupList.get(i));
+        }
+      }
+      if ((bitField0_ & 0x00000200) != 0) {
         for (int i = 0; i < chestList.length(); i++) {
-          output.writeRawByte((byte) 98);
+          output.writeRawByte((byte) 90);
           output.writeMessageNoTag(chestList.get(i));
+        }
+      }
+      if ((bitField0_ & 0x00000400) != 0) {
+        for (int i = 0; i < floorSavedValueMap.length(); i++) {
+          output.writeRawByte((byte) 98);
+          output.writeMessageNoTag(floorSavedValueMap.get(i));
         }
       }
     }
@@ -939,40 +883,39 @@ public final class SceneMapInfoOuterClass {
     protected int computeSerializedSize() {
       int size = 0;
       if ((bitField0_ & 0x00000001) != 0) {
-        size += 1 + ProtoSink.computeUInt32SizeNoTag(entryId);
-      }
-      if ((bitField0_ & 0x00000002) != 0) {
-        size += 1 + ProtoSink.computeUInt32SizeNoTag(chestMonsterNum);
-      }
-      if ((bitField0_ & 0x00000004) != 0) {
-        size += 1 + ProtoSink.computeUInt32SizeNoTag(floorId);
-      }
-      if ((bitField0_ & 0x00000008) != 0) {
-        size += 1 + ProtoSink.computeUInt32SizeNoTag(dimensionId);
-      }
-      if ((bitField0_ & 0x00000010) != 0) {
         size += 1 + ProtoSink.computeUInt32SizeNoTag(retcode);
       }
-      if ((bitField0_ & 0x00000020) != 0) {
+      if ((bitField0_ & 0x00000002) != 0) {
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(dimensionId);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(entryId);
+      }
+      if ((bitField0_ & 0x00000008) != 0) {
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(floorId);
+      }
+      if ((bitField0_ & 0x00000010) != 0) {
         size += 2 + ProtoSink.computeMessageSizeNoTag(sceneIdentifier);
       }
+      if ((bitField0_ & 0x00000020) != 0) {
+        final int dataSize = ProtoSink.computeRepeatedUInt32SizeNoTag(lightenSectionList);
+        size += 1 + ProtoSink.computeDelimitedSize(dataSize);
+      }
       if ((bitField0_ & 0x00000040) != 0) {
-        size += (1 * lightenSectionList.length()) + ProtoSink.computeRepeatedUInt32SizeNoTag(lightenSectionList);
+        final int dataSize = ProtoSink.computeRepeatedUInt32SizeNoTag(unlockTeleportList);
+        size += 1 + ProtoSink.computeDelimitedSize(dataSize);
       }
       if ((bitField0_ & 0x00000080) != 0) {
-        size += (1 * unlockTeleportList.length()) + ProtoSink.computeRepeatedUInt32SizeNoTag(unlockTeleportList);
-      }
-      if ((bitField0_ & 0x00000100) != 0) {
-        size += (1 * floorSavedValueMap.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(floorSavedValueMap);
-      }
-      if ((bitField0_ & 0x00000200) != 0) {
-        size += (1 * groupList.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(groupList);
-      }
-      if ((bitField0_ & 0x00000400) != 0) {
         size += (1 * mapInfoPropList.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(mapInfoPropList);
       }
-      if ((bitField0_ & 0x00000800) != 0) {
+      if ((bitField0_ & 0x00000100) != 0) {
+        size += (1 * groupList.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(groupList);
+      }
+      if ((bitField0_ & 0x00000200) != 0) {
         size += (1 * chestList.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(chestList);
+      }
+      if ((bitField0_ & 0x00000400) != 0) {
+        size += (1 * floorSavedValueMap.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(floorSavedValueMap);
       }
       return size;
     }
@@ -984,90 +927,65 @@ public final class SceneMapInfoOuterClass {
       int tag = input.readTag();
       while (true) {
         switch (tag) {
-          case 8: {
-            // entryId
-            entryId = input.readUInt32();
+          case 24: {
+            // retcode
+            retcode = input.readUInt32();
             bitField0_ |= 0x00000001;
             tag = input.readTag();
-            if (tag != 24) {
+            if (tag != 32) {
               break;
             }
           }
-          case 24: {
-            // chestMonsterNum
-            chestMonsterNum = input.readUInt32();
-            bitField0_ |= 0x00000002;
-            tag = input.readTag();
-            if (tag != 56) {
-              break;
-            }
-          }
-          case 56: {
-            // floorId
-            floorId = input.readUInt32();
-            bitField0_ |= 0x00000004;
-            tag = input.readTag();
-            if (tag != 72) {
-              break;
-            }
-          }
-          case 72: {
+          case 32: {
             // dimensionId
             dimensionId = input.readUInt32();
-            bitField0_ |= 0x00000008;
+            bitField0_ |= 0x00000002;
+            tag = input.readTag();
+            if (tag != 104) {
+              break;
+            }
+          }
+          case 104: {
+            // entryId
+            entryId = input.readUInt32();
+            bitField0_ |= 0x00000004;
             tag = input.readTag();
             if (tag != 112) {
               break;
             }
           }
           case 112: {
-            // retcode
-            retcode = input.readUInt32();
-            bitField0_ |= 0x00000010;
+            // floorId
+            floorId = input.readUInt32();
+            bitField0_ |= 0x00000008;
             tag = input.readTag();
-            if (tag != 3066) {
+            if (tag != 8106) {
               break;
             }
           }
-          case 3066: {
+          case 8106: {
             // sceneIdentifier
             input.readMessage(sceneIdentifier);
-            bitField0_ |= 0x00000020;
+            bitField0_ |= 0x00000010;
             tag = input.readTag();
-            if (tag != 90) {
-              break;
-            }
-          }
-          case 90: {
-            // lightenSectionList [packed=true]
-            input.readPackedUInt32(lightenSectionList, tag);
-            bitField0_ |= 0x00000040;
-            tag = input.readTag();
-            if (tag != 106) {
-              break;
-            }
-          }
-          case 106: {
-            // unlockTeleportList [packed=true]
-            input.readPackedUInt32(unlockTeleportList, tag);
-            bitField0_ |= 0x00000080;
-            tag = input.readTag();
-            if (tag != 18) {
-              break;
-            }
-          }
-          case 18: {
-            // floorSavedValueMap
-            tag = input.readRepeatedMessage(floorSavedValueMap, tag);
-            bitField0_ |= 0x00000100;
             if (tag != 42) {
               break;
             }
           }
           case 42: {
-            // groupList
-            tag = input.readRepeatedMessage(groupList, tag);
-            bitField0_ |= 0x00000200;
+            // lightenSectionList [packed=true]
+            input.readPackedUInt32(lightenSectionList, tag);
+            bitField0_ |= 0x00000020;
+            tag = input.readTag();
+            if (tag != 74) {
+              break;
+            }
+          }
+          case 74: {
+            // unlockTeleportList [packed=true]
+            input.readPackedUInt32(unlockTeleportList, tag);
+            bitField0_ |= 0x00000040;
+            tag = input.readTag();
             if (tag != 50) {
               break;
             }
@@ -1075,15 +993,31 @@ public final class SceneMapInfoOuterClass {
           case 50: {
             // mapInfoPropList
             tag = input.readRepeatedMessage(mapInfoPropList, tag);
-            bitField0_ |= 0x00000400;
+            bitField0_ |= 0x00000080;
+            if (tag != 66) {
+              break;
+            }
+          }
+          case 66: {
+            // groupList
+            tag = input.readRepeatedMessage(groupList, tag);
+            bitField0_ |= 0x00000100;
+            if (tag != 90) {
+              break;
+            }
+          }
+          case 90: {
+            // chestList
+            tag = input.readRepeatedMessage(chestList, tag);
+            bitField0_ |= 0x00000200;
             if (tag != 98) {
               break;
             }
           }
           case 98: {
-            // chestList
-            tag = input.readRepeatedMessage(chestList, tag);
-            bitField0_ |= 0x00000800;
+            // floorSavedValueMap
+            tag = input.readRepeatedMessage(floorSavedValueMap, tag);
+            bitField0_ |= 0x00000400;
             if (tag != 0) {
               break;
             }
@@ -1098,16 +1032,16 @@ public final class SceneMapInfoOuterClass {
             tag = input.readTag();
             break;
           }
-          case 88: {
+          case 40: {
             // lightenSectionList [packed=false]
             tag = input.readRepeatedUInt32(lightenSectionList, tag);
-            bitField0_ |= 0x00000040;
+            bitField0_ |= 0x00000020;
             break;
           }
-          case 104: {
+          case 72: {
             // unlockTeleportList [packed=false]
             tag = input.readRepeatedUInt32(unlockTeleportList, tag);
-            bitField0_ |= 0x00000080;
+            bitField0_ |= 0x00000040;
             break;
           }
         }
@@ -1118,40 +1052,37 @@ public final class SceneMapInfoOuterClass {
     public void writeTo(final JsonSink output) throws IOException {
       output.beginObject();
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeUInt32(FieldNames.entryId, entryId);
-      }
-      if ((bitField0_ & 0x00000002) != 0) {
-        output.writeUInt32(FieldNames.chestMonsterNum, chestMonsterNum);
-      }
-      if ((bitField0_ & 0x00000004) != 0) {
-        output.writeUInt32(FieldNames.floorId, floorId);
-      }
-      if ((bitField0_ & 0x00000008) != 0) {
-        output.writeUInt32(FieldNames.dimensionId, dimensionId);
-      }
-      if ((bitField0_ & 0x00000010) != 0) {
         output.writeUInt32(FieldNames.retcode, retcode);
       }
-      if ((bitField0_ & 0x00000020) != 0) {
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeUInt32(FieldNames.dimensionId, dimensionId);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        output.writeUInt32(FieldNames.entryId, entryId);
+      }
+      if ((bitField0_ & 0x00000008) != 0) {
+        output.writeUInt32(FieldNames.floorId, floorId);
+      }
+      if ((bitField0_ & 0x00000010) != 0) {
         output.writeMessage(FieldNames.sceneIdentifier, sceneIdentifier);
       }
-      if ((bitField0_ & 0x00000040) != 0) {
+      if ((bitField0_ & 0x00000020) != 0) {
         output.writeRepeatedUInt32(FieldNames.lightenSectionList, lightenSectionList);
       }
-      if ((bitField0_ & 0x00000080) != 0) {
+      if ((bitField0_ & 0x00000040) != 0) {
         output.writeRepeatedUInt32(FieldNames.unlockTeleportList, unlockTeleportList);
       }
-      if ((bitField0_ & 0x00000100) != 0) {
-        output.writeRepeatedMessage(FieldNames.floorSavedValueMap, floorSavedValueMap);
-      }
-      if ((bitField0_ & 0x00000200) != 0) {
-        output.writeRepeatedMessage(FieldNames.groupList, groupList);
-      }
-      if ((bitField0_ & 0x00000400) != 0) {
+      if ((bitField0_ & 0x00000080) != 0) {
         output.writeRepeatedMessage(FieldNames.mapInfoPropList, mapInfoPropList);
       }
-      if ((bitField0_ & 0x00000800) != 0) {
+      if ((bitField0_ & 0x00000100) != 0) {
+        output.writeRepeatedMessage(FieldNames.groupList, groupList);
+      }
+      if ((bitField0_ & 0x00000200) != 0) {
         output.writeRepeatedMessage(FieldNames.chestList, chestList);
+      }
+      if ((bitField0_ & 0x00000400) != 0) {
+        output.writeRepeatedMessage(FieldNames.floorSavedValueMap, floorSavedValueMap);
       }
       output.endObject();
     }
@@ -1163,36 +1094,11 @@ public final class SceneMapInfoOuterClass {
       }
       while (!input.isAtEnd()) {
         switch (input.readFieldHash()) {
-          case -1591558867:
-          case -2093663224: {
-            if (input.isAtField(FieldNames.entryId)) {
+          case 1097936398: {
+            if (input.isAtField(FieldNames.retcode)) {
               if (!input.trySkipNullValue()) {
-                entryId = input.readUInt32();
+                retcode = input.readUInt32();
                 bitField0_ |= 0x00000001;
-              }
-            } else {
-              input.skipUnknownField();
-            }
-            break;
-          }
-          case 2109430573:
-          case 156725603: {
-            if (input.isAtField(FieldNames.chestMonsterNum)) {
-              if (!input.trySkipNullValue()) {
-                chestMonsterNum = input.readUInt32();
-                bitField0_ |= 0x00000002;
-              }
-            } else {
-              input.skipUnknownField();
-            }
-            break;
-          }
-          case -766027193:
-          case 2022982190: {
-            if (input.isAtField(FieldNames.floorId)) {
-              if (!input.trySkipNullValue()) {
-                floorId = input.readUInt32();
-                bitField0_ |= 0x00000004;
               }
             } else {
               input.skipUnknownField();
@@ -1204,18 +1110,31 @@ public final class SceneMapInfoOuterClass {
             if (input.isAtField(FieldNames.dimensionId)) {
               if (!input.trySkipNullValue()) {
                 dimensionId = input.readUInt32();
-                bitField0_ |= 0x00000008;
+                bitField0_ |= 0x00000002;
               }
             } else {
               input.skipUnknownField();
             }
             break;
           }
-          case 1097936398: {
-            if (input.isAtField(FieldNames.retcode)) {
+          case -1591558867:
+          case -2093663224: {
+            if (input.isAtField(FieldNames.entryId)) {
               if (!input.trySkipNullValue()) {
-                retcode = input.readUInt32();
-                bitField0_ |= 0x00000010;
+                entryId = input.readUInt32();
+                bitField0_ |= 0x00000004;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case -766027193:
+          case 2022982190: {
+            if (input.isAtField(FieldNames.floorId)) {
+              if (!input.trySkipNullValue()) {
+                floorId = input.readUInt32();
+                bitField0_ |= 0x00000008;
               }
             } else {
               input.skipUnknownField();
@@ -1227,7 +1146,7 @@ public final class SceneMapInfoOuterClass {
             if (input.isAtField(FieldNames.sceneIdentifier)) {
               if (!input.trySkipNullValue()) {
                 input.readMessage(sceneIdentifier);
-                bitField0_ |= 0x00000020;
+                bitField0_ |= 0x00000010;
               }
             } else {
               input.skipUnknownField();
@@ -1239,7 +1158,7 @@ public final class SceneMapInfoOuterClass {
             if (input.isAtField(FieldNames.lightenSectionList)) {
               if (!input.trySkipNullValue()) {
                 input.readRepeatedUInt32(lightenSectionList);
-                bitField0_ |= 0x00000040;
+                bitField0_ |= 0x00000020;
               }
             } else {
               input.skipUnknownField();
@@ -1251,31 +1170,7 @@ public final class SceneMapInfoOuterClass {
             if (input.isAtField(FieldNames.unlockTeleportList)) {
               if (!input.trySkipNullValue()) {
                 input.readRepeatedUInt32(unlockTeleportList);
-                bitField0_ |= 0x00000080;
-              }
-            } else {
-              input.skipUnknownField();
-            }
-            break;
-          }
-          case -1901677274:
-          case 1429033891: {
-            if (input.isAtField(FieldNames.floorSavedValueMap)) {
-              if (!input.trySkipNullValue()) {
-                input.readRepeatedMessage(floorSavedValueMap);
-                bitField0_ |= 0x00000100;
-              }
-            } else {
-              input.skipUnknownField();
-            }
-            break;
-          }
-          case -1483226179:
-          case 1282255454: {
-            if (input.isAtField(FieldNames.groupList)) {
-              if (!input.trySkipNullValue()) {
-                input.readRepeatedMessage(groupList);
-                bitField0_ |= 0x00000200;
+                bitField0_ |= 0x00000040;
               }
             } else {
               input.skipUnknownField();
@@ -1287,7 +1182,19 @@ public final class SceneMapInfoOuterClass {
             if (input.isAtField(FieldNames.mapInfoPropList)) {
               if (!input.trySkipNullValue()) {
                 input.readRepeatedMessage(mapInfoPropList);
-                bitField0_ |= 0x00000400;
+                bitField0_ |= 0x00000080;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case -1483226179:
+          case 1282255454: {
+            if (input.isAtField(FieldNames.groupList)) {
+              if (!input.trySkipNullValue()) {
+                input.readRepeatedMessage(groupList);
+                bitField0_ |= 0x00000100;
               }
             } else {
               input.skipUnknownField();
@@ -1299,7 +1206,19 @@ public final class SceneMapInfoOuterClass {
             if (input.isAtField(FieldNames.chestList)) {
               if (!input.trySkipNullValue()) {
                 input.readRepeatedMessage(chestList);
-                bitField0_ |= 0x00000800;
+                bitField0_ |= 0x00000200;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case -1901677274:
+          case 1429033891: {
+            if (input.isAtField(FieldNames.floorSavedValueMap)) {
+              if (!input.trySkipNullValue()) {
+                input.readRepeatedMessage(floorSavedValueMap);
+                bitField0_ |= 0x00000400;
               }
             } else {
               input.skipUnknownField();
@@ -1352,7 +1271,7 @@ public final class SceneMapInfoOuterClass {
       private static final long serialVersionUID = 0L;
 
       /**
-       * <code>optional sint32 value = 2;</code>
+       * <code>optional int32 value = 2;</code>
        */
       private int value_;
 
@@ -1372,7 +1291,7 @@ public final class SceneMapInfoOuterClass {
       }
 
       /**
-       * <code>optional sint32 value = 2;</code>
+       * <code>optional int32 value = 2;</code>
        * @return whether the value_ field is set
        */
       public boolean hasValue() {
@@ -1380,7 +1299,7 @@ public final class SceneMapInfoOuterClass {
       }
 
       /**
-       * <code>optional sint32 value = 2;</code>
+       * <code>optional int32 value = 2;</code>
        * @return this
        */
       public FloorSavedValueMapEntry clearValue() {
@@ -1390,7 +1309,7 @@ public final class SceneMapInfoOuterClass {
       }
 
       /**
-       * <code>optional sint32 value = 2;</code>
+       * <code>optional int32 value = 2;</code>
        * @return the value_
        */
       public int getValue() {
@@ -1398,7 +1317,7 @@ public final class SceneMapInfoOuterClass {
       }
 
       /**
-       * <code>optional sint32 value = 2;</code>
+       * <code>optional int32 value = 2;</code>
        * @param value the value_ to set
        * @return this
        */
@@ -1540,7 +1459,7 @@ public final class SceneMapInfoOuterClass {
       public void writeTo(final ProtoSink output) throws IOException {
         if ((bitField0_ & 0x00000001) != 0) {
           output.writeRawByte((byte) 16);
-          output.writeSInt32NoTag(value_);
+          output.writeInt32NoTag(value_);
         }
         if ((bitField0_ & 0x00000002) != 0) {
           output.writeRawByte((byte) 10);
@@ -1552,7 +1471,7 @@ public final class SceneMapInfoOuterClass {
       protected int computeSerializedSize() {
         int size = 0;
         if ((bitField0_ & 0x00000001) != 0) {
-          size += 1 + ProtoSink.computeSInt32SizeNoTag(value_);
+          size += 1 + ProtoSink.computeInt32SizeNoTag(value_);
         }
         if ((bitField0_ & 0x00000002) != 0) {
           size += 1 + ProtoSink.computeStringSizeNoTag(key);
@@ -1569,7 +1488,7 @@ public final class SceneMapInfoOuterClass {
           switch (tag) {
             case 16: {
               // value_
-              value_ = input.readSInt32();
+              value_ = input.readInt32();
               bitField0_ |= 0x00000001;
               tag = input.readTag();
               if (tag != 10) {
@@ -1603,7 +1522,7 @@ public final class SceneMapInfoOuterClass {
       public void writeTo(final JsonSink output) throws IOException {
         output.beginObject();
         if ((bitField0_ & 0x00000001) != 0) {
-          output.writeSInt32(FieldNames.value_, value_);
+          output.writeInt32(FieldNames.value_, value_);
         }
         if ((bitField0_ & 0x00000002) != 0) {
           output.writeString(FieldNames.key, key);
@@ -1621,7 +1540,7 @@ public final class SceneMapInfoOuterClass {
             case 111972721: {
               if (input.isAtField(FieldNames.value_)) {
                 if (!input.trySkipNullValue()) {
-                  value_ = input.readSInt32();
+                  value_ = input.readInt32();
                   bitField0_ |= 0x00000001;
                 }
               } else {
@@ -1712,15 +1631,13 @@ public final class SceneMapInfoOuterClass {
      * Contains name constants used for serializing JSON
      */
     static class FieldNames {
-      static final FieldName entryId = FieldName.forField("entryId", "entry_id");
-
-      static final FieldName chestMonsterNum = FieldName.forField("chestMonsterNum", "chest_monster_num");
-
-      static final FieldName floorId = FieldName.forField("floorId", "floor_id");
+      static final FieldName retcode = FieldName.forField("retcode");
 
       static final FieldName dimensionId = FieldName.forField("dimensionId", "dimension_id");
 
-      static final FieldName retcode = FieldName.forField("retcode");
+      static final FieldName entryId = FieldName.forField("entryId", "entry_id");
+
+      static final FieldName floorId = FieldName.forField("floorId", "floor_id");
 
       static final FieldName sceneIdentifier = FieldName.forField("sceneIdentifier", "scene_identifier");
 
@@ -1728,13 +1645,13 @@ public final class SceneMapInfoOuterClass {
 
       static final FieldName unlockTeleportList = FieldName.forField("unlockTeleportList", "unlock_teleport_list");
 
-      static final FieldName floorSavedValueMap = FieldName.forField("floorSavedValueMap", "floor_saved_value_map");
+      static final FieldName mapInfoPropList = FieldName.forField("mapInfoPropList", "map_info_prop_list");
 
       static final FieldName groupList = FieldName.forField("groupList", "group_list");
 
-      static final FieldName mapInfoPropList = FieldName.forField("mapInfoPropList", "map_info_prop_list");
-
       static final FieldName chestList = FieldName.forField("chestList", "chest_list");
+
+      static final FieldName floorSavedValueMap = FieldName.forField("floorSavedValueMap", "floor_saved_value_map");
     }
   }
 }

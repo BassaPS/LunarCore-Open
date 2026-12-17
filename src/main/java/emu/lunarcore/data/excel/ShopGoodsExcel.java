@@ -17,6 +17,7 @@ import lombok.Getter;
 public class ShopGoodsExcel extends GameResource {
     private int GoodsID;
     private int ItemID;
+    private int ItemGroupID;
     private int ItemCount;
     private int ShopID;
 
@@ -32,10 +33,16 @@ public class ShopGoodsExcel extends GameResource {
         return GoodsID;
     }
 
+    public int getEffectiveItemID() {
+        if (this.ItemID > 0) return this.ItemID;
+        if (this.ItemGroupID > 0) return ShopItemGroupExcel.getDefaultItemId(this.ItemGroupID);
+        return 0;
+    }
+
     @Override
     public void onLoad() {
-        // Skip if we dont have an item id associated with this goods excel
-        if (this.getItemID() == 0) return;
+        // Skip if neither a direct item id nor a resolved rotating item group entry exists
+        if (this.getEffectiveItemID() <= 0) return;
 
         // Add to shop excel
         ShopExcel shop = GameData.getShopExcelMap().get(this.ShopID);
@@ -44,11 +51,15 @@ public class ShopGoodsExcel extends GameResource {
         shop.getGoods().put(this.GoodsID, this);
 
         // Cache currency cost
-        this.costList = new ArrayList<>(CurrencyList.length);
-
-        for (int i = 0; i < CurrencyList.length; i++) {
-            ItemParam param = new ItemParam(CurrencyList[i], CurrencyCostList[i]);
-            this.costList.add(param);
+        if (CurrencyList != null && CurrencyCostList != null) {
+            int len = Math.min(CurrencyList.length, CurrencyCostList.length);
+            this.costList = new ArrayList<>(len);
+            for (int i = 0; i < len; i++) {
+                ItemParam param = new ItemParam(CurrencyList[i], CurrencyCostList[i]);
+                this.costList.add(param);
+            }
+        } else {
+            this.costList = new ArrayList<>();
         }
 
         // Done - Clear references to save memory
@@ -59,7 +70,7 @@ public class ShopGoodsExcel extends GameResource {
     public Goods toProto() {
         var proto = Goods.newInstance()
                 .setGoodsId(this.getGoodsID())
-                .setItemId(this.getItemID())
+                .setItemId(this.getEffectiveItemID())
                 .setEndTime(Integer.MAX_VALUE);
 
         return proto;

@@ -1,0 +1,15 @@
+// Generated candidate. Install only after API and wire checks.
+syntax = "proto2";
+
+option java_package = "emu.lunarcore.proto";
+option java_outer_classname = "SceneEntityMoveScNotifyOuterClass";
+option java_multiple_files = false;
+
+import "MotionInfoOuterClass.proto";
+
+message SceneEntityMoveScNotify {
+  optional .MotionInfo motion = 7;
+  optional uint32 entity_id = 10;
+  optional uint32 client_pos_version = 11;
+  optional uint32 entry_id = 13;
+}

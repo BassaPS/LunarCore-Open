@@ -6,6 +6,7 @@ import emu.lunarcore.proto.TutorialGuideOuterClass.TutorialGuide;
 import emu.lunarcore.proto.TutorialStatusOuterClass.TutorialStatus;
 import emu.lunarcore.server.packet.BasePacket;
 import emu.lunarcore.server.packet.CmdId;
+import emu.lunarcore.server.packet.NativeTutorial4752;
 
 public class PacketGetTutorialGuideScRsp extends BasePacket {
 
@@ -22,6 +23,6 @@ public class PacketGetTutorialGuideScRsp extends BasePacket {
             data.addTutorialGuideList(tutorial);
         }
 
-        this.setData(data);
+        this.setData(NativeTutorial4752.guides(data.getTutorialGuideList()));
     }
 }

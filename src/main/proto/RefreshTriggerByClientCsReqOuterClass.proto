@@ -1,0 +1,15 @@
+// Generated candidate. Install only after API and wire checks.
+syntax = "proto2";
+
+option java_package = "emu.lunarcore.proto";
+option java_outer_classname = "RefreshTriggerByClientCsReqOuterClass";
+option java_multiple_files = false;
+
+import "MotionInfoOuterClass.proto";
+
+message RefreshTriggerByClientCsReq {
+  optional string trigger_name = 3;
+  optional .MotionInfo trigger_motion = 5;
+  repeated uint32 trigger_target_id_list = 6 [packed = true];
+  optional uint32 trigger_entity_id = 9;
+}

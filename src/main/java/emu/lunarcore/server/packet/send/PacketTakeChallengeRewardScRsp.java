@@ -6,10 +6,16 @@ import emu.lunarcore.proto.TakeChallengeRewardScRspOuterClass.TakeChallengeRewar
 import emu.lunarcore.proto.TakenChallengeRewardInfoOuterClass.TakenChallengeRewardInfo;
 import emu.lunarcore.server.packet.BasePacket;
 import emu.lunarcore.server.packet.CmdId;
+import emu.lunarcore.server.packet.NativeChallenge4752;
 
 public class PacketTakeChallengeRewardScRsp extends BasePacket {
 
     public PacketTakeChallengeRewardScRsp(int groupId, Collection<TakenChallengeRewardInfo> rewards) {
+        this(groupId, rewards, null);
+    }
+
+    public PacketTakeChallengeRewardScRsp(int groupId, Collection<TakenChallengeRewardInfo> rewards,
+            emu.lunarcore.proto.ItemListOuterClass.ItemList tierceReward) {
         super(CmdId.TakeChallengeRewardScRsp);
 
         var data = TakeChallengeRewardScRsp.newInstance();
@@ -24,6 +30,6 @@ public class PacketTakeChallengeRewardScRsp extends BasePacket {
             data.setRetcode(1);
         }
 
-        this.setData(data);
+        this.setData(NativeChallenge4752.encode(data, rewards == null ? null : tierceReward));
     }
 }

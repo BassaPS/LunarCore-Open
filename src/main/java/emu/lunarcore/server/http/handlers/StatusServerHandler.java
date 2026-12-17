@@ -15,9 +15,11 @@ public class StatusServerHandler implements Handler {
         int playerCount = LunarCore.getGameServer().getPlayerCount();
         int maxPlayers = LunarCore.getConfig().getServerOptions().maxPlayers;
         String version = GameConstants.VERSION;
+        String serverName = LunarCore.getConfig().getGameServer().getName();
+        String safeName = serverName == null ? "bassaps" : serverName.replace("\\", "\\\\").replace("\"", "\\\"");
         String responseJson = String.format(
-                "{\"retcode\":0,\"status\":{\"playerCount\":%d,\"maxPlayers\":%d,\"version\":\"%s\"}}",
-                playerCount, maxPlayers, version
+                "{\"retcode\":0,\"status\":{\"serverName\":\"%s\",\"playerCount\":%d,\"maxPlayers\":%d,\"version\":\"%s\"}}",
+                safeName, playerCount, maxPlayers, version
         );
         ctx.status(200);
         ctx.contentType("application/json");

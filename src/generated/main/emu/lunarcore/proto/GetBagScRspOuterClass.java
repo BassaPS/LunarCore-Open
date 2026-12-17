@@ -10,7 +10,6 @@ import us.hebi.quickbuf.MessageFactory;
 import us.hebi.quickbuf.ProtoMessage;
 import us.hebi.quickbuf.ProtoSink;
 import us.hebi.quickbuf.ProtoSource;
-import us.hebi.quickbuf.RepeatedInt;
 import us.hebi.quickbuf.RepeatedMessage;
 
 public final class GetBagScRspOuterClass {
@@ -21,14 +20,9 @@ public final class GetBagScRspOuterClass {
     private static final long serialVersionUID = 0L;
 
     /**
-     * <code>optional uint32 retcode = 11;</code>
+     * <code>optional uint32 retcode = 14;</code>
      */
     private int retcode;
-
-    /**
-     * <code>repeated uint32 pet_list = 14;</code>
-     */
-    private final RepeatedInt petList = RepeatedInt.newEmptyInstance();
 
     /**
      * <code>repeated .Equipment equipment_list = 1;</code>
@@ -36,14 +30,14 @@ public final class GetBagScRspOuterClass {
     private final RepeatedMessage<EquipmentOuterClass.Equipment> equipmentList = RepeatedMessage.newEmptyInstance(EquipmentOuterClass.Equipment.getFactory());
 
     /**
+     * <code>repeated .Material material_list = 11;</code>
+     */
+    private final RepeatedMessage<MaterialOuterClass.Material> materialList = RepeatedMessage.newEmptyInstance(MaterialOuterClass.Material.getFactory());
+
+    /**
      * <code>repeated .Relic relic_list = 12;</code>
      */
     private final RepeatedMessage<RelicOuterClass.Relic> relicList = RepeatedMessage.newEmptyInstance(RelicOuterClass.Relic.getFactory());
-
-    /**
-     * <code>repeated .Material material_list = 15;</code>
-     */
-    private final RepeatedMessage<MaterialOuterClass.Material> materialList = RepeatedMessage.newEmptyInstance(MaterialOuterClass.Material.getFactory());
 
     private GetBagScRsp() {
     }
@@ -56,7 +50,7 @@ public final class GetBagScRspOuterClass {
     }
 
     /**
-     * <code>optional uint32 retcode = 11;</code>
+     * <code>optional uint32 retcode = 14;</code>
      * @return whether the retcode field is set
      */
     public boolean hasRetcode() {
@@ -64,7 +58,7 @@ public final class GetBagScRspOuterClass {
     }
 
     /**
-     * <code>optional uint32 retcode = 11;</code>
+     * <code>optional uint32 retcode = 14;</code>
      * @return this
      */
     public GetBagScRsp clearRetcode() {
@@ -74,7 +68,7 @@ public final class GetBagScRspOuterClass {
     }
 
     /**
-     * <code>optional uint32 retcode = 11;</code>
+     * <code>optional uint32 retcode = 14;</code>
      * @return the retcode
      */
     public int getRetcode() {
@@ -82,7 +76,7 @@ public final class GetBagScRspOuterClass {
     }
 
     /**
-     * <code>optional uint32 retcode = 11;</code>
+     * <code>optional uint32 retcode = 14;</code>
      * @param value the retcode to set
      * @return this
      */
@@ -93,79 +87,11 @@ public final class GetBagScRspOuterClass {
     }
 
     /**
-     * <code>repeated uint32 pet_list = 14;</code>
-     * @return whether the petList field is set
-     */
-    public boolean hasPetList() {
-      return (bitField0_ & 0x00000002) != 0;
-    }
-
-    /**
-     * <code>repeated uint32 pet_list = 14;</code>
-     * @return this
-     */
-    public GetBagScRsp clearPetList() {
-      bitField0_ &= ~0x00000002;
-      petList.clear();
-      return this;
-    }
-
-    /**
-     * <code>repeated uint32 pet_list = 14;</code>
-     *
-     * This method returns the internal storage object without modifying any has state.
-     * The returned object should not be modified and be treated as read-only.
-     *
-     * Use {@link #getMutablePetList()} if you want to modify it.
-     *
-     * @return internal storage object for reading
-     */
-    public RepeatedInt getPetList() {
-      return petList;
-    }
-
-    /**
-     * <code>repeated uint32 pet_list = 14;</code>
-     *
-     * This method returns the internal storage object and sets the corresponding
-     * has state. The returned object will become part of this message and its
-     * contents may be modified as long as the has state is not cleared.
-     *
-     * @return internal storage object for modifications
-     */
-    public RepeatedInt getMutablePetList() {
-      bitField0_ |= 0x00000002;
-      return petList;
-    }
-
-    /**
-     * <code>repeated uint32 pet_list = 14;</code>
-     * @param value the petList to add
-     * @return this
-     */
-    public GetBagScRsp addPetList(final int value) {
-      bitField0_ |= 0x00000002;
-      petList.add(value);
-      return this;
-    }
-
-    /**
-     * <code>repeated uint32 pet_list = 14;</code>
-     * @param values the petList to add
-     * @return this
-     */
-    public GetBagScRsp addAllPetList(final int... values) {
-      bitField0_ |= 0x00000002;
-      petList.addAll(values);
-      return this;
-    }
-
-    /**
      * <code>repeated .Equipment equipment_list = 1;</code>
      * @return whether the equipmentList field is set
      */
     public boolean hasEquipmentList() {
-      return (bitField0_ & 0x00000004) != 0;
+      return (bitField0_ & 0x00000002) != 0;
     }
 
     /**
@@ -173,7 +99,7 @@ public final class GetBagScRspOuterClass {
      * @return this
      */
     public GetBagScRsp clearEquipmentList() {
-      bitField0_ &= ~0x00000004;
+      bitField0_ &= ~0x00000002;
       equipmentList.clear();
       return this;
     }
@@ -202,7 +128,7 @@ public final class GetBagScRspOuterClass {
      * @return internal storage object for modifications
      */
     public RepeatedMessage<EquipmentOuterClass.Equipment> getMutableEquipmentList() {
-      bitField0_ |= 0x00000004;
+      bitField0_ |= 0x00000002;
       return equipmentList;
     }
 
@@ -212,7 +138,7 @@ public final class GetBagScRspOuterClass {
      * @return this
      */
     public GetBagScRsp addEquipmentList(final EquipmentOuterClass.Equipment value) {
-      bitField0_ |= 0x00000004;
+      bitField0_ |= 0x00000002;
       equipmentList.add(value);
       return this;
     }
@@ -223,8 +149,76 @@ public final class GetBagScRspOuterClass {
      * @return this
      */
     public GetBagScRsp addAllEquipmentList(final EquipmentOuterClass.Equipment... values) {
-      bitField0_ |= 0x00000004;
+      bitField0_ |= 0x00000002;
       equipmentList.addAll(values);
+      return this;
+    }
+
+    /**
+     * <code>repeated .Material material_list = 11;</code>
+     * @return whether the materialList field is set
+     */
+    public boolean hasMaterialList() {
+      return (bitField0_ & 0x00000004) != 0;
+    }
+
+    /**
+     * <code>repeated .Material material_list = 11;</code>
+     * @return this
+     */
+    public GetBagScRsp clearMaterialList() {
+      bitField0_ &= ~0x00000004;
+      materialList.clear();
+      return this;
+    }
+
+    /**
+     * <code>repeated .Material material_list = 11;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableMaterialList()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedMessage<MaterialOuterClass.Material> getMaterialList() {
+      return materialList;
+    }
+
+    /**
+     * <code>repeated .Material material_list = 11;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedMessage<MaterialOuterClass.Material> getMutableMaterialList() {
+      bitField0_ |= 0x00000004;
+      return materialList;
+    }
+
+    /**
+     * <code>repeated .Material material_list = 11;</code>
+     * @param value the materialList to add
+     * @return this
+     */
+    public GetBagScRsp addMaterialList(final MaterialOuterClass.Material value) {
+      bitField0_ |= 0x00000004;
+      materialList.add(value);
+      return this;
+    }
+
+    /**
+     * <code>repeated .Material material_list = 11;</code>
+     * @param values the materialList to add
+     * @return this
+     */
+    public GetBagScRsp addAllMaterialList(final MaterialOuterClass.Material... values) {
+      bitField0_ |= 0x00000004;
+      materialList.addAll(values);
       return this;
     }
 
@@ -296,84 +290,15 @@ public final class GetBagScRspOuterClass {
       return this;
     }
 
-    /**
-     * <code>repeated .Material material_list = 15;</code>
-     * @return whether the materialList field is set
-     */
-    public boolean hasMaterialList() {
-      return (bitField0_ & 0x00000010) != 0;
-    }
-
-    /**
-     * <code>repeated .Material material_list = 15;</code>
-     * @return this
-     */
-    public GetBagScRsp clearMaterialList() {
-      bitField0_ &= ~0x00000010;
-      materialList.clear();
-      return this;
-    }
-
-    /**
-     * <code>repeated .Material material_list = 15;</code>
-     *
-     * This method returns the internal storage object without modifying any has state.
-     * The returned object should not be modified and be treated as read-only.
-     *
-     * Use {@link #getMutableMaterialList()} if you want to modify it.
-     *
-     * @return internal storage object for reading
-     */
-    public RepeatedMessage<MaterialOuterClass.Material> getMaterialList() {
-      return materialList;
-    }
-
-    /**
-     * <code>repeated .Material material_list = 15;</code>
-     *
-     * This method returns the internal storage object and sets the corresponding
-     * has state. The returned object will become part of this message and its
-     * contents may be modified as long as the has state is not cleared.
-     *
-     * @return internal storage object for modifications
-     */
-    public RepeatedMessage<MaterialOuterClass.Material> getMutableMaterialList() {
-      bitField0_ |= 0x00000010;
-      return materialList;
-    }
-
-    /**
-     * <code>repeated .Material material_list = 15;</code>
-     * @param value the materialList to add
-     * @return this
-     */
-    public GetBagScRsp addMaterialList(final MaterialOuterClass.Material value) {
-      bitField0_ |= 0x00000010;
-      materialList.add(value);
-      return this;
-    }
-
-    /**
-     * <code>repeated .Material material_list = 15;</code>
-     * @param values the materialList to add
-     * @return this
-     */
-    public GetBagScRsp addAllMaterialList(final MaterialOuterClass.Material... values) {
-      bitField0_ |= 0x00000010;
-      materialList.addAll(values);
-      return this;
-    }
-
     @Override
     public GetBagScRsp copyFrom(final GetBagScRsp other) {
       cachedSize = other.cachedSize;
       if ((bitField0_ | other.bitField0_) != 0) {
         bitField0_ = other.bitField0_;
         retcode = other.retcode;
-        petList.copyFrom(other.petList);
         equipmentList.copyFrom(other.equipmentList);
-        relicList.copyFrom(other.relicList);
         materialList.copyFrom(other.materialList);
+        relicList.copyFrom(other.relicList);
       }
       return this;
     }
@@ -387,17 +312,14 @@ public final class GetBagScRspOuterClass {
       if (other.hasRetcode()) {
         setRetcode(other.retcode);
       }
-      if (other.hasPetList()) {
-        getMutablePetList().addAll(other.petList);
-      }
       if (other.hasEquipmentList()) {
         getMutableEquipmentList().addAll(other.equipmentList);
       }
-      if (other.hasRelicList()) {
-        getMutableRelicList().addAll(other.relicList);
-      }
       if (other.hasMaterialList()) {
         getMutableMaterialList().addAll(other.materialList);
+      }
+      if (other.hasRelicList()) {
+        getMutableRelicList().addAll(other.relicList);
       }
       return this;
     }
@@ -410,10 +332,9 @@ public final class GetBagScRspOuterClass {
       cachedSize = -1;
       bitField0_ = 0;
       retcode = 0;
-      petList.clear();
       equipmentList.clear();
-      relicList.clear();
       materialList.clear();
+      relicList.clear();
       return this;
     }
 
@@ -424,10 +345,9 @@ public final class GetBagScRspOuterClass {
       }
       cachedSize = -1;
       bitField0_ = 0;
-      petList.clear();
       equipmentList.clearQuick();
-      relicList.clearQuick();
       materialList.clearQuick();
+      relicList.clearQuick();
       return this;
     }
 
@@ -442,40 +362,33 @@ public final class GetBagScRspOuterClass {
       GetBagScRsp other = (GetBagScRsp) o;
       return bitField0_ == other.bitField0_
         && (!hasRetcode() || retcode == other.retcode)
-        && (!hasPetList() || petList.equals(other.petList))
         && (!hasEquipmentList() || equipmentList.equals(other.equipmentList))
-        && (!hasRelicList() || relicList.equals(other.relicList))
-        && (!hasMaterialList() || materialList.equals(other.materialList));
+        && (!hasMaterialList() || materialList.equals(other.materialList))
+        && (!hasRelicList() || relicList.equals(other.relicList));
     }
 
     @Override
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeRawByte((byte) 88);
+        output.writeRawByte((byte) 112);
         output.writeUInt32NoTag(retcode);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        for (int i = 0; i < petList.length(); i++) {
-          output.writeRawByte((byte) 112);
-          output.writeUInt32NoTag(petList.array()[i]);
-        }
-      }
-      if ((bitField0_ & 0x00000004) != 0) {
         for (int i = 0; i < equipmentList.length(); i++) {
           output.writeRawByte((byte) 10);
           output.writeMessageNoTag(equipmentList.get(i));
+        }
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        for (int i = 0; i < materialList.length(); i++) {
+          output.writeRawByte((byte) 90);
+          output.writeMessageNoTag(materialList.get(i));
         }
       }
       if ((bitField0_ & 0x00000008) != 0) {
         for (int i = 0; i < relicList.length(); i++) {
           output.writeRawByte((byte) 98);
           output.writeMessageNoTag(relicList.get(i));
-        }
-      }
-      if ((bitField0_ & 0x00000010) != 0) {
-        for (int i = 0; i < materialList.length(); i++) {
-          output.writeRawByte((byte) 122);
-          output.writeMessageNoTag(materialList.get(i));
         }
       }
     }
@@ -487,16 +400,13 @@ public final class GetBagScRspOuterClass {
         size += 1 + ProtoSink.computeUInt32SizeNoTag(retcode);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        size += (1 * petList.length()) + ProtoSink.computeRepeatedUInt32SizeNoTag(petList);
+        size += (1 * equipmentList.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(equipmentList);
       }
       if ((bitField0_ & 0x00000004) != 0) {
-        size += (1 * equipmentList.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(equipmentList);
+        size += (1 * materialList.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(materialList);
       }
       if ((bitField0_ & 0x00000008) != 0) {
         size += (1 * relicList.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(relicList);
-      }
-      if ((bitField0_ & 0x00000010) != 0) {
-        size += (1 * materialList.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(materialList);
       }
       return size;
     }
@@ -508,19 +418,10 @@ public final class GetBagScRspOuterClass {
       int tag = input.readTag();
       while (true) {
         switch (tag) {
-          case 88: {
+          case 112: {
             // retcode
             retcode = input.readUInt32();
             bitField0_ |= 0x00000001;
-            tag = input.readTag();
-            if (tag != 114) {
-              break;
-            }
-          }
-          case 114: {
-            // petList [packed=true]
-            input.readPackedUInt32(petList, tag);
-            bitField0_ |= 0x00000002;
             tag = input.readTag();
             if (tag != 10) {
               break;
@@ -529,6 +430,14 @@ public final class GetBagScRspOuterClass {
           case 10: {
             // equipmentList
             tag = input.readRepeatedMessage(equipmentList, tag);
+            bitField0_ |= 0x00000002;
+            if (tag != 90) {
+              break;
+            }
+          }
+          case 90: {
+            // materialList
+            tag = input.readRepeatedMessage(materialList, tag);
             bitField0_ |= 0x00000004;
             if (tag != 98) {
               break;
@@ -538,14 +447,6 @@ public final class GetBagScRspOuterClass {
             // relicList
             tag = input.readRepeatedMessage(relicList, tag);
             bitField0_ |= 0x00000008;
-            if (tag != 122) {
-              break;
-            }
-          }
-          case 122: {
-            // materialList
-            tag = input.readRepeatedMessage(materialList, tag);
-            bitField0_ |= 0x00000010;
             if (tag != 0) {
               break;
             }
@@ -560,12 +461,6 @@ public final class GetBagScRspOuterClass {
             tag = input.readTag();
             break;
           }
-          case 112: {
-            // petList [packed=false]
-            tag = input.readRepeatedUInt32(petList, tag);
-            bitField0_ |= 0x00000002;
-            break;
-          }
         }
       }
     }
@@ -577,16 +472,13 @@ public final class GetBagScRspOuterClass {
         output.writeUInt32(FieldNames.retcode, retcode);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        output.writeRepeatedUInt32(FieldNames.petList, petList);
+        output.writeRepeatedMessage(FieldNames.equipmentList, equipmentList);
       }
       if ((bitField0_ & 0x00000004) != 0) {
-        output.writeRepeatedMessage(FieldNames.equipmentList, equipmentList);
+        output.writeRepeatedMessage(FieldNames.materialList, materialList);
       }
       if ((bitField0_ & 0x00000008) != 0) {
         output.writeRepeatedMessage(FieldNames.relicList, relicList);
-      }
-      if ((bitField0_ & 0x00000010) != 0) {
-        output.writeRepeatedMessage(FieldNames.materialList, materialList);
       }
       output.endObject();
     }
@@ -609,11 +501,11 @@ public final class GetBagScRspOuterClass {
             }
             break;
           }
-          case -677761443:
-          case 481858494: {
-            if (input.isAtField(FieldNames.petList)) {
+          case 2007143244:
+          case 2109525167: {
+            if (input.isAtField(FieldNames.equipmentList)) {
               if (!input.trySkipNullValue()) {
-                input.readRepeatedUInt32(petList);
+                input.readRepeatedMessage(equipmentList);
                 bitField0_ |= 0x00000002;
               }
             } else {
@@ -621,11 +513,11 @@ public final class GetBagScRspOuterClass {
             }
             break;
           }
-          case 2007143244:
-          case 2109525167: {
-            if (input.isAtField(FieldNames.equipmentList)) {
+          case -2115854747:
+          case -1149360970: {
+            if (input.isAtField(FieldNames.materialList)) {
               if (!input.trySkipNullValue()) {
-                input.readRepeatedMessage(equipmentList);
+                input.readRepeatedMessage(materialList);
                 bitField0_ |= 0x00000004;
               }
             } else {
@@ -639,18 +531,6 @@ public final class GetBagScRspOuterClass {
               if (!input.trySkipNullValue()) {
                 input.readRepeatedMessage(relicList);
                 bitField0_ |= 0x00000008;
-              }
-            } else {
-              input.skipUnknownField();
-            }
-            break;
-          }
-          case -2115854747:
-          case -1149360970: {
-            if (input.isAtField(FieldNames.materialList)) {
-              if (!input.trySkipNullValue()) {
-                input.readRepeatedMessage(materialList);
-                bitField0_ |= 0x00000010;
               }
             } else {
               input.skipUnknownField();
@@ -711,13 +591,11 @@ public final class GetBagScRspOuterClass {
     static class FieldNames {
       static final FieldName retcode = FieldName.forField("retcode");
 
-      static final FieldName petList = FieldName.forField("petList", "pet_list");
-
       static final FieldName equipmentList = FieldName.forField("equipmentList", "equipment_list");
 
-      static final FieldName relicList = FieldName.forField("relicList", "relic_list");
-
       static final FieldName materialList = FieldName.forField("materialList", "material_list");
+
+      static final FieldName relicList = FieldName.forField("relicList", "relic_list");
     }
   }
 }

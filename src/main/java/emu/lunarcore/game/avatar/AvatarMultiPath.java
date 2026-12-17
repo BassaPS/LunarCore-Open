@@ -86,6 +86,8 @@ public class AvatarMultiPath extends BaseAvatar {
                 .setAvatarSkin(this.getData().getSkinId())
                 .setEnhanceId(this.getEnhanceId());
 
+        for (int id : AvatarExRank4752.get(this)) proto.addExRankIdList(id);
+
         for (var equip : this.getEquips().values()) {
             if (equip.getItemMainType() == ItemMainType.Relic) {
                 proto.addEquipRelicList(EquipRelic.newInstance().setSlot(equip.getEquipSlot()).setRelicUniqueId(equip.getInternalUid()));

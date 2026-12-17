@@ -27,7 +27,7 @@ public class Handbook {
         String language = LunarCore.getConfig().getServerOptions().language;
 
         try {
-            var rawMap = JsonUtils.loadToMap(LunarCore.getConfig().getResourceDir() + "/TextMap/TextMap" + language + ".json", String.class, String.class);
+            var rawMap = JsonUtils.loadTextMap(LunarCore.getConfig().getResourceDir() + "/TextMap/TextMap" + language + ".json");
             
             for (var entry : rawMap.entrySet()) {
                 textMap.put(Long.parseUnsignedLong(entry.getKey()), entry.getValue());

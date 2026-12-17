@@ -1,0 +1,29 @@
+// Generated candidate. Install only after API and wire checks.
+syntax = "proto2";
+
+option java_package = "emu.lunarcore.proto";
+option java_outer_classname = "SceneBattleInfoOuterClass";
+option java_multiple_files = false;
+
+import "BattleAvatarOuterClass.proto";
+import "BattleBuffOuterClass.proto";
+import "BattleEventBattleInfoOuterClass.proto";
+import "BattleTargetListOuterClass.proto";
+import "SceneMonsterWaveOuterClass.proto";
+import "gridfight4752/GridFightProtocol4752.proto";
+
+message SceneBattleInfo {
+  optional uint32 stage_id = 1;
+  repeated .BattleAvatar battle_avatar_list = 2;
+  optional uint32 logic_random_seed = 5;
+  repeated .BattleBuff buff_list = 6;
+  optional uint32 battle_id = 8;
+  optional uint32 world_level = 11;
+  optional uint32 rounds_limit = 13;
+  repeated .SceneMonsterWave monster_wave_list = 14;
+  map<uint32, .BattleTargetList> battle_target_info = 567;
+  repeated .BattleEventBattleInfo event_battle_info_list = 1601;
+  optional .lunar.gridfight4752.GridFightInfo battle_grid_fight_data = 1651;
+  optional .lunar.gridfight4752.BattleRogueMagicInfo battle_rogue_magic_info = 1789;
+
+}

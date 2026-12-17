@@ -19,12 +19,12 @@ public final class ExchangeGachaCeilingCsReqOuterClass {
     private static final long serialVersionUID = 0L;
 
     /**
-     * <code>optional uint32 avatar_id = 2;</code>
+     * <code>optional uint32 avatar_id = 6;</code>
      */
     private int avatarId;
 
     /**
-     * <code>optional uint32 gacha_type = 14;</code>
+     * <code>optional uint32 gacha_type = 10;</code>
      */
     private int gachaType;
 
@@ -39,7 +39,7 @@ public final class ExchangeGachaCeilingCsReqOuterClass {
     }
 
     /**
-     * <code>optional uint32 avatar_id = 2;</code>
+     * <code>optional uint32 avatar_id = 6;</code>
      * @return whether the avatarId field is set
      */
     public boolean hasAvatarId() {
@@ -47,7 +47,7 @@ public final class ExchangeGachaCeilingCsReqOuterClass {
     }
 
     /**
-     * <code>optional uint32 avatar_id = 2;</code>
+     * <code>optional uint32 avatar_id = 6;</code>
      * @return this
      */
     public ExchangeGachaCeilingCsReq clearAvatarId() {
@@ -57,7 +57,7 @@ public final class ExchangeGachaCeilingCsReqOuterClass {
     }
 
     /**
-     * <code>optional uint32 avatar_id = 2;</code>
+     * <code>optional uint32 avatar_id = 6;</code>
      * @return the avatarId
      */
     public int getAvatarId() {
@@ -65,7 +65,7 @@ public final class ExchangeGachaCeilingCsReqOuterClass {
     }
 
     /**
-     * <code>optional uint32 avatar_id = 2;</code>
+     * <code>optional uint32 avatar_id = 6;</code>
      * @param value the avatarId to set
      * @return this
      */
@@ -76,7 +76,7 @@ public final class ExchangeGachaCeilingCsReqOuterClass {
     }
 
     /**
-     * <code>optional uint32 gacha_type = 14;</code>
+     * <code>optional uint32 gacha_type = 10;</code>
      * @return whether the gachaType field is set
      */
     public boolean hasGachaType() {
@@ -84,7 +84,7 @@ public final class ExchangeGachaCeilingCsReqOuterClass {
     }
 
     /**
-     * <code>optional uint32 gacha_type = 14;</code>
+     * <code>optional uint32 gacha_type = 10;</code>
      * @return this
      */
     public ExchangeGachaCeilingCsReq clearGachaType() {
@@ -94,7 +94,7 @@ public final class ExchangeGachaCeilingCsReqOuterClass {
     }
 
     /**
-     * <code>optional uint32 gacha_type = 14;</code>
+     * <code>optional uint32 gacha_type = 10;</code>
      * @return the gachaType
      */
     public int getGachaType() {
@@ -102,7 +102,7 @@ public final class ExchangeGachaCeilingCsReqOuterClass {
     }
 
     /**
-     * <code>optional uint32 gacha_type = 14;</code>
+     * <code>optional uint32 gacha_type = 10;</code>
      * @param value the gachaType to set
      * @return this
      */
@@ -177,11 +177,11 @@ public final class ExchangeGachaCeilingCsReqOuterClass {
     @Override
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeRawByte((byte) 16);
+        output.writeRawByte((byte) 48);
         output.writeUInt32NoTag(avatarId);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        output.writeRawByte((byte) 112);
+        output.writeRawByte((byte) 80);
         output.writeUInt32NoTag(gachaType);
       }
     }
@@ -205,16 +205,16 @@ public final class ExchangeGachaCeilingCsReqOuterClass {
       int tag = input.readTag();
       while (true) {
         switch (tag) {
-          case 16: {
+          case 48: {
             // avatarId
             avatarId = input.readUInt32();
             bitField0_ |= 0x00000001;
             tag = input.readTag();
-            if (tag != 112) {
+            if (tag != 80) {
               break;
             }
           }
-          case 112: {
+          case 80: {
             // gachaType
             gachaType = input.readUInt32();
             bitField0_ |= 0x00000002;

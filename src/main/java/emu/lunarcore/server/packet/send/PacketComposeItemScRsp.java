@@ -9,6 +9,16 @@ import emu.lunarcore.server.packet.CmdId;
 
 public class PacketComposeItemScRsp extends BasePacket {
 
+    private PacketComposeItemScRsp() {
+        super(CmdId.ComposeItemScRsp);
+        this.setData(ComposeItemScRsp.newInstance().setRetcode(1));
+    }
+
+    /** Reject a native cost kind the existing inventory implementation cannot consume. */
+    public static PacketComposeItemScRsp unsupportedCost() {
+        return new PacketComposeItemScRsp();
+    }
+
     public PacketComposeItemScRsp(int composeId, int count, Collection<GameItem> returnList) {
         super(CmdId.ComposeItemScRsp);
 

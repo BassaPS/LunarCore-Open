@@ -14,30 +14,18 @@ import us.hebi.quickbuf.RepeatedInt;
 
 public final class TakeMailAttachmentCsReqOuterClass {
   /**
-   * <pre>
-   *  CLKAPHCNAEJ
-   * </pre>
-   *
    * Protobuf type {@code TakeMailAttachmentCsReq}
    */
   public static final class TakeMailAttachmentCsReq extends ProtoMessage<TakeMailAttachmentCsReq> implements Cloneable {
     private static final long serialVersionUID = 0L;
 
     /**
-     * <pre>
-     *  AEFGLFFACJC
-     * </pre>
-     *
-     * <code>optional uint32 optional_reward_id = 12;</code>
+     * <code>optional uint32 optional_reward_id = 1;</code>
      */
     private int optionalRewardId;
 
     /**
-     * <pre>
-     *  EHPMDJIDFEJ
-     * </pre>
-     *
-     * <code>repeated uint32 mail_id_list = 13;</code>
+     * <code>repeated uint32 mail_id_list = 15 [packed = true];</code>
      */
     private final RepeatedInt mailIdList = RepeatedInt.newEmptyInstance();
 
@@ -45,10 +33,6 @@ public final class TakeMailAttachmentCsReqOuterClass {
     }
 
     /**
-     * <pre>
-     *  CLKAPHCNAEJ
-     * </pre>
-     *
      * @return a new empty instance of {@code TakeMailAttachmentCsReq}
      */
     public static TakeMailAttachmentCsReq newInstance() {
@@ -56,11 +40,7 @@ public final class TakeMailAttachmentCsReqOuterClass {
     }
 
     /**
-     * <pre>
-     *  AEFGLFFACJC
-     * </pre>
-     *
-     * <code>optional uint32 optional_reward_id = 12;</code>
+     * <code>optional uint32 optional_reward_id = 1;</code>
      * @return whether the optionalRewardId field is set
      */
     public boolean hasOptionalRewardId() {
@@ -68,11 +48,7 @@ public final class TakeMailAttachmentCsReqOuterClass {
     }
 
     /**
-     * <pre>
-     *  AEFGLFFACJC
-     * </pre>
-     *
-     * <code>optional uint32 optional_reward_id = 12;</code>
+     * <code>optional uint32 optional_reward_id = 1;</code>
      * @return this
      */
     public TakeMailAttachmentCsReq clearOptionalRewardId() {
@@ -82,11 +58,7 @@ public final class TakeMailAttachmentCsReqOuterClass {
     }
 
     /**
-     * <pre>
-     *  AEFGLFFACJC
-     * </pre>
-     *
-     * <code>optional uint32 optional_reward_id = 12;</code>
+     * <code>optional uint32 optional_reward_id = 1;</code>
      * @return the optionalRewardId
      */
     public int getOptionalRewardId() {
@@ -94,11 +66,7 @@ public final class TakeMailAttachmentCsReqOuterClass {
     }
 
     /**
-     * <pre>
-     *  AEFGLFFACJC
-     * </pre>
-     *
-     * <code>optional uint32 optional_reward_id = 12;</code>
+     * <code>optional uint32 optional_reward_id = 1;</code>
      * @param value the optionalRewardId to set
      * @return this
      */
@@ -109,11 +77,7 @@ public final class TakeMailAttachmentCsReqOuterClass {
     }
 
     /**
-     * <pre>
-     *  EHPMDJIDFEJ
-     * </pre>
-     *
-     * <code>repeated uint32 mail_id_list = 13;</code>
+     * <code>repeated uint32 mail_id_list = 15 [packed = true];</code>
      * @return whether the mailIdList field is set
      */
     public boolean hasMailIdList() {
@@ -121,11 +85,7 @@ public final class TakeMailAttachmentCsReqOuterClass {
     }
 
     /**
-     * <pre>
-     *  EHPMDJIDFEJ
-     * </pre>
-     *
-     * <code>repeated uint32 mail_id_list = 13;</code>
+     * <code>repeated uint32 mail_id_list = 15 [packed = true];</code>
      * @return this
      */
     public TakeMailAttachmentCsReq clearMailIdList() {
@@ -135,11 +95,7 @@ public final class TakeMailAttachmentCsReqOuterClass {
     }
 
     /**
-     * <pre>
-     *  EHPMDJIDFEJ
-     * </pre>
-     *
-     * <code>repeated uint32 mail_id_list = 13;</code>
+     * <code>repeated uint32 mail_id_list = 15 [packed = true];</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -153,11 +109,7 @@ public final class TakeMailAttachmentCsReqOuterClass {
     }
 
     /**
-     * <pre>
-     *  EHPMDJIDFEJ
-     * </pre>
-     *
-     * <code>repeated uint32 mail_id_list = 13;</code>
+     * <code>repeated uint32 mail_id_list = 15 [packed = true];</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -171,11 +123,7 @@ public final class TakeMailAttachmentCsReqOuterClass {
     }
 
     /**
-     * <pre>
-     *  EHPMDJIDFEJ
-     * </pre>
-     *
-     * <code>repeated uint32 mail_id_list = 13;</code>
+     * <code>repeated uint32 mail_id_list = 15 [packed = true];</code>
      * @param value the mailIdList to add
      * @return this
      */
@@ -186,11 +134,7 @@ public final class TakeMailAttachmentCsReqOuterClass {
     }
 
     /**
-     * <pre>
-     *  EHPMDJIDFEJ
-     * </pre>
-     *
-     * <code>repeated uint32 mail_id_list = 13;</code>
+     * <code>repeated uint32 mail_id_list = 15 [packed = true];</code>
      * @param values the mailIdList to add
      * @return this
      */
@@ -266,14 +210,12 @@ public final class TakeMailAttachmentCsReqOuterClass {
     @Override
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeRawByte((byte) 96);
+        output.writeRawByte((byte) 8);
         output.writeUInt32NoTag(optionalRewardId);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        for (int i = 0; i < mailIdList.length(); i++) {
-          output.writeRawByte((byte) 104);
-          output.writeUInt32NoTag(mailIdList.array()[i]);
-        }
+        output.writeRawByte((byte) 122);
+        output.writePackedUInt32NoTag(mailIdList);
       }
     }
 
@@ -284,7 +226,8 @@ public final class TakeMailAttachmentCsReqOuterClass {
         size += 1 + ProtoSink.computeUInt32SizeNoTag(optionalRewardId);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        size += (1 * mailIdList.length()) + ProtoSink.computeRepeatedUInt32SizeNoTag(mailIdList);
+        final int dataSize = ProtoSink.computeRepeatedUInt32SizeNoTag(mailIdList);
+        size += 1 + ProtoSink.computeDelimitedSize(dataSize);
       }
       return size;
     }
@@ -296,16 +239,16 @@ public final class TakeMailAttachmentCsReqOuterClass {
       int tag = input.readTag();
       while (true) {
         switch (tag) {
-          case 96: {
+          case 8: {
             // optionalRewardId
             optionalRewardId = input.readUInt32();
             bitField0_ |= 0x00000001;
             tag = input.readTag();
-            if (tag != 106) {
+            if (tag != 122) {
               break;
             }
           }
-          case 106: {
+          case 122: {
             // mailIdList [packed=true]
             input.readPackedUInt32(mailIdList, tag);
             bitField0_ |= 0x00000002;
@@ -324,7 +267,7 @@ public final class TakeMailAttachmentCsReqOuterClass {
             tag = input.readTag();
             break;
           }
-          case 104: {
+          case 120: {
             // mailIdList [packed=false]
             tag = input.readRepeatedUInt32(mailIdList, tag);
             bitField0_ |= 0x00000002;

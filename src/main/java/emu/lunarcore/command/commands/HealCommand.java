@@ -5,7 +5,7 @@ import emu.lunarcore.command.CommandArgs;
 import emu.lunarcore.command.CommandHandler;
 import emu.lunarcore.game.player.lineup.PlayerLineup;
 
-@Command(label = "heal", permission = "player.heal", requireTarget = true, desc = "/heal. Heals your avatars.")
+@Command(label = "heal", permission = "player.heal", requireTarget = true, desc = "/heal - 現在編成キャラのHPを全回復します")
 public class HealCommand implements CommandHandler {
 
     @Override
@@ -19,7 +19,7 @@ public class HealCommand implements CommandHandler {
         
         lineup.refreshLineup();
 
-        args.sendMessage("Healed all avatars for " + args.getTarget().getName());
+        args.sendMessage("編成中の全キャラクターのHPを全回復しました！");
     }
 
 }

@@ -1,5 +1,8 @@
 package emu.lunarcore.server.game;
 
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+
 import org.reflections.Reflections;
 
 import emu.lunarcore.LunarCore;
@@ -7,14 +10,13 @@ import emu.lunarcore.server.packet.BasePacket;
 import emu.lunarcore.server.packet.CacheablePacket;
 import io.netty.buffer.ByteBuf;
 import io.netty.buffer.Unpooled;
-import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
-import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
 
 public class GameServerPacketCache {
-    private final Int2ObjectMap<ByteBuf> packets;
+    private final Map<Integer, ByteBuf> packets;
     
     public GameServerPacketCache() {
-        this.packets = new Int2ObjectOpenHashMap<>();
+        // Sessions and the game timer may populate this cache concurrently.
+        this.packets = new ConcurrentHashMap<>();
         
         // Pre cache packets
         var list = new Reflections(LunarCore.class.getPackageName()).getTypesAnnotatedWith(CacheablePacket.class);

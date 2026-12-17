@@ -1,0 +1,5 @@
+syntax = "proto2";
+option java_package = "emu.lunarcore.proto";
+option java_outer_classname = "NpcMonsterExtraInfoOuterClass";
+import "NpcMonsterRogueInfoOuterClass.proto";
+message NpcMonsterExtraInfo { optional .NpcMonsterRogueInfo rogue_game_info = 8; }

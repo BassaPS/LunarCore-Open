@@ -1,0 +1,14 @@
+// Generated candidate. Install only after API and wire checks.
+syntax = "proto2";
+
+option java_package = "emu.lunarcore.proto";
+option java_outer_classname = "GoodsOuterClass";
+option java_multiple_files = false;
+
+message Goods {
+  optional int64 begin_time = 2;
+  optional uint32 item_id = 4;
+  optional int64 end_time = 8;
+  optional uint32 buy_times = 9;
+  optional uint32 goods_id = 10;
+}

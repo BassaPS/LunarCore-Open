@@ -7,6 +7,7 @@ public enum ItemSubType {
     Unknown (0),
     Virtual (101),
     GameplayCounter (102),
+    Fiat (103),
     AvatarCard (201),
     Equipment (301),
     Relic (401),
@@ -30,6 +31,7 @@ public enum ItemSubType {
     PlayerOutfit (518),
     HeadIconFrame (519),
     PlatformBoundGift (520),
+    Badge (521),
     Material (601),
     Eidolon (602),
     MuseumExhibit (603),
@@ -44,7 +46,10 @@ public enum ItemSubType {
     HipplenOutfit (612),
     DiceCombatAvatar (613),
     DiceCombatDice (614),
+    FateRinHougu (615),
     IdleLiveItem (616),
+    PixAirMaterial (617),
+    AvatarExRankMaterial (618),
     AvatarExp (651),
     AvatarRank (652),
     TracePath (653),
@@ -56,7 +61,8 @@ public enum ItemSubType {
     Mission (701),
     RelicSetShowOnly (801),
     RelicRarityShowOnly (802),
-    NormalPet (901);
+    NormalPet (901),
+    BlindBoxPet (902);
 
     private int val;
 

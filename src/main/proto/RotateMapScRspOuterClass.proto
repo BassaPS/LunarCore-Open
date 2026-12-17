@@ -1,0 +1,14 @@
+// Generated candidate. Install only after API and wire checks.
+syntax = "proto2";
+
+option java_package = "emu.lunarcore.proto";
+option java_outer_classname = "RotateMapScRspOuterClass";
+option java_multiple_files = false;
+
+import "MotionInfoOuterClass.proto";
+
+message RotateMapScRsp {
+  optional uint32 retcode = 5;
+  optional .MotionInfo motion = 10;
+  optional uint32 client_pos_version = 13;
+}

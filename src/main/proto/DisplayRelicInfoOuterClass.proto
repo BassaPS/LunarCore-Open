@@ -1,0 +1,17 @@
+// Generated candidate. Install only after API and wire checks.
+syntax = "proto2";
+
+option java_package = "emu.lunarcore.proto";
+option java_outer_classname = "DisplayRelicInfoOuterClass";
+option java_multiple_files = false;
+
+import "RelicAffixOuterClass.proto";
+
+message DisplayRelicInfo {
+  optional uint32 exp = 1;
+  optional uint32 tid = 3;
+  repeated .RelicAffix sub_affix_list = 4;
+  optional uint32 main_affix_id = 7;
+  optional uint32 level = 10;
+  optional uint32 slot = 13;
+}

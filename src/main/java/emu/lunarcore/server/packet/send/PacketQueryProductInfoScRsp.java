@@ -3,6 +3,7 @@ package emu.lunarcore.server.packet.send;
 import emu.lunarcore.proto.QueryProductInfoScRspOuterClass.QueryProductInfoScRsp;
 import emu.lunarcore.server.packet.BasePacket;
 import emu.lunarcore.server.packet.CmdId;
+import emu.lunarcore.server.packet.NativeInitialization4752;
 
 public class PacketQueryProductInfoScRsp extends BasePacket {
 
@@ -14,6 +15,6 @@ public class PacketQueryProductInfoScRsp extends BasePacket {
                 .setGiftCoinBoughtHistoryVersion(1)
                 .setMonthCardOutdateTime(1999999999);
 
-        this.setData(data);
+        this.setData(NativeInitialization4752.encode(data));
     }
 }

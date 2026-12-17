@@ -13,6 +13,7 @@ public class PacketPlayerGetTokenScRsp extends BasePacket {
 
         var data = PlayerGetTokenScRsp.newInstance()
                 .setUid(session.getUid())
+                .setSecretKeySeed(session.getSecretKeySeed())
                 .setBlackInfo(BlackInfo.newInstance());
 
         this.setData(data);

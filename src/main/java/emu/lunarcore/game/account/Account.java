@@ -10,6 +10,7 @@ import dev.morphia.annotations.*;
 import emu.lunarcore.LunarCore;
 import emu.lunarcore.database.AccountDatabaseOnly;
 import emu.lunarcore.proto.DispatchTokenOuterClass.DispatchToken;
+import emu.lunarcore.server.http.srtools.SrToolsAuth;
 import emu.lunarcore.util.Crypto;
 import emu.lunarcore.util.Snowflake32;
 import emu.lunarcore.util.Utils;
@@ -24,7 +25,8 @@ public class Account {
     @Indexed(options = @IndexOptions(unique = true))
     @Collation(locale = "simple", caseLevel = true)
     private String username;
-    private String password; // Unused for now
+    private String email;
+    private String password; // PBKDF2-HMAC-SHA256 hash when set
 
     private int reservedPlayerUid;
 
@@ -45,11 +47,32 @@ public class Account {
     }
 
     public String getEmail() {
-        return username;
+        return (email != null && !email.isBlank()) ? email : username;
+    }
+
+    public String getRegisteredEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = (email == null || email.isBlank()) ? null : email.trim().toLowerCase(Locale.ROOT);
     }
 
     public void setReservedPlayerUid(int uid) {
         this.reservedPlayerUid = uid;
+    }
+
+    public boolean hasPassword() {
+        return this.password != null && this.password.startsWith(SrToolsAuth.ACCOUNT_HASH_PREFIX);
+    }
+
+    public void setPasswordHash(String passwordHash) {
+        this.password = passwordHash;
+        this.save();
+    }
+
+    public boolean verifyPassword(String rawPassword) {
+        return SrToolsAuth.verifyAccountPassword(this.password, rawPassword);
     }
     
     // Permissions

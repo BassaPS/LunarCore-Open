@@ -1,0 +1,11 @@
+// Generated candidate. Install only after API and wire checks.
+syntax = "proto2";
+
+option java_package = "emu.lunarcore.proto";
+option java_outer_classname = "SelectPhoneThemeScRspOuterClass";
+option java_multiple_files = false;
+
+message SelectPhoneThemeScRsp {
+  optional uint32 retcode = 5;
+  optional uint32 cur_phone_theme = 12;
+}

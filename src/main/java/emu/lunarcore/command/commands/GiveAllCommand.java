@@ -20,7 +20,7 @@ import emu.lunarcore.game.player.Player;
         aliases = {"ga"}, 
         permission = "player.give", 
         requireTarget = true, 
-        desc = "/giveall {materials | avatars | lightcones | relics | usables} lv(level). Gives the targeted player items."
+        desc = "/giveall {materials | avatars | lightcones | relics | unlocks | skins | food} [lv<数>] - 一括付与・全解放を行います"
 )
 public class GiveAllCommand implements CommandHandler {
 
@@ -30,7 +30,7 @@ public class GiveAllCommand implements CommandHandler {
         String type = args.get(0).toLowerCase();
 
         switch (type) {
-            default -> args.sendMessage("Error: Invalid type");
+            default -> args.sendMessage("種類を指定してください: /giveall <materials | avatars | lightcones | relics | unlocks | skins | food>");
             case "m", "materials", "mats" -> {
                 List<GameItem> items = new ArrayList<>();
 
@@ -41,6 +41,11 @@ public class GiveAllCommand implements CommandHandler {
                         items.add(new GameItem(excel, 10_000));
                     }
                 }
+                // Relic synthesis & reroll materials
+                for (int id : new int[] {235, 236, 237, 238}) {
+                    var ex = GameData.getItemExcelMap().get(id);
+                    if (ex != null) items.add(new GameItem(ex, id == 235 ? 10_000 : 100));
+                }
 
                 // Credits
                 items.add(new GameItem(2, 100_000_000));
@@ -49,13 +54,13 @@ public class GiveAllCommand implements CommandHandler {
                 target.getInventory().addItems(items, true);
 
                 // Send message
-                args.sendMessage("Giving " + target.getName() + " " + items.size() + " items");
+                args.sendMessage("育成・合成素材 " + items.size() + " 種類と信用ポイントを付与しました。");
             }
             case "lc", "lightcones" -> {
                 // Make sure we dont go over the inventory limit
                 var tab = args.getTarget().getInventory().getTabByItemType(ItemMainType.Equipment);
                 if (tab.getSize() >= tab.getMaxCapacity()) {
-                    args.sendMessage(target.getName() + " has too many of this item type");
+                    args.sendMessage("光円錐の所持上限に達しています。");
                     return;
                 }
                 
@@ -74,13 +79,13 @@ public class GiveAllCommand implements CommandHandler {
                 target.getInventory().addItems(items, true);
 
                 // Send message
-                args.sendMessage("Giving " + target.getName() + " " + items.size() + " light cones");
+                args.sendMessage("光円錐 " + items.size() + " 個を付与しました。");
             }
             case "r", "relics" -> {
                 // Make sure we dont go over the inventory limit
                 var tab = args.getTarget().getInventory().getTabByItemType(ItemMainType.Relic);
                 if (tab.getSize() >= tab.getMaxCapacity()) {
-                    args.sendMessage(target.getName() + " has too many of this item type");
+                    args.sendMessage("遺物の所持上限に達しています。");
                     return;
                 }
                 
@@ -99,7 +104,7 @@ public class GiveAllCommand implements CommandHandler {
                 target.getInventory().addItems(items, true);
 
                 // Send message
-                args.sendMessage("Giving " + target.getName() + " " + items.size() + " relics");
+                args.sendMessage("★5遺物 " + items.size() + " 個を付与しました。");
             }
             case "a", "characters", "avatars" -> {
                 // Eidolon items
@@ -145,7 +150,7 @@ public class GiveAllCommand implements CommandHandler {
                 }
 
                 // Send message
-                args.sendMessage("Giving " + target.getName() + " all avatars");
+                args.sendMessage("全キャラクターと星魂を付与しました。");
             }
             case "skins" -> {
                 for (var excel : GameData.getAvatarSkinExcelMap().values()) {
@@ -153,26 +158,42 @@ public class GiveAllCommand implements CommandHandler {
                 }
                 
                 // Send message
-                args.sendMessage("Giving " + target.getName() + " all avatar skins");
+                args.sendMessage("全キャラスキンを解放しました。");
             }
-            case "unlocks", "usables", "icons" -> {
-                // Add head icons - Duplicates are handled automatically
+            case "unlocks", "usables", "icons", "cosmetics", "phone" -> {
+                var paData = emu.lunarcore.game.prioritya.PriorityAGameData.get();
                 for (var excel : GameData.getPlayerIconExcelMap().values()) {
                     target.getUnlocks().addHeadIcon(excel.getId());
                 }
-                
-                // Add chat bubbles - Duplicates are handled automatically
+                for (int frameId : paData.validHeadFrameIds()) {
+                    target.getUnlocks().addHeadIconFrame(frameId);
+                }
+                if (target.getHeadIconFrame() <= 0 && !paData.validHeadFrameIds().isEmpty()) {
+                    int defaultFrame = paData.validHeadFrameIds().contains(226004) ? 226004 : paData.validHeadFrameIds().iterator().next();
+                    target.setHeadIconFrame(defaultFrame);
+                }
                 for (var excel : GameData.getChatBubbleExcelMap().values()) {
                     target.getUnlocks().addChatBubble(excel.getId());
                 }
-                
-                // Add phone themes - Duplicates are handled automatically
                 for (var excel : GameData.getPhoneThemeExcelMap().values()) {
                     target.getUnlocks().addPhoneTheme(excel.getId());
                 }
+                for (int caseId : paData.validPhoneCaseIds()) {
+                    target.getUnlocks().addPhoneCase(caseId);
+                }
+                for (int outfitItemId : paData.validPlayerOutfitItemIds()) {
+                    target.getUnlocks().addPlayerOutfit(outfitItemId);
+                }
+                for (var excel : GameData.getAvatarSkinExcelMap().values()) {
+                    target.getUnlocks().addAvatarSkin(excel.getId());
+                }
+                target.getPriorityAManager().unlockAllPersonalCards();
+                target.sendPacket(new emu.lunarcore.server.packet.send.PacketPlayerSyncScNotify(target.getUnlocks()));
+                target.sendPacket(new emu.lunarcore.server.packet.send.PacketGetPlayerBoardDataScRsp(target));
+                target.sendPacket(new emu.lunarcore.server.packet.send.PacketGetPhoneDataScRsp(target));
+                target.sendPacket(new emu.lunarcore.server.packet.send.PacketGetAvatarDataScRsp(target));
                 
-                // Send message
-                args.sendMessage("Added all icons/chat bubbles/phone themes to " + target.getName());
+                args.sendMessage("全アイコン・アイコンフレーム・チャット吹き出し・スマホ壁紙・ケース・開拓コーデ・プロフィールカード・キャラスキンを解放しました！");
             }
             case "consumables", "food" -> {
                 // Get consumables
@@ -186,7 +207,7 @@ public class GiveAllCommand implements CommandHandler {
                 target.getInventory().addItems(items, true);
 
                 // Send message
-                args.sendMessage("Added all consumables to " + target.getName());
+                args.sendMessage("消耗品（料理など） " + items.size() + " 種類を付与しました。");
             }
         }
     }

@@ -1,6 +1,7 @@
 package emu.lunarcore.server.packet.recv;
 
 import emu.lunarcore.proto.GetSceneMapInfoCsReqOuterClass.GetSceneMapInfoCsReq;
+import emu.lunarcore.server.game.ClientLuaService;
 import emu.lunarcore.server.game.GameSession;
 import emu.lunarcore.server.packet.CmdId;
 import emu.lunarcore.server.packet.Opcodes;
@@ -15,6 +16,7 @@ public class HandlerGetSceneMapInfoCsReq extends PacketHandler {
         var req = GetSceneMapInfoCsReq.parseFrom(data);
         
         session.send(new PacketGetSceneMapInfoScRsp(req.getSceneIdentifierList()));
+        ClientLuaService.sendLoginScriptsOnSceneReady(session, "GetSceneMapInfoCsReq");
     }
 
 }

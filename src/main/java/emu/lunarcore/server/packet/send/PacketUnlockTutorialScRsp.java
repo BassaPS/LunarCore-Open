@@ -5,6 +5,7 @@ import emu.lunarcore.proto.TutorialStatusOuterClass.TutorialStatus;
 import emu.lunarcore.proto.UnlockTutorialScRspOuterClass.UnlockTutorialScRsp;
 import emu.lunarcore.server.packet.BasePacket;
 import emu.lunarcore.server.packet.CmdId;
+import emu.lunarcore.server.packet.NativeTutorial4752;
 
 public class PacketUnlockTutorialScRsp extends BasePacket {
 
@@ -17,6 +18,6 @@ public class PacketUnlockTutorialScRsp extends BasePacket {
                         .setStatus(TutorialStatus.TUTORIAL_UNLOCK)
                         );
 
-        this.setData(data);
+        this.setData(NativeTutorial4752.unlockTutorial(id));
     }
 }

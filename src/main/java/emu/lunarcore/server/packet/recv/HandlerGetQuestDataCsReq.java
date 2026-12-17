@@ -11,6 +11,6 @@ public class HandlerGetQuestDataCsReq extends PacketHandler {
 
     @Override
     public void handle(GameSession session, byte[] data) throws Exception {
-        session.send(new PacketGetQuestDataScRsp());
+        session.send(new PacketGetQuestDataScRsp(session.getPlayer()));
     }
 }

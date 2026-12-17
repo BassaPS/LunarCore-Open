@@ -10,6 +10,7 @@ import emu.lunarcore.server.game.GameSession;
 import emu.lunarcore.server.packet.CmdId;
 import emu.lunarcore.server.packet.Opcodes;
 import emu.lunarcore.server.packet.PacketHandler;
+import emu.lunarcore.server.packet.send.PacketRankUpEquipmentScRsp;
 
 @Opcodes(CmdId.RankUpEquipmentCsReq)
 public class HandlerRankUpEquipmentCsReq extends PacketHandler {
@@ -20,11 +21,16 @@ public class HandlerRankUpEquipmentCsReq extends PacketHandler {
 
         List<ItemParam> items = new ArrayList<>(req.getItemCostList().getItemList().length());
         for (ItemCost cost : req.getItemCostList().getItemList()) {
+            if (cost.hasBlindBoxPetUid()) {
+                session.send(PacketRankUpEquipmentScRsp.unsupportedCost());
+                return;
+            }
             items.add(new ItemParam(cost));
         }
 
-        session.getServer().getInventoryService().rankUpEquipment(session.getPlayer(), req.getEquipmentUniqueId(), items);
-        session.send(CmdId.RankUpEquipmentScRsp);
+        boolean success = session.getServer().getInventoryService().rankUpEquipment(session.getPlayer(), req.getEquipmentUniqueId(), items);
+        if (success) session.send(CmdId.RankUpEquipmentScRsp);
+        else session.send(PacketRankUpEquipmentScRsp.failure());
     }
 
 }

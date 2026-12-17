@@ -4,6 +4,8 @@ import java.io.*;
 import java.lang.reflect.Field;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Paths;
+import java.security.DigestInputStream;
+import java.security.MessageDigest;
 import java.util.*;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.stream.Stream;
@@ -114,7 +116,20 @@ public class ResourceLoader {
 
             try {
                 int count = 0;
+                // Some client exports repeat the complete aggregate table for
+                // each alias. Register identical bytes once per resource type,
+                // including onLoad callbacks; distinct shards remain additive.
+                Map<String, String> firstAliasByHash = new HashMap<>();
                 for (String name : type.name()) {
+                    if (type.name().length > 1) {
+                        File file = new File(LunarCore.getConfig().getResourceDir() + "/ExcelOutput/" + name);
+                        String hash = resourceHash(file);
+                        String first = firstAliasByHash.putIfAbsent(hash, name);
+                        if (first != null) {
+                            LunarCore.getLogger().info("Skipping identical resource alias {} (same bytes as {}).", name, first);
+                            continue;
+                        }
+                    }
                     count += loadFromResource(resourceDefinition, type, name, map);
                 }
                 
@@ -125,6 +140,14 @@ public class ResourceLoader {
                 LunarCore.getLogger().error("Error loading resource file: " + Arrays.toString(type.name()), e);
             }
         }
+    }
+
+    private static String resourceHash(File file) throws Exception {
+        MessageDigest digest = MessageDigest.getInstance("SHA-256");
+        try (DigestInputStream input = new DigestInputStream(new FileInputStream(file), digest)) {
+            input.transferTo(OutputStream.nullOutputStream());
+        }
+        return HexFormat.of().formatHex(digest.digest());
     }
 
     private static <T> int loadFromResource(Class<T> c, ResourceType type, String fileName, ResourceMap<T> map) throws Exception {
@@ -261,6 +284,10 @@ public class ResourceLoader {
         
         threads.clear();
 
+        // Parse groups in parallel, then publish them in the floor's declared
+        // order. Completion order must not decide entity IDs or duplicate NPCs.
+        Map<FloorInfo, GroupInfo[]> parsedGroups = new IdentityHashMap<>();
+
         // Load floor + group infos
         for (FloorInfo floor : GameData.getFloorInfos().values()) {
             // Get loadable groups
@@ -270,6 +297,8 @@ public class ResourceLoader {
             if (dimension != null) {
                 loadableGroupList = dimension.getGroupIndexList();
             }
+            GroupInfo[] results = new GroupInfo[floor.getSimpleGroupList().size()];
+            parsedGroups.put(floor, results);
 
             // Load groups
             for (int index : loadableGroupList) {
@@ -299,10 +328,7 @@ public class ResourceLoader {
                         GroupInfo group = gson.fromJson(reader, GroupInfo.class);
                         group.setId(simpleGroup.getID());
                         
-                        // Load groups into the floor info
-                        synchronized (floor.getGroups()) {
-                            floor.getGroups().put(simpleGroup.getID(), group);
-                        }
+                        results[index] = group;
                     } catch (Exception e) {
                         e.printStackTrace();
                     }
@@ -325,6 +351,15 @@ public class ResourceLoader {
         
         // Finish loading floors
         for (FloorInfo floor : GameData.getFloorInfos().values()) {
+            var dimension = floor.getMainDimension();
+            if (dimension != null) {
+                GroupInfo[] results = parsedGroups.get(floor);
+                for (int index : dimension.getGroupIndexList()) {
+                    GroupInfo group = results[index];
+                    if (group != null) floor.getGroups().put(group.getId(), group);
+                }
+            }
+
             // Check if we are missing group infos TODO broken
             if (floor.getGroups().size() == 0) {
                 LunarCore.getLogger().warn("Floor " + floor.getFloorID() + " is missing group infos.");
@@ -388,7 +423,7 @@ public class ResourceLoader {
             String name = avatarExcel.getNameKey();
             File file = new File(LunarCore.getConfig().getResourceDir() + "/Config/ConfigAdventureAbility/LocalPlayer/LocalPlayer_" + name + "_Ability.json");
             if (!file.exists()) {
-                LunarCore.getLogger().warn("Maze ability is missing for avatar: " + name);
+                LunarCore.getLogger().warn("Maze ability is missing for avatar {} (name key: {}).", avatarExcel.getId(), name);
                 continue;
             }
 

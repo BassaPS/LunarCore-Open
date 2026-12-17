@@ -1,17 +1,13 @@
 package emu.lunarcore.server.packet.send;
 
-import emu.lunarcore.proto.SceneCastSkillCostMpScRspOuterClass.SceneCastSkillCostMpScRsp;
 import emu.lunarcore.server.packet.BasePacket;
 import emu.lunarcore.server.packet.CmdId;
+import emu.lunarcore.server.packet.NativeGameplay4752;
 
 public class PacketSceneCastSkillCostMpScRsp extends BasePacket {
 
     public PacketSceneCastSkillCostMpScRsp(int attackedGroupId) {
         super(CmdId.SceneCastSkillCostMpScRsp);
-
-        var data = SceneCastSkillCostMpScRsp.newInstance()
-                .setAttackedGroupId(attackedGroupId);
-
-        this.setData(data);
+        this.setData(NativeGameplay4752.encodeSceneCastSkillCostMpScRsp(0, attackedGroupId));
     }
 }

@@ -1,6 +1,7 @@
 package emu.lunarcore.game.challenge;
 
 import dev.morphia.annotations.Entity;
+import emu.lunarcore.LunarCore;
 import emu.lunarcore.data.GameData;
 import emu.lunarcore.data.excel.ChallengeExcel;
 import emu.lunarcore.game.battle.Battle;
@@ -11,12 +12,14 @@ import emu.lunarcore.game.scene.entity.EntityMonster;
 import emu.lunarcore.proto.BattleEndReasonOuterClass.BattleEndReason;
 import emu.lunarcore.proto.BattleEndStatusOuterClass.BattleEndStatus;
 import emu.lunarcore.proto.BattleStatisticsOuterClass.BattleStatistics;
+import emu.lunarcore.proto.BattleTargetListOuterClass.BattleTargetList;
 import emu.lunarcore.proto.ChallengeInfoOuterClass.ChallengeInfo;
 import emu.lunarcore.proto.ChallengeStatusOuterClass.ChallengeStatus;
 import emu.lunarcore.proto.ExtraLineupTypeOuterClass.ExtraLineupType;
 import emu.lunarcore.server.packet.CmdId;
 import emu.lunarcore.server.packet.send.PacketChallengeLineupNotify;
 import emu.lunarcore.server.packet.send.PacketChallengeSettleNotify;
+import emu.lunarcore.server.packet.send.PacketChallengeBossPhaseSettleNotify;
 import emu.lunarcore.server.packet.send.PacketEnterSceneByServerScNotify;
 import emu.lunarcore.server.packet.send.PacketSyncLineupNotify;
 import emu.lunarcore.util.Position;
@@ -36,6 +39,9 @@ public class ChallengeInstance extends PlayerGameInstance {
     private int currentExtraLineup;
     private int status;
     private boolean hasAvatarDied;
+    private boolean bossPhaseReady;
+    private int phaseStartRounds;
+    private boolean phaseStartHadDeath;
     
     @Setter private int savedMp;
     @Setter private int roundsLeft;
@@ -55,7 +61,8 @@ public class ChallengeInstance extends PlayerGameInstance {
         this.startPos = new Position();
         this.startRot = new Position();
         this.currentStage = 1;
-        this.roundsLeft = getExcel().isStory() ? 5 : excel.getChallengeCountDown();
+        this.roundsLeft = excel.getChallengeCountDown();
+        this.phaseStartRounds = this.roundsLeft;
         this.setStatus(ChallengeStatus.CHALLENGE_DOING);
         this.setCurrentExtraLineup(ExtraLineupType.LINEUP_CHALLENGE);
     }
@@ -85,7 +92,7 @@ public class ChallengeInstance extends PlayerGameInstance {
     }
     
     public int getTotalScore() {
-        return this.scoreStage1 + this.scoreStage2;
+        return Math.addExact(this.scoreStage1, this.scoreStage2);
     }
 
     public boolean isWin() {
@@ -108,10 +115,13 @@ public class ChallengeInstance extends PlayerGameInstance {
         // Set cycle limit
         battle.setRoundsLimit(this.getRoundsLeft());
         
-        // Add story buffs
-        if (this.getBuffs() != null) {
+        // Apply stage MazeBuff (e.g. Memory of Chaos Turbulence, Pure Fiction / AS base buff)
+        if (this.getExcel().getMazeBuffID() != 0) {
             battle.addBuff(this.getExcel().getMazeBuffID());
-            
+        }
+
+        // Add selected phase buffs (Pure Fiction / Apocalyptic Shadow)
+        if (this.getBuffs() != null && this.getCurrentStage() - 1 < this.getBuffs().size()) {
             int buffId = this.getBuffs().getInt(this.getCurrentStage() - 1);
             if (buffId != 0) {
                 battle.addBuff(buffId);
@@ -121,7 +131,8 @@ public class ChallengeInstance extends PlayerGameInstance {
         // Add story battle targets
         if (this.getExcel().getType() == ChallengeType.STORY) {
             // Add base score counter
-            battle.addBattleTarget(1, 10001, this.getTotalScore());
+            // Native FantasticStory continuous-wave score container, pinned M7H.
+            battle.addBattleTarget(1, 10003, this.getTotalScore());
             // Add battle targets from story excel
             for (int id : getExcel().getStoryExcel().getBattleTargetID()) {
                 battle.addBattleTarget(5, id, this.getTotalScore());
@@ -135,16 +146,16 @@ public class ChallengeInstance extends PlayerGameInstance {
     
     @Override
     public void onBattleFinish(Battle battle, BattleEndStatus result, BattleStatistics stats) {
-        // Add challenge score
-        if (this.isStory()) {
-            // Calculate score for current stage
-            int stageScore = stats.getChallengeScore() - this.getTotalScore();
-            // Set score
-            if (this.getCurrentStage() == 1) {
-                this.scoreStage1 = stageScore;
-            } else {
-                this.scoreStage2 = stageScore;
-            }
+        if (this.status != ChallengeStatus.CHALLENGE_DOING_VALUE || bossPhaseReady) return;
+        // A retreat never overwrites an already earned score. Native PF reports cumulative score.
+        if (this.isStory() && (result == BattleEndStatus.BATTLE_END_WIN || result == BattleEndStatus.BATTLE_END_LOSE)) {
+            long other = currentStage == 1 ? scoreStage2 : scoreStage1;
+            long score = Math.max(0L, Integer.toUnsignedLong(stats.getChallengeScore()) - other);
+            if (!recordStageScore(score)) return;
+        }
+        if (this.getType() == ChallengeType.BOSS
+                && (result == BattleEndStatus.BATTLE_END_WIN || result == BattleEndStatus.BATTLE_END_LOSE)) {
+            if (!recordStageScore(calculateBossScore(stats))) return;
         }
         
         // Handle result
@@ -160,13 +171,13 @@ public class ChallengeInstance extends PlayerGameInstance {
                 // Get monster count in stage
                 long monsters = getPlayer().getScene().getEntities().values().stream().filter(e -> e instanceof EntityMonster).count();
                 
-                if (monsters == 0) {
-                    this.advanceStage();
-                }
-                
                 // Calculate rounds left
-                if (!this.isStory()) {
+                if (this.getType() == ChallengeType.MEMORY) {
                     this.roundsLeft = Math.min(Math.max(this.roundsLeft - stats.getRoundCnt(), 1), this.roundsLeft);
+                }
+                if (monsters == 0) {
+                    if (this.getType() == ChallengeType.BOSS) this.finishBossPhase(stats);
+                    else this.advanceStage();
                 }
                 
                 // Set saved technique points (This will be restored if the player resets the challenge)
@@ -181,16 +192,132 @@ public class ChallengeInstance extends PlayerGameInstance {
                 break;
             default:
                 // Determine challenge result
-                if (this.isStory() && stats.getEndReason() == BattleEndReason.BATTLE_END_REASON_TURN_LIMIT) {
+                if (this.getType() == ChallengeType.BOSS && result == BattleEndStatus.BATTLE_END_LOSE) {
+                    this.finishBossPhase(stats);
+                } else if (this.isStory() && result == BattleEndStatus.BATTLE_END_LOSE) {
                     this.advanceStage();
                 } else {
                     // Fail challenge
                     this.setStatus(ChallengeStatus.CHALLENGE_FAILED);
+                    if (this.getType() == ChallengeType.BOSS)
+                        getPlayer().sendPacket(new PacketChallengeBossPhaseSettleNotify(this, null));
                     // Send challenge result data
                     getPlayer().sendPacket(new PacketChallengeSettleNotify(this));
                 }
                 break;
         }
+    }
+
+    /** Native protobuf maps have last-key-wins semantics; do not double count duplicate entries. */
+    public static BattleTargetList bossTargets(BattleStatistics stats) {
+        BattleTargetList targets = null;
+        for (var entry : stats.getBattleTargetInfo()) if (entry.getKey() == 1) targets = entry.getValue();
+        return targets;
+    }
+
+    public static long calculateBossScore(BattleStatistics stats) {
+        long score = 0;
+        var targets = bossTargets(stats);
+        if (targets != null)
+            for (var target : targets.getBattleTargetList()) score += Integer.toUnsignedLong(target.getProgress());
+        return score;
+    }
+
+    private boolean recordStageScore(long score) {
+        int other = currentStage == 1 ? scoreStage2 : scoreStage1;
+        if (score < 0 || score > Integer.MAX_VALUE - (long) other) {
+            this.setStatus(ChallengeStatus.CHALLENGE_FAILED);
+            if (getType() == ChallengeType.BOSS)
+                getPlayer().sendPacket(new PacketChallengeBossPhaseSettleNotify(this, null));
+            getPlayer().sendPacket(new PacketChallengeSettleNotify(this));
+            return false;
+        }
+        if (currentStage == 1) scoreStage1 = (int) score;
+        else scoreStage2 = (int) score;
+        return true;
+    }
+
+    private void finishBossPhase(BattleStatistics stats) {
+        if (currentStage >= excel.getStageNum()) {
+            this.setStatus(ChallengeStatus.CHALLENGE_FINISH);
+            this.stars = calculateStars();
+            getPlayer().getChallengeManager().addBossHistory(this);
+        } else {
+            // Keep this half and its score intact until the client explicitly enters phase two.
+            this.bossPhaseReady = true;
+        }
+        getPlayer().sendPacket(new PacketChallengeBossPhaseSettleNotify(this, bossTargets(stats)));
+        if (isWin()) getPlayer().sendPacket(new PacketChallengeSettleNotify(this));
+    }
+
+    public boolean enterNextBossPhase() {
+        if (getType() != ChallengeType.BOSS || !bossPhaseReady || currentStage >= excel.getStageNum()
+                || status != ChallengeStatus.CHALLENGE_DOING_VALUE || getPlayer().isInBattle()) return false;
+        if (!enterPhaseScene(currentStage + 1)) return false;
+        bossPhaseReady = false;
+        phaseStartRounds = roundsLeft;
+        phaseStartHadDeath = hasAvatarDied;
+        return true;
+    }
+
+    /** Native restart replays this phase; the other half's earned score remains intact. */
+    public boolean restartCurrentPhase() {
+        return restartPartialPhase(currentStage, 0);
+    }
+
+    public boolean restartPartialPhase(int stage, int buff) {
+        if (stage < 1 || stage > currentStage || stage > excel.getStageNum()) return false;
+        if (getPlayer().isInBattle()) getPlayer().forceQuitBattle();
+        if (!enterPhaseScene(stage)) return false;
+        var lineup = getPlayer().getCurrentLineup();
+        lineup.forEachAvatar(avatar -> {
+            avatar.setCurrentHp(lineup, 10000);
+            avatar.setCurrentSp(lineup, avatar.getMaxSp() / 2);
+        });
+        lineup.setMp(lineup.getMaxMp());
+        savedMp = lineup.getMp();
+        roundsLeft = stage == 1 ? excel.getChallengeCountDown() : phaseStartRounds;
+        hasAvatarDied = stage != 1 && phaseStartHadDeath;
+        if (currentStage == 1) { scoreStage1 = 0; scoreStage2 = 0; }
+        else scoreStage2 = 0;
+        if (buff != 0 && buffs != null && buffs.size() >= stage) buffs.set(stage - 1, buff);
+        stars = 0;
+        bossPhaseReady = false;
+        setStatus(ChallengeStatus.CHALLENGE_DOING);
+        getPlayer().sendPacket(new PacketSyncLineupNotify(lineup));
+        return true;
+    }
+
+    private boolean enterPhaseScene(int stage) {
+        int previousStage = currentStage;
+        int previousLineup = currentExtraLineup;
+        var previousScene = getScene();
+        currentStage = stage;
+        currentExtraLineup = stage == 1 ? ExtraLineupType.LINEUP_CHALLENGE_VALUE : ExtraLineupType.LINEUP_CHALLENGE_2_VALUE;
+        getPlayer().getLineupManager().setCurrentExtraLineup(currentExtraLineup, false);
+        int entry = stage == 2 && excel.getMapEntranceID2() != 0 ? excel.getMapEntranceID2() : excel.getMapEntranceID();
+        if (!getPlayer().enterScene(entry, 0, false)) {
+            currentStage = previousStage;
+            currentExtraLineup = previousLineup;
+            getPlayer().getLineupManager().setCurrentExtraLineup(previousLineup, false);
+            return false;
+        }
+        if (getScene() == previousScene) reloadCurrentStageEntities();
+        startPos.set(getPlayer().getPos());
+        startRot.set(getPlayer().getRot());
+        savedMp = getPlayer().getCurrentLineup().getMp();
+        getPlayer().sendPacket(new PacketChallengeLineupNotify(currentExtraLineup));
+        getPlayer().sendPacket(new PacketSyncLineupNotify(getPlayer().getCurrentLineup()));
+        return true;
+    }
+
+    public void reloadCurrentStageEntities() {
+        var entities = new java.util.ArrayList<>(getScene().getEntities().values());
+        for (var entity : entities) {
+            if (entity instanceof EntityMonster && (entity.getGroupId() == excel.getMazeGroupID1()
+                    || entity.getGroupId() == excel.getMazeGroupID2())) getScene().removeEntity(entity);
+        }
+        getScene().loadGroup(currentStage == 1 ? excel.getMazeGroupID1() : excel.getMazeGroupID2());
     }
     
     // Challenge logic
@@ -202,25 +329,26 @@ public class ChallengeInstance extends PlayerGameInstance {
             this.setStatus(ChallengeStatus.CHALLENGE_FINISH);
             this.stars = this.calculateStars();
             // Save history
-            getPlayer().getChallengeManager().addHistory(this.getChallengeId(), this.getStars(), this.getTotalScore(), this.getType() == ChallengeType.BOSS);
+            if (this.getType() == ChallengeType.STORY) getPlayer().getChallengeManager().addStoryHistory(this);
+            else getPlayer().getChallengeManager().addHistory(this.getChallengeId(), this.getStars(), this.getTotalScore(), false);
             // Send challenge result data
             getPlayer().sendPacket(new PacketChallengeSettleNotify(this));
         } else {
-            // Increment and reset stage
-            this.currentStage++;
-            // Load scene group for stage 2
-            this.getScene().loadGroup(excel.getMazeGroupID2());
-            // Change player line up
-            this.setCurrentExtraLineup(ExtraLineupType.LINEUP_CHALLENGE_2);
-            getPlayer().getLineupManager().setCurrentExtraLineup(this.getCurrentExtraLineup(), true);
-            getPlayer().sendPacket(new PacketChallengeLineupNotify(this.getCurrentExtraLineup()));
-            this.savedMp = getPlayer().getCurrentLineup().getMp();
-            // Move player TODO hacky
-            //getPlayer().moveTo(this.getStartPos(), this.getStartRot());
-            getPlayer().getPos().set(this.getStartPos());
-            getPlayer().getRot().set(this.getStartRot());
+            // The phase's entrance/anchor and actor set may differ even on the same floor.
+            if (!enterPhaseScene(this.currentStage + 1)) {
+                LunarCore.getLogger().warn("Challenge phase entry failed challenge={} stage={} next_entry={}",
+                        challengeId, currentStage + 1, excel.getMapEntranceID2());
+                this.setStatus(ChallengeStatus.CHALLENGE_FAILED);
+                getPlayer().sendPacket(new PacketChallengeSettleNotify(this));
+                return;
+            }
+            this.phaseStartRounds = roundsLeft;
+            this.phaseStartHadDeath = hasAvatarDied;
             getPlayer().getSession().send(CmdId.SyncServerSceneChangeNotify);
             getPlayer().getSession().send(new PacketEnterSceneByServerScNotify(this.getPlayer()));
+            LunarCore.getLogger().info("Challenge phase entered challenge={} phase={} entry={} avatars={} monsters={}",
+                    challengeId, currentStage, getPlayer().getEntryId(), getPlayer().getCurrentLineup().size(),
+                    getScene().getEntities().values().stream().filter(e -> e instanceof EntityMonster).count());
         }
     }
 
@@ -275,14 +403,15 @@ public class ChallengeInstance extends PlayerGameInstance {
         switch (this.getType()) {
             case STORY -> {
                 if (this.getBuffs() != null) {
-                    int buffId = this.getBuffs().getInt(this.getCurrentStage() - 1);
-                    proto.getMutableExtInfo().getMutableCurStoryBuffs().addBuffList(buffId);
+                    // Native PF consumers index by half (stage - 1), including zero-valued slots.
+                    for (int buffId : this.getBuffs())
+                        proto.getMutableExtInfo().getMutableCurStoryBuffs().addBuffList(buffId);
                 }
             }
             case BOSS -> {
                 if (this.getBuffs() != null) {
-                    int buffId = this.getBuffs().getInt(this.getCurrentStage() - 1);
-                    proto.getMutableExtInfo().getMutableCurBossBuffs().addBuffList(buffId);
+                    for (int buffId : this.getBuffs())
+                        proto.getMutableExtInfo().getMutableCurBossBuffs().addBuffList(buffId);
                 }
             }
             default -> {

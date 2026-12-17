@@ -1,0 +1,13 @@
+// Generated candidate. Install only after API and wire checks.
+syntax = "proto2";
+
+option java_package = "emu.lunarcore.proto";
+option java_outer_classname = "SceneEntityTeleportCsReqOuterClass";
+option java_multiple_files = false;
+
+import "EntityMotionOuterClass.proto";
+
+message SceneEntityTeleportCsReq {
+  optional .EntityMotion entity_motion = 3;
+  optional uint32 entry_id = 7;
+}

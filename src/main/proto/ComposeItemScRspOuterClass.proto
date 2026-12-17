@@ -1,0 +1,15 @@
+// Generated candidate. Install only after API and wire checks.
+syntax = "proto2";
+
+option java_package = "emu.lunarcore.proto";
+option java_outer_classname = "ComposeItemScRspOuterClass";
+option java_multiple_files = false;
+
+import "ItemListOuterClass.proto";
+
+message ComposeItemScRsp {
+  optional uint32 compose_id = 2;
+  optional uint32 count = 10;
+  optional uint32 retcode = 11;
+  optional .ItemList return_item_list = 13;
+}

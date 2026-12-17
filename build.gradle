@@ -29,6 +29,16 @@ targetCompatibility = JavaVersion.VERSION_21
 version = '2.0.0'
 
 var shouldGenerateProto = System.getenv("GENERATE_PROTO") == "true"
+if (shouldGenerateProto) {
+    // updateProto/clean removes the retained generated tree. During the
+    // version migration only reviewed closures have new .proto inputs.
+    def missingSchemas = fileTree('src/generated/main/emu/lunarcore/proto') {
+        include '*.java'
+    }.files.findAll { !file("src/main/proto/${it.name.replaceFirst(/\.java$/, '.proto')}").isFile() }
+    if (!missingSchemas.isEmpty()) {
+        throw new GradleException("Refusing partial proto regeneration: ${missingSchemas.size()} retained classes have no .proto input. Use the isolated generation/validation tools until the full source set is ready.")
+    }
+}
 System.out.println(shouldGenerateProto ?
         "Generating proto files" :
         "Skipping proto generation")
@@ -51,6 +61,9 @@ protobuf {
 
     generateProtoTasks {
         all().each { task ->
+            // Normal builds retain the reviewed generated sources. Proto
+            // regeneration is an explicit opt-in, including direct task calls.
+            task.onlyIf { shouldGenerateProto }
             task.builtins {
                 remove java
             }
@@ -141,6 +154,11 @@ jar {
 
     from('src/main/java') {
         include '*.xml'
+    }
+
+    from('third_party/ViaGenshin') {
+        into 'META-INF/licenses/ViaGenshin'
+        include 'LICENSE', 'NOTICE.md', 'SOURCE.json'
     }
 
     getDestinationDirectory().set(file("."))

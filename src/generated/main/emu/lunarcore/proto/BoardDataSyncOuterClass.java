@@ -10,7 +10,6 @@ import us.hebi.quickbuf.MessageFactory;
 import us.hebi.quickbuf.ProtoMessage;
 import us.hebi.quickbuf.ProtoSink;
 import us.hebi.quickbuf.ProtoSource;
-import us.hebi.quickbuf.RepeatedInt;
 import us.hebi.quickbuf.RepeatedMessage;
 import us.hebi.quickbuf.Utf8String;
 
@@ -22,22 +21,17 @@ public final class BoardDataSyncOuterClass {
     private static final long serialVersionUID = 0L;
 
     /**
-     * <code>optional .HeadIconFrameInfo head_icon_frame_info = 7;</code>
+     * <code>optional .HeadIconFrameInfo head_icon_frame_info = 1;</code>
      */
     private final HeadIconFrameInfoOuterClass.HeadIconFrameInfo headIconFrameInfo = HeadIconFrameInfoOuterClass.HeadIconFrameInfo.newInstance();
 
     /**
-     * <code>optional string signature = 1;</code>
+     * <code>optional string signature = 15;</code>
      */
     private final Utf8String signature = Utf8String.newEmptyInstance();
 
     /**
-     * <code>repeated uint32 unlocked_head_icon_frame_id_list = 15;</code>
-     */
-    private final RepeatedInt unlockedHeadIconFrameIdList = RepeatedInt.newEmptyInstance();
-
-    /**
-     * <code>repeated .HeadIcon unlocked_head_icon_list = 3;</code>
+     * <code>repeated .HeadIcon unlocked_head_icon_list = 13;</code>
      */
     private final RepeatedMessage<HeadIconOuterClass.HeadIcon> unlockedHeadIconList = RepeatedMessage.newEmptyInstance(HeadIconOuterClass.HeadIcon.getFactory());
 
@@ -52,7 +46,7 @@ public final class BoardDataSyncOuterClass {
     }
 
     /**
-     * <code>optional .HeadIconFrameInfo head_icon_frame_info = 7;</code>
+     * <code>optional .HeadIconFrameInfo head_icon_frame_info = 1;</code>
      * @return whether the headIconFrameInfo field is set
      */
     public boolean hasHeadIconFrameInfo() {
@@ -60,7 +54,7 @@ public final class BoardDataSyncOuterClass {
     }
 
     /**
-     * <code>optional .HeadIconFrameInfo head_icon_frame_info = 7;</code>
+     * <code>optional .HeadIconFrameInfo head_icon_frame_info = 1;</code>
      * @return this
      */
     public BoardDataSync clearHeadIconFrameInfo() {
@@ -70,7 +64,7 @@ public final class BoardDataSyncOuterClass {
     }
 
     /**
-     * <code>optional .HeadIconFrameInfo head_icon_frame_info = 7;</code>
+     * <code>optional .HeadIconFrameInfo head_icon_frame_info = 1;</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -84,7 +78,7 @@ public final class BoardDataSyncOuterClass {
     }
 
     /**
-     * <code>optional .HeadIconFrameInfo head_icon_frame_info = 7;</code>
+     * <code>optional .HeadIconFrameInfo head_icon_frame_info = 1;</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -98,7 +92,7 @@ public final class BoardDataSyncOuterClass {
     }
 
     /**
-     * <code>optional .HeadIconFrameInfo head_icon_frame_info = 7;</code>
+     * <code>optional .HeadIconFrameInfo head_icon_frame_info = 1;</code>
      * @param value the headIconFrameInfo to set
      * @return this
      */
@@ -110,7 +104,7 @@ public final class BoardDataSyncOuterClass {
     }
 
     /**
-     * <code>optional string signature = 1;</code>
+     * <code>optional string signature = 15;</code>
      * @return whether the signature field is set
      */
     public boolean hasSignature() {
@@ -118,7 +112,7 @@ public final class BoardDataSyncOuterClass {
     }
 
     /**
-     * <code>optional string signature = 1;</code>
+     * <code>optional string signature = 15;</code>
      * @return this
      */
     public BoardDataSync clearSignature() {
@@ -128,7 +122,7 @@ public final class BoardDataSyncOuterClass {
     }
 
     /**
-     * <code>optional string signature = 1;</code>
+     * <code>optional string signature = 15;</code>
      * @return the signature
      */
     public String getSignature() {
@@ -136,7 +130,7 @@ public final class BoardDataSyncOuterClass {
     }
 
     /**
-     * <code>optional string signature = 1;</code>
+     * <code>optional string signature = 15;</code>
      * @return internal {@code Utf8String} representation of signature for reading
      */
     public Utf8String getSignatureBytes() {
@@ -144,7 +138,7 @@ public final class BoardDataSyncOuterClass {
     }
 
     /**
-     * <code>optional string signature = 1;</code>
+     * <code>optional string signature = 15;</code>
      * @return internal {@code Utf8String} representation of signature for modifications
      */
     public Utf8String getMutableSignatureBytes() {
@@ -153,7 +147,7 @@ public final class BoardDataSyncOuterClass {
     }
 
     /**
-     * <code>optional string signature = 1;</code>
+     * <code>optional string signature = 15;</code>
      * @param value the signature to set
      * @return this
      */
@@ -164,7 +158,7 @@ public final class BoardDataSyncOuterClass {
     }
 
     /**
-     * <code>optional string signature = 1;</code>
+     * <code>optional string signature = 15;</code>
      * @param value the signature to set
      * @return this
      */
@@ -175,93 +169,25 @@ public final class BoardDataSyncOuterClass {
     }
 
     /**
-     * <code>repeated uint32 unlocked_head_icon_frame_id_list = 15;</code>
-     * @return whether the unlockedHeadIconFrameIdList field is set
+     * <code>repeated .HeadIcon unlocked_head_icon_list = 13;</code>
+     * @return whether the unlockedHeadIconList field is set
      */
-    public boolean hasUnlockedHeadIconFrameIdList() {
+    public boolean hasUnlockedHeadIconList() {
       return (bitField0_ & 0x00000004) != 0;
     }
 
     /**
-     * <code>repeated uint32 unlocked_head_icon_frame_id_list = 15;</code>
-     * @return this
-     */
-    public BoardDataSync clearUnlockedHeadIconFrameIdList() {
-      bitField0_ &= ~0x00000004;
-      unlockedHeadIconFrameIdList.clear();
-      return this;
-    }
-
-    /**
-     * <code>repeated uint32 unlocked_head_icon_frame_id_list = 15;</code>
-     *
-     * This method returns the internal storage object without modifying any has state.
-     * The returned object should not be modified and be treated as read-only.
-     *
-     * Use {@link #getMutableUnlockedHeadIconFrameIdList()} if you want to modify it.
-     *
-     * @return internal storage object for reading
-     */
-    public RepeatedInt getUnlockedHeadIconFrameIdList() {
-      return unlockedHeadIconFrameIdList;
-    }
-
-    /**
-     * <code>repeated uint32 unlocked_head_icon_frame_id_list = 15;</code>
-     *
-     * This method returns the internal storage object and sets the corresponding
-     * has state. The returned object will become part of this message and its
-     * contents may be modified as long as the has state is not cleared.
-     *
-     * @return internal storage object for modifications
-     */
-    public RepeatedInt getMutableUnlockedHeadIconFrameIdList() {
-      bitField0_ |= 0x00000004;
-      return unlockedHeadIconFrameIdList;
-    }
-
-    /**
-     * <code>repeated uint32 unlocked_head_icon_frame_id_list = 15;</code>
-     * @param value the unlockedHeadIconFrameIdList to add
-     * @return this
-     */
-    public BoardDataSync addUnlockedHeadIconFrameIdList(final int value) {
-      bitField0_ |= 0x00000004;
-      unlockedHeadIconFrameIdList.add(value);
-      return this;
-    }
-
-    /**
-     * <code>repeated uint32 unlocked_head_icon_frame_id_list = 15;</code>
-     * @param values the unlockedHeadIconFrameIdList to add
-     * @return this
-     */
-    public BoardDataSync addAllUnlockedHeadIconFrameIdList(final int... values) {
-      bitField0_ |= 0x00000004;
-      unlockedHeadIconFrameIdList.addAll(values);
-      return this;
-    }
-
-    /**
-     * <code>repeated .HeadIcon unlocked_head_icon_list = 3;</code>
-     * @return whether the unlockedHeadIconList field is set
-     */
-    public boolean hasUnlockedHeadIconList() {
-      return (bitField0_ & 0x00000008) != 0;
-    }
-
-    /**
-     * <code>repeated .HeadIcon unlocked_head_icon_list = 3;</code>
+     * <code>repeated .HeadIcon unlocked_head_icon_list = 13;</code>
      * @return this
      */
     public BoardDataSync clearUnlockedHeadIconList() {
-      bitField0_ &= ~0x00000008;
+      bitField0_ &= ~0x00000004;
       unlockedHeadIconList.clear();
       return this;
     }
 
     /**
-     * <code>repeated .HeadIcon unlocked_head_icon_list = 3;</code>
+     * <code>repeated .HeadIcon unlocked_head_icon_list = 13;</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -275,7 +201,7 @@ public final class BoardDataSyncOuterClass {
     }
 
     /**
-     * <code>repeated .HeadIcon unlocked_head_icon_list = 3;</code>
+     * <code>repeated .HeadIcon unlocked_head_icon_list = 13;</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -284,28 +210,28 @@ public final class BoardDataSyncOuterClass {
      * @return internal storage object for modifications
      */
     public RepeatedMessage<HeadIconOuterClass.HeadIcon> getMutableUnlockedHeadIconList() {
-      bitField0_ |= 0x00000008;
+      bitField0_ |= 0x00000004;
       return unlockedHeadIconList;
     }
 
     /**
-     * <code>repeated .HeadIcon unlocked_head_icon_list = 3;</code>
+     * <code>repeated .HeadIcon unlocked_head_icon_list = 13;</code>
      * @param value the unlockedHeadIconList to add
      * @return this
      */
     public BoardDataSync addUnlockedHeadIconList(final HeadIconOuterClass.HeadIcon value) {
-      bitField0_ |= 0x00000008;
+      bitField0_ |= 0x00000004;
       unlockedHeadIconList.add(value);
       return this;
     }
 
     /**
-     * <code>repeated .HeadIcon unlocked_head_icon_list = 3;</code>
+     * <code>repeated .HeadIcon unlocked_head_icon_list = 13;</code>
      * @param values the unlockedHeadIconList to add
      * @return this
      */
     public BoardDataSync addAllUnlockedHeadIconList(final HeadIconOuterClass.HeadIcon... values) {
-      bitField0_ |= 0x00000008;
+      bitField0_ |= 0x00000004;
       unlockedHeadIconList.addAll(values);
       return this;
     }
@@ -317,7 +243,6 @@ public final class BoardDataSyncOuterClass {
         bitField0_ = other.bitField0_;
         headIconFrameInfo.copyFrom(other.headIconFrameInfo);
         signature.copyFrom(other.signature);
-        unlockedHeadIconFrameIdList.copyFrom(other.unlockedHeadIconFrameIdList);
         unlockedHeadIconList.copyFrom(other.unlockedHeadIconList);
       }
       return this;
@@ -335,9 +260,6 @@ public final class BoardDataSyncOuterClass {
       if (other.hasSignature()) {
         getMutableSignatureBytes().copyFrom(other.signature);
       }
-      if (other.hasUnlockedHeadIconFrameIdList()) {
-        getMutableUnlockedHeadIconFrameIdList().addAll(other.unlockedHeadIconFrameIdList);
-      }
       if (other.hasUnlockedHeadIconList()) {
         getMutableUnlockedHeadIconList().addAll(other.unlockedHeadIconList);
       }
@@ -353,7 +275,6 @@ public final class BoardDataSyncOuterClass {
       bitField0_ = 0;
       headIconFrameInfo.clear();
       signature.clear();
-      unlockedHeadIconFrameIdList.clear();
       unlockedHeadIconList.clear();
       return this;
     }
@@ -367,7 +288,6 @@ public final class BoardDataSyncOuterClass {
       bitField0_ = 0;
       headIconFrameInfo.clearQuick();
       signature.clear();
-      unlockedHeadIconFrameIdList.clear();
       unlockedHeadIconList.clearQuick();
       return this;
     }
@@ -384,29 +304,22 @@ public final class BoardDataSyncOuterClass {
       return bitField0_ == other.bitField0_
         && (!hasHeadIconFrameInfo() || headIconFrameInfo.equals(other.headIconFrameInfo))
         && (!hasSignature() || signature.equals(other.signature))
-        && (!hasUnlockedHeadIconFrameIdList() || unlockedHeadIconFrameIdList.equals(other.unlockedHeadIconFrameIdList))
         && (!hasUnlockedHeadIconList() || unlockedHeadIconList.equals(other.unlockedHeadIconList));
     }
 
     @Override
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeRawByte((byte) 58);
+        output.writeRawByte((byte) 10);
         output.writeMessageNoTag(headIconFrameInfo);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        output.writeRawByte((byte) 10);
+        output.writeRawByte((byte) 122);
         output.writeStringNoTag(signature);
       }
       if ((bitField0_ & 0x00000004) != 0) {
-        for (int i = 0; i < unlockedHeadIconFrameIdList.length(); i++) {
-          output.writeRawByte((byte) 120);
-          output.writeUInt32NoTag(unlockedHeadIconFrameIdList.array()[i]);
-        }
-      }
-      if ((bitField0_ & 0x00000008) != 0) {
         for (int i = 0; i < unlockedHeadIconList.length(); i++) {
-          output.writeRawByte((byte) 26);
+          output.writeRawByte((byte) 106);
           output.writeMessageNoTag(unlockedHeadIconList.get(i));
         }
       }
@@ -422,9 +335,6 @@ public final class BoardDataSyncOuterClass {
         size += 1 + ProtoSink.computeStringSizeNoTag(signature);
       }
       if ((bitField0_ & 0x00000004) != 0) {
-        size += (1 * unlockedHeadIconFrameIdList.length()) + ProtoSink.computeRepeatedUInt32SizeNoTag(unlockedHeadIconFrameIdList);
-      }
-      if ((bitField0_ & 0x00000008) != 0) {
         size += (1 * unlockedHeadIconList.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(unlockedHeadIconList);
       }
       return size;
@@ -437,37 +347,28 @@ public final class BoardDataSyncOuterClass {
       int tag = input.readTag();
       while (true) {
         switch (tag) {
-          case 58: {
+          case 10: {
             // headIconFrameInfo
             input.readMessage(headIconFrameInfo);
             bitField0_ |= 0x00000001;
-            tag = input.readTag();
-            if (tag != 10) {
-              break;
-            }
-          }
-          case 10: {
-            // signature
-            input.readString(signature);
-            bitField0_ |= 0x00000002;
             tag = input.readTag();
             if (tag != 122) {
               break;
             }
           }
           case 122: {
-            // unlockedHeadIconFrameIdList [packed=true]
-            input.readPackedUInt32(unlockedHeadIconFrameIdList, tag);
-            bitField0_ |= 0x00000004;
+            // signature
+            input.readString(signature);
+            bitField0_ |= 0x00000002;
             tag = input.readTag();
-            if (tag != 26) {
+            if (tag != 106) {
               break;
             }
           }
-          case 26: {
+          case 106: {
             // unlockedHeadIconList
             tag = input.readRepeatedMessage(unlockedHeadIconList, tag);
-            bitField0_ |= 0x00000008;
+            bitField0_ |= 0x00000004;
             if (tag != 0) {
               break;
             }
@@ -480,12 +381,6 @@ public final class BoardDataSyncOuterClass {
               return this;
             }
             tag = input.readTag();
-            break;
-          }
-          case 120: {
-            // unlockedHeadIconFrameIdList [packed=false]
-            tag = input.readRepeatedUInt32(unlockedHeadIconFrameIdList, tag);
-            bitField0_ |= 0x00000004;
             break;
           }
         }
@@ -502,9 +397,6 @@ public final class BoardDataSyncOuterClass {
         output.writeString(FieldNames.signature, signature);
       }
       if ((bitField0_ & 0x00000004) != 0) {
-        output.writeRepeatedUInt32(FieldNames.unlockedHeadIconFrameIdList, unlockedHeadIconFrameIdList);
-      }
-      if ((bitField0_ & 0x00000008) != 0) {
         output.writeRepeatedMessage(FieldNames.unlockedHeadIconList, unlockedHeadIconList);
       }
       output.endObject();
@@ -540,24 +432,12 @@ public final class BoardDataSyncOuterClass {
             }
             break;
           }
-          case 1921266698:
-          case -1922067827: {
-            if (input.isAtField(FieldNames.unlockedHeadIconFrameIdList)) {
-              if (!input.trySkipNullValue()) {
-                input.readRepeatedUInt32(unlockedHeadIconFrameIdList);
-                bitField0_ |= 0x00000004;
-              }
-            } else {
-              input.skipUnknownField();
-            }
-            break;
-          }
           case 1875382586:
           case -1276395039: {
             if (input.isAtField(FieldNames.unlockedHeadIconList)) {
               if (!input.trySkipNullValue()) {
                 input.readRepeatedMessage(unlockedHeadIconList);
-                bitField0_ |= 0x00000008;
+                bitField0_ |= 0x00000004;
               }
             } else {
               input.skipUnknownField();
@@ -619,8 +499,6 @@ public final class BoardDataSyncOuterClass {
       static final FieldName headIconFrameInfo = FieldName.forField("headIconFrameInfo", "head_icon_frame_info");
 
       static final FieldName signature = FieldName.forField("signature");
-
-      static final FieldName unlockedHeadIconFrameIdList = FieldName.forField("unlockedHeadIconFrameIdList", "unlocked_head_icon_frame_id_list");
 
       static final FieldName unlockedHeadIconList = FieldName.forField("unlockedHeadIconList", "unlocked_head_icon_list");
     }

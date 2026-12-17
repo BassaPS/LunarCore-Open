@@ -8,6 +8,7 @@ import emu.lunarcore.proto.DoGachaScRspOuterClass.DoGachaScRsp;
 import emu.lunarcore.proto.GachaItemOuterClass.GachaItem;
 import emu.lunarcore.server.packet.BasePacket;
 import emu.lunarcore.server.packet.CmdId;
+import emu.lunarcore.server.packet.NativeGacha4752;
 import emu.lunarcore.server.packet.Retcode;
 
 public class PacketDoGachaScRsp extends BasePacket {
@@ -19,7 +20,7 @@ public class PacketDoGachaScRsp extends BasePacket {
     public PacketDoGachaScRsp(Retcode retcode) {
         super(CmdId.DoGachaScRsp);
 
-        this.setData(DoGachaScRsp.newInstance().setRetcode(retcode.getVal()));
+        this.setData(NativeGacha4752.encode(DoGachaScRsp.newInstance().setRetcode(retcode.getVal())));
     }
 
     public PacketDoGachaScRsp(Player player, GachaBanner banner, int num, List<GachaItem> items) {
@@ -34,6 +35,6 @@ public class PacketDoGachaScRsp extends BasePacket {
             data.addGachaItemList(item);
         }
 
-        this.setData(data);
+        this.setData(NativeGacha4752.encode(data));
     }
 }

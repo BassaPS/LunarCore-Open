@@ -1,0 +1,15 @@
+// Generated candidate. Install only after API and wire checks.
+syntax = "proto2";
+
+option java_package = "emu.lunarcore.proto";
+option java_outer_classname = "PlayerGetTokenScRspOuterClass";
+option java_multiple_files = false;
+
+import "BlackInfoOuterClass.proto";
+
+message PlayerGetTokenScRsp {
+  optional uint32 uid = 1;
+  optional uint32 retcode = 5;
+  optional .BlackInfo black_info = 8;
+  optional uint64 secret_key_seed = 14;
+}

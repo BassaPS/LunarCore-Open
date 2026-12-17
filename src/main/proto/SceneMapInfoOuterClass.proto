@@ -1,0 +1,26 @@
+// Generated candidate. Install only after API and wire checks.
+syntax = "proto2";
+
+option java_package = "emu.lunarcore.proto";
+option java_outer_classname = "SceneMapInfoOuterClass";
+option java_multiple_files = false;
+
+import "MapInfoGroupOuterClass.proto";
+import "MapPropInfoOuterClass.proto";
+import "MazeChestOuterClass.proto";
+import "SceneIdentifierInfoOuterClass.proto";
+
+message SceneMapInfo {
+  optional uint32 retcode = 3;
+  optional uint32 dimension_id = 4;
+  repeated uint32 lighten_section_list = 5 [packed = true];
+  repeated .MapPropInfo map_info_prop_list = 6;
+  repeated .MapInfoGroup group_list = 8;
+  repeated uint32 unlock_teleport_list = 9 [packed = true];
+  repeated .MazeChest chest_list = 11;
+  map<string, int32> floor_saved_value_map = 12;
+  optional uint32 entry_id = 13;
+  optional uint32 floor_id = 14;
+  optional .SceneIdentifierInfo scene_identifier = 1013;
+
+}

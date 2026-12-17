@@ -1,0 +1,8 @@
+// Reviewed partial projection: existing empty API retained, native Rogue arm11 added.
+syntax = "proto2";
+option java_package = "emu.lunarcore.proto";
+option java_outer_classname = "NpcExtraInfoOuterClass";
+import "RogueDialogueProtocol4752.proto";
+message NpcExtraInfo {
+  optional .lunar.dialogue4752.NpcRogueGameInfo rogue_game_info = 11;
+}

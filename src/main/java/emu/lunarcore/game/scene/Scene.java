@@ -9,6 +9,8 @@ import emu.lunarcore.data.excel.MazePlaneExcel;
 import emu.lunarcore.data.excel.SummonUnitExcel;
 import emu.lunarcore.game.avatar.GameAvatar;
 import emu.lunarcore.game.battle.Battle;
+import emu.lunarcore.game.challenge.peak.ChallengePeakEntityLoader;
+import emu.lunarcore.game.challenge.peak.ChallengePeakInstance;
 import emu.lunarcore.game.enums.PlaneType;
 import emu.lunarcore.game.scene.entity.*;
 import emu.lunarcore.game.scene.triggers.PropTrigger;
@@ -18,7 +20,6 @@ import emu.lunarcore.game.player.lineup.PlayerLineup;
 import emu.lunarcore.proto.MotionInfoOuterClass.MotionInfo;
 import emu.lunarcore.proto.SceneEntityGroupInfoOuterClass.SceneEntityGroupInfo;
 import emu.lunarcore.proto.SceneEntityGroupInfoOuterClass.SceneEntityGroupInfo.GroupPropertyMapEntry;
-import emu.lunarcore.proto.SceneGroupStateOuterClass.SceneGroupState;
 import emu.lunarcore.proto.SceneInfoOuterClass.SceneInfo;
 import emu.lunarcore.proto.MapPropDefInfoOuterClass.MapPropDefInfo;
 import emu.lunarcore.server.game.Tickable;
@@ -93,7 +94,12 @@ public class Scene implements Tickable {
         }
         
         // Use singleton to avoid allocating memory for a new entity loader everytime we create a scene
-        this.entityLoader = getExcel().getPlaneType().getSceneEntityLoader();
+        var instance = player.getInstance();
+        SceneEntityLoader instanceLoader = instance == null ? null : instance.getSceneEntityLoader(excel, floorId);
+        this.entityLoader = instanceLoader != null ? instanceLoader
+                : getExcel().getPlaneType() == PlaneType.Challenge
+                    && player.getInstance(ChallengePeakInstance.class) != null
+                    ? ChallengePeakEntityLoader.INSTANCE : getExcel().getPlaneType().getSceneEntityLoader();
 
         // Add avatar entities
         PlayerLineup lineup = getPlayer().getCurrentLineup();
@@ -114,7 +120,7 @@ public class Scene implements Tickable {
         if (floorInfo == null) return;
         
         // Spawn entities from groups
-        this.getPlaneType().getSceneEntityLoader().onSceneLoad(this);
+        this.entityLoader.onSceneLoad(this);
     }
     
     public PlaneType getPlaneType() {
@@ -128,7 +134,10 @@ public class Scene implements Tickable {
         }
     }
     
-    public void loadGroup(GroupInfo group) {
+    public synchronized void loadGroup(GroupInfo group) {
+        // Loaded membership is independent of whether a group has server entities
+        // or properties. The client also initializes empty server groups.
+        var sceneGroup = this.getGroups().computeIfAbsent(group.getId(), SceneGroup::new);
         // Add monsters
         if (group.getMonsterList() != null && group.getMonsterList().size() > 0) {
             for (MonsterInfo monsterInfo : group.getMonsterList()) {
@@ -167,8 +176,6 @@ public class Scene implements Tickable {
         
         // Add group properties
         if (group.getGroupPropertyMap() != null && group.getGroupPropertyMap().size() > 0) {
-            var sceneGroup = this.getGroups().computeIfAbsent(group.getId(), i -> new SceneGroup(i));
-            
             for (var property : group.getGroupPropertyMap().values()) {
                 sceneGroup.getProperties().put(property.getName(), property.getDefaultValue());
             }
@@ -484,18 +491,26 @@ public class Scene implements Tickable {
         // Set loaded flag
         this.loaded = true;
 
+        var instance = this.getPlayer().getInstance();
+
         // Proto
         var proto = SceneInfo.newInstance()
                 .setWorldId(this.getWorldId())
-                .setGameModeType(this.getExcel().getPlaneType().getVal())
+                // 4.7.52 initial-scene compatibility: M7H starts at version 1.
+                .setClientPosVersion(instance == null ? 1 : instance.getScenePositionVersion(this))
+                .setGameModeType(instance == null ? this.getExcel().getPlaneType().getVal() : instance.getSceneGameMode(this))
                 .setPlaneId(this.getPlaneId())
                 .setFloorId(this.getFloorId())
                 .setEntryId(this.getEntryId());
                 //.setSceneMissionInfo(this.getSceneMissionInfos());
         
         for (var extradata : this.getFloorInfo().getExtraDatas()) {
-            //LunarCore.getLogger().warn("[Saved Value] " + extradata.getName() + " : " + extradata.getMaxValue());
-            this.enableExtraData(proto, extradata.getName(), extradata.getMaxValue());
+            // Maximizing this developer flag activates client-only test groups whose
+            // DesignerBackup graphs are absent from the 4.7.52 client assets.
+            // Keep the resource default without changing other legacy unlock values.
+            int value = "Utility_IsDebug".equals(extradata.getName())
+                    ? extradata.getDefaultValue() : extradata.getMaxValue();
+            this.enableExtraData(proto, extradata.getName(), value);
         }
         
         // Get current lineup
@@ -535,7 +550,8 @@ public class Scene implements Tickable {
         // Add groups
         for (var sceneGroup : this.getGroups().values()) {
             // Get group
-            var group = groups.get(sceneGroup.getId());
+            var group = groups.computeIfAbsent(sceneGroup.getId(),
+                    id -> SceneEntityGroupInfo.newInstance().setGroupId(id));
             
             if (group != null && sceneGroup.getProperties().size() > 0) {
                 // Add group properties
@@ -548,14 +564,10 @@ public class Scene implements Tickable {
                 }
             }
             
-            // Add group states 
+            // No native route is proven for nonzero legacy group states.
             if (sceneGroup.getState() != 0) {
-                var state = SceneGroupState.newInstance()
-                        .setGroupId(sceneGroup.getId())
-                        .setState(sceneGroup.getState())
-                        .setIsDefault(true);
-                
-                proto.addGroupStateList(state);  
+                throw new UnsupportedOperationException(
+                        "4.7.52 scene group state serialization is unsupported: " + sceneGroup.getId());
             }
         }
 

@@ -54,6 +54,7 @@ public class Battle {
     // Callbacks
     @Setter private Consumer<SceneBattleInfo> onSerialize;
     @Setter private Consumer<Battle> onFinish;
+    @Setter private List<GameAvatar> overrideAvatars;
     
     private Battle(Player player, PlayerLineup lineup) {
         this.id = player.getNextBattleId();
@@ -229,29 +230,38 @@ public class Battle {
                 .setWorldLevel(player.getWorldLevel());
 
         // Add monster waves
+        int waveId = 1;
         for (var wave : this.getWaves()) {
-            proto.addMonsterWaveList(wave.toProto());
+            proto.addMonsterWaveList(wave.toProto().setWaveId(waveId++));
         }
         
         // Avatars
-        for (int i = 0; i < lineup.getAvatars().size(); i++) {
-            GameAvatar avatar = getPlayer().getAvatarById(lineup.getAvatars().get(i));
-            if (avatar == null) continue;
-            
-            // Add to proto
-            proto.addBattleAvatarList(avatar.toBattleProto(lineup, i));
-            
-            // Add buffs from avatars
-            if (avatar.getBuffs().size() > 0) {
-                for (var buffEntry : avatar.getBuffs().int2LongEntrySet()) {
-                    // Check expiry for buff
-                    if (buffEntry.getLongValue() < this.timestamp) {
-                        continue;
-                    }
-                    
-                    MazeBuff buff = this.addBuff(buffEntry.getIntKey(), i);
-                    if (buff != null) {
-                        buff.addTargetIndex(i);
+        if (this.overrideAvatars != null && !this.overrideAvatars.isEmpty()) {
+            for (int i = 0; i < this.overrideAvatars.size(); i++) {
+                GameAvatar avatar = this.overrideAvatars.get(i);
+                if (avatar == null) continue;
+                proto.addBattleAvatarList(avatar.toBattleProto(lineup, i));
+            }
+        } else {
+            for (int i = 0; i < lineup.getAvatars().size(); i++) {
+                GameAvatar avatar = getPlayer().getAvatarById(lineup.getAvatars().get(i));
+                if (avatar == null) continue;
+                
+                // Add to proto
+                proto.addBattleAvatarList(avatar.toBattleProto(lineup, i));
+                
+                // Add buffs from avatars
+                if (avatar.getBuffs().size() > 0) {
+                    for (var buffEntry : avatar.getBuffs().int2LongEntrySet()) {
+                        // Check expiry for buff
+                        if (buffEntry.getLongValue() < this.timestamp) {
+                            continue;
+                        }
+                        
+                        MazeBuff buff = this.addBuff(buffEntry.getIntKey(), i);
+                        if (buff != null) {
+                            buff.addTargetIndex(i);
+                        }
                     }
                 }
             }
@@ -293,21 +303,19 @@ public class Battle {
             }
         }
         
-        // Battle target map
-        if (this.battleTargets != null) {
-            // Build battle target map
-            for (int i = 1; i <= 5; i++) {
-                var battleTargetList = this.battleTargets.get(i);
-                var battleTargetEntry = BattleTargetInfoEntry.newInstance().setKey(i);
-                
-                if (battleTargetList == null) {
-                    battleTargetEntry.getMutableValue();
-                } else {
-                    battleTargetEntry.setValue(battleTargetList);
-                }
-                
-                proto.addBattleTargetInfo(battleTargetEntry);
+        // Native M7H always includes target slots 1..5, including empty values.
+        // Empty slots do not grant targets, rewards, or completion progress.
+        for (int i = 1; i <= 5; i++) {
+            var battleTargetList = this.battleTargets == null ? null : this.battleTargets.get(i);
+            var battleTargetEntry = BattleTargetInfoEntry.newInstance().setKey(i);
+
+            if (battleTargetList == null) {
+                battleTargetEntry.getMutableValue();
+            } else {
+                battleTargetEntry.setValue(battleTargetList);
             }
+
+            proto.addBattleTargetInfo(battleTargetEntry);
         }
         
         // Callback

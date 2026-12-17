@@ -20,7 +20,7 @@ public final class PlayerOutfitInfoOuterClass {
     private static final long serialVersionUID = 0L;
 
     /**
-     * <code>repeated uint32 outfit_id_list = 1;</code>
+     * <code>repeated uint32 outfit_id_list = 1 [packed = true];</code>
      */
     private final RepeatedInt outfitIdList = RepeatedInt.newEmptyInstance();
 
@@ -35,7 +35,7 @@ public final class PlayerOutfitInfoOuterClass {
     }
 
     /**
-     * <code>repeated uint32 outfit_id_list = 1;</code>
+     * <code>repeated uint32 outfit_id_list = 1 [packed = true];</code>
      * @return whether the outfitIdList field is set
      */
     public boolean hasOutfitIdList() {
@@ -43,7 +43,7 @@ public final class PlayerOutfitInfoOuterClass {
     }
 
     /**
-     * <code>repeated uint32 outfit_id_list = 1;</code>
+     * <code>repeated uint32 outfit_id_list = 1 [packed = true];</code>
      * @return this
      */
     public PlayerOutfitInfo clearOutfitIdList() {
@@ -53,7 +53,7 @@ public final class PlayerOutfitInfoOuterClass {
     }
 
     /**
-     * <code>repeated uint32 outfit_id_list = 1;</code>
+     * <code>repeated uint32 outfit_id_list = 1 [packed = true];</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -67,7 +67,7 @@ public final class PlayerOutfitInfoOuterClass {
     }
 
     /**
-     * <code>repeated uint32 outfit_id_list = 1;</code>
+     * <code>repeated uint32 outfit_id_list = 1 [packed = true];</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -81,7 +81,7 @@ public final class PlayerOutfitInfoOuterClass {
     }
 
     /**
-     * <code>repeated uint32 outfit_id_list = 1;</code>
+     * <code>repeated uint32 outfit_id_list = 1 [packed = true];</code>
      * @param value the outfitIdList to add
      * @return this
      */
@@ -92,7 +92,7 @@ public final class PlayerOutfitInfoOuterClass {
     }
 
     /**
-     * <code>repeated uint32 outfit_id_list = 1;</code>
+     * <code>repeated uint32 outfit_id_list = 1 [packed = true];</code>
      * @param values the outfitIdList to add
      * @return this
      */
@@ -162,10 +162,8 @@ public final class PlayerOutfitInfoOuterClass {
     @Override
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
-        for (int i = 0; i < outfitIdList.length(); i++) {
-          output.writeRawByte((byte) 8);
-          output.writeUInt32NoTag(outfitIdList.array()[i]);
-        }
+        output.writeRawByte((byte) 10);
+        output.writePackedUInt32NoTag(outfitIdList);
       }
     }
 
@@ -173,7 +171,8 @@ public final class PlayerOutfitInfoOuterClass {
     protected int computeSerializedSize() {
       int size = 0;
       if ((bitField0_ & 0x00000001) != 0) {
-        size += (1 * outfitIdList.length()) + ProtoSink.computeRepeatedUInt32SizeNoTag(outfitIdList);
+        final int dataSize = ProtoSink.computeRepeatedUInt32SizeNoTag(outfitIdList);
+        size += 1 + ProtoSink.computeDelimitedSize(dataSize);
       }
       return size;
     }

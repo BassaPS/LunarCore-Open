@@ -7,6 +7,7 @@ import emu.lunarcore.proto.RelicArchiveOuterClass.RelicArchive;
 import emu.lunarcore.server.packet.BasePacket;
 import emu.lunarcore.server.packet.CacheablePacket;
 import emu.lunarcore.server.packet.CmdId;
+import emu.lunarcore.server.packet.NativeArchive4752;
 
 @CacheablePacket
 public class PacketGetArchiveDataScRsp extends BasePacket {
@@ -40,6 +41,6 @@ public class PacketGetArchiveDataScRsp extends BasePacket {
             }
         }
 
-        this.setData(data);
+        this.setData(NativeArchive4752.encode(data));
     }
 }

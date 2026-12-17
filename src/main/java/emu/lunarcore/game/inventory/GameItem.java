@@ -16,6 +16,7 @@ import emu.lunarcore.data.excel.RelicSubAffixExcel;
 import emu.lunarcore.game.avatar.BaseAvatar;
 import emu.lunarcore.game.enums.AvatarPropertyType;
 import emu.lunarcore.game.enums.ItemMainType;
+import emu.lunarcore.game.enums.ItemSubType;
 import emu.lunarcore.game.player.Player;
 import emu.lunarcore.proto.EquipmentOuterClass.Equipment;
 import emu.lunarcore.proto.ItemOuterClass.Item;
@@ -24,6 +25,7 @@ import emu.lunarcore.proto.PileItemOuterClass.PileItem;
 import emu.lunarcore.proto.PlayerSyncScNotifyOuterClass.PlayerSyncScNotify;
 import emu.lunarcore.proto.RelicOuterClass.Relic;
 import emu.lunarcore.server.game.Syncable;
+import emu.lunarcore.server.packet.NativeHeadFrame4752;
 import emu.lunarcore.util.Utils;
 import emu.lunarcore.util.WeightedList;
 import it.unimi.dsi.fastutil.ints.IntOpenHashSet;
@@ -42,6 +44,40 @@ public class GameItem implements Syncable {
 
     private int itemId;
     private int count;
+    // Tierce grants are idempotent independently of the player document.
+    private List<Integer> tierceRewardGroups;
+
+    public boolean hasTierceReward(int groupId) {
+        return tierceRewardGroups != null && tierceRewardGroups.contains(groupId);
+    }
+
+    public boolean retainsTierceReceipts() {
+        return tierceRewardGroups != null && !tierceRewardGroups.isEmpty();
+    }
+
+    public void grantTierceReward(int groupId, int amount) {
+        if (hasTierceReward(groupId)) return;
+        if (groupId <= 0 || amount <= 0 || excel == null
+                || excel.getItemMainType().getTabType() != emu.lunarcore.game.inventory.tabs.InventoryTabType.MATERIAL)
+            throw new IllegalArgumentException("Invalid Tierce material grant");
+        int updated = Math.addExact(count, amount);
+        if (updated > excel.getPileLimit()) throw new IllegalStateException("Tierce reward exceeds pile limit");
+        int old = count;
+        if (tierceRewardGroups == null) tierceRewardGroups = new ArrayList<>();
+        count = updated; tierceRewardGroups.add(groupId);
+        try { save(); }
+        catch (RuntimeException failure) {
+            try {
+                var stored = id == null ? null : LunarCore.getGameDatabase().getObjectByField(GameItem.class, "_id", id);
+                if (stored != null && stored.ownerUid == ownerUid && stored.itemId == itemId && stored.hasTierceReward(groupId)) {
+                    count = stored.count; tierceRewardGroups = new ArrayList<>(stored.tierceRewardGroups);
+                    return;
+                }
+            } catch (RuntimeException readFailure) { failure.addSuppressed(readFailure); }
+            count = old; tierceRewardGroups.remove(Integer.valueOf(groupId));
+            throw failure;
+        }
+    }
 
     @Setter private int level;
     @Setter private int exp;
@@ -174,12 +210,15 @@ public class GameItem implements Syncable {
     }
 
     public boolean setEquipAvatar(BaseAvatar baseAvatar) {
-        if (baseAvatar == null && this.isEquipped()) {
-            this.equipAvatarId = null;
-            this.equipAvatar = null;
-            this.equipAvatarExcelId = 0; // Legacy field
-            return true;
-        } else if (this.equipAvatarId != baseAvatar.getId()) {
+        if (baseAvatar == null) {
+            if (this.equipAvatarId != null || this.equipAvatar != null || this.equipAvatarExcelId != 0) {
+                this.equipAvatarId = null;
+                this.equipAvatar = null;
+                this.equipAvatarExcelId = 0; // Legacy field
+                return true;
+            }
+            return false;
+        } else if (!java.util.Objects.equals(this.equipAvatarId, baseAvatar.getId()) || this.equipAvatar != baseAvatar) {
             this.equipAvatarId = baseAvatar.getId();
             this.equipAvatar = baseAvatar;
             this.equipAvatarExcelId = 0; // Legacy field
@@ -342,7 +381,7 @@ public class GameItem implements Syncable {
     // Database
 
     public void save() {
-        if (this.count > 0 && this.ownerUid > 0) {
+        if ((this.count > 0 || retainsTierceReceipts()) && this.ownerUid > 0) {
             LunarCore.getGameDatabase().save(this);
         } else if (this.getId() != null) {
             LunarCore.getGameDatabase().delete(this);
@@ -382,6 +421,11 @@ public class GameItem implements Syncable {
         var proto = Material.newInstance()
                 .setTid(this.getItemId())
                 .setNum(this.getCount());
+
+        var itemConfig = this.getExcel();
+        if (itemConfig != null && itemConfig.getItemSubType() == ItemSubType.HeadIconFrame) {
+            return NativeHeadFrame4752.withMaterialExpiry(proto, itemConfig);
+        }
         
         return proto;
     }

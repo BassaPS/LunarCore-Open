@@ -19,12 +19,12 @@ public final class StartTrialActivityScRspOuterClass {
     private static final long serialVersionUID = 0L;
 
     /**
-     * <code>optional uint32 retcode = 11;</code>
+     * <code>optional uint32 retcode = 6;</code>
      */
     private int retcode;
 
     /**
-     * <code>optional uint32 stage_id = 12;</code>
+     * <code>optional uint32 stage_id = 14;</code>
      */
     private int stageId;
 
@@ -39,7 +39,7 @@ public final class StartTrialActivityScRspOuterClass {
     }
 
     /**
-     * <code>optional uint32 retcode = 11;</code>
+     * <code>optional uint32 retcode = 6;</code>
      * @return whether the retcode field is set
      */
     public boolean hasRetcode() {
@@ -47,7 +47,7 @@ public final class StartTrialActivityScRspOuterClass {
     }
 
     /**
-     * <code>optional uint32 retcode = 11;</code>
+     * <code>optional uint32 retcode = 6;</code>
      * @return this
      */
     public StartTrialActivityScRsp clearRetcode() {
@@ -57,7 +57,7 @@ public final class StartTrialActivityScRspOuterClass {
     }
 
     /**
-     * <code>optional uint32 retcode = 11;</code>
+     * <code>optional uint32 retcode = 6;</code>
      * @return the retcode
      */
     public int getRetcode() {
@@ -65,7 +65,7 @@ public final class StartTrialActivityScRspOuterClass {
     }
 
     /**
-     * <code>optional uint32 retcode = 11;</code>
+     * <code>optional uint32 retcode = 6;</code>
      * @param value the retcode to set
      * @return this
      */
@@ -76,7 +76,7 @@ public final class StartTrialActivityScRspOuterClass {
     }
 
     /**
-     * <code>optional uint32 stage_id = 12;</code>
+     * <code>optional uint32 stage_id = 14;</code>
      * @return whether the stageId field is set
      */
     public boolean hasStageId() {
@@ -84,7 +84,7 @@ public final class StartTrialActivityScRspOuterClass {
     }
 
     /**
-     * <code>optional uint32 stage_id = 12;</code>
+     * <code>optional uint32 stage_id = 14;</code>
      * @return this
      */
     public StartTrialActivityScRsp clearStageId() {
@@ -94,7 +94,7 @@ public final class StartTrialActivityScRspOuterClass {
     }
 
     /**
-     * <code>optional uint32 stage_id = 12;</code>
+     * <code>optional uint32 stage_id = 14;</code>
      * @return the stageId
      */
     public int getStageId() {
@@ -102,7 +102,7 @@ public final class StartTrialActivityScRspOuterClass {
     }
 
     /**
-     * <code>optional uint32 stage_id = 12;</code>
+     * <code>optional uint32 stage_id = 14;</code>
      * @param value the stageId to set
      * @return this
      */
@@ -177,11 +177,11 @@ public final class StartTrialActivityScRspOuterClass {
     @Override
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeRawByte((byte) 88);
+        output.writeRawByte((byte) 48);
         output.writeUInt32NoTag(retcode);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        output.writeRawByte((byte) 96);
+        output.writeRawByte((byte) 112);
         output.writeUInt32NoTag(stageId);
       }
     }
@@ -205,16 +205,16 @@ public final class StartTrialActivityScRspOuterClass {
       int tag = input.readTag();
       while (true) {
         switch (tag) {
-          case 88: {
+          case 48: {
             // retcode
             retcode = input.readUInt32();
             bitField0_ |= 0x00000001;
             tag = input.readTag();
-            if (tag != 96) {
+            if (tag != 112) {
               break;
             }
           }
-          case 96: {
+          case 112: {
             // stageId
             stageId = input.readUInt32();
             bitField0_ |= 0x00000002;

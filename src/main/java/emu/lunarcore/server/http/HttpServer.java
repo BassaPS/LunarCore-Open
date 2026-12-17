@@ -83,15 +83,24 @@ public class HttpServer {
                 // Clear regions first
                 this.regions.clear();
                 
-                // Pull region infos from database
-                LunarCore.getAccountDatabase().getObjects(RegionInfo.class)
-                    .forEach(region -> {
-                        this.regions.put(region.getId(), region);
-                    });
-
                 // Serialize to proto
                 DispatchRegionData regionData = DispatchRegionData.newInstance();
-                regions.values().stream().map(RegionInfo::toProto).forEach(regionData::addRegionList);
+                if (this.getType().runGame() && LunarCore.getGameServer() != null) {
+                    RegionInfo active = new RegionInfo(LunarCore.getGameServer());
+                    this.regions.put(active.getId(), active);
+                    regionData.setTopSeverRegionName(active.getId());
+                    regionData.addRegionList(active.toProto());
+                } else {
+                    // Pull region infos from database for dispatch-only mode
+                    LunarCore.getAccountDatabase().getObjects(RegionInfo.class)
+                        .forEach(region -> {
+                            this.regions.put(region.getId(), region);
+                        });
+                    regions.values().stream().map(RegionInfo::toProto).forEach(regionData::addRegionList);
+                    if (!regions.isEmpty()) {
+                        regionData.setTopSeverRegionName(regions.values().iterator().next().getId());
+                    }
+                }
                 
                 // Set region list cache
                 this.regionList = Utils.base64Encode(regionData.toByteArray());
@@ -160,11 +169,14 @@ public class HttpServer {
         // === AUTHENTICATION v2 === hkrpg-sdk-os-static.hoyoverse.com
         
         // Username & Password login (from client). Returns a session key to the client.
-        getApp().post("/hkrpg_global/account/ma-passport/api/appLoginByPassword", new AppLoginHandler());
+        AppLoginHandler appLoginHandler = new AppLoginHandler();
+        getApp().post("/hkrpg_global/account/ma-passport/api/appLoginByPassword", appLoginHandler);
+        getApp().post("/account/ma-passport/api/appLoginByPassword", appLoginHandler);
         getApp().post("/hkrpg_global/account/ma-passport/token/verifySToken", new HttpJsonResponse("{}"));
         
         // Config
         getApp().post("/hkrpg_global/account/ma-passport/api/getConfig", new HttpJsonResponse("{\"retcode\":0,\"message\":\"OK\",\"data\":{\"ip\":null,\"tick_marketing_email\":true,\"area_wl\":[],\"realname_wl\":[],\"show_birthday\":false,\"age_gate_enabled\":false,\"age_gate_country_wl\":[]}}"));
+        getApp().post("/account/ma-passport/api/getConfig", new HttpJsonResponse("{\"retcode\":0,\"message\":\"OK\",\"data\":{\"ip\":null,\"tick_marketing_email\":true,\"area_wl\":[],\"realname_wl\":[],\"show_birthday\":false,\"age_gate_enabled\":false,\"age_gate_country_wl\":[]}}"));
         
         // Config
         getApp().get("/hkrpg_global/combo/granter/api/getConfig", new HttpJsonResponse("{\"retcode\":0,\"message\":\"OK\",\"data\":{\"protocol\":true,\"qr_enabled\":false,\"log_level\":\"INFO\",\"announce_url\":\"\",\"push_alias_type\":0,\"disable_ysdk_guard\":true,\"enable_announce_pic_popup\":false,\"app_name\":\"崩�??RPG\",\"qr_enabled_apps\":{\"bbs\":false,\"cloud\":false},\"qr_app_icons\":{\"app\":\"\",\"bbs\":\"\",\"cloud\":\"\"},\"qr_cloud_display_name\":\"\",\"enable_user_center\":true,\"functional_switch_configs\":{}}}"));
@@ -210,12 +222,23 @@ public class HttpServer {
     private void addGateServerRoutes() {
         // Gateway info
         getApp().get("/query_gateway", new QueryGatewayHandler());
-        
+        emu.lunarcore.server.http.srtools.SrToolsApi.register(getApp());
+
+        // Official hotfix CDN passthrough for launcher proxies that redirect *.starrails.com / *.bhsr.com
+        HotfixCdnProxyHandler hotfixCdnProxy = new HotfixCdnProxyHandler();
+        for (String prefix : new String[]{"/design_data/<path>", "/asb/<path>", "/lua/<path>", "/ifix/<path>"}) {
+            getApp().get(prefix, hotfixCdnProxy);
+            getApp().head(prefix, hotfixCdnProxy);
+        }
+
         // Add mode
         this.modes.add("GATESERVER");
     }
 
  private void notFoundHandler(Context ctx) {
+        if (LunarCore.getConfig() != null && LunarCore.getConfig().getLogOptions().connections) {
+            LunarCore.getLogger().warn("[HttpServer] 404 Not Found: {} {}", ctx.method(), ctx.path());
+        }
         ctx.status(404);
         ctx.contentType(ContentType.TEXT_PLAIN);
         ctx.result("not found");

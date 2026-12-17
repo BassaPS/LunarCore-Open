@@ -20,32 +20,32 @@ public final class DisplayRelicInfoOuterClass {
     private static final long serialVersionUID = 0L;
 
     /**
-     * <code>optional uint32 level = 2;</code>
-     */
-    private int level;
-
-    /**
-     * <code>optional uint32 exp = 3;</code>
+     * <code>optional uint32 exp = 1;</code>
      */
     private int exp;
 
     /**
-     * <code>optional uint32 main_affix_id = 5;</code>
-     */
-    private int mainAffixId;
-
-    /**
-     * <code>optional uint32 tid = 7;</code>
+     * <code>optional uint32 tid = 3;</code>
      */
     private int tid;
 
     /**
-     * <code>optional uint32 slot = 15;</code>
+     * <code>optional uint32 main_affix_id = 7;</code>
+     */
+    private int mainAffixId;
+
+    /**
+     * <code>optional uint32 level = 10;</code>
+     */
+    private int level;
+
+    /**
+     * <code>optional uint32 slot = 13;</code>
      */
     private int slot;
 
     /**
-     * <code>repeated .RelicAffix sub_affix_list = 13;</code>
+     * <code>repeated .RelicAffix sub_affix_list = 4;</code>
      */
     private final RepeatedMessage<RelicAffixOuterClass.RelicAffix> subAffixList = RepeatedMessage.newEmptyInstance(RelicAffixOuterClass.RelicAffix.getFactory());
 
@@ -60,62 +60,25 @@ public final class DisplayRelicInfoOuterClass {
     }
 
     /**
-     * <code>optional uint32 level = 2;</code>
-     * @return whether the level field is set
+     * <code>optional uint32 exp = 1;</code>
+     * @return whether the exp field is set
      */
-    public boolean hasLevel() {
+    public boolean hasExp() {
       return (bitField0_ & 0x00000001) != 0;
     }
 
     /**
-     * <code>optional uint32 level = 2;</code>
-     * @return this
-     */
-    public DisplayRelicInfo clearLevel() {
-      bitField0_ &= ~0x00000001;
-      level = 0;
-      return this;
-    }
-
-    /**
-     * <code>optional uint32 level = 2;</code>
-     * @return the level
-     */
-    public int getLevel() {
-      return level;
-    }
-
-    /**
-     * <code>optional uint32 level = 2;</code>
-     * @param value the level to set
-     * @return this
-     */
-    public DisplayRelicInfo setLevel(final int value) {
-      bitField0_ |= 0x00000001;
-      level = value;
-      return this;
-    }
-
-    /**
-     * <code>optional uint32 exp = 3;</code>
-     * @return whether the exp field is set
-     */
-    public boolean hasExp() {
-      return (bitField0_ & 0x00000002) != 0;
-    }
-
-    /**
-     * <code>optional uint32 exp = 3;</code>
+     * <code>optional uint32 exp = 1;</code>
      * @return this
      */
     public DisplayRelicInfo clearExp() {
-      bitField0_ &= ~0x00000002;
+      bitField0_ &= ~0x00000001;
       exp = 0;
       return this;
     }
 
     /**
-     * <code>optional uint32 exp = 3;</code>
+     * <code>optional uint32 exp = 1;</code>
      * @return the exp
      */
     public int getExp() {
@@ -123,18 +86,55 @@ public final class DisplayRelicInfoOuterClass {
     }
 
     /**
-     * <code>optional uint32 exp = 3;</code>
+     * <code>optional uint32 exp = 1;</code>
      * @param value the exp to set
      * @return this
      */
     public DisplayRelicInfo setExp(final int value) {
-      bitField0_ |= 0x00000002;
+      bitField0_ |= 0x00000001;
       exp = value;
       return this;
     }
 
     /**
-     * <code>optional uint32 main_affix_id = 5;</code>
+     * <code>optional uint32 tid = 3;</code>
+     * @return whether the tid field is set
+     */
+    public boolean hasTid() {
+      return (bitField0_ & 0x00000002) != 0;
+    }
+
+    /**
+     * <code>optional uint32 tid = 3;</code>
+     * @return this
+     */
+    public DisplayRelicInfo clearTid() {
+      bitField0_ &= ~0x00000002;
+      tid = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 tid = 3;</code>
+     * @return the tid
+     */
+    public int getTid() {
+      return tid;
+    }
+
+    /**
+     * <code>optional uint32 tid = 3;</code>
+     * @param value the tid to set
+     * @return this
+     */
+    public DisplayRelicInfo setTid(final int value) {
+      bitField0_ |= 0x00000002;
+      tid = value;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 main_affix_id = 7;</code>
      * @return whether the mainAffixId field is set
      */
     public boolean hasMainAffixId() {
@@ -142,7 +142,7 @@ public final class DisplayRelicInfoOuterClass {
     }
 
     /**
-     * <code>optional uint32 main_affix_id = 5;</code>
+     * <code>optional uint32 main_affix_id = 7;</code>
      * @return this
      */
     public DisplayRelicInfo clearMainAffixId() {
@@ -152,7 +152,7 @@ public final class DisplayRelicInfoOuterClass {
     }
 
     /**
-     * <code>optional uint32 main_affix_id = 5;</code>
+     * <code>optional uint32 main_affix_id = 7;</code>
      * @return the mainAffixId
      */
     public int getMainAffixId() {
@@ -160,7 +160,7 @@ public final class DisplayRelicInfoOuterClass {
     }
 
     /**
-     * <code>optional uint32 main_affix_id = 5;</code>
+     * <code>optional uint32 main_affix_id = 7;</code>
      * @param value the mainAffixId to set
      * @return this
      */
@@ -171,44 +171,44 @@ public final class DisplayRelicInfoOuterClass {
     }
 
     /**
-     * <code>optional uint32 tid = 7;</code>
-     * @return whether the tid field is set
+     * <code>optional uint32 level = 10;</code>
+     * @return whether the level field is set
      */
-    public boolean hasTid() {
+    public boolean hasLevel() {
       return (bitField0_ & 0x00000008) != 0;
     }
 
     /**
-     * <code>optional uint32 tid = 7;</code>
+     * <code>optional uint32 level = 10;</code>
      * @return this
      */
-    public DisplayRelicInfo clearTid() {
+    public DisplayRelicInfo clearLevel() {
       bitField0_ &= ~0x00000008;
-      tid = 0;
+      level = 0;
       return this;
     }
 
     /**
-     * <code>optional uint32 tid = 7;</code>
-     * @return the tid
+     * <code>optional uint32 level = 10;</code>
+     * @return the level
      */
-    public int getTid() {
-      return tid;
+    public int getLevel() {
+      return level;
     }
 
     /**
-     * <code>optional uint32 tid = 7;</code>
-     * @param value the tid to set
+     * <code>optional uint32 level = 10;</code>
+     * @param value the level to set
      * @return this
      */
-    public DisplayRelicInfo setTid(final int value) {
+    public DisplayRelicInfo setLevel(final int value) {
       bitField0_ |= 0x00000008;
-      tid = value;
+      level = value;
       return this;
     }
 
     /**
-     * <code>optional uint32 slot = 15;</code>
+     * <code>optional uint32 slot = 13;</code>
      * @return whether the slot field is set
      */
     public boolean hasSlot() {
@@ -216,7 +216,7 @@ public final class DisplayRelicInfoOuterClass {
     }
 
     /**
-     * <code>optional uint32 slot = 15;</code>
+     * <code>optional uint32 slot = 13;</code>
      * @return this
      */
     public DisplayRelicInfo clearSlot() {
@@ -226,7 +226,7 @@ public final class DisplayRelicInfoOuterClass {
     }
 
     /**
-     * <code>optional uint32 slot = 15;</code>
+     * <code>optional uint32 slot = 13;</code>
      * @return the slot
      */
     public int getSlot() {
@@ -234,7 +234,7 @@ public final class DisplayRelicInfoOuterClass {
     }
 
     /**
-     * <code>optional uint32 slot = 15;</code>
+     * <code>optional uint32 slot = 13;</code>
      * @param value the slot to set
      * @return this
      */
@@ -245,7 +245,7 @@ public final class DisplayRelicInfoOuterClass {
     }
 
     /**
-     * <code>repeated .RelicAffix sub_affix_list = 13;</code>
+     * <code>repeated .RelicAffix sub_affix_list = 4;</code>
      * @return whether the subAffixList field is set
      */
     public boolean hasSubAffixList() {
@@ -253,7 +253,7 @@ public final class DisplayRelicInfoOuterClass {
     }
 
     /**
-     * <code>repeated .RelicAffix sub_affix_list = 13;</code>
+     * <code>repeated .RelicAffix sub_affix_list = 4;</code>
      * @return this
      */
     public DisplayRelicInfo clearSubAffixList() {
@@ -263,7 +263,7 @@ public final class DisplayRelicInfoOuterClass {
     }
 
     /**
-     * <code>repeated .RelicAffix sub_affix_list = 13;</code>
+     * <code>repeated .RelicAffix sub_affix_list = 4;</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -277,7 +277,7 @@ public final class DisplayRelicInfoOuterClass {
     }
 
     /**
-     * <code>repeated .RelicAffix sub_affix_list = 13;</code>
+     * <code>repeated .RelicAffix sub_affix_list = 4;</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -291,7 +291,7 @@ public final class DisplayRelicInfoOuterClass {
     }
 
     /**
-     * <code>repeated .RelicAffix sub_affix_list = 13;</code>
+     * <code>repeated .RelicAffix sub_affix_list = 4;</code>
      * @param value the subAffixList to add
      * @return this
      */
@@ -302,7 +302,7 @@ public final class DisplayRelicInfoOuterClass {
     }
 
     /**
-     * <code>repeated .RelicAffix sub_affix_list = 13;</code>
+     * <code>repeated .RelicAffix sub_affix_list = 4;</code>
      * @param values the subAffixList to add
      * @return this
      */
@@ -317,10 +317,10 @@ public final class DisplayRelicInfoOuterClass {
       cachedSize = other.cachedSize;
       if ((bitField0_ | other.bitField0_) != 0) {
         bitField0_ = other.bitField0_;
-        level = other.level;
         exp = other.exp;
-        mainAffixId = other.mainAffixId;
         tid = other.tid;
+        mainAffixId = other.mainAffixId;
+        level = other.level;
         slot = other.slot;
         subAffixList.copyFrom(other.subAffixList);
       }
@@ -333,17 +333,17 @@ public final class DisplayRelicInfoOuterClass {
         return this;
       }
       cachedSize = -1;
-      if (other.hasLevel()) {
-        setLevel(other.level);
-      }
       if (other.hasExp()) {
         setExp(other.exp);
+      }
+      if (other.hasTid()) {
+        setTid(other.tid);
       }
       if (other.hasMainAffixId()) {
         setMainAffixId(other.mainAffixId);
       }
-      if (other.hasTid()) {
-        setTid(other.tid);
+      if (other.hasLevel()) {
+        setLevel(other.level);
       }
       if (other.hasSlot()) {
         setSlot(other.slot);
@@ -361,10 +361,10 @@ public final class DisplayRelicInfoOuterClass {
       }
       cachedSize = -1;
       bitField0_ = 0;
-      level = 0;
       exp = 0;
-      mainAffixId = 0;
       tid = 0;
+      mainAffixId = 0;
+      level = 0;
       slot = 0;
       subAffixList.clear();
       return this;
@@ -391,10 +391,10 @@ public final class DisplayRelicInfoOuterClass {
       }
       DisplayRelicInfo other = (DisplayRelicInfo) o;
       return bitField0_ == other.bitField0_
-        && (!hasLevel() || level == other.level)
         && (!hasExp() || exp == other.exp)
-        && (!hasMainAffixId() || mainAffixId == other.mainAffixId)
         && (!hasTid() || tid == other.tid)
+        && (!hasMainAffixId() || mainAffixId == other.mainAffixId)
+        && (!hasLevel() || level == other.level)
         && (!hasSlot() || slot == other.slot)
         && (!hasSubAffixList() || subAffixList.equals(other.subAffixList));
     }
@@ -402,28 +402,28 @@ public final class DisplayRelicInfoOuterClass {
     @Override
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeRawByte((byte) 16);
-        output.writeUInt32NoTag(level);
+        output.writeRawByte((byte) 8);
+        output.writeUInt32NoTag(exp);
       }
       if ((bitField0_ & 0x00000002) != 0) {
         output.writeRawByte((byte) 24);
-        output.writeUInt32NoTag(exp);
+        output.writeUInt32NoTag(tid);
       }
       if ((bitField0_ & 0x00000004) != 0) {
-        output.writeRawByte((byte) 40);
+        output.writeRawByte((byte) 56);
         output.writeUInt32NoTag(mainAffixId);
       }
       if ((bitField0_ & 0x00000008) != 0) {
-        output.writeRawByte((byte) 56);
-        output.writeUInt32NoTag(tid);
+        output.writeRawByte((byte) 80);
+        output.writeUInt32NoTag(level);
       }
       if ((bitField0_ & 0x00000010) != 0) {
-        output.writeRawByte((byte) 120);
+        output.writeRawByte((byte) 104);
         output.writeUInt32NoTag(slot);
       }
       if ((bitField0_ & 0x00000020) != 0) {
         for (int i = 0; i < subAffixList.length(); i++) {
-          output.writeRawByte((byte) 106);
+          output.writeRawByte((byte) 34);
           output.writeMessageNoTag(subAffixList.get(i));
         }
       }
@@ -433,16 +433,16 @@ public final class DisplayRelicInfoOuterClass {
     protected int computeSerializedSize() {
       int size = 0;
       if ((bitField0_ & 0x00000001) != 0) {
-        size += 1 + ProtoSink.computeUInt32SizeNoTag(level);
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(exp);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        size += 1 + ProtoSink.computeUInt32SizeNoTag(exp);
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(tid);
       }
       if ((bitField0_ & 0x00000004) != 0) {
         size += 1 + ProtoSink.computeUInt32SizeNoTag(mainAffixId);
       }
       if ((bitField0_ & 0x00000008) != 0) {
-        size += 1 + ProtoSink.computeUInt32SizeNoTag(tid);
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(level);
       }
       if ((bitField0_ & 0x00000010) != 0) {
         size += 1 + ProtoSink.computeUInt32SizeNoTag(slot);
@@ -460,9 +460,9 @@ public final class DisplayRelicInfoOuterClass {
       int tag = input.readTag();
       while (true) {
         switch (tag) {
-          case 16: {
-            // level
-            level = input.readUInt32();
+          case 8: {
+            // exp
+            exp = input.readUInt32();
             bitField0_ |= 0x00000001;
             tag = input.readTag();
             if (tag != 24) {
@@ -470,42 +470,42 @@ public final class DisplayRelicInfoOuterClass {
             }
           }
           case 24: {
-            // exp
-            exp = input.readUInt32();
+            // tid
+            tid = input.readUInt32();
             bitField0_ |= 0x00000002;
-            tag = input.readTag();
-            if (tag != 40) {
-              break;
-            }
-          }
-          case 40: {
-            // mainAffixId
-            mainAffixId = input.readUInt32();
-            bitField0_ |= 0x00000004;
             tag = input.readTag();
             if (tag != 56) {
               break;
             }
           }
           case 56: {
-            // tid
-            tid = input.readUInt32();
-            bitField0_ |= 0x00000008;
+            // mainAffixId
+            mainAffixId = input.readUInt32();
+            bitField0_ |= 0x00000004;
             tag = input.readTag();
-            if (tag != 120) {
+            if (tag != 80) {
               break;
             }
           }
-          case 120: {
+          case 80: {
+            // level
+            level = input.readUInt32();
+            bitField0_ |= 0x00000008;
+            tag = input.readTag();
+            if (tag != 104) {
+              break;
+            }
+          }
+          case 104: {
             // slot
             slot = input.readUInt32();
             bitField0_ |= 0x00000010;
             tag = input.readTag();
-            if (tag != 106) {
+            if (tag != 34) {
               break;
             }
           }
-          case 106: {
+          case 34: {
             // subAffixList
             tag = input.readRepeatedMessage(subAffixList, tag);
             bitField0_ |= 0x00000020;
@@ -531,16 +531,16 @@ public final class DisplayRelicInfoOuterClass {
     public void writeTo(final JsonSink output) throws IOException {
       output.beginObject();
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeUInt32(FieldNames.level, level);
+        output.writeUInt32(FieldNames.exp, exp);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        output.writeUInt32(FieldNames.exp, exp);
+        output.writeUInt32(FieldNames.tid, tid);
       }
       if ((bitField0_ & 0x00000004) != 0) {
         output.writeUInt32(FieldNames.mainAffixId, mainAffixId);
       }
       if ((bitField0_ & 0x00000008) != 0) {
-        output.writeUInt32(FieldNames.tid, tid);
+        output.writeUInt32(FieldNames.level, level);
       }
       if ((bitField0_ & 0x00000010) != 0) {
         output.writeUInt32(FieldNames.slot, slot);
@@ -558,10 +558,10 @@ public final class DisplayRelicInfoOuterClass {
       }
       while (!input.isAtEnd()) {
         switch (input.readFieldHash()) {
-          case 102865796: {
-            if (input.isAtField(FieldNames.level)) {
+          case 100893: {
+            if (input.isAtField(FieldNames.exp)) {
               if (!input.trySkipNullValue()) {
-                level = input.readUInt32();
+                exp = input.readUInt32();
                 bitField0_ |= 0x00000001;
               }
             } else {
@@ -569,10 +569,10 @@ public final class DisplayRelicInfoOuterClass {
             }
             break;
           }
-          case 100893: {
-            if (input.isAtField(FieldNames.exp)) {
+          case 114831: {
+            if (input.isAtField(FieldNames.tid)) {
               if (!input.trySkipNullValue()) {
-                exp = input.readUInt32();
+                tid = input.readUInt32();
                 bitField0_ |= 0x00000002;
               }
             } else {
@@ -592,10 +592,10 @@ public final class DisplayRelicInfoOuterClass {
             }
             break;
           }
-          case 114831: {
-            if (input.isAtField(FieldNames.tid)) {
+          case 102865796: {
+            if (input.isAtField(FieldNames.level)) {
               if (!input.trySkipNullValue()) {
-                tid = input.readUInt32();
+                level = input.readUInt32();
                 bitField0_ |= 0x00000008;
               }
             } else {
@@ -679,13 +679,13 @@ public final class DisplayRelicInfoOuterClass {
      * Contains name constants used for serializing JSON
      */
     static class FieldNames {
-      static final FieldName level = FieldName.forField("level");
-
       static final FieldName exp = FieldName.forField("exp");
+
+      static final FieldName tid = FieldName.forField("tid");
 
       static final FieldName mainAffixId = FieldName.forField("mainAffixId", "main_affix_id");
 
-      static final FieldName tid = FieldName.forField("tid");
+      static final FieldName level = FieldName.forField("level");
 
       static final FieldName slot = FieldName.forField("slot");
 

@@ -21,6 +21,10 @@ public class HandlerExpUpRelicCsReq extends PacketHandler {
 
         List<ItemParam> items = new ArrayList<>(req.getItemCostList().getItemList().length());
         for (ItemCost cost : req.getItemCostList().getItemList()) {
+            if (cost.hasBlindBoxPetUid()) {
+                session.send(new PacketExpUpRelicScRsp(null));
+                return;
+            }
             items.add(new ItemParam(cost));
         }
 

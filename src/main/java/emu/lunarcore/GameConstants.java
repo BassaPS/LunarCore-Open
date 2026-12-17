@@ -9,7 +9,7 @@ import emu.lunarcore.util.Position;
 import it.unimi.dsi.fastutil.ints.Int2IntMap;
 
 public class GameConstants {
-    public static String VERSION = "4.2.0";
+    public static String VERSION = "4.7.54";
     
     public static final ZoneOffset CURRENT_ZONEOFFSET = ZoneOffset.systemDefault().getRules().getOffset(Instant.now());
     public static final int CURRENT_TIMEZONE = CURRENT_ZONEOFFSET.getTotalSeconds() / 3600;
@@ -28,9 +28,7 @@ public class GameConstants {
     public static final int MAX_MP = 5; // Client doesnt like more than 5
     public static final int FARM_ELEMENT_STAMINA_COST = 30;
     
-    public static final Int2IntMap BONUS_MAX_MP = Int2IntMap.ofEntries(
-        Int2IntMap.entry(1408, 3)
-    );
+    public static final Int2IntMap BONUS_MAX_MP = it.unimi.dsi.fastutil.ints.Int2IntMaps.EMPTY_MAP;
 
     // Mission
     public static final int MISSION_STARTUP = 1000101;

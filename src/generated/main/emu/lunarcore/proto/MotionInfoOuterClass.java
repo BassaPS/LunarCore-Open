@@ -19,12 +19,12 @@ public final class MotionInfoOuterClass {
     private static final long serialVersionUID = 0L;
 
     /**
-     * <code>optional .Vector pos = 7;</code>
+     * <code>optional .Vector pos = 4;</code>
      */
     private final VectorOuterClass.Vector pos = VectorOuterClass.Vector.newInstance();
 
     /**
-     * <code>optional .Vector rot = 8;</code>
+     * <code>optional .Vector rot = 10;</code>
      */
     private final VectorOuterClass.Vector rot = VectorOuterClass.Vector.newInstance();
 
@@ -39,7 +39,7 @@ public final class MotionInfoOuterClass {
     }
 
     /**
-     * <code>optional .Vector pos = 7;</code>
+     * <code>optional .Vector pos = 4;</code>
      * @return whether the pos field is set
      */
     public boolean hasPos() {
@@ -47,7 +47,7 @@ public final class MotionInfoOuterClass {
     }
 
     /**
-     * <code>optional .Vector pos = 7;</code>
+     * <code>optional .Vector pos = 4;</code>
      * @return this
      */
     public MotionInfo clearPos() {
@@ -57,7 +57,7 @@ public final class MotionInfoOuterClass {
     }
 
     /**
-     * <code>optional .Vector pos = 7;</code>
+     * <code>optional .Vector pos = 4;</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -71,7 +71,7 @@ public final class MotionInfoOuterClass {
     }
 
     /**
-     * <code>optional .Vector pos = 7;</code>
+     * <code>optional .Vector pos = 4;</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -85,7 +85,7 @@ public final class MotionInfoOuterClass {
     }
 
     /**
-     * <code>optional .Vector pos = 7;</code>
+     * <code>optional .Vector pos = 4;</code>
      * @param value the pos to set
      * @return this
      */
@@ -96,7 +96,7 @@ public final class MotionInfoOuterClass {
     }
 
     /**
-     * <code>optional .Vector rot = 8;</code>
+     * <code>optional .Vector rot = 10;</code>
      * @return whether the rot field is set
      */
     public boolean hasRot() {
@@ -104,7 +104,7 @@ public final class MotionInfoOuterClass {
     }
 
     /**
-     * <code>optional .Vector rot = 8;</code>
+     * <code>optional .Vector rot = 10;</code>
      * @return this
      */
     public MotionInfo clearRot() {
@@ -114,7 +114,7 @@ public final class MotionInfoOuterClass {
     }
 
     /**
-     * <code>optional .Vector rot = 8;</code>
+     * <code>optional .Vector rot = 10;</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -128,7 +128,7 @@ public final class MotionInfoOuterClass {
     }
 
     /**
-     * <code>optional .Vector rot = 8;</code>
+     * <code>optional .Vector rot = 10;</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -142,7 +142,7 @@ public final class MotionInfoOuterClass {
     }
 
     /**
-     * <code>optional .Vector rot = 8;</code>
+     * <code>optional .Vector rot = 10;</code>
      * @param value the rot to set
      * @return this
      */
@@ -219,11 +219,11 @@ public final class MotionInfoOuterClass {
     @Override
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeRawByte((byte) 58);
+        output.writeRawByte((byte) 34);
         output.writeMessageNoTag(pos);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        output.writeRawByte((byte) 66);
+        output.writeRawByte((byte) 82);
         output.writeMessageNoTag(rot);
       }
     }
@@ -247,16 +247,16 @@ public final class MotionInfoOuterClass {
       int tag = input.readTag();
       while (true) {
         switch (tag) {
-          case 58: {
+          case 34: {
             // pos
             input.readMessage(pos);
             bitField0_ |= 0x00000001;
             tag = input.readTag();
-            if (tag != 66) {
+            if (tag != 82) {
               break;
             }
           }
-          case 66: {
+          case 82: {
             // rot
             input.readMessage(rot);
             bitField0_ |= 0x00000002;

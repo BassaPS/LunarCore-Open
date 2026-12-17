@@ -23,6 +23,10 @@ public class HandlerPVEBattleResultCsReq extends PacketHandler {
 
         if (battle != null) {
             session.send(new PacketPVEBattleResultScRsp(req, battle));
+            if (req.getEndStatus() == emu.lunarcore.proto.BattleEndStatusOuterClass.BattleEndStatus.BATTLE_END_WIN) {
+                int apGain = (battle.getMappingInfoId() > 0 || battle.getCocoonWave() > 0) ? 200 : 100;
+                session.getPlayer().getActivityManager().addDailyActivePointAndNotify(apGain);
+            }
         } else {
             session.send(new PacketPVEBattleResultScRsp());
         }

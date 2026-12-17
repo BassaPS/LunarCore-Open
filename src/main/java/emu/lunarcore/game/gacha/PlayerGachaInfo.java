@@ -1,5 +1,8 @@
 package emu.lunarcore.game.gacha;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import dev.morphia.annotations.Entity;
 import emu.lunarcore.GameConstants;
 import emu.lunarcore.game.avatar.GameAvatar;
@@ -14,27 +17,62 @@ public class PlayerGachaInfo {
     private PlayerGachaBannerInfo standardBanner;
     private PlayerGachaBannerInfo eventCharacterBanner;
     private PlayerGachaBannerInfo eventWeaponBanner;
+    private PlayerGachaBannerInfo newbieBanner;
+    private PlayerGachaBannerInfo collabCharacterBanner;
+    private PlayerGachaBannerInfo collabWeaponBanner;
     
     private int ceilingNum;
     @Setter private boolean ceilingClaimed;
+    private int newbiePulls;
+    @Setter private boolean newbieFiveStarClaimed;
+    /** Custom 7-character non-featured 5-star loss pool (星縁の誘い / Celestial Invitation). */
+    @Setter private List<Integer> customLossPool;
 
     public PlayerGachaInfo() {
         this.standardBanner = new PlayerGachaBannerInfo();
         this.eventCharacterBanner = new PlayerGachaBannerInfo();
         this.eventWeaponBanner = new PlayerGachaBannerInfo();
+        this.newbieBanner = new PlayerGachaBannerInfo();
+        this.collabCharacterBanner = new PlayerGachaBannerInfo();
+        this.collabWeaponBanner = new PlayerGachaBannerInfo();
     }
     
     public void addCeilingNum(int amount) {
         this.ceilingNum = Math.min(ceilingNum + amount, GameConstants.GACHA_CEILING_MAX);
     }
 
+    public void addNewbiePulls(int amount) {
+        this.newbiePulls = Math.min(this.newbiePulls + amount, 50);
+    }
+
+    public List<Integer> getCustomLossPool() {
+        if (this.customLossPool == null) {
+            this.customLossPool = new ArrayList<>();
+        }
+        return this.customLossPool;
+    }
+
     public PlayerGachaBannerInfo getBannerInfo(GachaType type) {
         if (type == GachaType.AvatarUp) {
+            if (this.eventCharacterBanner == null) this.eventCharacterBanner = new PlayerGachaBannerInfo();
             return this.eventCharacterBanner;
         } else if (type == GachaType.WeaponUp) {
+            if (this.eventWeaponBanner == null) this.eventWeaponBanner = new PlayerGachaBannerInfo();
             return this.eventWeaponBanner;
+        } else if (type == GachaType.CollaborationAvatarUp) {
+            if (this.collabCharacterBanner == null) this.collabCharacterBanner = new PlayerGachaBannerInfo();
+            return this.collabCharacterBanner;
+        } else if (type == GachaType.CollaborationWeaponUp) {
+            if (this.collabWeaponBanner == null) this.collabWeaponBanner = new PlayerGachaBannerInfo();
+            return this.collabWeaponBanner;
+        } else if (type == GachaType.Newbie) {
+            if (this.newbieBanner == null) {
+                this.newbieBanner = new PlayerGachaBannerInfo();
+            }
+            return this.newbieBanner;
         }
 
+        if (this.standardBanner == null) this.standardBanner = new PlayerGachaBannerInfo();
         return this.standardBanner;
     }
     

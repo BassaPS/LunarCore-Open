@@ -76,11 +76,24 @@ public class Mail {
     // Proto
     
     public ClientMail toProto() {
+        String displayTitle = this.getTitle();
+        String displaySender = this.getSender();
+        String displayContent = this.getContent();
+        if ("Welcome to a LunarCore server".equals(displayTitle)) {
+            var wm = LunarCore.getConfig() != null && LunarCore.getConfig().getServerOptions() != null
+                    ? LunarCore.getConfig().getServerOptions().getWelcomeMail()
+                    : null;
+            if (wm != null) {
+                if (wm.getTitle() != null && !wm.getTitle().isBlank()) displayTitle = wm.getTitle();
+                if (wm.getSender() != null && !wm.getSender().isBlank()) displaySender = wm.getSender();
+                if (wm.getContent() != null && !wm.getContent().isBlank()) displayContent = wm.getContent();
+            }
+        }
         var proto = ClientMail.newInstance()
                 .setId(this.getUniqueId())
-                .setTitle(this.getTitle())
-                .setContent(this.getContent())
-                .setSender(this.getSender())
+                .setTitle(displayTitle)
+                .setContent(displayContent)
+                .setSender(displaySender)
                 .setTime(this.getTime())
                 .setExpireTime(this.getExpiry())
                 .setIsRead(this.isRead());

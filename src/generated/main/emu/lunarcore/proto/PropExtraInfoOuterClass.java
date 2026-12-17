@@ -19,9 +19,14 @@ public final class PropExtraInfoOuterClass {
     private static final long serialVersionUID = 0L;
 
     /**
-     * <code>optional .PropTimelineInfo prop_timeline_info = 12;</code>
+     * <code>optional .PropTimelineInfo prop_timeline_info = 5;</code>
      */
     private final PropTimelineInfoOuterClass.PropTimelineInfo propTimelineInfo = PropTimelineInfoOuterClass.PropTimelineInfo.newInstance();
+
+    /**
+     * <code>optional .PropRogueInfo rogue_game_info = 13;</code>
+     */
+    private final PropRogueInfoOuterClass.PropRogueInfo rogueGameInfo = PropRogueInfoOuterClass.PropRogueInfo.newInstance();
 
     private PropExtraInfo() {
     }
@@ -34,7 +39,7 @@ public final class PropExtraInfoOuterClass {
     }
 
     /**
-     * <code>optional .PropTimelineInfo prop_timeline_info = 12;</code>
+     * <code>optional .PropTimelineInfo prop_timeline_info = 5;</code>
      * @return whether the propTimelineInfo field is set
      */
     public boolean hasPropTimelineInfo() {
@@ -42,7 +47,7 @@ public final class PropExtraInfoOuterClass {
     }
 
     /**
-     * <code>optional .PropTimelineInfo prop_timeline_info = 12;</code>
+     * <code>optional .PropTimelineInfo prop_timeline_info = 5;</code>
      * @return this
      */
     public PropExtraInfo clearPropTimelineInfo() {
@@ -52,7 +57,7 @@ public final class PropExtraInfoOuterClass {
     }
 
     /**
-     * <code>optional .PropTimelineInfo prop_timeline_info = 12;</code>
+     * <code>optional .PropTimelineInfo prop_timeline_info = 5;</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -66,7 +71,7 @@ public final class PropExtraInfoOuterClass {
     }
 
     /**
-     * <code>optional .PropTimelineInfo prop_timeline_info = 12;</code>
+     * <code>optional .PropTimelineInfo prop_timeline_info = 5;</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -80,7 +85,7 @@ public final class PropExtraInfoOuterClass {
     }
 
     /**
-     * <code>optional .PropTimelineInfo prop_timeline_info = 12;</code>
+     * <code>optional .PropTimelineInfo prop_timeline_info = 5;</code>
      * @param value the propTimelineInfo to set
      * @return this
      */
@@ -91,12 +96,70 @@ public final class PropExtraInfoOuterClass {
       return this;
     }
 
+    /**
+     * <code>optional .PropRogueInfo rogue_game_info = 13;</code>
+     * @return whether the rogueGameInfo field is set
+     */
+    public boolean hasRogueGameInfo() {
+      return (bitField0_ & 0x00000002) != 0;
+    }
+
+    /**
+     * <code>optional .PropRogueInfo rogue_game_info = 13;</code>
+     * @return this
+     */
+    public PropExtraInfo clearRogueGameInfo() {
+      bitField0_ &= ~0x00000002;
+      rogueGameInfo.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional .PropRogueInfo rogue_game_info = 13;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableRogueGameInfo()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public PropRogueInfoOuterClass.PropRogueInfo getRogueGameInfo() {
+      return rogueGameInfo;
+    }
+
+    /**
+     * <code>optional .PropRogueInfo rogue_game_info = 13;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public PropRogueInfoOuterClass.PropRogueInfo getMutableRogueGameInfo() {
+      bitField0_ |= 0x00000002;
+      return rogueGameInfo;
+    }
+
+    /**
+     * <code>optional .PropRogueInfo rogue_game_info = 13;</code>
+     * @param value the rogueGameInfo to set
+     * @return this
+     */
+    public PropExtraInfo setRogueGameInfo(final PropRogueInfoOuterClass.PropRogueInfo value) {
+      bitField0_ |= 0x00000002;
+      rogueGameInfo.copyFrom(value);
+      return this;
+    }
+
     @Override
     public PropExtraInfo copyFrom(final PropExtraInfo other) {
       cachedSize = other.cachedSize;
       if ((bitField0_ | other.bitField0_) != 0) {
         bitField0_ = other.bitField0_;
         propTimelineInfo.copyFrom(other.propTimelineInfo);
+        rogueGameInfo.copyFrom(other.rogueGameInfo);
       }
       return this;
     }
@@ -110,6 +173,9 @@ public final class PropExtraInfoOuterClass {
       if (other.hasPropTimelineInfo()) {
         getMutablePropTimelineInfo().mergeFrom(other.propTimelineInfo);
       }
+      if (other.hasRogueGameInfo()) {
+        getMutableRogueGameInfo().mergeFrom(other.rogueGameInfo);
+      }
       return this;
     }
 
@@ -121,6 +187,7 @@ public final class PropExtraInfoOuterClass {
       cachedSize = -1;
       bitField0_ = 0;
       propTimelineInfo.clear();
+      rogueGameInfo.clear();
       return this;
     }
 
@@ -132,6 +199,7 @@ public final class PropExtraInfoOuterClass {
       cachedSize = -1;
       bitField0_ = 0;
       propTimelineInfo.clearQuick();
+      rogueGameInfo.clearQuick();
       return this;
     }
 
@@ -145,14 +213,19 @@ public final class PropExtraInfoOuterClass {
       }
       PropExtraInfo other = (PropExtraInfo) o;
       return bitField0_ == other.bitField0_
-        && (!hasPropTimelineInfo() || propTimelineInfo.equals(other.propTimelineInfo));
+        && (!hasPropTimelineInfo() || propTimelineInfo.equals(other.propTimelineInfo))
+        && (!hasRogueGameInfo() || rogueGameInfo.equals(other.rogueGameInfo));
     }
 
     @Override
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeRawByte((byte) 98);
+        output.writeRawByte((byte) 42);
         output.writeMessageNoTag(propTimelineInfo);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeRawByte((byte) 106);
+        output.writeMessageNoTag(rogueGameInfo);
       }
     }
 
@@ -161,6 +234,9 @@ public final class PropExtraInfoOuterClass {
       int size = 0;
       if ((bitField0_ & 0x00000001) != 0) {
         size += 1 + ProtoSink.computeMessageSizeNoTag(propTimelineInfo);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        size += 1 + ProtoSink.computeMessageSizeNoTag(rogueGameInfo);
       }
       return size;
     }
@@ -172,10 +248,19 @@ public final class PropExtraInfoOuterClass {
       int tag = input.readTag();
       while (true) {
         switch (tag) {
-          case 98: {
+          case 42: {
             // propTimelineInfo
             input.readMessage(propTimelineInfo);
             bitField0_ |= 0x00000001;
+            tag = input.readTag();
+            if (tag != 106) {
+              break;
+            }
+          }
+          case 106: {
+            // rogueGameInfo
+            input.readMessage(rogueGameInfo);
+            bitField0_ |= 0x00000002;
             tag = input.readTag();
             if (tag != 0) {
               break;
@@ -201,6 +286,9 @@ public final class PropExtraInfoOuterClass {
       if ((bitField0_ & 0x00000001) != 0) {
         output.writeMessage(FieldNames.propTimelineInfo, propTimelineInfo);
       }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeMessage(FieldNames.rogueGameInfo, rogueGameInfo);
+      }
       output.endObject();
     }
 
@@ -217,6 +305,18 @@ public final class PropExtraInfoOuterClass {
               if (!input.trySkipNullValue()) {
                 input.readMessage(propTimelineInfo);
                 bitField0_ |= 0x00000001;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case 861291450:
+          case 250276022: {
+            if (input.isAtField(FieldNames.rogueGameInfo)) {
+              if (!input.trySkipNullValue()) {
+                input.readMessage(rogueGameInfo);
+                bitField0_ |= 0x00000002;
               }
             } else {
               input.skipUnknownField();
@@ -276,6 +376,8 @@ public final class PropExtraInfoOuterClass {
      */
     static class FieldNames {
       static final FieldName propTimelineInfo = FieldName.forField("propTimelineInfo", "prop_timeline_info");
+
+      static final FieldName rogueGameInfo = FieldName.forField("rogueGameInfo", "rogue_game_info");
     }
   }
 }

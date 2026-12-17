@@ -16,7 +16,7 @@ public class TrialManager extends BasePlayerManager {
     
     public TrialAvatar createTrialAvatar(int specialAvatarId) {
         // Get excels
-        var specialAvatarExcel = GameData.getSpecialAvatarExcelMap().get(specialAvatarId);
+        var specialAvatarExcel = GameData.getSpecialAvatarExcelMap().get(specialAvatarId, getPlayer().getWorldLevel());
         if (specialAvatarExcel == null) return null;
         
         var avatarExcel = GameData.getAvatarExcelMap().get(specialAvatarExcel.getAvatarID());

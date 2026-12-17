@@ -5,7 +5,7 @@ import emu.lunarcore.game.player.lineup.PlayerLineup;
 import emu.lunarcore.command.CommandArgs;
 import emu.lunarcore.command.CommandHandler;
 
-@Command(label = "energy", permission = "player.energy", requireTarget = true, desc = "/energy. Refills all characters energy in current lineup.")
+@Command(label = "energy", aliases = {"sp", "refillsp"}, permission = "player.energy", requireTarget = true, desc = "/energy - 現在編成キャラのEP（必殺技ゲージ）を全回復します")
 public class RefillSPCommand implements CommandHandler {
 
     @Override
@@ -17,7 +17,7 @@ public class RefillSPCommand implements CommandHandler {
         });
         lineup.refreshLineup();
         
-        args.sendMessage("Refilled SP for " + args.getTarget().getName());
+        args.sendMessage("編成中の全キャラクターのEPを全回復しました！");
     }
 
 }

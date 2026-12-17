@@ -1,0 +1,12 @@
+// Generated candidate. Install only after API and wire checks.
+syntax = "proto2";
+
+option java_package = "emu.lunarcore.proto";
+option java_outer_classname = "BattleTargetListOuterClass";
+option java_multiple_files = false;
+
+import "BattleTargetOuterClass.proto";
+
+message BattleTargetList {
+  repeated .BattleTarget battle_target_list = 1;
+}

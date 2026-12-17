@@ -47,6 +47,14 @@ public class GameServerPacketHandler {
     public void handle(GameSession session, int cmdId, byte[] data) {
         PacketHandler handler = this.handlers.get(cmdId);
 
+        if (cmdId != CmdId.PlayerHeartBeatCsReq && LunarCore.getLogger().isDebugEnabled()
+                && !(LunarCore.getConfig().getLogOptions().filterLoopingPackets
+                        && CmdIdUtils.IGNORED_LOG_PACKETS.contains(cmdId))) {
+            LunarCore.getLogger().debug("Game request cmd={} name={} state={} bytes={} handler={}",
+                    cmdId, CmdIdUtils.getCmdIdName(cmdId), session.getState(), data == null ? -1 : data.length,
+                    handler == null ? "missing" : handler.getClass().getSimpleName());
+        }
+
         if (handler != null) {
             try {
                 // Make sure session is ready for packets
@@ -75,7 +83,20 @@ public class GameServerPacketHandler {
             }
         }
 
-        // Log unhandled packets
-        //LunarCore.getLogger().info("Unhandled packet (" + cmdId + "): " + CmdIdUtils.getCmdIdName(cmdId));
+        if (handler == null) {
+            try {
+                // Explicit tutorial compatibility dispatch also works on a live
+                // server without mutating its handler registry from another thread.
+                if (NativeTutorial4752.tryHandleMissing(session, cmdId, data)) return;
+            } catch (Exception ex) {
+                ex.printStackTrace();
+                return;
+            }
+            if (NativeBootstrapQueries4752.tryHandle(session, cmdId, data)) return;
+            // Metadata only: diagnosing a new client command does not require
+            // logging authentication data or other packet contents.
+            LunarCore.getLogger().debug("No handler for command {} ({}) in state {}",
+                    cmdId, CmdIdUtils.getCmdIdName(cmdId), session.getState());
+        }
     }
 }

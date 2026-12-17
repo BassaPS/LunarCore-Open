@@ -28,7 +28,7 @@ public class ChatManager extends BasePlayerManager {
     }
     
     public void addChatMessage(ChatMessage message) {
-        // Get sender
+        // Conversation partner UID (always the other side, e.g. 99 for basaps bot)
         int targetPlayerUid = this.getPlayer().getUid() == message.getToUid() ? message.getFromUid() : message.getToUid();
         // Add to chat history
         if (GameConstants.MAX_CHAT_HISTORY > 0) {
@@ -40,23 +40,48 @@ public class ChatManager extends BasePlayerManager {
                 list.remove(0);
             }
         }
-        // Send to client
-        getPlayer().sendPacket(new PacketRevcMsgScNotify(message));
+        // Send to client with source_uid = conversation partner UID (4.7.52 RevcMsgScNotify)
+        getPlayer().sendPacket(new PacketRevcMsgScNotify(targetPlayerUid, message));
     }
 
     public void sendChat(int targetUid, String text) {
         // Sanity checks
-        if (text == null || text.length() == 0) {
+        if (text == null || text.isBlank()) {
+            return;
+        }
+        String trimmed = text.trim();
+
+        // Direct chat with basaps command bot (UID 99)
+        if (targetUid == GameConstants.SERVER_CONSOLE_UID) {
+            // Echo player's own message into chat history & UI first (redact password commands)
+            String displayText = emu.lunarcore.command.CommandManager.redactSensitiveCommand(trimmed);
+            this.addChatMessage(new ChatMessage(this.getPlayer().getUid(), targetUid, displayText));
+            if (trimmed.charAt(0) == '!' || trimmed.charAt(0) == '/') {
+                LunarCore.getCommandManager().invoke(getPlayer(), trimmed);
+                return;
+            }
+            // Allow convenient direct keywords without leading slash in basaps chat
+            String firstToken = trimmed.split("\\s+")[0].toLowerCase();
+            if (firstToken.equals("ヘルプ") || firstToken.equals("コマンド")) {
+                LunarCore.getCommandManager().invoke(getPlayer(), "/help");
+                return;
+            }
+            if (LunarCore.getCommandManager().getCommands().containsKey(firstToken)) {
+                LunarCore.getCommandManager().invoke(getPlayer(), "/" + trimmed);
+                return;
+            }
+            getPlayer().sendMessage("【BASSAPS ボット】 コマンドは『/help』で確認できます。 ・/id 残骸 ・/craft ・/cosmetic ・/jade ・/wm 1行目||2行目");
             return;
         }
 
-        // Check if command
-        if (text.charAt(0) == '!' || text.charAt(0) == '/') {
-            LunarCore.getCommandManager().invoke(getPlayer(), text);
+        // Check if command in other chats
+        if (trimmed.charAt(0) == '!' || trimmed.charAt(0) == '/') {
+            LunarCore.getCommandManager().invoke(getPlayer(), trimmed);
             return;
         }
 
         // Get target
+        if (getPlayer().getServer() == null) return;
         Player target = getPlayer().getServer().getOnlinePlayerByUid(targetUid);
 
         if (target == null) {
@@ -64,7 +89,7 @@ public class ChatManager extends BasePlayerManager {
         }
         
         // Create chat packet
-        ChatMessage message = new ChatMessage(this.getPlayer().getUid(), targetUid, text);
+        ChatMessage message = new ChatMessage(this.getPlayer().getUid(), targetUid, trimmed);
         
         // Send to both players
         this.addChatMessage(message);
@@ -72,7 +97,13 @@ public class ChatManager extends BasePlayerManager {
     }
 
     public void sendChat(int targetUid, int emote) {
+        if (targetUid == GameConstants.SERVER_CONSOLE_UID) {
+            this.addChatMessage(new ChatMessage(this.getPlayer().getUid(), targetUid, emote));
+            getPlayer().sendMessage("スタンプを受け取りました！コマンド一覧は /help です。");
+            return;
+        }
         // Get target
+        if (getPlayer().getServer() == null) return;
         Player target = getPlayer().getServer().getOnlinePlayerByUid(targetUid);
 
         if (target == null) {

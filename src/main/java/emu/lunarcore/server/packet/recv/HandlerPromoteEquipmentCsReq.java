@@ -5,6 +5,7 @@ import emu.lunarcore.server.game.GameSession;
 import emu.lunarcore.server.packet.CmdId;
 import emu.lunarcore.server.packet.Opcodes;
 import emu.lunarcore.server.packet.PacketHandler;
+import emu.lunarcore.server.packet.send.PacketPromoteEquipmentScRsp;
 
 @Opcodes(CmdId.PromoteEquipmentCsReq)
 public class HandlerPromoteEquipmentCsReq extends PacketHandler {
@@ -13,8 +14,9 @@ public class HandlerPromoteEquipmentCsReq extends PacketHandler {
     public void handle(GameSession session, byte[] data) throws Exception {
         var req = PromoteEquipmentCsReq.parseFrom(data);
 
-        session.getServer().getInventoryService().promoteEquipment(session.getPlayer(), req.getEquipmentUniqueId());
-        session.send(CmdId.PromoteEquipmentScRsp);
+        boolean success = session.getServer().getInventoryService().promoteEquipment(session.getPlayer(), req.getEquipmentUniqueId());
+        if (success) session.send(CmdId.PromoteEquipmentScRsp);
+        else session.send(PacketPromoteEquipmentScRsp.failure());
     }
 
 }

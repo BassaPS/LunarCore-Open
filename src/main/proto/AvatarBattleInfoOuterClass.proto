@@ -1,0 +1,18 @@
+// Generated candidate. Install only after API and wire checks.
+syntax = "proto2";
+
+option java_package = "emu.lunarcore.proto";
+option java_outer_classname = "AvatarBattleInfoOuterClass";
+option java_multiple_files = false;
+
+import "AvatarPropertyOuterClass.proto";
+import "AvatarTypeOuterClass.proto";
+
+message AvatarBattleInfo {
+  optional .AvatarType avatar_type = 1;
+  optional uint32 id = 2;
+  optional uint32 avatar_level = 3;
+  optional uint32 avatar_rank = 4;
+  optional uint32 avatar_promotion = 5;
+  optional .AvatarProperty avatar_status = 6;
+}

@@ -21,47 +21,50 @@ public class AppLoginHandler implements Handler {
 
     @Override
     public void handle(@NotNull Context ctx) throws Exception {
-        // Setup response
         NewLoginResJson res = new NewLoginResJson();
-
-        // CRITICAL TODO: DECRYPT THE REQUEST
-
-        // Parse request
         NewLoginReqJson req = JsonUtils.decode(ctx.body(), NewLoginReqJson.class);
 
-        // Validate
         if (req == null) {
             res.retcode = -202;
             res.message = "Error logging in";
+            send(ctx, res);
             return;
         }
-        
-        // Force account name
-        String accountName = LunarCore.getConfig().getLoginOptions().accountName;
-        
-        if (accountName.isBlank()) {
-            accountName = "player";
-        }
 
-        // Login - Get account data
-        Account account = LunarCore.getAccountDatabase().getObjectByField(Account.class, "username", accountName);
+        Account account = null;
+
+        if (req.account != null && !req.account.isBlank() && req.account.length() <= 320
+                && req.password != null && !req.password.isEmpty() && req.password.length() <= 128) {
+            Account candidate = AccountHelper.findByUsernameOrEmail(req.account);
+            if (candidate != null && candidate.hasPassword() && candidate.verifyPassword(req.password)) {
+                account = candidate;
+            }
+        }
 
         if (account == null) {
-            // Auto create an account for the player if allowed in the config
-            if (LunarCore.getConfig().getServerOptions().autoCreateAccount) {
-                account = AccountHelper.createAccount(accountName, null, 0);
-            } else {
-                res.retcode = -201;
-                res.message = "Username not found.";
+            String accountName = LunarCore.getConfig().getLoginOptions().accountName;
+            if (accountName == null || accountName.isBlank()) {
+                accountName = "player";
             }
-        } 
-        
-        if (account != null) {
-            res.message = "OK";
-            res.data = new VerifyData(account.getUid(), account.getEmail(), account.generateDispatchTokenV2());
+            account = LunarCore.getAccountDatabase().getObjectByField(Account.class, "username", accountName);
+            if (account == null && LunarCore.getConfig().getServerOptions().autoCreateAccount) {
+                account = AccountHelper.createAccount(accountName, null, 0);
+            }
         }
 
-        // Send result
+        if (account != null) {
+            res.retcode = 0;
+            res.message = "OK";
+            res.data = new VerifyData(account.getUid(), account.getEmail(), account.generateDispatchTokenV2());
+        } else {
+            res.retcode = -201;
+            res.message = "Account not found.";
+        }
+
+        send(ctx, res);
+    }
+
+    private static void send(Context ctx, NewLoginResJson res) {
         ctx.contentType(ContentType.APPLICATION_JSON);
         ctx.result(JsonUtils.encode(res));
     }

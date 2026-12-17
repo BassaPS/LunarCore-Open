@@ -1,0 +1,30 @@
+// Generated candidate. Install only after API and wire checks.
+syntax = "proto2";
+
+option java_package = "emu.lunarcore.proto";
+option java_outer_classname = "BattleAvatarOuterClass";
+option java_multiple_files = false;
+
+import "AvatarSkillTreeOuterClass.proto";
+import "AvatarTypeOuterClass.proto";
+import "BattleEquipmentOuterClass.proto";
+import "BattleRelicOuterClass.proto";
+import "SpBarInfoOuterClass.proto";
+
+message BattleAvatar {
+  optional .AvatarType avatar_type = 1;
+  optional uint32 id = 2;
+  optional uint32 level = 3;
+  optional uint32 rank = 4;
+  optional uint32 index = 5;
+  repeated .AvatarSkillTree skilltree_list = 6;
+  repeated .BattleEquipment equipment_list = 7;
+  optional uint32 hp = 8;
+  optional uint32 promotion = 10;
+  repeated .BattleRelic relic_list = 11;
+  optional uint32 world_level = 12;
+  optional uint32 assist_uid = 13;
+  optional .SpBarInfo sp_bar = 16;
+  optional uint32 avatar_enhance_id = 19;
+  repeated uint32 ex_rank_id_list = 20 [packed = true];
+}

@@ -1,0 +1,14 @@
+// Generated candidate. Install only after API and wire checks.
+syntax = "proto2";
+
+option java_package = "emu.lunarcore.proto";
+option java_outer_classname = "ComposeSelectedRelicScRspOuterClass";
+option java_multiple_files = false;
+
+import "ItemListOuterClass.proto";
+
+message ComposeSelectedRelicScRsp {
+  optional uint32 retcode = 4;
+  optional uint32 compose_id = 7;
+  optional .ItemList return_item_list = 14;
+}

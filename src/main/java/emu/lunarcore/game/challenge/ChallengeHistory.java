@@ -6,6 +6,7 @@ import dev.morphia.annotations.Entity;
 import dev.morphia.annotations.Id;
 import dev.morphia.annotations.Indexed;
 import emu.lunarcore.LunarCore;
+import emu.lunarcore.data.GameData;
 import emu.lunarcore.game.player.Player;
 import emu.lunarcore.proto.ChallengeOuterClass.Challenge;
 import lombok.AccessLevel;
@@ -39,7 +40,7 @@ public class ChallengeHistory {
     }
     
     public void setStars(int stars) {
-        this.stars = Math.max(this.stars, stars);
+        this.stars |= stars & 7;
     }
     
     public int getTotalStars() {
@@ -70,9 +71,20 @@ public class ChallengeHistory {
                 .setStars(this.getStars());
         
         if (this.extraData != null) {
-            var boss = proto.getMutableExtInfo().getMutableBossInfo();
-            boss.getMutableFirstNode();
-            boss.getMutableSecondNode();
+            var excel = GameData.getChallengeExcelMap().get(this.getChallengeId());
+            // Old total-only records keep their score. New PF records carry the two
+            // native score fields without incorrectly creating the AS union branch.
+            if (excel == null || excel.getType() != ChallengeType.STORY) {
+                var boss = proto.getMutableExtInfo().getMutableBossInfo();
+                boss.getMutableFirstNode().setMaxScore(extraData.getScore1()).setBuffId(extraData.getBuff1());
+                boss.getMutableSecondNode().setMaxScore(extraData.getScore2()).setBuffId(extraData.getBuff2());
+                if (extraData.isCompleted()) {
+                    boss.getMutableFirstNode().setIsWin(true);
+                    boss.getMutableSecondNode().setIsWin(true);
+                }
+            }
+            if (extraData.getScore1() > 0 || extraData.getScore2() > 0) proto.setScore(extraData.getScore1());
+            proto.setScoreTwo(extraData.getScore2());
         }
         
         return proto;
@@ -86,8 +98,13 @@ public class ChallengeHistory {
         LunarCore.getGameDatabase().save(this);
     }
     
-    @Entity(useDiscriminator = false)
+    @Getter @Setter @Entity(useDiscriminator = false)
     public static class ChallengeExtraHistory {
-        
+        private int score1;
+        private int score2;
+        private int buff1;
+        private int buff2;
+        // Additive: old documents lack this evidence and retain their previous output.
+        private boolean completed;
     }
 }

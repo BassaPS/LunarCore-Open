@@ -1,0 +1,28 @@
+// Generated candidate. Install only after API and wire checks.
+syntax = "proto2";
+
+option java_package = "emu.lunarcore.proto";
+option java_outer_classname = "PlayerSyncScNotifyOuterClass";
+option java_multiple_files = false;
+
+import "AvatarSyncOuterClass.proto";
+import "BoardDataSyncOuterClass.proto";
+import "EquipmentOuterClass.proto";
+import "MaterialOuterClass.proto";
+import "MissionSyncOuterClass.proto";
+import "PlayerBasicInfoOuterClass.proto";
+import "PlayerOutfitInfoOuterClass.proto";
+import "RelicOuterClass.proto";
+
+message PlayerSyncScNotify {
+  repeated .Relic relic_list = 2;
+  optional .MissionSync mission_sync = 6;
+  optional .AvatarSync avatar_sync = 7;
+  repeated uint32 del_equipment_list = 8 [packed = true];
+  optional .PlayerBasicInfo basic_info = 9;
+  repeated .Equipment equipment_list = 12;
+  repeated .Material material_list = 13;
+  repeated uint32 del_relic_list = 15 [packed = true];
+  optional .PlayerOutfitInfo player_outfit_data = 1330;
+  optional .BoardDataSync board_data_sync = 1880;
+}

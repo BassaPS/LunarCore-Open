@@ -6,6 +6,7 @@ import java.util.List;
 import emu.lunarcore.command.Command;
 import emu.lunarcore.command.CommandArgs;
 import emu.lunarcore.command.CommandHandler;
+import emu.lunarcore.command.JpTextMapCatalog;
 import emu.lunarcore.data.GameData;
 import emu.lunarcore.data.excel.ItemExcel;
 import emu.lunarcore.game.avatar.GameAvatar;
@@ -18,12 +19,16 @@ import emu.lunarcore.util.Utils;
         aliases = {"g", "item"}, 
         permission = "player.give", 
         requireTarget = true, 
-        desc = "/give [item id] x(amount) lv(level) r(rank) p(promotion). Gives the targeted player an item."
+        desc = "/give <ID> [x<数量>] [lv<レベル>] [r<凸/重畳>] [p<昇格>] - アイテム・キャラ・光円錐・遺物を付与します（ID検索は /id）"
 )
 public class GiveCommand implements CommandHandler {
 
     @Override
     public void execute(CommandArgs args) {
+        if (args.getList().isEmpty()) {
+            args.sendMessage("使い方: /give <ID> [x<数>] [lv<数> r<数> p<数>]\n例: /give 235 x1000（遺物残骸） / ID検索は /id <名前>");
+            return;
+        }
         // Setup items
         List<GameItem> items = new LinkedList<>();
         
@@ -37,23 +42,26 @@ public class GiveCommand implements CommandHandler {
             
             ItemExcel itemData = GameData.getItemExcelMap().get(itemId);
             if (itemData == null) {
-                args.sendMessage("Item \"" + arg + "\" does not exist!");
+                args.sendMessage("アイテムID「" + arg + "」は存在しません。/id " + arg + " で検索してみてください。");
                 continue;
             }
             
+            String jpName = JpTextMapCatalog.getItemName(itemId);
+            int actualCount = amount;
             // Add item
             if (itemData.getItemMainType() == ItemMainType.AvatarCard) {
                 // Add avatar to target
                 GameAvatar avatar = new GameAvatar(itemData.getId());
                 args.setProperties(avatar);
                 args.getTarget().addAvatar(avatar);
+                actualCount = 1;
             } else if (itemData.isEquippable()) {
                 // Make sure we dont go over the inventory limit
                 var tab = args.getTarget().getInventory().getTabByItemType(itemData.getItemMainType());
-                amount = Math.min(amount, tab.getAvailableCapacity());
+                actualCount = Math.min(amount, tab.getAvailableCapacity());
                 
                 // Add items
-                for (int i = 0; i < amount; i++) {
+                for (int i = 0; i < actualCount; i++) {
                     GameItem item = new GameItem(itemData);
                     args.setProperties(item);
                     
@@ -63,11 +71,13 @@ public class GiveCommand implements CommandHandler {
                 items.add(new GameItem(itemData, amount));
             }
             
-            // Send message
-            args.sendMessage("Giving " + args.getTarget().getName() + " " + amount + " of " + itemId);
+            // Send Japanese confirmation message
+            args.sendMessage("付与しました: " + jpName + " (ID:" + itemId + ") ×" + actualCount);
         }
         
         // Add to player inventory
-        args.getTarget().getInventory().addItems(items, true);
+        if (!items.isEmpty()) {
+            args.getTarget().getInventory().addItems(items, true);
+        }
     }
 }

@@ -1,0 +1,13 @@
+// Generated candidate. Install only after API and wire checks.
+syntax = "proto2";
+
+option java_package = "emu.lunarcore.proto";
+option java_outer_classname = "SceneNpcInfoOuterClass";
+option java_multiple_files = false;
+
+import "NpcExtraInfoOuterClass.proto";
+
+message SceneNpcInfo {
+  optional uint32 npc_id = 3;
+  optional .NpcExtraInfo extra_info = 15;
+}

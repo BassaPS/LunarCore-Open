@@ -20,17 +20,17 @@ public final class SetLineupNameScRspOuterClass {
     private static final long serialVersionUID = 0L;
 
     /**
-     * <code>optional uint32 retcode = 1;</code>
+     * <code>optional uint32 retcode = 2;</code>
      */
     private int retcode;
 
     /**
-     * <code>optional uint32 index = 11;</code>
+     * <code>optional uint32 index = 5;</code>
      */
     private int index;
 
     /**
-     * <code>optional string name = 10;</code>
+     * <code>optional string name = 1;</code>
      */
     private final Utf8String name = Utf8String.newEmptyInstance();
 
@@ -45,7 +45,7 @@ public final class SetLineupNameScRspOuterClass {
     }
 
     /**
-     * <code>optional uint32 retcode = 1;</code>
+     * <code>optional uint32 retcode = 2;</code>
      * @return whether the retcode field is set
      */
     public boolean hasRetcode() {
@@ -53,7 +53,7 @@ public final class SetLineupNameScRspOuterClass {
     }
 
     /**
-     * <code>optional uint32 retcode = 1;</code>
+     * <code>optional uint32 retcode = 2;</code>
      * @return this
      */
     public SetLineupNameScRsp clearRetcode() {
@@ -63,7 +63,7 @@ public final class SetLineupNameScRspOuterClass {
     }
 
     /**
-     * <code>optional uint32 retcode = 1;</code>
+     * <code>optional uint32 retcode = 2;</code>
      * @return the retcode
      */
     public int getRetcode() {
@@ -71,7 +71,7 @@ public final class SetLineupNameScRspOuterClass {
     }
 
     /**
-     * <code>optional uint32 retcode = 1;</code>
+     * <code>optional uint32 retcode = 2;</code>
      * @param value the retcode to set
      * @return this
      */
@@ -82,7 +82,7 @@ public final class SetLineupNameScRspOuterClass {
     }
 
     /**
-     * <code>optional uint32 index = 11;</code>
+     * <code>optional uint32 index = 5;</code>
      * @return whether the index field is set
      */
     public boolean hasIndex() {
@@ -90,7 +90,7 @@ public final class SetLineupNameScRspOuterClass {
     }
 
     /**
-     * <code>optional uint32 index = 11;</code>
+     * <code>optional uint32 index = 5;</code>
      * @return this
      */
     public SetLineupNameScRsp clearIndex() {
@@ -100,7 +100,7 @@ public final class SetLineupNameScRspOuterClass {
     }
 
     /**
-     * <code>optional uint32 index = 11;</code>
+     * <code>optional uint32 index = 5;</code>
      * @return the index
      */
     public int getIndex() {
@@ -108,7 +108,7 @@ public final class SetLineupNameScRspOuterClass {
     }
 
     /**
-     * <code>optional uint32 index = 11;</code>
+     * <code>optional uint32 index = 5;</code>
      * @param value the index to set
      * @return this
      */
@@ -119,7 +119,7 @@ public final class SetLineupNameScRspOuterClass {
     }
 
     /**
-     * <code>optional string name = 10;</code>
+     * <code>optional string name = 1;</code>
      * @return whether the name field is set
      */
     public boolean hasName() {
@@ -127,7 +127,7 @@ public final class SetLineupNameScRspOuterClass {
     }
 
     /**
-     * <code>optional string name = 10;</code>
+     * <code>optional string name = 1;</code>
      * @return this
      */
     public SetLineupNameScRsp clearName() {
@@ -137,7 +137,7 @@ public final class SetLineupNameScRspOuterClass {
     }
 
     /**
-     * <code>optional string name = 10;</code>
+     * <code>optional string name = 1;</code>
      * @return the name
      */
     public String getName() {
@@ -145,7 +145,7 @@ public final class SetLineupNameScRspOuterClass {
     }
 
     /**
-     * <code>optional string name = 10;</code>
+     * <code>optional string name = 1;</code>
      * @return internal {@code Utf8String} representation of name for reading
      */
     public Utf8String getNameBytes() {
@@ -153,7 +153,7 @@ public final class SetLineupNameScRspOuterClass {
     }
 
     /**
-     * <code>optional string name = 10;</code>
+     * <code>optional string name = 1;</code>
      * @return internal {@code Utf8String} representation of name for modifications
      */
     public Utf8String getMutableNameBytes() {
@@ -162,7 +162,7 @@ public final class SetLineupNameScRspOuterClass {
     }
 
     /**
-     * <code>optional string name = 10;</code>
+     * <code>optional string name = 1;</code>
      * @param value the name to set
      * @return this
      */
@@ -173,7 +173,7 @@ public final class SetLineupNameScRspOuterClass {
     }
 
     /**
-     * <code>optional string name = 10;</code>
+     * <code>optional string name = 1;</code>
      * @param value the name to set
      * @return this
      */
@@ -255,15 +255,15 @@ public final class SetLineupNameScRspOuterClass {
     @Override
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeRawByte((byte) 8);
+        output.writeRawByte((byte) 16);
         output.writeUInt32NoTag(retcode);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        output.writeRawByte((byte) 88);
+        output.writeRawByte((byte) 40);
         output.writeUInt32NoTag(index);
       }
       if ((bitField0_ & 0x00000004) != 0) {
-        output.writeRawByte((byte) 82);
+        output.writeRawByte((byte) 10);
         output.writeStringNoTag(name);
       }
     }
@@ -290,25 +290,25 @@ public final class SetLineupNameScRspOuterClass {
       int tag = input.readTag();
       while (true) {
         switch (tag) {
-          case 8: {
+          case 16: {
             // retcode
             retcode = input.readUInt32();
             bitField0_ |= 0x00000001;
             tag = input.readTag();
-            if (tag != 88) {
+            if (tag != 40) {
               break;
             }
           }
-          case 88: {
+          case 40: {
             // index
             index = input.readUInt32();
             bitField0_ |= 0x00000002;
             tag = input.readTag();
-            if (tag != 82) {
+            if (tag != 10) {
               break;
             }
           }
-          case 82: {
+          case 10: {
             // name
             input.readString(name);
             bitField0_ |= 0x00000004;

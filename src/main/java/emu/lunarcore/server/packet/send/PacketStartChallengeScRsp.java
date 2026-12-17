@@ -8,6 +8,7 @@ import emu.lunarcore.proto.StartChallengeScRspOuterClass.StartChallengeScRsp;
 import emu.lunarcore.server.packet.BasePacket;
 import emu.lunarcore.server.packet.CmdId;
 import emu.lunarcore.server.packet.Retcode;
+import emu.lunarcore.server.packet.NativeChallenge4752;
 import us.hebi.quickbuf.RepeatedInt;
 
 public class PacketStartChallengeScRsp extends BasePacket {
@@ -18,7 +19,7 @@ public class PacketStartChallengeScRsp extends BasePacket {
         var data = StartChallengeScRsp.newInstance()
                 .setRetcode(retcode.getVal());
 
-        this.setData(data);
+        this.setData(NativeChallenge4752.encode(data));
     }
 
     public PacketStartChallengeScRsp(Player player, int challengeId, RepeatedInt lineup1, RepeatedInt lineup2) {
@@ -44,13 +45,19 @@ public class PacketStartChallengeScRsp extends BasePacket {
 
                 info.getMutableFirstNode();
                 info.getMutableSecondNode();
-            } else if (challenge.getType() == ChallengeType.STORY) {
-                data.getMutableExtInfo().getMutableBossInfo();
+                for (int id : lineup1) info.addFirstHalfLineup(id);
+                for (int id : lineup2) info.addSecondHalfLineup(id);
+                if (challenge.getBuffs() != null) {
+                    if (challenge.getBuffs().size() > 0)
+                        info.getMutableFirstNode().setBuffId(challenge.getBuffs().getInt(0));
+                    if (challenge.getBuffs().size() > 1)
+                        info.getMutableSecondNode().setBuffId(challenge.getBuffs().getInt(1));
+                }
             }
         } else {
             data.setRetcode(1);
         }
 
-        this.setData(data);
+        this.setData(NativeChallenge4752.encode(data));
     }
 }

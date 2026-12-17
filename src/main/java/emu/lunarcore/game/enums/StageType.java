@@ -36,7 +36,14 @@ public enum StageType {
     StarFightActivity (30),
     SummonActivity (31),
     FightFest (32),
-    GridFightActivity (33);
+    GridFightActivity (33),
+    FateActivity (34),
+    LocalLegend (35),
+    ElationActivity (36),
+    FateRin (37),
+    ExpeditionBattle (38),
+    FinalityActivity (39),
+    RealityShowActivity (40);
     
     @Getter
     private final int val;

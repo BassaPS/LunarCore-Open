@@ -3,6 +3,7 @@ package emu.lunarcore.server.packet.send;
 import emu.lunarcore.proto.ChallengeLineupNotifyOuterClass.ChallengeLineupNotify;
 import emu.lunarcore.server.packet.BasePacket;
 import emu.lunarcore.server.packet.CmdId;
+import emu.lunarcore.server.packet.NativeChallenge4752;
 
 public class PacketChallengeLineupNotify extends BasePacket {
 
@@ -12,6 +13,6 @@ public class PacketChallengeLineupNotify extends BasePacket {
         var data = ChallengeLineupNotify.newInstance()
                 .setExtraLineupTypeValue(type);
 
-        this.setData(data);
+        this.setData(NativeChallenge4752.encode(data));
     }
 }

@@ -1,9 +1,12 @@
 package emu.lunarcore.server.packet.send;
 
 import emu.lunarcore.game.battle.Battle;
+import emu.lunarcore.LunarCore;
 import emu.lunarcore.proto.SceneCastSkillScRspOuterClass.SceneCastSkillScRsp;
 import emu.lunarcore.server.packet.BasePacket;
 import emu.lunarcore.server.packet.CmdId;
+import emu.lunarcore.server.packet.NativeSceneCast4752;
+import it.unimi.dsi.fastutil.ints.IntLinkedOpenHashSet;
 
 public class PacketSceneCastSkillScRsp extends BasePacket {
 
@@ -36,10 +39,18 @@ public class PacketSceneCastSkillScRsp extends BasePacket {
         super(CmdId.SceneCastSkillScRsp);
 
         // Build data
+        var battleInfo = battle.toProto();
         var data = SceneCastSkillScRsp.newInstance()
                 .setAttackedGroupId(attackedGroupId)
-                .setBattleInfo(battle.toProto());
+                .setBattleInfo(battleInfo);
 
-        this.setData(data);
+        var monsters = new IntLinkedOpenHashSet();
+        for (var monster : battle.getNpcMonsters()) {
+            if (monster.getEntityId() != 0) monsters.add(monster.getEntityId());
+        }
+        this.setData(NativeSceneCast4752.withBattleMonsters(data.toByteArray(), monsters));
+        LunarCore.getLogger().info("Scene battle reply cast={} battle={} stage={} avatars={} waves={} scene_monsters={}",
+                attackedGroupId, battleInfo.getBattleId(), battleInfo.getStageId(),
+                battleInfo.getBattleAvatarList().length(), battleInfo.getMonsterWaveList().length(), monsters.size());
     }
 }

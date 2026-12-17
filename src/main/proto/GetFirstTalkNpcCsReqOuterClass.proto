@@ -1,0 +1,10 @@
+// Generated candidate. Install only after API and wire checks.
+syntax = "proto2";
+
+option java_package = "emu.lunarcore.proto";
+option java_outer_classname = "GetFirstTalkNpcCsReqOuterClass";
+option java_multiple_files = false;
+
+message GetFirstTalkNpcCsReq {
+  repeated uint32 npc_id_list = 5 [packed = true];
+}

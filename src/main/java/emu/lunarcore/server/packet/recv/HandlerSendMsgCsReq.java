@@ -1,9 +1,9 @@
 package emu.lunarcore.server.packet.recv;
 
-import emu.lunarcore.proto.MsgTypeOuterClass.MsgType;
-import emu.lunarcore.proto.SendMsgCsReqOuterClass.SendMsgCsReq;
 import emu.lunarcore.server.game.GameSession;
+import emu.lunarcore.server.packet.BasePacket;
 import emu.lunarcore.server.packet.CmdId;
+import emu.lunarcore.server.packet.NativeFriendChat4752;
 import emu.lunarcore.server.packet.Opcodes;
 import emu.lunarcore.server.packet.PacketHandler;
 
@@ -12,19 +12,19 @@ public class HandlerSendMsgCsReq extends PacketHandler {
 
     @Override
     public void handle(GameSession session, byte[] data) throws Exception {
-        var req = SendMsgCsReq.parseFrom(data);
+        var req = NativeFriendChat4752.parseSendMsgCsReq(data);
 
-        for (int targetUid : req.getToUidList()) {
-            var content = req.getChatContent();
-            
-            if (content.getMsgType() == MsgType.MSG_TYPE_CUSTOM_TEXT) {
-                session.getPlayer().getChatManager().sendChat(targetUid, content.getChatMsg().getChatText());
-            } else if (content.getMsgType() == MsgType.MSG_TYPE_EMOJI) {
-                session.getPlayer().getChatManager().sendChat(targetUid, content.getChatMsg().getEmoteId());
+        for (int targetUid : req.targetUids()) {
+            if (req.msgType() == 1 && !req.text().isEmpty()) {
+                session.getPlayer().getChatManager().sendChat(targetUid, req.text());
+            } else if (req.msgType() == 2 && req.emojiId() > 0) {
+                session.getPlayer().getChatManager().sendChat(targetUid, req.emojiId());
             }
         }
 
-        session.send(CmdId.SendMsgScRsp);
+        var rsp = new BasePacket(CmdId.SendMsgScRsp);
+        rsp.setData(NativeFriendChat4752.encodeSendMsgScRsp(0));
+        session.send(rsp);
     }
 
 }

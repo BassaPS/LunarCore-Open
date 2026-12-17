@@ -44,6 +44,7 @@ public class TrialInstance extends PlayerGameInstance {
         
         if (monsters == 0) {
             this.finished = true;
+            getPlayer().getActivityManager().markTrialCleared(this.stageId);
         }
         
         // End trial TODO

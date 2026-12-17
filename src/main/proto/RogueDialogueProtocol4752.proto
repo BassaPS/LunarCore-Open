@@ -1,0 +1,112 @@
+// Pinned current native wire closure; unknown server effects are not inferred.
+syntax = "proto3";
+package lunar.dialogue4752;
+option java_package = "emu.lunarcore.proto.dialogue4752";
+option java_outer_classname = "RogueDialogueProtocol4752";
+
+message BPOKOPCGMAJ {
+  int32 change_value = 6;
+}
+
+message FOINGKNPBLJ {
+  uint32 KAHMGPGPOII = 3;
+}
+
+message FinishRogueCommonDialogueCsReq {
+  uint32 AIAFEKGBFIF = 2;
+}
+
+message GetRogueCommonDialogueDataScRsp {
+  repeated HFEOGNAMHCG dialogue_list = 6;
+  uint32 retcode = 7;
+}
+
+message HEOBLDJAOPE {
+  uint32 MJBKNMJHOGP = 6;
+  uint32 OEANPIHCHHF = 11;
+}
+
+message HFEOGNAMHCG {
+  LEHBIBDGEHG owner = 2;
+  repeated KDODFHMDAJI KFNMIEMBJGD = 3;
+  uint32 AIAFEKGBFIF = 10;
+}
+
+message KDODFHMDAJI {
+  KNMNEJCMHGE param = 2;
+  bool is_valid = 6;
+  uint32 HAFOKMHCGFM = 7;
+  repeated MAEEIBPEOFN LDCJONHGDAN = 8;
+  uint32 arg_id = 13;
+  bool is_selected = 14;
+}
+
+message KNMNEJCMHGE {
+  float GMPKBKLGDMA = 5;
+  int32 MNLINFEODPJ = 13;
+}
+
+message KNPMLBOBKPI {
+  uint32 LNAHJENGELA = 14;
+}
+
+message LEHBIBDGEHG {
+  oneof JGOLOIOMGFO {
+    KNPMLBOBKPI DCFILENMPCC = 2;
+    HEOBLDJAOPE MFAEGBJBJBE = 4;
+    FOINGKNPBLJ MNKGPHFJDFM = 13;
+    OEPAMDEPFLJ BDFKGFLFCFO = 14;
+  }
+}
+
+message LPDPAJGFBMM {
+  uint32 retcode = 11;
+}
+
+message MAEEIBPEOFN {
+  oneof PGNIENCDODA {
+    PIACCCGNOOF BACBKGJJOGA = 6;
+    BPOKOPCGMAJ CNKCDGOJGJH = 10;
+  }
+}
+
+message NpcRogueGameInfo {
+  uint32 AIAFEKGBFIF = 1;
+  uint32 MJBKNMJHOGP = 5;
+  bool DJEPGKBMICM = 7;
+  bool NLAFLKPLPFE = 8;
+  map<uint32, uint32> LDPAJKIEPIP = 9;
+  uint32 OEANPIHCHHF = 12;
+  bool FKKMLJNKHDH = 15;
+}
+
+message OEPAMDEPFLJ {
+  uint32 dialogue_id = 3;
+}
+
+message PIACCCGNOOF {
+  uint32 battle_event_id = 8;
+}
+
+message SelectRogueCommonDialogueOptionCsReq {
+  uint32 HAFOKMHCGFM = 8;
+  uint32 AIAFEKGBFIF = 12;
+}
+
+message SelectRogueCommonDialogueOptionScRsp {
+  repeated uint32 CGINGCNCPCO = 2;
+  uint32 HAFOKMHCGFM = 6;
+  uint32 AIAFEKGBFIF = 7;
+  HFEOGNAMHCG ONOLNGOHEMF = 14;
+  uint32 retcode = 15;
+}
+
+message SyncRogueCommonDialogueDataScNotify {
+  repeated HFEOGNAMHCG dialogue_list = 7;
+}
+
+message SyncRogueCommonDialogueOptionFinishScNotify {
+  KDODFHMDAJI FJPGAOHGEBH = 3;
+  uint32 AIAFEKGBFIF = 14;
+  uint32 HAFOKMHCGFM = 15;
+}

@@ -32,8 +32,9 @@ public class PlayerExtraLineup extends PlayerLineup {
     
     @Override
     public void addMp(int i) {
-        this.mp = Math.min(this.mp + i, this.getMaxMp());
-        this.getOwner().sendPacket(new PacketSyncLineupNotify(this.getOwner().getCurrentLineup()));
+        this.mp = Math.max(0, Math.min(this.mp + i, this.getMaxMp()));
+        this.save();
+        this.getOwner().sendPacket(new PacketSyncLineupNotify(this, PacketSyncLineupNotify.REASON_MP_ADD));
     }
     
     @Override

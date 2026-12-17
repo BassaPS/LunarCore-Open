@@ -10,6 +10,12 @@ import lombok.Getter;
 public class PlayerLevelExcel extends GameResource {
     private int Level;
     private int PlayerExp;
+    private int LevelRewardID;
+    private int RewardID;
+
+    public int getEffectiveRewardId() {
+        return LevelRewardID > 0 ? LevelRewardID : RewardID;
+    }
 
     @Override
     public int getId() {

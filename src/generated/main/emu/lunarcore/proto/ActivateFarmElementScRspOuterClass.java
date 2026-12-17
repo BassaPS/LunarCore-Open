@@ -19,19 +19,19 @@ public final class ActivateFarmElementScRspOuterClass {
     private static final long serialVersionUID = 0L;
 
     /**
+     * <code>optional uint32 world_level = 3;</code>
+     */
+    private int worldLevel;
+
+    /**
      * <code>optional uint32 retcode = 4;</code>
      */
     private int retcode;
 
     /**
-     * <code>optional uint32 entity_id = 9;</code>
+     * <code>optional uint32 entity_id = 8;</code>
      */
     private int entityId;
-
-    /**
-     * <code>optional uint32 world_level = 11;</code>
-     */
-    private int worldLevel;
 
     private ActivateFarmElementScRsp() {
     }
@@ -44,11 +44,48 @@ public final class ActivateFarmElementScRspOuterClass {
     }
 
     /**
+     * <code>optional uint32 world_level = 3;</code>
+     * @return whether the worldLevel field is set
+     */
+    public boolean hasWorldLevel() {
+      return (bitField0_ & 0x00000001) != 0;
+    }
+
+    /**
+     * <code>optional uint32 world_level = 3;</code>
+     * @return this
+     */
+    public ActivateFarmElementScRsp clearWorldLevel() {
+      bitField0_ &= ~0x00000001;
+      worldLevel = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 world_level = 3;</code>
+     * @return the worldLevel
+     */
+    public int getWorldLevel() {
+      return worldLevel;
+    }
+
+    /**
+     * <code>optional uint32 world_level = 3;</code>
+     * @param value the worldLevel to set
+     * @return this
+     */
+    public ActivateFarmElementScRsp setWorldLevel(final int value) {
+      bitField0_ |= 0x00000001;
+      worldLevel = value;
+      return this;
+    }
+
+    /**
      * <code>optional uint32 retcode = 4;</code>
      * @return whether the retcode field is set
      */
     public boolean hasRetcode() {
-      return (bitField0_ & 0x00000001) != 0;
+      return (bitField0_ & 0x00000002) != 0;
     }
 
     /**
@@ -56,7 +93,7 @@ public final class ActivateFarmElementScRspOuterClass {
      * @return this
      */
     public ActivateFarmElementScRsp clearRetcode() {
-      bitField0_ &= ~0x00000001;
+      bitField0_ &= ~0x00000002;
       retcode = 0;
       return this;
     }
@@ -75,31 +112,31 @@ public final class ActivateFarmElementScRspOuterClass {
      * @return this
      */
     public ActivateFarmElementScRsp setRetcode(final int value) {
-      bitField0_ |= 0x00000001;
+      bitField0_ |= 0x00000002;
       retcode = value;
       return this;
     }
 
     /**
-     * <code>optional uint32 entity_id = 9;</code>
+     * <code>optional uint32 entity_id = 8;</code>
      * @return whether the entityId field is set
      */
     public boolean hasEntityId() {
-      return (bitField0_ & 0x00000002) != 0;
+      return (bitField0_ & 0x00000004) != 0;
     }
 
     /**
-     * <code>optional uint32 entity_id = 9;</code>
+     * <code>optional uint32 entity_id = 8;</code>
      * @return this
      */
     public ActivateFarmElementScRsp clearEntityId() {
-      bitField0_ &= ~0x00000002;
+      bitField0_ &= ~0x00000004;
       entityId = 0;
       return this;
     }
 
     /**
-     * <code>optional uint32 entity_id = 9;</code>
+     * <code>optional uint32 entity_id = 8;</code>
      * @return the entityId
      */
     public int getEntityId() {
@@ -107,50 +144,13 @@ public final class ActivateFarmElementScRspOuterClass {
     }
 
     /**
-     * <code>optional uint32 entity_id = 9;</code>
+     * <code>optional uint32 entity_id = 8;</code>
      * @param value the entityId to set
      * @return this
      */
     public ActivateFarmElementScRsp setEntityId(final int value) {
-      bitField0_ |= 0x00000002;
-      entityId = value;
-      return this;
-    }
-
-    /**
-     * <code>optional uint32 world_level = 11;</code>
-     * @return whether the worldLevel field is set
-     */
-    public boolean hasWorldLevel() {
-      return (bitField0_ & 0x00000004) != 0;
-    }
-
-    /**
-     * <code>optional uint32 world_level = 11;</code>
-     * @return this
-     */
-    public ActivateFarmElementScRsp clearWorldLevel() {
-      bitField0_ &= ~0x00000004;
-      worldLevel = 0;
-      return this;
-    }
-
-    /**
-     * <code>optional uint32 world_level = 11;</code>
-     * @return the worldLevel
-     */
-    public int getWorldLevel() {
-      return worldLevel;
-    }
-
-    /**
-     * <code>optional uint32 world_level = 11;</code>
-     * @param value the worldLevel to set
-     * @return this
-     */
-    public ActivateFarmElementScRsp setWorldLevel(final int value) {
       bitField0_ |= 0x00000004;
-      worldLevel = value;
+      entityId = value;
       return this;
     }
 
@@ -159,9 +159,9 @@ public final class ActivateFarmElementScRspOuterClass {
       cachedSize = other.cachedSize;
       if ((bitField0_ | other.bitField0_) != 0) {
         bitField0_ = other.bitField0_;
+        worldLevel = other.worldLevel;
         retcode = other.retcode;
         entityId = other.entityId;
-        worldLevel = other.worldLevel;
       }
       return this;
     }
@@ -172,14 +172,14 @@ public final class ActivateFarmElementScRspOuterClass {
         return this;
       }
       cachedSize = -1;
+      if (other.hasWorldLevel()) {
+        setWorldLevel(other.worldLevel);
+      }
       if (other.hasRetcode()) {
         setRetcode(other.retcode);
       }
       if (other.hasEntityId()) {
         setEntityId(other.entityId);
-      }
-      if (other.hasWorldLevel()) {
-        setWorldLevel(other.worldLevel);
       }
       return this;
     }
@@ -191,9 +191,9 @@ public final class ActivateFarmElementScRspOuterClass {
       }
       cachedSize = -1;
       bitField0_ = 0;
+      worldLevel = 0;
       retcode = 0;
       entityId = 0;
-      worldLevel = 0;
       return this;
     }
 
@@ -217,24 +217,24 @@ public final class ActivateFarmElementScRspOuterClass {
       }
       ActivateFarmElementScRsp other = (ActivateFarmElementScRsp) o;
       return bitField0_ == other.bitField0_
+        && (!hasWorldLevel() || worldLevel == other.worldLevel)
         && (!hasRetcode() || retcode == other.retcode)
-        && (!hasEntityId() || entityId == other.entityId)
-        && (!hasWorldLevel() || worldLevel == other.worldLevel);
+        && (!hasEntityId() || entityId == other.entityId);
     }
 
     @Override
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
+        output.writeRawByte((byte) 24);
+        output.writeUInt32NoTag(worldLevel);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
         output.writeRawByte((byte) 32);
         output.writeUInt32NoTag(retcode);
       }
-      if ((bitField0_ & 0x00000002) != 0) {
-        output.writeRawByte((byte) 72);
-        output.writeUInt32NoTag(entityId);
-      }
       if ((bitField0_ & 0x00000004) != 0) {
-        output.writeRawByte((byte) 88);
-        output.writeUInt32NoTag(worldLevel);
+        output.writeRawByte((byte) 64);
+        output.writeUInt32NoTag(entityId);
       }
     }
 
@@ -242,13 +242,13 @@ public final class ActivateFarmElementScRspOuterClass {
     protected int computeSerializedSize() {
       int size = 0;
       if ((bitField0_ & 0x00000001) != 0) {
-        size += 1 + ProtoSink.computeUInt32SizeNoTag(retcode);
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(worldLevel);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        size += 1 + ProtoSink.computeUInt32SizeNoTag(entityId);
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(retcode);
       }
       if ((bitField0_ & 0x00000004) != 0) {
-        size += 1 + ProtoSink.computeUInt32SizeNoTag(worldLevel);
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(entityId);
       }
       return size;
     }
@@ -260,27 +260,27 @@ public final class ActivateFarmElementScRspOuterClass {
       int tag = input.readTag();
       while (true) {
         switch (tag) {
+          case 24: {
+            // worldLevel
+            worldLevel = input.readUInt32();
+            bitField0_ |= 0x00000001;
+            tag = input.readTag();
+            if (tag != 32) {
+              break;
+            }
+          }
           case 32: {
             // retcode
             retcode = input.readUInt32();
-            bitField0_ |= 0x00000001;
-            tag = input.readTag();
-            if (tag != 72) {
-              break;
-            }
-          }
-          case 72: {
-            // entityId
-            entityId = input.readUInt32();
             bitField0_ |= 0x00000002;
             tag = input.readTag();
-            if (tag != 88) {
+            if (tag != 64) {
               break;
             }
           }
-          case 88: {
-            // worldLevel
-            worldLevel = input.readUInt32();
+          case 64: {
+            // entityId
+            entityId = input.readUInt32();
             bitField0_ |= 0x00000004;
             tag = input.readTag();
             if (tag != 0) {
@@ -305,13 +305,13 @@ public final class ActivateFarmElementScRspOuterClass {
     public void writeTo(final JsonSink output) throws IOException {
       output.beginObject();
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeUInt32(FieldNames.retcode, retcode);
+        output.writeUInt32(FieldNames.worldLevel, worldLevel);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        output.writeUInt32(FieldNames.entityId, entityId);
+        output.writeUInt32(FieldNames.retcode, retcode);
       }
       if ((bitField0_ & 0x00000004) != 0) {
-        output.writeUInt32(FieldNames.worldLevel, worldLevel);
+        output.writeUInt32(FieldNames.entityId, entityId);
       }
       output.endObject();
     }
@@ -323,11 +323,23 @@ public final class ActivateFarmElementScRspOuterClass {
       }
       while (!input.isAtEnd()) {
         switch (input.readFieldHash()) {
+          case 440007442:
+          case 1305257111: {
+            if (input.isAtField(FieldNames.worldLevel)) {
+              if (!input.trySkipNullValue()) {
+                worldLevel = input.readUInt32();
+                bitField0_ |= 0x00000001;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
           case 1097936398: {
             if (input.isAtField(FieldNames.retcode)) {
               if (!input.trySkipNullValue()) {
                 retcode = input.readUInt32();
-                bitField0_ |= 0x00000001;
+                bitField0_ |= 0x00000002;
               }
             } else {
               input.skipUnknownField();
@@ -339,18 +351,6 @@ public final class ActivateFarmElementScRspOuterClass {
             if (input.isAtField(FieldNames.entityId)) {
               if (!input.trySkipNullValue()) {
                 entityId = input.readUInt32();
-                bitField0_ |= 0x00000002;
-              }
-            } else {
-              input.skipUnknownField();
-            }
-            break;
-          }
-          case 440007442:
-          case 1305257111: {
-            if (input.isAtField(FieldNames.worldLevel)) {
-              if (!input.trySkipNullValue()) {
-                worldLevel = input.readUInt32();
                 bitField0_ |= 0x00000004;
               }
             } else {
@@ -411,11 +411,11 @@ public final class ActivateFarmElementScRspOuterClass {
      * Contains name constants used for serializing JSON
      */
     static class FieldNames {
+      static final FieldName worldLevel = FieldName.forField("worldLevel", "world_level");
+
       static final FieldName retcode = FieldName.forField("retcode");
 
       static final FieldName entityId = FieldName.forField("entityId", "entity_id");
-
-      static final FieldName worldLevel = FieldName.forField("worldLevel", "world_level");
     }
   }
 }

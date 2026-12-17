@@ -19,17 +19,22 @@ public final class ItemCostOuterClass {
     private static final long serialVersionUID = 0L;
 
     /**
-     * <code>optional uint32 equipment_unique_id = 8;</code>
+     * <code>optional uint64 blind_box_pet_uid = 7;</code>
      */
-    private int equipmentUniqueId;
+    private long blindBoxPetUid;
 
     /**
-     * <code>optional uint32 relic_unique_id = 13;</code>
+     * <code>optional uint32 relic_unique_id = 2;</code>
      */
     private int relicUniqueId;
 
     /**
-     * <code>optional .PileItem pile_item = 11;</code>
+     * <code>optional uint32 equipment_unique_id = 3;</code>
+     */
+    private int equipmentUniqueId;
+
+    /**
+     * <code>optional .PileItem pile_item = 12;</code>
      */
     private final PileItemOuterClass.PileItem pileItem = PileItemOuterClass.PileItem.newInstance();
 
@@ -43,45 +48,92 @@ public final class ItemCostOuterClass {
       return new ItemCost();
     }
 
+    public boolean hasItem() {
+      return (((bitField0_ & 0x0000000f)) != 0);
+    }
+
+    public ItemCost clearItem() {
+      if (hasItem()) {
+        clearBlindBoxPetUid();
+        clearRelicUniqueId();
+        clearEquipmentUniqueId();
+        clearPileItem();
+      }
+      return this;
+    }
+
+    private void clearItemOtherBlindBoxPetUid() {
+      if ((((bitField0_ & 0x0000000e)) != 0)) {
+        clearRelicUniqueId();
+        clearEquipmentUniqueId();
+        clearPileItem();
+      }
+    }
+
+    private void clearItemOtherRelicUniqueId() {
+      if ((((bitField0_ & 0x0000000d)) != 0)) {
+        clearBlindBoxPetUid();
+        clearEquipmentUniqueId();
+        clearPileItem();
+      }
+    }
+
+    private void clearItemOtherEquipmentUniqueId() {
+      if ((((bitField0_ & 0x0000000b)) != 0)) {
+        clearBlindBoxPetUid();
+        clearRelicUniqueId();
+        clearPileItem();
+      }
+    }
+
+    private void clearItemOtherPileItem() {
+      if ((((bitField0_ & 0x00000007)) != 0)) {
+        clearBlindBoxPetUid();
+        clearRelicUniqueId();
+        clearEquipmentUniqueId();
+      }
+    }
+
     /**
-     * <code>optional uint32 equipment_unique_id = 8;</code>
-     * @return whether the equipmentUniqueId field is set
+     * <code>optional uint64 blind_box_pet_uid = 7;</code>
+     * @return whether the blindBoxPetUid field is set
      */
-    public boolean hasEquipmentUniqueId() {
+    public boolean hasBlindBoxPetUid() {
       return (bitField0_ & 0x00000001) != 0;
     }
 
     /**
-     * <code>optional uint32 equipment_unique_id = 8;</code>
+     * <code>optional uint64 blind_box_pet_uid = 7;</code>
      * @return this
      */
-    public ItemCost clearEquipmentUniqueId() {
+    public ItemCost clearBlindBoxPetUid() {
       bitField0_ &= ~0x00000001;
-      equipmentUniqueId = 0;
+      blindBoxPetUid = 0L;
       return this;
     }
 
     /**
-     * <code>optional uint32 equipment_unique_id = 8;</code>
-     * @return the equipmentUniqueId
+     * <code>optional uint64 blind_box_pet_uid = 7;</code>
+     * @return the blindBoxPetUid
      */
-    public int getEquipmentUniqueId() {
-      return equipmentUniqueId;
+    public long getBlindBoxPetUid() {
+      return blindBoxPetUid;
     }
 
     /**
-     * <code>optional uint32 equipment_unique_id = 8;</code>
-     * @param value the equipmentUniqueId to set
+     * <code>optional uint64 blind_box_pet_uid = 7;</code>
+     * @param value the blindBoxPetUid to set
      * @return this
      */
-    public ItemCost setEquipmentUniqueId(final int value) {
+    public ItemCost setBlindBoxPetUid(final long value) {
+      clearItemOtherBlindBoxPetUid();
       bitField0_ |= 0x00000001;
-      equipmentUniqueId = value;
+      blindBoxPetUid = value;
       return this;
     }
 
     /**
-     * <code>optional uint32 relic_unique_id = 13;</code>
+     * <code>optional uint32 relic_unique_id = 2;</code>
      * @return whether the relicUniqueId field is set
      */
     public boolean hasRelicUniqueId() {
@@ -89,7 +141,7 @@ public final class ItemCostOuterClass {
     }
 
     /**
-     * <code>optional uint32 relic_unique_id = 13;</code>
+     * <code>optional uint32 relic_unique_id = 2;</code>
      * @return this
      */
     public ItemCost clearRelicUniqueId() {
@@ -99,7 +151,7 @@ public final class ItemCostOuterClass {
     }
 
     /**
-     * <code>optional uint32 relic_unique_id = 13;</code>
+     * <code>optional uint32 relic_unique_id = 2;</code>
      * @return the relicUniqueId
      */
     public int getRelicUniqueId() {
@@ -107,36 +159,75 @@ public final class ItemCostOuterClass {
     }
 
     /**
-     * <code>optional uint32 relic_unique_id = 13;</code>
+     * <code>optional uint32 relic_unique_id = 2;</code>
      * @param value the relicUniqueId to set
      * @return this
      */
     public ItemCost setRelicUniqueId(final int value) {
+      clearItemOtherRelicUniqueId();
       bitField0_ |= 0x00000002;
       relicUniqueId = value;
       return this;
     }
 
     /**
-     * <code>optional .PileItem pile_item = 11;</code>
-     * @return whether the pileItem field is set
+     * <code>optional uint32 equipment_unique_id = 3;</code>
+     * @return whether the equipmentUniqueId field is set
      */
-    public boolean hasPileItem() {
+    public boolean hasEquipmentUniqueId() {
       return (bitField0_ & 0x00000004) != 0;
     }
 
     /**
-     * <code>optional .PileItem pile_item = 11;</code>
+     * <code>optional uint32 equipment_unique_id = 3;</code>
+     * @return this
+     */
+    public ItemCost clearEquipmentUniqueId() {
+      bitField0_ &= ~0x00000004;
+      equipmentUniqueId = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 equipment_unique_id = 3;</code>
+     * @return the equipmentUniqueId
+     */
+    public int getEquipmentUniqueId() {
+      return equipmentUniqueId;
+    }
+
+    /**
+     * <code>optional uint32 equipment_unique_id = 3;</code>
+     * @param value the equipmentUniqueId to set
+     * @return this
+     */
+    public ItemCost setEquipmentUniqueId(final int value) {
+      clearItemOtherEquipmentUniqueId();
+      bitField0_ |= 0x00000004;
+      equipmentUniqueId = value;
+      return this;
+    }
+
+    /**
+     * <code>optional .PileItem pile_item = 12;</code>
+     * @return whether the pileItem field is set
+     */
+    public boolean hasPileItem() {
+      return (bitField0_ & 0x00000008) != 0;
+    }
+
+    /**
+     * <code>optional .PileItem pile_item = 12;</code>
      * @return this
      */
     public ItemCost clearPileItem() {
-      bitField0_ &= ~0x00000004;
+      bitField0_ &= ~0x00000008;
       pileItem.clear();
       return this;
     }
 
     /**
-     * <code>optional .PileItem pile_item = 11;</code>
+     * <code>optional .PileItem pile_item = 12;</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -150,7 +241,7 @@ public final class ItemCostOuterClass {
     }
 
     /**
-     * <code>optional .PileItem pile_item = 11;</code>
+     * <code>optional .PileItem pile_item = 12;</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -159,17 +250,19 @@ public final class ItemCostOuterClass {
      * @return internal storage object for modifications
      */
     public PileItemOuterClass.PileItem getMutablePileItem() {
-      bitField0_ |= 0x00000004;
+      clearItemOtherPileItem();
+      bitField0_ |= 0x00000008;
       return pileItem;
     }
 
     /**
-     * <code>optional .PileItem pile_item = 11;</code>
+     * <code>optional .PileItem pile_item = 12;</code>
      * @param value the pileItem to set
      * @return this
      */
     public ItemCost setPileItem(final PileItemOuterClass.PileItem value) {
-      bitField0_ |= 0x00000004;
+      clearItemOtherPileItem();
+      bitField0_ |= 0x00000008;
       pileItem.copyFrom(value);
       return this;
     }
@@ -179,8 +272,9 @@ public final class ItemCostOuterClass {
       cachedSize = other.cachedSize;
       if ((bitField0_ | other.bitField0_) != 0) {
         bitField0_ = other.bitField0_;
-        equipmentUniqueId = other.equipmentUniqueId;
+        blindBoxPetUid = other.blindBoxPetUid;
         relicUniqueId = other.relicUniqueId;
+        equipmentUniqueId = other.equipmentUniqueId;
         pileItem.copyFrom(other.pileItem);
       }
       return this;
@@ -192,11 +286,14 @@ public final class ItemCostOuterClass {
         return this;
       }
       cachedSize = -1;
-      if (other.hasEquipmentUniqueId()) {
-        setEquipmentUniqueId(other.equipmentUniqueId);
+      if (other.hasBlindBoxPetUid()) {
+        setBlindBoxPetUid(other.blindBoxPetUid);
       }
       if (other.hasRelicUniqueId()) {
         setRelicUniqueId(other.relicUniqueId);
+      }
+      if (other.hasEquipmentUniqueId()) {
+        setEquipmentUniqueId(other.equipmentUniqueId);
       }
       if (other.hasPileItem()) {
         getMutablePileItem().mergeFrom(other.pileItem);
@@ -211,8 +308,9 @@ public final class ItemCostOuterClass {
       }
       cachedSize = -1;
       bitField0_ = 0;
-      equipmentUniqueId = 0;
+      blindBoxPetUid = 0L;
       relicUniqueId = 0;
+      equipmentUniqueId = 0;
       pileItem.clear();
       return this;
     }
@@ -238,23 +336,28 @@ public final class ItemCostOuterClass {
       }
       ItemCost other = (ItemCost) o;
       return bitField0_ == other.bitField0_
-        && (!hasEquipmentUniqueId() || equipmentUniqueId == other.equipmentUniqueId)
+        && (!hasBlindBoxPetUid() || blindBoxPetUid == other.blindBoxPetUid)
         && (!hasRelicUniqueId() || relicUniqueId == other.relicUniqueId)
+        && (!hasEquipmentUniqueId() || equipmentUniqueId == other.equipmentUniqueId)
         && (!hasPileItem() || pileItem.equals(other.pileItem));
     }
 
     @Override
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeRawByte((byte) 64);
-        output.writeUInt32NoTag(equipmentUniqueId);
+        output.writeRawByte((byte) 56);
+        output.writeUInt64NoTag(blindBoxPetUid);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        output.writeRawByte((byte) 104);
+        output.writeRawByte((byte) 16);
         output.writeUInt32NoTag(relicUniqueId);
       }
       if ((bitField0_ & 0x00000004) != 0) {
-        output.writeRawByte((byte) 90);
+        output.writeRawByte((byte) 24);
+        output.writeUInt32NoTag(equipmentUniqueId);
+      }
+      if ((bitField0_ & 0x00000008) != 0) {
+        output.writeRawByte((byte) 98);
         output.writeMessageNoTag(pileItem);
       }
     }
@@ -263,12 +366,15 @@ public final class ItemCostOuterClass {
     protected int computeSerializedSize() {
       int size = 0;
       if ((bitField0_ & 0x00000001) != 0) {
-        size += 1 + ProtoSink.computeUInt32SizeNoTag(equipmentUniqueId);
+        size += 1 + ProtoSink.computeUInt64SizeNoTag(blindBoxPetUid);
       }
       if ((bitField0_ & 0x00000002) != 0) {
         size += 1 + ProtoSink.computeUInt32SizeNoTag(relicUniqueId);
       }
       if ((bitField0_ & 0x00000004) != 0) {
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(equipmentUniqueId);
+      }
+      if ((bitField0_ & 0x00000008) != 0) {
         size += 1 + ProtoSink.computeMessageSizeNoTag(pileItem);
       }
       return size;
@@ -281,28 +387,41 @@ public final class ItemCostOuterClass {
       int tag = input.readTag();
       while (true) {
         switch (tag) {
-          case 64: {
-            // equipmentUniqueId
-            equipmentUniqueId = input.readUInt32();
+          case 56: {
+            // blindBoxPetUid
+            clearItemOtherBlindBoxPetUid();
+            blindBoxPetUid = input.readUInt64();
             bitField0_ |= 0x00000001;
             tag = input.readTag();
-            if (tag != 104) {
+            if (tag != 16) {
               break;
             }
           }
-          case 104: {
+          case 16: {
             // relicUniqueId
+            clearItemOtherRelicUniqueId();
             relicUniqueId = input.readUInt32();
             bitField0_ |= 0x00000002;
             tag = input.readTag();
-            if (tag != 90) {
+            if (tag != 24) {
               break;
             }
           }
-          case 90: {
-            // pileItem
-            input.readMessage(pileItem);
+          case 24: {
+            // equipmentUniqueId
+            clearItemOtherEquipmentUniqueId();
+            equipmentUniqueId = input.readUInt32();
             bitField0_ |= 0x00000004;
+            tag = input.readTag();
+            if (tag != 98) {
+              break;
+            }
+          }
+          case 98: {
+            // pileItem
+            clearItemOtherPileItem();
+            input.readMessage(pileItem);
+            bitField0_ |= 0x00000008;
             tag = input.readTag();
             if (tag != 0) {
               break;
@@ -326,12 +445,15 @@ public final class ItemCostOuterClass {
     public void writeTo(final JsonSink output) throws IOException {
       output.beginObject();
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeUInt32(FieldNames.equipmentUniqueId, equipmentUniqueId);
+        output.writeUInt64(FieldNames.blindBoxPetUid, blindBoxPetUid);
       }
       if ((bitField0_ & 0x00000002) != 0) {
         output.writeUInt32(FieldNames.relicUniqueId, relicUniqueId);
       }
       if ((bitField0_ & 0x00000004) != 0) {
+        output.writeUInt32(FieldNames.equipmentUniqueId, equipmentUniqueId);
+      }
+      if ((bitField0_ & 0x00000008) != 0) {
         output.writeMessage(FieldNames.pileItem, pileItem);
       }
       output.endObject();
@@ -344,11 +466,12 @@ public final class ItemCostOuterClass {
       }
       while (!input.isAtEnd()) {
         switch (input.readFieldHash()) {
-          case -1867136902:
-          case 760467160: {
-            if (input.isAtField(FieldNames.equipmentUniqueId)) {
+          case 1132173447:
+          case -928916270: {
+            if (input.isAtField(FieldNames.blindBoxPetUid)) {
               if (!input.trySkipNullValue()) {
-                equipmentUniqueId = input.readUInt32();
+                clearItemOtherBlindBoxPetUid();
+                blindBoxPetUid = input.readUInt64();
                 bitField0_ |= 0x00000001;
               }
             } else {
@@ -360,8 +483,22 @@ public final class ItemCostOuterClass {
           case 49648253: {
             if (input.isAtField(FieldNames.relicUniqueId)) {
               if (!input.trySkipNullValue()) {
+                clearItemOtherRelicUniqueId();
                 relicUniqueId = input.readUInt32();
                 bitField0_ |= 0x00000002;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case -1867136902:
+          case 760467160: {
+            if (input.isAtField(FieldNames.equipmentUniqueId)) {
+              if (!input.trySkipNullValue()) {
+                clearItemOtherEquipmentUniqueId();
+                equipmentUniqueId = input.readUInt32();
+                bitField0_ |= 0x00000004;
               }
             } else {
               input.skipUnknownField();
@@ -372,8 +509,9 @@ public final class ItemCostOuterClass {
           case 2083693056: {
             if (input.isAtField(FieldNames.pileItem)) {
               if (!input.trySkipNullValue()) {
+                clearItemOtherPileItem();
                 input.readMessage(pileItem);
-                bitField0_ |= 0x00000004;
+                bitField0_ |= 0x00000008;
               }
             } else {
               input.skipUnknownField();
@@ -432,9 +570,11 @@ public final class ItemCostOuterClass {
      * Contains name constants used for serializing JSON
      */
     static class FieldNames {
-      static final FieldName equipmentUniqueId = FieldName.forField("equipmentUniqueId", "equipment_unique_id");
+      static final FieldName blindBoxPetUid = FieldName.forField("blindBoxPetUid", "blind_box_pet_uid");
 
       static final FieldName relicUniqueId = FieldName.forField("relicUniqueId", "relic_unique_id");
+
+      static final FieldName equipmentUniqueId = FieldName.forField("equipmentUniqueId", "equipment_unique_id");
 
       static final FieldName pileItem = FieldName.forField("pileItem", "pile_item");
     }

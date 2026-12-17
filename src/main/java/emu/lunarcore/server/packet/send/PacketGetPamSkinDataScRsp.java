@@ -5,6 +5,7 @@ import emu.lunarcore.game.player.Player;
 import emu.lunarcore.proto.GetPamSkinDataScRspOuterClass.GetPamSkinDataScRsp;
 import emu.lunarcore.server.packet.BasePacket;
 import emu.lunarcore.server.packet.CmdId;
+import emu.lunarcore.server.packet.NativeInitialization4752;
 
 public class PacketGetPamSkinDataScRsp extends BasePacket {
 
@@ -22,6 +23,6 @@ public class PacketGetPamSkinDataScRsp extends BasePacket {
                 .addAllUnlockedPamSkins(pamSkinsList.intStream().toArray())
                 .setCurrentPamSkinId(player.getCurrentPamSkinId());
 
-        this.setData(data);
+        this.setData(NativeInitialization4752.encode(data));
     }
 }

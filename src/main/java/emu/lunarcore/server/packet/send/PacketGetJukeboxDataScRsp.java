@@ -6,6 +6,7 @@ import emu.lunarcore.proto.GetJukeboxDataScRspOuterClass.GetJukeboxDataScRsp;
 import emu.lunarcore.proto.UnlockedMusicOuterClass.UnlockedMusic;
 import emu.lunarcore.server.packet.BasePacket;
 import emu.lunarcore.server.packet.CmdId;
+import emu.lunarcore.server.packet.NativeInitialization4752;
 
 public class PacketGetJukeboxDataScRsp extends BasePacket {
 
@@ -26,6 +27,6 @@ public class PacketGetJukeboxDataScRsp extends BasePacket {
             data.addMusicList(musicListEntry);
         }
 
-        this.setData(data);
+        this.setData(NativeInitialization4752.encode(data));
     }
 }

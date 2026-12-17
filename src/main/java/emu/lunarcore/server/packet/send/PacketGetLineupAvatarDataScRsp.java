@@ -5,6 +5,7 @@ import emu.lunarcore.proto.GetLineupAvatarDataScRspOuterClass.GetLineupAvatarDat
 import emu.lunarcore.proto.LineupAvatarDataOuterClass.LineupAvatarData;
 import emu.lunarcore.server.packet.BasePacket;
 import emu.lunarcore.server.packet.CmdId;
+import emu.lunarcore.server.packet.NativeLineup4752;
 
 public class PacketGetLineupAvatarDataScRsp extends BasePacket {
 
@@ -26,6 +27,6 @@ public class PacketGetLineupAvatarDataScRsp extends BasePacket {
             data.addLineupAvatarDataList(avatarData);
         });
         
-        this.setData(data);
+        this.setData(NativeLineup4752.encode(data));
     }
 }

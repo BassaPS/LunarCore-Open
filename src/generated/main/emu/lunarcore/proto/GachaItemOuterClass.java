@@ -19,22 +19,22 @@ public final class GachaItemOuterClass {
     private static final long serialVersionUID = 0L;
 
     /**
-     * <code>optional bool is_new = 6;</code>
+     * <code>optional bool is_new = 10;</code>
      */
     private boolean isNew;
 
     /**
-     * <code>optional .ItemList token_item = 7;</code>
+     * <code>optional .ItemList token_item = 8;</code>
      */
     private final ItemListOuterClass.ItemList tokenItem = ItemListOuterClass.ItemList.newInstance();
 
     /**
-     * <code>optional .ItemList transfer_item_list = 12;</code>
+     * <code>optional .ItemList transfer_item_list = 9;</code>
      */
     private final ItemListOuterClass.ItemList transferItemList = ItemListOuterClass.ItemList.newInstance();
 
     /**
-     * <code>optional .Item gacha_item = 13;</code>
+     * <code>optional .Item gacha_item = 12;</code>
      */
     private final ItemOuterClass.Item gachaItem = ItemOuterClass.Item.newInstance();
 
@@ -49,7 +49,7 @@ public final class GachaItemOuterClass {
     }
 
     /**
-     * <code>optional bool is_new = 6;</code>
+     * <code>optional bool is_new = 10;</code>
      * @return whether the isNew field is set
      */
     public boolean hasIsNew() {
@@ -57,7 +57,7 @@ public final class GachaItemOuterClass {
     }
 
     /**
-     * <code>optional bool is_new = 6;</code>
+     * <code>optional bool is_new = 10;</code>
      * @return this
      */
     public GachaItem clearIsNew() {
@@ -67,7 +67,7 @@ public final class GachaItemOuterClass {
     }
 
     /**
-     * <code>optional bool is_new = 6;</code>
+     * <code>optional bool is_new = 10;</code>
      * @return the isNew
      */
     public boolean getIsNew() {
@@ -75,7 +75,7 @@ public final class GachaItemOuterClass {
     }
 
     /**
-     * <code>optional bool is_new = 6;</code>
+     * <code>optional bool is_new = 10;</code>
      * @param value the isNew to set
      * @return this
      */
@@ -86,7 +86,7 @@ public final class GachaItemOuterClass {
     }
 
     /**
-     * <code>optional .ItemList token_item = 7;</code>
+     * <code>optional .ItemList token_item = 8;</code>
      * @return whether the tokenItem field is set
      */
     public boolean hasTokenItem() {
@@ -94,7 +94,7 @@ public final class GachaItemOuterClass {
     }
 
     /**
-     * <code>optional .ItemList token_item = 7;</code>
+     * <code>optional .ItemList token_item = 8;</code>
      * @return this
      */
     public GachaItem clearTokenItem() {
@@ -104,7 +104,7 @@ public final class GachaItemOuterClass {
     }
 
     /**
-     * <code>optional .ItemList token_item = 7;</code>
+     * <code>optional .ItemList token_item = 8;</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -118,7 +118,7 @@ public final class GachaItemOuterClass {
     }
 
     /**
-     * <code>optional .ItemList token_item = 7;</code>
+     * <code>optional .ItemList token_item = 8;</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -132,7 +132,7 @@ public final class GachaItemOuterClass {
     }
 
     /**
-     * <code>optional .ItemList token_item = 7;</code>
+     * <code>optional .ItemList token_item = 8;</code>
      * @param value the tokenItem to set
      * @return this
      */
@@ -143,7 +143,7 @@ public final class GachaItemOuterClass {
     }
 
     /**
-     * <code>optional .ItemList transfer_item_list = 12;</code>
+     * <code>optional .ItemList transfer_item_list = 9;</code>
      * @return whether the transferItemList field is set
      */
     public boolean hasTransferItemList() {
@@ -151,7 +151,7 @@ public final class GachaItemOuterClass {
     }
 
     /**
-     * <code>optional .ItemList transfer_item_list = 12;</code>
+     * <code>optional .ItemList transfer_item_list = 9;</code>
      * @return this
      */
     public GachaItem clearTransferItemList() {
@@ -161,7 +161,7 @@ public final class GachaItemOuterClass {
     }
 
     /**
-     * <code>optional .ItemList transfer_item_list = 12;</code>
+     * <code>optional .ItemList transfer_item_list = 9;</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -175,7 +175,7 @@ public final class GachaItemOuterClass {
     }
 
     /**
-     * <code>optional .ItemList transfer_item_list = 12;</code>
+     * <code>optional .ItemList transfer_item_list = 9;</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -189,7 +189,7 @@ public final class GachaItemOuterClass {
     }
 
     /**
-     * <code>optional .ItemList transfer_item_list = 12;</code>
+     * <code>optional .ItemList transfer_item_list = 9;</code>
      * @param value the transferItemList to set
      * @return this
      */
@@ -200,7 +200,7 @@ public final class GachaItemOuterClass {
     }
 
     /**
-     * <code>optional .Item gacha_item = 13;</code>
+     * <code>optional .Item gacha_item = 12;</code>
      * @return whether the gachaItem field is set
      */
     public boolean hasGachaItem() {
@@ -208,7 +208,7 @@ public final class GachaItemOuterClass {
     }
 
     /**
-     * <code>optional .Item gacha_item = 13;</code>
+     * <code>optional .Item gacha_item = 12;</code>
      * @return this
      */
     public GachaItem clearGachaItem() {
@@ -218,7 +218,7 @@ public final class GachaItemOuterClass {
     }
 
     /**
-     * <code>optional .Item gacha_item = 13;</code>
+     * <code>optional .Item gacha_item = 12;</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -232,7 +232,7 @@ public final class GachaItemOuterClass {
     }
 
     /**
-     * <code>optional .Item gacha_item = 13;</code>
+     * <code>optional .Item gacha_item = 12;</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -246,7 +246,7 @@ public final class GachaItemOuterClass {
     }
 
     /**
-     * <code>optional .Item gacha_item = 13;</code>
+     * <code>optional .Item gacha_item = 12;</code>
      * @param value the gachaItem to set
      * @return this
      */
@@ -336,19 +336,19 @@ public final class GachaItemOuterClass {
     @Override
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeRawByte((byte) 48);
+        output.writeRawByte((byte) 80);
         output.writeBoolNoTag(isNew);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        output.writeRawByte((byte) 58);
+        output.writeRawByte((byte) 66);
         output.writeMessageNoTag(tokenItem);
       }
       if ((bitField0_ & 0x00000004) != 0) {
-        output.writeRawByte((byte) 98);
+        output.writeRawByte((byte) 74);
         output.writeMessageNoTag(transferItemList);
       }
       if ((bitField0_ & 0x00000008) != 0) {
-        output.writeRawByte((byte) 106);
+        output.writeRawByte((byte) 98);
         output.writeMessageNoTag(gachaItem);
       }
     }
@@ -378,34 +378,34 @@ public final class GachaItemOuterClass {
       int tag = input.readTag();
       while (true) {
         switch (tag) {
-          case 48: {
+          case 80: {
             // isNew
             isNew = input.readBool();
             bitField0_ |= 0x00000001;
             tag = input.readTag();
-            if (tag != 58) {
+            if (tag != 66) {
               break;
             }
           }
-          case 58: {
+          case 66: {
             // tokenItem
             input.readMessage(tokenItem);
             bitField0_ |= 0x00000002;
+            tag = input.readTag();
+            if (tag != 74) {
+              break;
+            }
+          }
+          case 74: {
+            // transferItemList
+            input.readMessage(transferItemList);
+            bitField0_ |= 0x00000004;
             tag = input.readTag();
             if (tag != 98) {
               break;
             }
           }
           case 98: {
-            // transferItemList
-            input.readMessage(transferItemList);
-            bitField0_ |= 0x00000004;
-            tag = input.readTag();
-            if (tag != 106) {
-              break;
-            }
-          }
-          case 106: {
             // gachaItem
             input.readMessage(gachaItem);
             bitField0_ |= 0x00000008;

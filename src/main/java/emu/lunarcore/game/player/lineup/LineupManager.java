@@ -1,6 +1,7 @@
 package emu.lunarcore.game.player.lineup;
 
 import java.util.List;
+import java.util.HashSet;
 
 import dev.morphia.annotations.Entity;
 import emu.lunarcore.GameConstants;
@@ -45,16 +46,21 @@ public class LineupManager {
     
     protected void addMp(int i) {
         var lineup = player.getCurrentLineup();
-        this.mp = Math.min(this.mp + i, lineup.getMaxMp());
-        this.getPlayer().sendPacket(new PacketSyncLineupNotify(lineup));
+        this.mp = Math.max(0, Math.min(this.mp + i, lineup.getMaxMp()));
+        this.getPlayer().save();
+        this.getPlayer().sendPacket(new PacketSyncLineupNotify(lineup, PacketSyncLineupNotify.REASON_MP_ADD));
     }
     
     protected void setMp(int i) {
-        this.mp = i;
+        var lineup = player != null ? player.getCurrentLineup() : null;
+        int max = lineup != null ? lineup.getMaxMp() : GameConstants.MAX_MP;
+        this.mp = Math.max(0, Math.min(i, max));
     }
     
     protected void removeMp(int i) {
-        this.mp = Math.max(this.mp - i, 0);
+        var lineup = player != null ? player.getCurrentLineup() : null;
+        int max = lineup != null ? lineup.getMaxMp() : GameConstants.MAX_MP;
+        this.mp = Math.max(Math.min(this.mp, max) - i, 0);
     }
     
     /**
@@ -63,8 +69,13 @@ public class LineupManager {
      * @param sync Whether or not to sync lineup with scene. Not needed when changing scenes.
      */
     public void setCurrentExtraLineup(int type, boolean sync) {
+        this.setCurrentExtraLineup(type, sync, true);
+    }
+
+    /** A surrounding scene transaction may commit the player once after all state is prepared. */
+    public void setCurrentExtraLineup(int type, boolean sync, boolean persist) {
         this.currentExtraIndex = type;
-        this.getPlayer().save();
+        if (persist) this.getPlayer().save();
 
         if (sync) {
             // Sync with scene entities
@@ -150,6 +161,7 @@ public class LineupManager {
         
         if (slot >= 0 && slot < lineup.size()) {
             lineup.setLeader(slot);
+            lineup.save();
             return true;
         }
 
@@ -286,6 +298,16 @@ public class LineupManager {
      * @return true on success
      */
     public boolean replaceLineup(int index, int extraLineupType, List<Integer> lineupList) {
+        return replaceLineup(index, extraLineupType, lineupList, -1);
+    }
+
+    /** Validate the complete request before mutating or creating a saved lineup. */
+    public boolean replaceLineup(int index, int extraLineupType, List<Integer> lineupList, int leader) {
+        if (lineupList == null || lineupList.size() > GameConstants.MAX_AVATARS_IN_TEAM
+                || new HashSet<>(lineupList).size() != lineupList.size()
+                || lineupList.stream().anyMatch(id -> id == null || getPlayer().getAvatarById(id) == null)
+                || (leader >= 0 && !lineupList.isEmpty() && leader >= lineupList.size())
+                || extraLineupType < 0 || ExtraLineupType.forNumber(extraLineupType) == null) return false;
         // Get lineup
         PlayerLineup lineup = this.getLineupByIndex(index, extraLineupType);
         if (lineup == null) return false;
@@ -296,7 +318,7 @@ public class LineupManager {
         }
 
         // Replace
-        lineup.replace(lineupList);
+        lineup.replace(lineupList, leader);
 
         // Success
         return true;

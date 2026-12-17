@@ -11,7 +11,6 @@ public class HandlerPlayerLoginFinishCsReq extends PacketHandler {
     @Override
     public void handle(GameSession session, byte[] data) throws Exception {
         session.send(CmdId.PlayerLoginFinishScRsp);
-        session.send(CmdId.GetArchiveDataScRsp);
     }
 
 }

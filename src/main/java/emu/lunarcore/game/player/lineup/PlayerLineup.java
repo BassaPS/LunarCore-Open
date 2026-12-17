@@ -84,7 +84,7 @@ public class PlayerLineup {
     }
     
     public int getMp() {
-        return this.getOwner().getLineupManager().getMp();
+        return Math.min(this.getOwner().getLineupManager().getMp(), this.getMaxMp());
     }
     
     public int getMaxMp() {
@@ -121,7 +121,7 @@ public class PlayerLineup {
         
         // Send packet if team was healed
         if (hasHealed) {
-            getOwner().sendPacket(new PacketSyncLineupNotify(this));
+            getOwner().sendPacket(new PacketSyncLineupNotify(this, PacketSyncLineupNotify.REASON_HP_ADD));
         }
     }
 
@@ -130,6 +130,10 @@ public class PlayerLineup {
     }
     
     public void replace(List<Integer> lineupList) {
+        replace(lineupList, -1);
+    }
+
+    public void replace(List<Integer> lineupList, int leaderSlot) {
         // Clear
         this.getAvatars().clear();
 
@@ -142,7 +146,9 @@ public class PlayerLineup {
         }
 
         // Validate leader slot
-        if (this.getLeader() >= this.size()) {
+        if (leaderSlot >= 0 && leaderSlot < this.size()) {
+            this.setLeader(leaderSlot);
+        } else if (this.getLeader() >= this.size()) {
             this.setLeader(0);
         }
 

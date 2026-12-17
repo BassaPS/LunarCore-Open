@@ -1,0 +1,17 @@
+// Generated candidate. Install only after API and wire checks.
+syntax = "proto2";
+
+option java_package = "emu.lunarcore.proto";
+option java_outer_classname = "ExchangeGachaCeilingScRspOuterClass";
+option java_multiple_files = false;
+
+import "GachaCeilingOuterClass.proto";
+import "ItemListOuterClass.proto";
+
+message ExchangeGachaCeilingScRsp {
+  optional .GachaCeiling gacha_ceiling = 2;
+  optional .ItemList transfer_item_list = 3;
+  optional uint32 gacha_type = 6;
+  optional uint32 avatar_id = 8;
+  optional uint32 retcode = 14;
+}

@@ -7,6 +7,7 @@ public class PlayerGachaBannerInfo {
     private int pity5 = 0;
     private int pity4 = 0;
     private int failedFeaturedItemPulls = 0;
+    private int failedFeatured4Pulls = 0;
 
     public int getPity5() {
         return pity5;
@@ -42,5 +43,17 @@ public class PlayerGachaBannerInfo {
 
     public void addFailedFeaturedItemPulls(int amount) {
         failedFeaturedItemPulls += amount;
+    }
+
+    public int getFailedFeatured4Pulls() {
+        return failedFeatured4Pulls;
+    }
+
+    public void setFailedFeatured4Pulls(int failedFeatured4Pulls) {
+        this.failedFeatured4Pulls = failedFeatured4Pulls;
+    }
+
+    public void addFailedFeatured4Pulls(int amount) {
+        this.failedFeatured4Pulls += amount;
     }
 }

@@ -8,6 +8,7 @@ import emu.lunarcore.proto.ChallengeOuterClass.Challenge;
 import emu.lunarcore.proto.GetChallengeScRspOuterClass.GetChallengeScRsp;
 import emu.lunarcore.server.packet.BasePacket;
 import emu.lunarcore.server.packet.CmdId;
+import emu.lunarcore.server.packet.NativeChallenge4752;
 
 public class PacketGetChallengeScRsp extends BasePacket {
 
@@ -26,7 +27,7 @@ public class PacketGetChallengeScRsp extends BasePacket {
                 if (history != null) {
                     data.addChallengeList(history.toProto());
                 } else {
-                    // Create fake completed challenge proto
+                    // Advertise an available challenge without stars, score or claimed rewards.
                     var proto = Challenge.newInstance()
                             .setChallengeId(challengeExcel.getId());
 
@@ -50,6 +51,7 @@ public class PacketGetChallengeScRsp extends BasePacket {
             data.addChallengeRewardList(reward.toProto());
         }
 
-        this.setData(data);
+        this.setData(NativeChallenge4752.encode(data, GameData.getChallengeGroupExcelMap().keySet(),
+                LunarCore.getConfig().getServerOptions().unlockAllChallenges, player));
     }
 }

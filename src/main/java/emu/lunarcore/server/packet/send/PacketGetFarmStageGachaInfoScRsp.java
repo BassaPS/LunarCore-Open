@@ -4,6 +4,7 @@ import emu.lunarcore.proto.FarmStageGachaInfoOuterClass.FarmStageGachaInfo;
 import emu.lunarcore.proto.GetFarmStageGachaInfoScRspOuterClass.GetFarmStageGachaInfoScRsp;
 import emu.lunarcore.server.packet.BasePacket;
 import emu.lunarcore.server.packet.CmdId;
+import emu.lunarcore.server.packet.NativeCocoon4752;
 import us.hebi.quickbuf.RepeatedInt;
 
 public class PacketGetFarmStageGachaInfoScRsp extends BasePacket {
@@ -21,6 +22,6 @@ public class PacketGetFarmStageGachaInfoScRsp extends BasePacket {
             data.addFarmStageGachaInfoList(info);
         }
 
-        this.setData(data);
+        this.setData(NativeCocoon4752.encode(data));
     }
 }

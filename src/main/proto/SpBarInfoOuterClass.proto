@@ -1,0 +1,11 @@
+// Generated candidate. Install only after API and wire checks.
+syntax = "proto2";
+
+option java_package = "emu.lunarcore.proto";
+option java_outer_classname = "SpBarInfoOuterClass";
+option java_multiple_files = false;
+
+message SpBarInfo {
+  optional uint32 cur_sp = 1;
+  optional uint32 max_sp = 2;
+}

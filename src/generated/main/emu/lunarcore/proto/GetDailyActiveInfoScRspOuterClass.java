@@ -21,26 +21,22 @@ public final class GetDailyActiveInfoScRspOuterClass {
     private static final long serialVersionUID = 0L;
 
     /**
-     * <code>optional uint32 retcode = 2;</code>
-     */
-    private int retcode;
-
-    /**
-     * <pre>
-     *  DLCIALOCJDC
-     * </pre>
-     *
-     * <code>optional uint32 daily_active_point = 14;</code>
+     * <code>optional uint32 daily_active_point = 3;</code>
      */
     private int dailyActivePoint;
 
     /**
-     * <code>repeated uint32 daily_active_quest_id_list = 10;</code>
+     * <code>optional uint32 retcode = 12;</code>
+     */
+    private int retcode;
+
+    /**
+     * <code>repeated uint32 daily_active_quest_id_list = 10 [packed = true];</code>
      */
     private final RepeatedInt dailyActiveQuestIdList = RepeatedInt.newEmptyInstance();
 
     /**
-     * <code>repeated .DailyActivityInfo daily_active_level_list = 9;</code>
+     * <code>repeated .DailyActivityInfo daily_active_level_list = 5;</code>
      */
     private final RepeatedMessage<DailyActivityInfoOuterClass.DailyActivityInfo> dailyActiveLevelList = RepeatedMessage.newEmptyInstance(DailyActivityInfoOuterClass.DailyActivityInfo.getFactory());
 
@@ -55,74 +51,25 @@ public final class GetDailyActiveInfoScRspOuterClass {
     }
 
     /**
-     * <code>optional uint32 retcode = 2;</code>
-     * @return whether the retcode field is set
+     * <code>optional uint32 daily_active_point = 3;</code>
+     * @return whether the dailyActivePoint field is set
      */
-    public boolean hasRetcode() {
+    public boolean hasDailyActivePoint() {
       return (bitField0_ & 0x00000001) != 0;
     }
 
     /**
-     * <code>optional uint32 retcode = 2;</code>
-     * @return this
-     */
-    public GetDailyActiveInfoScRsp clearRetcode() {
-      bitField0_ &= ~0x00000001;
-      retcode = 0;
-      return this;
-    }
-
-    /**
-     * <code>optional uint32 retcode = 2;</code>
-     * @return the retcode
-     */
-    public int getRetcode() {
-      return retcode;
-    }
-
-    /**
-     * <code>optional uint32 retcode = 2;</code>
-     * @param value the retcode to set
-     * @return this
-     */
-    public GetDailyActiveInfoScRsp setRetcode(final int value) {
-      bitField0_ |= 0x00000001;
-      retcode = value;
-      return this;
-    }
-
-    /**
-     * <pre>
-     *  DLCIALOCJDC
-     * </pre>
-     *
-     * <code>optional uint32 daily_active_point = 14;</code>
-     * @return whether the dailyActivePoint field is set
-     */
-    public boolean hasDailyActivePoint() {
-      return (bitField0_ & 0x00000002) != 0;
-    }
-
-    /**
-     * <pre>
-     *  DLCIALOCJDC
-     * </pre>
-     *
-     * <code>optional uint32 daily_active_point = 14;</code>
+     * <code>optional uint32 daily_active_point = 3;</code>
      * @return this
      */
     public GetDailyActiveInfoScRsp clearDailyActivePoint() {
-      bitField0_ &= ~0x00000002;
+      bitField0_ &= ~0x00000001;
       dailyActivePoint = 0;
       return this;
     }
 
     /**
-     * <pre>
-     *  DLCIALOCJDC
-     * </pre>
-     *
-     * <code>optional uint32 daily_active_point = 14;</code>
+     * <code>optional uint32 daily_active_point = 3;</code>
      * @return the dailyActivePoint
      */
     public int getDailyActivePoint() {
@@ -130,22 +77,55 @@ public final class GetDailyActiveInfoScRspOuterClass {
     }
 
     /**
-     * <pre>
-     *  DLCIALOCJDC
-     * </pre>
-     *
-     * <code>optional uint32 daily_active_point = 14;</code>
+     * <code>optional uint32 daily_active_point = 3;</code>
      * @param value the dailyActivePoint to set
      * @return this
      */
     public GetDailyActiveInfoScRsp setDailyActivePoint(final int value) {
-      bitField0_ |= 0x00000002;
+      bitField0_ |= 0x00000001;
       dailyActivePoint = value;
       return this;
     }
 
     /**
-     * <code>repeated uint32 daily_active_quest_id_list = 10;</code>
+     * <code>optional uint32 retcode = 12;</code>
+     * @return whether the retcode field is set
+     */
+    public boolean hasRetcode() {
+      return (bitField0_ & 0x00000002) != 0;
+    }
+
+    /**
+     * <code>optional uint32 retcode = 12;</code>
+     * @return this
+     */
+    public GetDailyActiveInfoScRsp clearRetcode() {
+      bitField0_ &= ~0x00000002;
+      retcode = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 retcode = 12;</code>
+     * @return the retcode
+     */
+    public int getRetcode() {
+      return retcode;
+    }
+
+    /**
+     * <code>optional uint32 retcode = 12;</code>
+     * @param value the retcode to set
+     * @return this
+     */
+    public GetDailyActiveInfoScRsp setRetcode(final int value) {
+      bitField0_ |= 0x00000002;
+      retcode = value;
+      return this;
+    }
+
+    /**
+     * <code>repeated uint32 daily_active_quest_id_list = 10 [packed = true];</code>
      * @return whether the dailyActiveQuestIdList field is set
      */
     public boolean hasDailyActiveQuestIdList() {
@@ -153,7 +133,7 @@ public final class GetDailyActiveInfoScRspOuterClass {
     }
 
     /**
-     * <code>repeated uint32 daily_active_quest_id_list = 10;</code>
+     * <code>repeated uint32 daily_active_quest_id_list = 10 [packed = true];</code>
      * @return this
      */
     public GetDailyActiveInfoScRsp clearDailyActiveQuestIdList() {
@@ -163,7 +143,7 @@ public final class GetDailyActiveInfoScRspOuterClass {
     }
 
     /**
-     * <code>repeated uint32 daily_active_quest_id_list = 10;</code>
+     * <code>repeated uint32 daily_active_quest_id_list = 10 [packed = true];</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -177,7 +157,7 @@ public final class GetDailyActiveInfoScRspOuterClass {
     }
 
     /**
-     * <code>repeated uint32 daily_active_quest_id_list = 10;</code>
+     * <code>repeated uint32 daily_active_quest_id_list = 10 [packed = true];</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -191,7 +171,7 @@ public final class GetDailyActiveInfoScRspOuterClass {
     }
 
     /**
-     * <code>repeated uint32 daily_active_quest_id_list = 10;</code>
+     * <code>repeated uint32 daily_active_quest_id_list = 10 [packed = true];</code>
      * @param value the dailyActiveQuestIdList to add
      * @return this
      */
@@ -202,7 +182,7 @@ public final class GetDailyActiveInfoScRspOuterClass {
     }
 
     /**
-     * <code>repeated uint32 daily_active_quest_id_list = 10;</code>
+     * <code>repeated uint32 daily_active_quest_id_list = 10 [packed = true];</code>
      * @param values the dailyActiveQuestIdList to add
      * @return this
      */
@@ -213,7 +193,7 @@ public final class GetDailyActiveInfoScRspOuterClass {
     }
 
     /**
-     * <code>repeated .DailyActivityInfo daily_active_level_list = 9;</code>
+     * <code>repeated .DailyActivityInfo daily_active_level_list = 5;</code>
      * @return whether the dailyActiveLevelList field is set
      */
     public boolean hasDailyActiveLevelList() {
@@ -221,7 +201,7 @@ public final class GetDailyActiveInfoScRspOuterClass {
     }
 
     /**
-     * <code>repeated .DailyActivityInfo daily_active_level_list = 9;</code>
+     * <code>repeated .DailyActivityInfo daily_active_level_list = 5;</code>
      * @return this
      */
     public GetDailyActiveInfoScRsp clearDailyActiveLevelList() {
@@ -231,7 +211,7 @@ public final class GetDailyActiveInfoScRspOuterClass {
     }
 
     /**
-     * <code>repeated .DailyActivityInfo daily_active_level_list = 9;</code>
+     * <code>repeated .DailyActivityInfo daily_active_level_list = 5;</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -246,7 +226,7 @@ public final class GetDailyActiveInfoScRspOuterClass {
     }
 
     /**
-     * <code>repeated .DailyActivityInfo daily_active_level_list = 9;</code>
+     * <code>repeated .DailyActivityInfo daily_active_level_list = 5;</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -261,7 +241,7 @@ public final class GetDailyActiveInfoScRspOuterClass {
     }
 
     /**
-     * <code>repeated .DailyActivityInfo daily_active_level_list = 9;</code>
+     * <code>repeated .DailyActivityInfo daily_active_level_list = 5;</code>
      * @param value the dailyActiveLevelList to add
      * @return this
      */
@@ -273,7 +253,7 @@ public final class GetDailyActiveInfoScRspOuterClass {
     }
 
     /**
-     * <code>repeated .DailyActivityInfo daily_active_level_list = 9;</code>
+     * <code>repeated .DailyActivityInfo daily_active_level_list = 5;</code>
      * @param values the dailyActiveLevelList to add
      * @return this
      */
@@ -289,8 +269,8 @@ public final class GetDailyActiveInfoScRspOuterClass {
       cachedSize = other.cachedSize;
       if ((bitField0_ | other.bitField0_) != 0) {
         bitField0_ = other.bitField0_;
-        retcode = other.retcode;
         dailyActivePoint = other.dailyActivePoint;
+        retcode = other.retcode;
         dailyActiveQuestIdList.copyFrom(other.dailyActiveQuestIdList);
         dailyActiveLevelList.copyFrom(other.dailyActiveLevelList);
       }
@@ -303,11 +283,11 @@ public final class GetDailyActiveInfoScRspOuterClass {
         return this;
       }
       cachedSize = -1;
-      if (other.hasRetcode()) {
-        setRetcode(other.retcode);
-      }
       if (other.hasDailyActivePoint()) {
         setDailyActivePoint(other.dailyActivePoint);
+      }
+      if (other.hasRetcode()) {
+        setRetcode(other.retcode);
       }
       if (other.hasDailyActiveQuestIdList()) {
         getMutableDailyActiveQuestIdList().addAll(other.dailyActiveQuestIdList);
@@ -325,8 +305,8 @@ public final class GetDailyActiveInfoScRspOuterClass {
       }
       cachedSize = -1;
       bitField0_ = 0;
-      retcode = 0;
       dailyActivePoint = 0;
+      retcode = 0;
       dailyActiveQuestIdList.clear();
       dailyActiveLevelList.clear();
       return this;
@@ -354,8 +334,8 @@ public final class GetDailyActiveInfoScRspOuterClass {
       }
       GetDailyActiveInfoScRsp other = (GetDailyActiveInfoScRsp) o;
       return bitField0_ == other.bitField0_
-        && (!hasRetcode() || retcode == other.retcode)
         && (!hasDailyActivePoint() || dailyActivePoint == other.dailyActivePoint)
+        && (!hasRetcode() || retcode == other.retcode)
         && (!hasDailyActiveQuestIdList() || dailyActiveQuestIdList.equals(other.dailyActiveQuestIdList))
         && (!hasDailyActiveLevelList() || dailyActiveLevelList.equals(other.dailyActiveLevelList));
     }
@@ -363,22 +343,20 @@ public final class GetDailyActiveInfoScRspOuterClass {
     @Override
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeRawByte((byte) 16);
-        output.writeUInt32NoTag(retcode);
-      }
-      if ((bitField0_ & 0x00000002) != 0) {
-        output.writeRawByte((byte) 112);
+        output.writeRawByte((byte) 24);
         output.writeUInt32NoTag(dailyActivePoint);
       }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeRawByte((byte) 96);
+        output.writeUInt32NoTag(retcode);
+      }
       if ((bitField0_ & 0x00000004) != 0) {
-        for (int i = 0; i < dailyActiveQuestIdList.length(); i++) {
-          output.writeRawByte((byte) 80);
-          output.writeUInt32NoTag(dailyActiveQuestIdList.array()[i]);
-        }
+        output.writeRawByte((byte) 82);
+        output.writePackedUInt32NoTag(dailyActiveQuestIdList);
       }
       if ((bitField0_ & 0x00000008) != 0) {
         for (int i = 0; i < dailyActiveLevelList.length(); i++) {
-          output.writeRawByte((byte) 74);
+          output.writeRawByte((byte) 42);
           output.writeMessageNoTag(dailyActiveLevelList.get(i));
         }
       }
@@ -388,13 +366,14 @@ public final class GetDailyActiveInfoScRspOuterClass {
     protected int computeSerializedSize() {
       int size = 0;
       if ((bitField0_ & 0x00000001) != 0) {
-        size += 1 + ProtoSink.computeUInt32SizeNoTag(retcode);
-      }
-      if ((bitField0_ & 0x00000002) != 0) {
         size += 1 + ProtoSink.computeUInt32SizeNoTag(dailyActivePoint);
       }
+      if ((bitField0_ & 0x00000002) != 0) {
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(retcode);
+      }
       if ((bitField0_ & 0x00000004) != 0) {
-        size += (1 * dailyActiveQuestIdList.length()) + ProtoSink.computeRepeatedUInt32SizeNoTag(dailyActiveQuestIdList);
+        final int dataSize = ProtoSink.computeRepeatedUInt32SizeNoTag(dailyActiveQuestIdList);
+        size += 1 + ProtoSink.computeDelimitedSize(dataSize);
       }
       if ((bitField0_ & 0x00000008) != 0) {
         size += (1 * dailyActiveLevelList.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(dailyActiveLevelList);
@@ -409,18 +388,18 @@ public final class GetDailyActiveInfoScRspOuterClass {
       int tag = input.readTag();
       while (true) {
         switch (tag) {
-          case 16: {
-            // retcode
-            retcode = input.readUInt32();
+          case 24: {
+            // dailyActivePoint
+            dailyActivePoint = input.readUInt32();
             bitField0_ |= 0x00000001;
             tag = input.readTag();
-            if (tag != 112) {
+            if (tag != 96) {
               break;
             }
           }
-          case 112: {
-            // dailyActivePoint
-            dailyActivePoint = input.readUInt32();
+          case 96: {
+            // retcode
+            retcode = input.readUInt32();
             bitField0_ |= 0x00000002;
             tag = input.readTag();
             if (tag != 82) {
@@ -432,11 +411,11 @@ public final class GetDailyActiveInfoScRspOuterClass {
             input.readPackedUInt32(dailyActiveQuestIdList, tag);
             bitField0_ |= 0x00000004;
             tag = input.readTag();
-            if (tag != 74) {
+            if (tag != 42) {
               break;
             }
           }
-          case 74: {
+          case 42: {
             // dailyActiveLevelList
             tag = input.readRepeatedMessage(dailyActiveLevelList, tag);
             bitField0_ |= 0x00000008;
@@ -468,10 +447,10 @@ public final class GetDailyActiveInfoScRspOuterClass {
     public void writeTo(final JsonSink output) throws IOException {
       output.beginObject();
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeUInt32(FieldNames.retcode, retcode);
+        output.writeUInt32(FieldNames.dailyActivePoint, dailyActivePoint);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        output.writeUInt32(FieldNames.dailyActivePoint, dailyActivePoint);
+        output.writeUInt32(FieldNames.retcode, retcode);
       }
       if ((bitField0_ & 0x00000004) != 0) {
         output.writeRepeatedUInt32(FieldNames.dailyActiveQuestIdList, dailyActiveQuestIdList);
@@ -489,10 +468,11 @@ public final class GetDailyActiveInfoScRspOuterClass {
       }
       while (!input.isAtEnd()) {
         switch (input.readFieldHash()) {
-          case 1097936398: {
-            if (input.isAtField(FieldNames.retcode)) {
+          case 859671121:
+          case 1952864125: {
+            if (input.isAtField(FieldNames.dailyActivePoint)) {
               if (!input.trySkipNullValue()) {
-                retcode = input.readUInt32();
+                dailyActivePoint = input.readUInt32();
                 bitField0_ |= 0x00000001;
               }
             } else {
@@ -500,11 +480,10 @@ public final class GetDailyActiveInfoScRspOuterClass {
             }
             break;
           }
-          case 859671121:
-          case 1952864125: {
-            if (input.isAtField(FieldNames.dailyActivePoint)) {
+          case 1097936398: {
+            if (input.isAtField(FieldNames.retcode)) {
               if (!input.trySkipNullValue()) {
-                dailyActivePoint = input.readUInt32();
+                retcode = input.readUInt32();
                 bitField0_ |= 0x00000002;
               }
             } else {
@@ -589,9 +568,9 @@ public final class GetDailyActiveInfoScRspOuterClass {
      * Contains name constants used for serializing JSON
      */
     static class FieldNames {
-      static final FieldName retcode = FieldName.forField("retcode");
-
       static final FieldName dailyActivePoint = FieldName.forField("dailyActivePoint", "daily_active_point");
+
+      static final FieldName retcode = FieldName.forField("retcode");
 
       static final FieldName dailyActiveQuestIdList = FieldName.forField("dailyActiveQuestIdList", "daily_active_quest_id_list");
 

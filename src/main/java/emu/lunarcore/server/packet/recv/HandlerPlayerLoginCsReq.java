@@ -19,7 +19,10 @@ public class HandlerPlayerLoginCsReq extends PacketHandler {
         session.send(new PacketPlayerLoginScRsp(session));
         session.send(new PacketUpdateFeatureSwitchScNotify());
         session.send(new PacketStaminaInfoScNotify(session.getPlayer()));
-        session.send(new PacketBattlePassInfoNotify());
+        session.send(emu.lunarcore.game.prioritya.NativePriorityA4752.packet(
+                emu.lunarcore.game.prioritya.NativePriorityA4752.CMD_BATTLE_PASS_INFO_NOTIFY,
+                emu.lunarcore.game.prioritya.NativePriorityA4752.battlePassInfoNotify(session.getPlayer())));
+        session.getPlayer().getActivityManager().onDailyLogin();
         session.send(new PacketContentPackageGetDataScRsp());
         session.send(CmdId.SyncServerSceneChangeNotify);
         session.send(CmdId.SyncTurnFoodNotify);

@@ -1,0 +1,748 @@
+// Exact pinned M7H semantic names, current native wire identity; reference evidence, not official internals.
+syntax = "proto3";
+package lunar.tierce4752;
+option java_package = "emu.lunarcore.proto.tierce4752";
+option java_outer_classname = "TierceProtocol4752";
+
+message AHCLMAGAHPN {
+  MotionInfo motion = 1;
+  uint32 entity_id = 7;
+}
+
+message APKENKIDMGC {
+  uint32 PBJPEOEDEDF = 2;
+  repeated DAAKGEDPPJJ GMGPFAIONNG = 13;
+}
+
+message AvatarIdentifier {
+  AvatarType avatar_type = 7;
+  uint32 assist_uid = 10;
+  uint32 id = 13;
+}
+
+enum AvatarType {
+  AvatarType_None = 0;
+  AvatarType_AvatarTrialType = 1;
+  AvatarType_AvatarLimitType = 2;
+  AvatarType_AvatarFormalType = 3;
+  AvatarType_AvatarAssistType = 4;
+  AvatarType_AvatarAetherDivideType = 5;
+  AvatarType_AvatarUpgradeAvailableType = 6;
+  AvatarType_AvatarGridFightType = 7;
+  AvatarType_AvatarFixedPathType = 8;
+  AvatarType_AvatarReturnAssistType = 9;
+}
+
+message BGFLAKMOIGC {
+  bool JJMKAHIBDBH = 12;
+  bool AMICPGOIHLL = 13;
+}
+
+message BHPBJOMBCAD {
+  bool NOALGKCLDHF = 4;
+  repeated NEJPAGJBMDA IJKIBLJEGGE = 5;
+  uint32 group_id = 9;
+}
+
+message BLPHONLBNBO {
+  uint32 group_id = 8;
+  uint32 instance_id = 14;
+}
+
+enum BattleEndStatus {
+  BATTLE_END_NONE = 0;
+  BATTLE_END_WIN = 1;
+  BATTLE_END_LOSE = 2;
+  BATTLE_END_QUIT = 3;
+}
+
+message BattleTarget {
+  uint32 id = 1;
+  uint32 progress = 2;
+  uint32 total_progress = 3;
+}
+
+message BuffInfo {
+  uint32 base_avatar_id = 1;
+  uint32 buff_summon_entity_id = 6;
+  uint32 level = 8;
+  map<string, float> dynamic_values = 9;
+  float life_time = 11;
+  uint64 add_time_ms = 13;
+  uint32 count = 14;
+  uint32 buff_id = 15;
+}
+
+enum CBPDACMBHGL {
+  CBPDACMBHGL_MMCGPCNJGCC = 0;
+  CBPDACMBHGL_CLKMDIEEDKJ = 1;
+  CBPDACMBHGL_BFFIPLJNMLB = 2;
+}
+
+message CLDOIEGCNLD {
+  uint32 avatar_id = 1;
+  uint32 avatar_type = 2;
+  uint32 slot = 3;
+  uint32 level = 4;
+  uint32 skin_id = 5;
+  ChallengeBossEquipmentInfo equipment = 6;
+  ChallengeBossAvatarRelicInfo OKCGHKDMFAM = 7;
+}
+
+message ChallengeBossAvatarRelicInfo {
+  map<uint32, ChallengeBossRelicInfo> avatar_relic_slot_map = 1;
+}
+
+message ChallengeBossEquipmentInfo {
+  uint32 unique_id = 1;
+  uint32 tid = 2;
+  uint32 level = 3;
+  uint32 promotion = 4;
+  uint32 rank = 5;
+}
+
+message ChallengeBossRelicInfo {
+  uint32 unique_id = 1;
+  uint32 tid = 2;
+  uint32 level = 3;
+  uint32 main_affix_id = 4;
+  repeated RelicAffix sub_affix_list = 5;
+}
+
+message ChallengeTierceChallengeInfo {
+  repeated LineupInfo lineup_list = 3;
+  ChallengeTiercePendingStageSettle IIHFEDLHOPI = 4;
+  uint32 challenge_id = 5;
+  uint32 stage_index = 7;
+  bool is_single_stage = 13;
+}
+
+message ChallengeTierceData {
+  repeated ChallengeTierceStageInfo stage_info_list = 4;
+  ChallengeTierceRecord record = 5;
+  bool is_passed = 6;
+  uint32 challenge_id = 9;
+  repeated ChallengeTierceStageData result_list = 13;
+  repeated uint32 finished_target_list = 14;
+}
+
+message ChallengeTierceMedal {
+  uint32 group_id = 11;
+}
+
+message ChallengeTiercePendingStageSettle {
+  uint32 MMCPICGKOGD = 5;
+  uint32 OPNPMBJDKNB = 11;
+  uint32 NEDGGMGMLGO = 14;
+  uint32 EKKLCBKNAED = 785;
+  uint32 DPDNPCBNENI = 1114;
+  uint32 BIEPFFBBJHG = 1289;
+}
+
+message ChallengeTierceRecord {
+  uint32 total_score = 9;
+  uint32 used_cycle_count = 11;
+}
+
+message ChallengeTierceRecordInfo {
+  repeated uint32 finished_target_list = 1;
+  bool is_passed = 2;
+  repeated ChallengeTierceStageRecord result_list = 9;
+  uint32 challenge_id = 14;
+}
+
+message ChallengeTierceReward {
+  ItemList reward = 4;
+  uint32 HEJANCCDGAP = 10;
+}
+
+message ChallengeTierceStageClear {
+  uint32 challenge_id = 4;
+  repeated uint32 LICPEKHDJGK = 11;
+}
+
+message ChallengeTierceStageData {
+  uint32 IBECKONIICF = 3;
+  repeated BattleTarget battle_target_list = 6;
+  uint32 stage_index = 8;
+  uint32 INLLMKEDGLC = 9;
+  GLLFJFJBIBC lineup = 10;
+  BattleEndStatus end_status = 13;
+  uint32 score_id = 15;
+}
+
+message ChallengeTierceStageInfo {
+  uint32 buff_id = 3;
+  repeated uint32 peak_avatar_id_list = 4;
+  uint32 stage_index = 5;
+  repeated AvatarIdentifier lineup = 9;
+}
+
+message ChallengeTierceStageLineupInfo {
+  uint32 buff_id = 3;
+  repeated AvatarIdentifier lineup = 9;
+}
+
+message ChallengeTierceStageRecord {
+  uint32 INLLMKEDGLC = 7;
+  uint32 IBECKONIICF = 9;
+  uint32 stage_index = 11;
+  uint32 score_id = 13;
+}
+
+message ChallengeTierceSyncAllStage {
+  repeated ChallengeTierceStageData GBMBAHHDONN = 2;
+  repeated ChallengeTierceReward DJOBNPIAEJP = 3;
+  uint32 challenge_id = 6;
+  ChallengeTierceRecord EGEHLOPFELK = 8;
+  repeated uint32 finished_target_list = 959;
+  bool is_passed = 1073;
+}
+
+message ChallengeTierceSyncNotify {
+  oneof MMCGBGDJIPN {
+    ChallengeTiercePendingStageSettle IIHFEDLHOPI = 3;
+    ChallengeTierceSyncAllStage DFNNKENBOEN = 4;
+    ChallengeTierceSyncSingleStage IANBCDJPDJF = 10;
+    ChallengeTierceStageClear IBFHHKHNEFL = 12;
+    ChallengeTierceMedal medal = 15;
+  }
+}
+
+message ChallengeTierceSyncSingleStage {
+  ChallengeTierceStageData stage_data = 7;
+  bool is_passed = 748;
+  repeated uint32 finished_target_list = 1403;
+}
+
+message ChargerInfo {
+  uint32 group_id = 3;
+  uint32 instance_id = 13;
+}
+
+message ConfirmChallengeTierceStageSettleCsReq {
+  bool IOBCIMIPEOM = 4;
+}
+
+message ConfirmChallengeTierceStageSettleScRsp {
+  uint32 retcode = 14;
+}
+
+message CustomSaveData {
+  string save_data = 5;
+  uint32 group_id = 15;
+}
+
+message DAAKGEDPPJJ {
+  bool is_valid = 5;
+  uint32 func_id = 14;
+}
+
+message DGHPIDMDOJM {
+  BLPHONLBNBO OEIBHLMDJKA = 5;
+  uint32 GABODFDMPMM = 6;
+  AHCLMAGAHPN PPJFMBIGIGB = 12;
+  string uuid = 15;
+}
+
+message EBBOJACNHEC {
+  bool OEEDPJHLPHL = 3;
+  uint32 GHEHGIOAGDG = 9;
+  uint32 LHLKJIDFLIN = 12;
+}
+
+enum ExtraLineupType {
+  ExtraLineupType_LineupNone = 0;
+  ExtraLineupType_LineupChallenge = 1;
+  ExtraLineupType_LineupRogue = 2;
+  ExtraLineupType_LineupChallenge2 = 3;
+  ExtraLineupType_LineupChallenge3 = 4;
+  ExtraLineupType_LineupRogueChallenge = 5;
+  ExtraLineupType_LineupStageTrial = 6;
+  ExtraLineupType_LineupRogueTrial = 7;
+  ExtraLineupType_LineupActivity = 8;
+  ExtraLineupType_LineupBoxingClub = 9;
+  ExtraLineupType_LineupTreasureDungeon = 11;
+  ExtraLineupType_LineupChessRogue = 12;
+  ExtraLineupType_LineupHeliobus = 13;
+  ExtraLineupType_LineupTournRogue = 14;
+  ExtraLineupType_LineupRelicRogue = 15;
+  ExtraLineupType_LineupArcadeRogue = 16;
+  ExtraLineupType_LineupMagicRogue = 17;
+  ExtraLineupType_LineupFate = 18;
+  ExtraLineupType_LineupGridFight = 19;
+  DMHILEFFPFL_PFDNAOJIDEP = 20;
+  OGCOPOIMJIM = 21;
+}
+
+message FEGKCMBHHJP {
+  uint32 FGFFLBHLKDF = 6;
+  uint32 level = 14;
+}
+
+message FHEGNOPNICH {
+  RotaterEnergyInfo energy_info = 6;
+  repeated ChargerInfo EGAGKNADAHJ = 7;
+  RotateMapInfo COOOMDKGODF = 9;
+  bool MJIPOJPBKNB = 11;
+  repeated RotaterData CEDGGDFMILP = 12;
+  uint32 JPPMEKJGJFD = 13;
+  int32 region_id = 14;
+}
+
+message GILBMELHGCB {
+  repeated uint32 JMMBAALIOJL = 1;
+  uint32 stage_id = 15;
+}
+
+message GLLFJFJBIBC {
+  repeated CLDOIEGCNLD MNABNJOEHLF = 1;
+}
+
+message GetChallengeTierceControllerCsReq {
+}
+
+message GetChallengeTierceControllerScRsp {
+  ChallengeTierceRecordInfo OHPGEHKFABM = 2;
+  uint32 retcode = 13;
+  ChallengeTierceChallengeInfo challenge_tierce_info = 15;
+}
+
+message GetChallengeTierceDataCsReq {
+}
+
+message GetChallengeTierceDataScRsp {
+  repeated ChallengeTierceData challenge_info_list = 7;
+  uint32 retcode = 14;
+}
+
+message HGNBPANECAL {
+  repeated BuffInfo buff_list = 5;
+  uint32 entity_id = 14;
+}
+
+message HIEKLHPINHL {
+  uint32 max_count = 5;
+  uint32 OFBPKCNCGFG = 13;
+}
+
+message HJDCJNOFBHH {
+  uint32 LJCEOGPOGBE = 7;
+}
+
+message HKOEAOPNEAC {
+  uint32 GPNJGMEPMMD = 1;
+  bool CEIIGJEOIAD = 2;
+  uint32 KMNDBEPFMGN = 6;
+  ItemCostData CANJGJIDKHK = 10;
+  uint32 DGGCFDKJDPO = 12;
+  uint32 JAEDKHMMPIH = 13;
+  repeated BHPBJOMBCAD AJKOKAJABFG = 15;
+}
+
+message HLFAKEOBFAB {
+  uint32 HJMACPMOINC = 2;
+  uint32 PBMAHOJBAGG = 8;
+  uint32 AFEMBLFCCCH = 12;
+}
+
+message Item {
+  uint32 unique_id = 4;
+  uint32 num = 5;
+  uint32 promotion = 10;
+  uint32 rank = 11;
+  uint32 main_affix_id = 13;
+  uint32 level = 14;
+  uint32 item_id = 15;
+  oneof extra_info {
+    LHCBKDNHGCG blind_box_pet_extra_info = 1715;
+  }
+}
+
+message ItemCost {
+  oneof item {
+    uint32 relic_unique_id = 2;
+    uint32 equipment_unique_id = 3;
+    uint64 blind_box_pet_uid = 7;
+    PileItem pile_item = 12;
+  }
+}
+
+message ItemCostData {
+  repeated ItemCost item_list = 4;
+}
+
+message ItemList {
+  repeated Item ItemList_ = 10;
+}
+
+enum JNBOIFCNBCH {
+  JNBOIFCNBCH_HGLIFJGHADE = 0;
+  JNBOIFCNBCH_LCFJOOIAEHD = 1;
+}
+
+message LHCBKDNHGCG {
+  uint64 EBAAFDHEPLO = 8;
+}
+
+message LeaveChallengeTierceCsReq {
+}
+
+message LeaveChallengeTierceScRsp {
+  uint32 retcode = 4;
+}
+
+message LineupAvatar {
+  uint32 satiety = 5;
+  SpBarInfo sp_bar = 7;
+  uint32 hp = 8;
+  uint32 id = 9;
+  AvatarType avatar_type = 12;
+  uint32 slot = 14;
+}
+
+message LineupInfo {
+  bool _is_favourite = 1;
+  uint32 max_mp = 2;
+  uint32 index = 3;
+  repeated LineupAvatar avatar_list = 4;
+  uint32 leader_slot = 5;
+  string name = 6;
+  uint32 game_story_line_id = 7;
+  ExtraLineupType extra_lineup_type = 8;
+  bool _is_virtual = 9;
+  uint32 mp = 10;
+  repeated uint32 locked_avatar_i_ds = 11;
+  uint32 plane_id = 12;
+  repeated uint32 available_trial_avatar_i_ds = 13;
+  repeated uint32 story_line_avatar_id_list = 14;
+  bool ABHONGJHICF = 15;
+}
+
+message MHGAOLCDONK {
+  uint32 OPEEIFGGMIA = 11;
+  uint32 NLMMKAEJEKH = 15;
+}
+
+message MainMissionCustomValue {
+  uint32 main_mission_id = 2;
+  ONHKODAFEMH custom_value_list = 6;
+}
+
+message Mission {
+  uint32 progress = 5;
+  MissionStatus status = 7;
+  uint32 id = 15;
+}
+
+message MissionCustomValue {
+  uint32 index = 2;
+  uint32 custom_value = 10;
+  string BGDFHBAANLB = 12;
+}
+
+enum MissionStatus {
+  MissionStatus_MissionNone = 0;
+  MissionStatus_MissionDoing = 1;
+  MissionStatus_MissionFinish = 2;
+  MissionStatus_MissionPrepared = 3;
+}
+
+message MissionStatusBySceneInfo {
+  repeated uint32 finished_main_mission_id_list = 2;
+  repeated MainMissionCustomValue JLMGBADJBKN = 4;
+  repeated uint32 disabled_main_mission_id_list = 7;
+  repeated Mission sub_mission_status_list = 8;
+  repeated uint32 unfinished_main_mission_id_list = 14;
+}
+
+message MotionInfo {
+  Vector pos = 4;
+  Vector rot = 10;
+}
+
+message NBDKNCJGOMN {
+  HKOEAOPNEAC KOBBMDFPNKA = 1;
+  uint32 FOKPPMBIDID = 13;
+}
+
+message NEJPAGJBMDA {
+  bool OGNBANANFCC = 4;
+  uint32 FGFFLBHLKDF = 5;
+  oneof MOKOADHEBBA {
+    HJDCJNOFBHH AOLFPJFJPEO = 14;
+    FEGKCMBHHJP NGALCDKBGBK = 15;
+  }
+}
+
+message NpcExtraInfo {
+  oneof KKNBOACNCON {
+    MHGAOLCDONK DKPFHLBFFHI = 1;
+    PAGOHCJGOLC MBLFFIKGMOP = 7;
+    NpcRogueGameInfo rogue_game_info = 11;
+  }
+}
+
+message NpcMonsterExtraInfo {
+  oneof KKNBOACNCON {
+    NpcMonsterRogueInfo rogue_game_info = 8;
+  }
+}
+
+message NpcMonsterRogueInfo {
+  uint32 rogue_monster_id = 1;
+  uint32 elite_group = 6;
+  uint32 hard_level_group = 7;
+  JNBOIFCNBCH DPCNDADDCAJ = 8;
+  uint32 IEDEBFCCKNL = 12;
+  uint32 level = 13;
+}
+
+message NpcRogueGameInfo {
+  uint32 AIAFEKGBFIF = 1;
+  uint32 MJBKNMJHOGP = 5;
+  bool DJEPGKBMICM = 7;
+  bool NLAFLKPLPFE = 8;
+  map<uint32, uint32> LDPAJKIEPIP = 9;
+  uint32 OEANPIHCHHF = 12;
+  bool FKKMLJNKHDH = 15;
+}
+
+message ONHKODAFEMH {
+  repeated MissionCustomValue custom_value_list = 2;
+}
+
+message ONNEJIPGHCK {
+  uint32 chest_id = 11;
+}
+
+message PAGOHCJGOLC {
+  uint32 DOOACEHOPEE = 6;
+  bool is_meet = 10;
+  uint32 PPFJGJNCOKI = 11;
+}
+
+message PGLLFCMEFKG {
+  uint32 LHLKJIDFLIN = 2;
+  bool OEEDPJHLPHL = 11;
+  uint32 GHEHGIOAGDG = 13;
+}
+
+message PileItem {
+  uint32 item_num = 1;
+  uint32 item_id = 4;
+}
+
+message PropExtraInfo {
+  PropTimelineInfo timeline_info = 5;
+  oneof KKNBOACNCON {
+    BGFLAKMOIGC OGLJIOJBIEN = 1;
+    ONNEJIPGHCK MFCPLGHHPNP = 4;
+    PGLLFCMEFKG IDMAELPELLA = 7;
+    HLFAKEOBFAB AEFMMOHKCHJ = 9;
+    NBDKNCJGOMN OEMHOKEMBKM = 10;
+    PropRogueInfo rogue_game_info = 13;
+    APKENKIDMGC ACJPMKHJLDB = 14;
+    EBBOJACNHEC ADNHHAELLNC = 15;
+  }
+}
+
+message PropRogueInfo {
+  uint32 GECOCMLBBPE = 4;
+  uint32 KKMEFDEFLBI = 9;
+  uint32 room_id = 12;
+  uint32 MAJKFIMPOOF = 15;
+}
+
+message PropTimelineInfo {
+  bool timeline_bool_value = 13;
+  bytes timeline_byte_value = 15;
+}
+
+message RelicAffix {
+  uint32 affix_id = 1;
+  uint32 cnt = 2;
+  uint32 step = 3;
+}
+
+message RestartChallengeTierceCsReq {
+}
+
+message RestartChallengeTierceScRsp {
+  uint32 retcode = 7;
+  SceneInfo GFACJIPNIAN = 12;
+}
+
+message RotateMapInfo {
+  Vector ELFDIEFKCMH = 8;
+  Vector4 MIACNFDGKCE = 9;
+}
+
+message RotaterData {
+  uint32 instance_id = 2;
+  uint32 group_id = 4;
+  float position = 8;
+}
+
+message RotaterEnergyInfo {
+  uint32 cur_num = 1;
+  uint32 max_num = 2;
+}
+
+message SceneActorInfo {
+  uint32 base_avatar_id = 3;
+  uint32 map_layer = 4;
+  uint32 uid = 8;
+  AvatarType avatar_type = 10;
+}
+
+message SceneEntityGroupInfo {
+  uint32 group_id = 1;
+  uint32 state = 6;
+  map<string, int32> BANBECDCDHG = 11;
+  repeated SceneEntityInfo entity_list = 13;
+}
+
+message SceneEntityInfo {
+  uint32 entity_id = 1;
+  uint32 group_id = 5;
+  MotionInfo motion = 13;
+  uint32 inst_id = 14;
+  oneof entity {
+    SceneActorInfo actor = 2;
+    SceneNpcInfo npc = 3;
+    ScenePropInfo prop = 4;
+    SceneSummonUnitInfo summon_unit = 9;
+    SceneNpcMonsterInfo npc_monster = 11;
+  }
+}
+
+message SceneFiveDimGameData {
+  repeated uint32 HLLLIKPGOFG = 4;
+  FHEGNOPNICH BGEMGEBEHKO = 5;
+  DGHPIDMDOJM JHBAAHGLFCB = 10;
+  uint32 max_jump_energy = 14;
+}
+
+message SceneIdentifier {
+  uint32 floor_id = 6;
+  uint32 game_story_line_id = 10;
+  uint32 content_id = 11;
+  oneof AOKGBOOKMFP {
+    TeleportInfo teleport_info = 1029;
+  }
+}
+
+message SceneInfo {
+  uint32 world_id = 1;
+  repeated HGNBPANECAL CPIKFGPCOCE = 2;
+  uint32 entry_id = 3;
+  repeated CustomSaveData custom_data_list = 4;
+  uint32 plane_id = 6;
+  uint32 leader_entity_id = 7;
+  uint32 floor_id = 8;
+  repeated uint32 opened_chests_list = 10;
+  uint32 client_pos_version = 11;
+  uint32 game_mode_type = 12;
+  map<uint32, HIEKLHPINHL> BIKBFGPFAAC = 13;
+  repeated BuffInfo scene_buff_info_list = 14;
+  repeated SceneEntityInfo entity_list = 15;
+  SceneFiveDimGameData five_dim_game_data = 187;
+  uint32 content_id = 466;
+  uint32 game_story_line_id = 714;
+  repeated SceneEntityGroupInfo entity_group_list = 914;
+  repeated uint32 lighten_section_list = 930;
+  uint64 interact_id = 1196;
+  SceneIdentifier scene_identifier = 1481;
+  MissionStatusBySceneInfo scene_mission_info = 1607;
+  map<string, int32> floor_saved_data = 1616;
+  uint32 dimension_id = 1764;
+}
+
+message SceneNpcInfo {
+  uint32 npc_id = 3;
+  NpcExtraInfo extra_info = 15;
+}
+
+message SceneNpcMonsterInfo {
+  bool NHKJKNJAGMF = 1;
+  uint32 monster_id = 4;
+  NpcMonsterExtraInfo extra_info = 7;
+  uint32 world_level = 8;
+  bool NMPEOMMHMPP = 10;
+  uint32 event_id = 12;
+  GILBMELHGCB BMIJGBFJMCF = 15;
+}
+
+message ScenePropInfo {
+  uint32 prop_state = 4;
+  uint64 create_time_ms = 5;
+  uint32 prop_id = 7;
+  repeated string trigger_name_list = 10;
+  PropExtraInfo extra_info = 11;
+  uint32 life_time_ms = 12;
+}
+
+message SceneSummonUnitInfo {
+  int32 life_time_ms = 2;
+  uint32 summon_unit_id = 7;
+  uint64 create_time_ms = 10;
+  uint32 attach_entity_id = 11;
+  uint32 caster_entity_id = 12;
+  repeated string trigger_name_list = 13;
+}
+
+message SetChallengeTierceLineupCsReq {
+  uint32 challenge_id = 5;
+  repeated ChallengeTierceStageLineupInfo stage_info_list = 12;
+}
+
+message SetChallengeTierceLineupScRsp {
+  uint32 retcode = 12;
+}
+
+message SpBarInfo {
+  uint32 cur_sp = 1;
+  uint32 max_sp = 2;
+}
+
+message StartChallengeTierceCsReq {
+  uint32 stage_index = 6;
+  repeated ChallengeTierceStageLineupInfo stage_info_list = 11;
+  bool is_single_stage = 13;
+  uint32 challenge_id = 14;
+}
+
+message StartChallengeTierceScRsp {
+  uint32 retcode = 5;
+  SceneInfo scene = 6;
+  ChallengeTierceChallengeInfo challenge_tierce_info = 7;
+}
+
+message StartNextChallengeTierceCsReq {
+}
+
+message StartNextChallengeTierceScRsp {
+  uint32 retcode = 4;
+  SceneInfo scene = 8;
+  ChallengeTierceChallengeInfo challenge_tierce_info = 9;
+}
+
+message TeleportInfo {
+  CBPDACMBHGL LHLKJIDFLIN = 7;
+  uint32 reason = 8;
+  uint32 teleport_id = 9;
+}
+
+message Vector {
+  sint32 x = 1;
+  sint32 y = 2;
+  sint32 z = 3;
+}
+
+message Vector4 {
+  float y = 2;
+  float z = 6;
+  float w = 13;
+  float x = 15;
+}

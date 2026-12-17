@@ -1,0 +1,17 @@
+// Generated candidate. Install only after API and wire checks.
+syntax = "proto2";
+
+option java_package = "emu.lunarcore.proto";
+option java_outer_classname = "ScenePropInfoOuterClass";
+option java_multiple_files = false;
+
+import "PropExtraInfoOuterClass.proto";
+
+message ScenePropInfo {
+  optional uint32 prop_state = 4;
+  optional uint64 create_time_ms = 5;
+  optional uint32 prop_id = 7;
+  repeated string trigger_name_list = 10;
+  optional .PropExtraInfo extra_info = 11;
+  optional uint32 life_time_ms = 12;
+}

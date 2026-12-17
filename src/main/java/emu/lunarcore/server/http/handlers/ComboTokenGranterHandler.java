@@ -31,6 +31,8 @@ public class ComboTokenGranterHandler implements Handler {
         if (req == null || req.data == null) {
             res.retcode = -202;
             res.message = "Error logging in";
+            ctx.contentType(ContentType.APPLICATION_JSON);
+            ctx.result(JsonUtils.encode(res));
             return;
         }
 
@@ -41,18 +43,27 @@ public class ComboTokenGranterHandler implements Handler {
         if (data == null) {
             res.retcode = -202;
             res.message = "Invalid login data";
+            ctx.contentType(ContentType.APPLICATION_JSON);
+            ctx.result(JsonUtils.encode(res));
             return;
         }
 
         // Login
         Account account = LunarCore.getAccountDatabase().getObjectByField(Account.class, "_id", data.uid);
 
-        if (account == null || !account.getDispatchToken().equals(data.token)) {
+        if (account == null || account.getDispatchToken() == null || !account.getDispatchToken().equals(data.token)) {
             res.retcode = -201;
             res.message = "Game account cache information error";
+            if (LunarCore.getConfig().getLogOptions().connections) {
+                LunarCore.getLogger().warn("[ComboLoginV2] Rejected combo login (retcode=-201)");
+            }
         } else {
+            res.retcode = 0;
             res.message = "OK";
             res.data = new LoginData(account.getUid(), account.generateComboToken());
+            if (LunarCore.getConfig().getLogOptions().connections) {
+                LunarCore.getLogger().info("[ComboLoginV2] Validated combo login (accountUid={})", account.getUid());
+            }
         }
 
         // Result

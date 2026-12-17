@@ -1,0 +1,14 @@
+// Generated candidate. Install only after API and wire checks.
+syntax = "proto2";
+
+option java_package = "emu.lunarcore.proto";
+option java_outer_classname = "SyncLineupNotifyOuterClass";
+option java_multiple_files = false;
+
+import "LineupInfoOuterClass.proto";
+import "SyncLineupReasonOuterClass.proto";
+
+message SyncLineupNotify {
+  optional .LineupInfo lineup = 6;
+  repeated .SyncLineupReason reason_list = 9 [packed = true];
+}
