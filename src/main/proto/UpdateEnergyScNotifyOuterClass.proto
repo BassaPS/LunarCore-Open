@@ -8,5 +8,5 @@ option java_multiple_files = false;
 import "RotatorEnergyInfoOuterClass.proto";
 
 message UpdateEnergyScNotify {
-  optional .RotatorEnergyInfo energy_info = 3;
+  optional .RotatorEnergyInfo energy_info = 14;
 }

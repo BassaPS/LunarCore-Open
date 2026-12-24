@@ -8,5 +8,5 @@ option java_multiple_files = false;
 import "SceneIdentifierInfoOuterClass.proto";
 
 message GetSceneMapInfoCsReq {
-  repeated .SceneIdentifierInfo scene_identifier_list = 9;
+  repeated .SceneIdentifierInfo scene_identifier_list = 7;
 }

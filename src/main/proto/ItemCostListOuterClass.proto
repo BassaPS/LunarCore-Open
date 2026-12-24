@@ -8,5 +8,5 @@ option java_multiple_files = false;
 import "ItemCostOuterClass.proto";
 
 message ItemCostList {
-  repeated .ItemCost item_list = 4;
+  repeated .ItemCost item_list = 13;
 }

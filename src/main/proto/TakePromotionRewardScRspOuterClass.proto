@@ -8,6 +8,6 @@ option java_multiple_files = false;
 import "ItemListOuterClass.proto";
 
 message TakePromotionRewardScRsp {
-  optional uint32 retcode = 1;
-  optional .ItemList reward_list = 5;
+  optional uint32 retcode = 11;
+  optional .ItemList reward_list = 7;
 }

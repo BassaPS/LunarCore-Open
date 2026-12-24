@@ -6,5 +6,5 @@ option java_outer_classname = "SceneMonsterWaveParamOuterClass";
 option java_multiple_files = false;
 
 message SceneMonsterWaveParam {
-  optional uint32 level = 2;
+  optional uint32 level = 10;
 }

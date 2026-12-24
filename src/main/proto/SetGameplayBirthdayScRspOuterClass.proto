@@ -6,6 +6,6 @@ option java_outer_classname = "SetGameplayBirthdayScRspOuterClass";
 option java_multiple_files = false;
 
 message SetGameplayBirthdayScRsp {
-  optional uint32 birthday = 1;
-  optional uint32 retcode = 10;
+  optional uint32 birthday = 5;
+  optional uint32 retcode = 7;
 }

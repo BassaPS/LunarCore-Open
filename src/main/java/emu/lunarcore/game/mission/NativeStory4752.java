@@ -15,32 +15,32 @@ import us.hebi.quickbuf.ProtoSource;
  * QuestRecord, and Story Raid RPCs. Every field number verified against primary 4.7.52 protocol.pb.
  */
 public final class NativeStory4752 {
-    public static final int CMD_FINISH_PLOT_CS_REQ = 1183;
-    public static final int CMD_FINISH_PLOT_SC_RSP = 1154;
-    public static final int CMD_FINISH_FIRST_TALK_NPC_CS_REQ = 2107;
-    public static final int CMD_FINISH_FIRST_TALK_NPC_SC_RSP = 2191;
-    public static final int CMD_FINISH_FIRST_TALK_PERF_CS_REQ = 2143;
-    public static final int CMD_FINISH_FIRST_TALK_PERF_SC_RSP = 2112;
-    public static final int CMD_UPDATE_MAIN_MISSION_CUSTOM_VAL_CS_REQ = 1201;
-    public static final int CMD_UPDATE_MAIN_MISSION_CUSTOM_VAL_SC_RSP = 1244;
-    public static final int CMD_UPDATE_TRACK_MAIN_MISSION_CS_REQ = 1213;
-    public static final int CMD_UPDATE_TRACK_MAIN_MISSION_SC_RSP = 1237;
-    public static final int CMD_FINISH_CONSUME_ITEM_MISSION_CS_REQ = 1243;
-    public static final int CMD_FINISH_CONSUME_ITEM_MISSION_SC_RSP = 1212;
-    public static final int CMD_TELEPORT_TO_MISSION_RESET_CS_REQ = 1215;
-    public static final int CMD_TELEPORT_TO_MISSION_RESET_SC_RSP = 1236;
-    public static final int CMD_GET_QUEST_RECORD_CS_REQ = 907;
-    public static final int CMD_GET_QUEST_RECORD_SC_RSP = 991;
-    public static final int CMD_START_RAID_CS_REQ = 2216;
-    public static final int CMD_START_RAID_SC_RSP = 2201;
-    public static final int CMD_LEAVE_RAID_CS_REQ = 2211;
-    public static final int CMD_LEAVE_RAID_SC_RSP = 2244;
-    public static final int CMD_GET_RAID_INFO_CS_REQ = 2236;
-    public static final int CMD_GET_RAID_INFO_SC_RSP = 2230;
-    public static final int CMD_GET_ALL_SAVE_RAID_CS_REQ = 2242;
-    public static final int CMD_GET_ALL_SAVE_RAID_SC_RSP = 2228;
-    public static final int CMD_SET_CLIENT_RAID_TARGET_COUNT_CS_REQ = 2209;
-    public static final int CMD_SET_CLIENT_RAID_TARGET_COUNT_SC_RSP = 2243;
+    public static final int CMD_FINISH_PLOT_CS_REQ = 1108;
+    public static final int CMD_FINISH_PLOT_SC_RSP = 1101;
+    public static final int CMD_FINISH_FIRST_TALK_NPC_CS_REQ = 2146;
+    public static final int CMD_FINISH_FIRST_TALK_NPC_SC_RSP = 2195;
+    public static final int CMD_FINISH_FIRST_TALK_PERF_CS_REQ = 2135;
+    public static final int CMD_FINISH_FIRST_TALK_PERF_SC_RSP = 2137;
+    public static final int CMD_UPDATE_MAIN_MISSION_CUSTOM_VAL_CS_REQ = 1226;
+    public static final int CMD_UPDATE_MAIN_MISSION_CUSTOM_VAL_SC_RSP = 1255;
+    public static final int CMD_UPDATE_TRACK_MAIN_MISSION_CS_REQ = 1233;
+    public static final int CMD_UPDATE_TRACK_MAIN_MISSION_SC_RSP = 1229;
+    public static final int CMD_FINISH_CONSUME_ITEM_MISSION_CS_REQ = 1235;
+    public static final int CMD_FINISH_CONSUME_ITEM_MISSION_SC_RSP = 1237;
+    public static final int CMD_TELEPORT_TO_MISSION_RESET_CS_REQ = 1224;
+    public static final int CMD_TELEPORT_TO_MISSION_RESET_SC_RSP = 1249;
+    public static final int CMD_GET_QUEST_RECORD_CS_REQ = 946;
+    public static final int CMD_GET_QUEST_RECORD_SC_RSP = 995;
+    public static final int CMD_START_RAID_CS_REQ = 2218;
+    public static final int CMD_START_RAID_SC_RSP = 2250;
+    public static final int CMD_LEAVE_RAID_CS_REQ = 2209;
+    public static final int CMD_LEAVE_RAID_SC_RSP = 2221;
+    public static final int CMD_GET_RAID_INFO_CS_REQ = 2249;
+    public static final int CMD_GET_RAID_INFO_SC_RSP = 2203;
+    public static final int CMD_GET_ALL_SAVE_RAID_CS_REQ = 2236;
+    public static final int CMD_GET_ALL_SAVE_RAID_SC_RSP = 2211;
+    public static final int CMD_SET_CLIENT_RAID_TARGET_COUNT_CS_REQ = 2219;
+    public static final int CMD_SET_CLIENT_RAID_TARGET_COUNT_SC_RSP = 2237;
 
     private NativeStory4752() {}
 

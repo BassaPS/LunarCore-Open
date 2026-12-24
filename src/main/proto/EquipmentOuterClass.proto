@@ -6,12 +6,12 @@ option java_outer_classname = "EquipmentOuterClass";
 option java_multiple_files = false;
 
 message Equipment {
-  optional uint32 unique_id = 1;
-  optional uint32 equip_avatar_id = 3;
-  optional uint32 promotion = 6;
-  optional uint32 tid = 7;
-  optional uint32 rank = 8;
-  optional uint32 exp = 9;
-  optional bool is_protected = 10;
-  optional uint32 level = 13;
+  optional uint32 unique_id = 12;
+  optional uint32 equip_avatar_id = 14;
+  optional uint32 promotion = 7;
+  optional uint32 tid = 1;
+  optional uint32 rank = 5;
+  optional uint32 exp = 3;
+  optional bool is_protected = 13;
+  optional uint32 level = 10;
 }

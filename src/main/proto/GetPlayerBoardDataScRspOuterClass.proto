@@ -9,10 +9,10 @@ import "DisplayAvatarVecOuterClass.proto";
 import "HeadIconOuterClass.proto";
 
 message GetPlayerBoardDataScRsp {
-  repeated uint32 display_support_avatar_vec = 3 [packed = true];
-  repeated .HeadIcon unlocked_head_icon_list = 5;
-  optional .DisplayAvatarVec display_avatar_vec = 8;
-  optional uint32 retcode = 9;
-  optional string signature = 10;
-  optional uint32 current_head_icon_id = 11;
+  repeated uint32 display_support_avatar_vec = 12 [packed = true];
+  repeated .HeadIcon unlocked_head_icon_list = 1;
+  optional .DisplayAvatarVec display_avatar_vec = 15;
+  optional uint32 retcode = 13;
+  optional string signature = 14;
+  optional uint32 current_head_icon_id = 10;
 }

@@ -37,7 +37,34 @@ public final class GateServer4752 {
     private static final int BASE_ASSET_BUNDLE_URL = 1507;
     private static final int IFIX_PATCH_URL = 1895;
 
+    // Verified OSBETAWin4.8.51 GateServer wire field numbers (decoded from live official query_gateway)
+    private static final int V48_VIDEO_BUNDLE_URL = 1;
+    private static final int V48_IP = 3;
+    private static final int V48_PORT = 4;
+    private static final int V48_LUA_BUNDLE_URL = 8;
+    private static final int V48_ENABLE_VIDEO_UPDATE = 9;
+    private static final int V48_DESIGN_DATA_BUNDLE_URL = 10;
+    private static final int V48_ENABLE_DESIGN_UPDATE = 11;
+    private static final int V48_REGION_NAME = 14;
+    private static final int V48_IFIX_VERSION = 115;
+    private static final int V48_BASE_ASSET_BUNDLE_URL = 705;
+    private static final int V48_CLIENT_SECRET_KEY = 862;
+    private static final int V48_IFIX_PATCH_URL = 1641;
+
     private GateServer4752() {
+    }
+
+    public static boolean isVersion48(String clientVersion) {
+        return clientVersion != null && clientVersion.contains("4.8.");
+    }
+
+    /** Encodes GateServer using 4.8.51 or 4.7.52/4.7.54 wire tags based on client version. */
+    public static byte[] encodeForVersion(String clientVersion, String regionName, String ip, int port, HotfixData hotfix, Ec2b gatewayKey) throws IOException {
+        if (isVersion48(clientVersion)) {
+            if (gatewayKey == null) throw new IllegalArgumentException("Gateway EC2B must not be null");
+            return encodeValues48(regionName, ip, port, hotfix, Base64.getEncoder().encodeToString(gatewayKey.encode()));
+        }
+        return encode(regionName, ip, port, hotfix, gatewayKey);
     }
 
     /** Encodes configured values without starting LunarCore, opening a DB or resolving URLs. */
@@ -89,6 +116,48 @@ public final class GateServer4752 {
         writeScalar(output, ENABLE_VIDEO_BUNDLE_VERSION_UPDATE, 1);
         writeScalar(output, ENABLE_DESIGN_DATA_BUNDLE_VERSION_UPDATE, 1);
         writeScalar(output, USE_TCP, 0); // LunarCore's existing transport is KCP.
+        for (StringField field : strings) {
+            writeString(output, field);
+        }
+        return bytes;
+    }
+
+    private static byte[] encodeValues48(String regionName, String ip, int port, HotfixData hotfix, String clientKey) throws IOException {
+        if (regionName == null || regionName.isBlank() || ip == null || ip.isBlank()) {
+            throw new IllegalArgumentException("Gateway region name and public address must be nonblank");
+        }
+        if (port < 1 || port > 65535) {
+            throw new IllegalArgumentException("Gateway public port must be between 1 and 65535");
+        }
+        if (hotfix == null) {
+            throw new IllegalArgumentException("Gateway HotfixData must not be null");
+        }
+
+        List<StringField> strings = List.of(
+                stringField(V48_VIDEO_BUNDLE_URL, hotfix.assetBundleUrl),
+                stringField(V48_IP, ip),
+                stringField(V48_LUA_BUNDLE_URL, hotfix.luaUrl),
+                stringField(V48_DESIGN_DATA_BUNDLE_URL, hotfix.exResourceUrl),
+                stringField(V48_REGION_NAME, regionName),
+                stringField(V48_IFIX_VERSION, "0"),
+                stringField(V48_BASE_ASSET_BUNDLE_URL, hotfix.baseAssetBundleUrl),
+                stringField(V48_CLIENT_SECRET_KEY, clientKey),
+                stringField(V48_IFIX_PATCH_URL, hotfix.ifixUrl));
+
+        int size = scalarSize(V48_PORT, port)
+                + scalarSize(V48_ENABLE_VIDEO_UPDATE, 1)
+                + scalarSize(V48_ENABLE_DESIGN_UPDATE, 1);
+        for (StringField field : strings) {
+            if (field.utf8().length == 0) continue;
+            size = Math.addExact(size, ProtoSink.computeUInt32SizeNoTag((field.number() << 3) | 2)
+                    + ProtoSink.computeUInt32SizeNoTag(field.utf8().length) + field.utf8().length);
+        }
+
+        byte[] bytes = new byte[size];
+        ProtoSink output = ProtoSink.newInstance(bytes, 0, bytes.length);
+        writeScalar(output, V48_PORT, port);
+        writeScalar(output, V48_ENABLE_VIDEO_UPDATE, 1);
+        writeScalar(output, V48_ENABLE_DESIGN_UPDATE, 1);
         for (StringField field : strings) {
             writeString(output, field);
         }

@@ -19,14 +19,14 @@ public final class SceneIdentifierInfoOuterClass {
     private static final long serialVersionUID = 0L;
 
     /**
-     * <code>optional uint32 floor_id = 6;</code>
-     */
-    private int floorId;
-
-    /**
      * <code>optional uint32 content_id = 11;</code>
      */
     private int contentId;
+
+    /**
+     * <code>optional uint32 floor_id = 14;</code>
+     */
+    private int floorId;
 
     private SceneIdentifierInfo() {
     }
@@ -39,48 +39,11 @@ public final class SceneIdentifierInfoOuterClass {
     }
 
     /**
-     * <code>optional uint32 floor_id = 6;</code>
-     * @return whether the floorId field is set
-     */
-    public boolean hasFloorId() {
-      return (bitField0_ & 0x00000001) != 0;
-    }
-
-    /**
-     * <code>optional uint32 floor_id = 6;</code>
-     * @return this
-     */
-    public SceneIdentifierInfo clearFloorId() {
-      bitField0_ &= ~0x00000001;
-      floorId = 0;
-      return this;
-    }
-
-    /**
-     * <code>optional uint32 floor_id = 6;</code>
-     * @return the floorId
-     */
-    public int getFloorId() {
-      return floorId;
-    }
-
-    /**
-     * <code>optional uint32 floor_id = 6;</code>
-     * @param value the floorId to set
-     * @return this
-     */
-    public SceneIdentifierInfo setFloorId(final int value) {
-      bitField0_ |= 0x00000001;
-      floorId = value;
-      return this;
-    }
-
-    /**
      * <code>optional uint32 content_id = 11;</code>
      * @return whether the contentId field is set
      */
     public boolean hasContentId() {
-      return (bitField0_ & 0x00000002) != 0;
+      return (bitField0_ & 0x00000001) != 0;
     }
 
     /**
@@ -88,7 +51,7 @@ public final class SceneIdentifierInfoOuterClass {
      * @return this
      */
     public SceneIdentifierInfo clearContentId() {
-      bitField0_ &= ~0x00000002;
+      bitField0_ &= ~0x00000001;
       contentId = 0;
       return this;
     }
@@ -107,8 +70,45 @@ public final class SceneIdentifierInfoOuterClass {
      * @return this
      */
     public SceneIdentifierInfo setContentId(final int value) {
-      bitField0_ |= 0x00000002;
+      bitField0_ |= 0x00000001;
       contentId = value;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 floor_id = 14;</code>
+     * @return whether the floorId field is set
+     */
+    public boolean hasFloorId() {
+      return (bitField0_ & 0x00000002) != 0;
+    }
+
+    /**
+     * <code>optional uint32 floor_id = 14;</code>
+     * @return this
+     */
+    public SceneIdentifierInfo clearFloorId() {
+      bitField0_ &= ~0x00000002;
+      floorId = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 floor_id = 14;</code>
+     * @return the floorId
+     */
+    public int getFloorId() {
+      return floorId;
+    }
+
+    /**
+     * <code>optional uint32 floor_id = 14;</code>
+     * @param value the floorId to set
+     * @return this
+     */
+    public SceneIdentifierInfo setFloorId(final int value) {
+      bitField0_ |= 0x00000002;
+      floorId = value;
       return this;
     }
 
@@ -117,8 +117,8 @@ public final class SceneIdentifierInfoOuterClass {
       cachedSize = other.cachedSize;
       if ((bitField0_ | other.bitField0_) != 0) {
         bitField0_ = other.bitField0_;
-        floorId = other.floorId;
         contentId = other.contentId;
+        floorId = other.floorId;
       }
       return this;
     }
@@ -129,11 +129,11 @@ public final class SceneIdentifierInfoOuterClass {
         return this;
       }
       cachedSize = -1;
-      if (other.hasFloorId()) {
-        setFloorId(other.floorId);
-      }
       if (other.hasContentId()) {
         setContentId(other.contentId);
+      }
+      if (other.hasFloorId()) {
+        setFloorId(other.floorId);
       }
       return this;
     }
@@ -145,8 +145,8 @@ public final class SceneIdentifierInfoOuterClass {
       }
       cachedSize = -1;
       bitField0_ = 0;
-      floorId = 0;
       contentId = 0;
+      floorId = 0;
       return this;
     }
 
@@ -170,19 +170,19 @@ public final class SceneIdentifierInfoOuterClass {
       }
       SceneIdentifierInfo other = (SceneIdentifierInfo) o;
       return bitField0_ == other.bitField0_
-        && (!hasFloorId() || floorId == other.floorId)
-        && (!hasContentId() || contentId == other.contentId);
+        && (!hasContentId() || contentId == other.contentId)
+        && (!hasFloorId() || floorId == other.floorId);
     }
 
     @Override
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeRawByte((byte) 48);
-        output.writeUInt32NoTag(floorId);
-      }
-      if ((bitField0_ & 0x00000002) != 0) {
         output.writeRawByte((byte) 88);
         output.writeUInt32NoTag(contentId);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeRawByte((byte) 112);
+        output.writeUInt32NoTag(floorId);
       }
     }
 
@@ -190,10 +190,10 @@ public final class SceneIdentifierInfoOuterClass {
     protected int computeSerializedSize() {
       int size = 0;
       if ((bitField0_ & 0x00000001) != 0) {
-        size += 1 + ProtoSink.computeUInt32SizeNoTag(floorId);
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(contentId);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        size += 1 + ProtoSink.computeUInt32SizeNoTag(contentId);
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(floorId);
       }
       return size;
     }
@@ -205,18 +205,18 @@ public final class SceneIdentifierInfoOuterClass {
       int tag = input.readTag();
       while (true) {
         switch (tag) {
-          case 48: {
-            // floorId
-            floorId = input.readUInt32();
-            bitField0_ |= 0x00000001;
-            tag = input.readTag();
-            if (tag != 88) {
-              break;
-            }
-          }
           case 88: {
             // contentId
             contentId = input.readUInt32();
+            bitField0_ |= 0x00000001;
+            tag = input.readTag();
+            if (tag != 112) {
+              break;
+            }
+          }
+          case 112: {
+            // floorId
+            floorId = input.readUInt32();
             bitField0_ |= 0x00000002;
             tag = input.readTag();
             if (tag != 0) {
@@ -241,10 +241,10 @@ public final class SceneIdentifierInfoOuterClass {
     public void writeTo(final JsonSink output) throws IOException {
       output.beginObject();
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeUInt32(FieldNames.floorId, floorId);
+        output.writeUInt32(FieldNames.contentId, contentId);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        output.writeUInt32(FieldNames.contentId, contentId);
+        output.writeUInt32(FieldNames.floorId, floorId);
       }
       output.endObject();
     }
@@ -256,11 +256,11 @@ public final class SceneIdentifierInfoOuterClass {
       }
       while (!input.isAtEnd()) {
         switch (input.readFieldHash()) {
-          case -766027193:
-          case 2022982190: {
-            if (input.isAtField(FieldNames.floorId)) {
+          case -407108748:
+          case 264552097: {
+            if (input.isAtField(FieldNames.contentId)) {
               if (!input.trySkipNullValue()) {
-                floorId = input.readUInt32();
+                contentId = input.readUInt32();
                 bitField0_ |= 0x00000001;
               }
             } else {
@@ -268,11 +268,11 @@ public final class SceneIdentifierInfoOuterClass {
             }
             break;
           }
-          case -407108748:
-          case 264552097: {
-            if (input.isAtField(FieldNames.contentId)) {
+          case -766027193:
+          case 2022982190: {
+            if (input.isAtField(FieldNames.floorId)) {
               if (!input.trySkipNullValue()) {
-                contentId = input.readUInt32();
+                floorId = input.readUInt32();
                 bitField0_ |= 0x00000002;
               }
             } else {
@@ -333,9 +333,9 @@ public final class SceneIdentifierInfoOuterClass {
      * Contains name constants used for serializing JSON
      */
     static class FieldNames {
-      static final FieldName floorId = FieldName.forField("floorId", "floor_id");
-
       static final FieldName contentId = FieldName.forField("contentId", "content_id");
+
+      static final FieldName floorId = FieldName.forField("floorId", "floor_id");
     }
   }
 }

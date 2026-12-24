@@ -8,6 +8,6 @@ option java_multiple_files = false;
 import "EntityMotionOuterClass.proto";
 
 message SceneEntityMoveCsReq {
-  repeated .EntityMotion entity_motion_list = 6;
-  optional uint32 entry_id = 9;
+  repeated .EntityMotion entity_motion_list = 14;
+  optional uint32 entry_id = 10;
 }

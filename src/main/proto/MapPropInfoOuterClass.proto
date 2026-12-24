@@ -8,8 +8,8 @@ option java_multiple_files = false;
 import "PropExtraInfoOuterClass.proto";
 
 message MapPropInfo {
-  optional .PropExtraInfo extra_info = 2;
-  optional uint32 config_id = 3;
-  optional uint32 state = 12;
-  optional uint32 group_id = 15;
+  optional .PropExtraInfo extra_info = 7;
+  optional uint32 config_id = 14;
+  optional uint32 state = 4;
+  optional uint32 group_id = 1;
 }

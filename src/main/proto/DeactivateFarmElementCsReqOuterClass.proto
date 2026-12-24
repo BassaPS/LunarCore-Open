@@ -6,5 +6,5 @@ option java_outer_classname = "DeactivateFarmElementCsReqOuterClass";
 option java_multiple_files = false;
 
 message DeactivateFarmElementCsReq {
-  optional uint32 entity_id = 4;
+  optional uint32 entity_id = 15;
 }

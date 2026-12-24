@@ -6,6 +6,6 @@ option java_outer_classname = "MarkReadMailScRspOuterClass";
 option java_multiple_files = false;
 
 message MarkReadMailScRsp {
-  optional uint32 id = 5;
-  optional uint32 retcode = 10;
+  optional uint32 id = 1;
+  optional uint32 retcode = 14;
 }

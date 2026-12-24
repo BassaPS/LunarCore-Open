@@ -6,6 +6,6 @@ option java_outer_classname = "PlayerGetTokenCsReqOuterClass";
 option java_multiple_files = false;
 
 message PlayerGetTokenCsReq {
-  optional string account_uid = 5;
-  optional string token = 12;
+  optional string account_uid = 4;
+  optional string token = 6;
 }

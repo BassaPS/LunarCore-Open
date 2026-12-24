@@ -21,15 +21,15 @@ public final class NativeInitialization4752 {
     public static byte[] encode(GetJukeboxDataScRsp data) {
         return message(out -> {
             // M7H's now-playing -> current-track wrapper is required even for no selected track.
-            child(out, 10, message(now -> child(now, 1, message(track -> {
+            child(out, 2, message(now -> child(now, 1, message(track -> {
                 if (data.hasPlayingId()) track.writeUInt32(1, data.getPlayingId());
             }))));
-            for (var music : data.getMusicList()) child(out, 11, message(item -> {
+            for (var music : data.getMusicList()) child(out, 8, message(item -> {
                 if (music.hasUnkbool()) item.writeBool(4, music.getUnkbool());
                 if (music.hasGroupId()) item.writeUInt32(6, music.getGroupId());
                 if (music.hasId()) item.writeUInt32(14, music.getId());
             }));
-            if (data.hasRetcode()) out.writeUInt32(12, data.getRetcode());
+            if (data.hasRetcode()) out.writeUInt32(13, data.getRetcode());
         });
     }
 
@@ -41,20 +41,20 @@ public final class NativeInitialization4752 {
             if (current == 25200 && !GameData.getPomSkinExcelMap().containsKey(current)
                     && GameData.getPomSkinExcelMap().containsKey(252000)) current = 252000;
             if (data.hasCurrentPamSkinId() && current != 0 && !GameData.getPomSkinExcelMap().containsKey(current)) {
-                out.writeUInt32(8, Retcode.FEATURE_SWITCH_CLOSED.getVal());
-                if (GameData.getPomSkinExcelMap().containsKey(252000)) out.writeUInt32(5, 252000);
+                out.writeUInt32(5, Retcode.FEATURE_SWITCH_CLOSED.getVal());
+                if (GameData.getPomSkinExcelMap().containsKey(252000)) out.writeUInt32(4, 252000);
             } else {
-                if (data.hasCurrentPamSkinId()) out.writeUInt32(5, current);
-                if (data.hasRetcode()) out.writeUInt32(8, data.getRetcode());
+                if (data.hasCurrentPamSkinId()) out.writeUInt32(4, current);
+                if (data.hasRetcode()) out.writeUInt32(5, data.getRetcode());
             }
-            packed(out, 11, data.getUnlockedPamSkins());
+            packed(out, 14, data.getUnlockedPamSkins());
         });
     }
 
     public static byte[] encode(GetFriendLoginInfoScRsp data) {
         return message(out -> {
-            if (data.hasRetcode()) out.writeUInt32(6, data.getRetcode());
-            packed(out, 12, data.getFriendUidList());
+            if (data.hasRetcode()) out.writeUInt32(15, data.getRetcode());
+            packed(out, 4, data.getFriendUidList());
         });
     }
 
@@ -64,8 +64,8 @@ public final class NativeInitialization4752 {
                 throw new UnsupportedOperationException("Legacy offering XP/reward fields have no verified semantic mapping");
         }
         return message(out -> {
-            if (data.hasRetcode()) out.writeUInt32(8, data.getRetcode());
-            for (var offering : data.getOfferingInfoList()) child(out, 14, message(item -> {
+            if (data.hasRetcode()) out.writeUInt32(2, data.getRetcode());
+            for (var offering : data.getOfferingInfoList()) child(out, 6, message(item -> {
                 if (offering.hasOfferingId()) item.writeUInt32(5, offering.getOfferingId());
                 if (offering.hasOfferingLevel()) item.writeUInt32(6, offering.getOfferingLevel());
                 if (offering.hasOfferingState()) item.writeEnum(13, offering.getOfferingStateValue());
@@ -77,20 +77,20 @@ public final class NativeInitialization4752 {
         return message(out -> {
             // Positive legacy selections require an unverified native reference enum. Report unavailable,
             // preserve the stored selection, and still complete initialization with valid containers.
-            if (data.getCurPetId() != 0) out.writeUInt32(2, Retcode.FEATURE_SWITCH_CLOSED.getVal());
-            else if (data.hasRetcode()) out.writeUInt32(2, data.getRetcode());
+            if (data.getCurPetId() != 0) out.writeUInt32(5, Retcode.FEATURE_SWITCH_CLOSED.getVal());
+            else if (data.hasRetcode()) out.writeUInt32(5, data.getRetcode());
             // Native clients initialize both lineup and current-pet containers, including the empty case.
             child(out, 4, new byte[0]);
-            child(out, 5, new byte[0]);
-            packed(out, 6, data.getPetIdList());
+            child(out, 12, new byte[0]);
+            packed(out, 15, data.getPetIdList());
         });
     }
 
     public static byte[] encode(UpdateFeatureSwitchScNotify data) {
         return message(out -> {
             // Descendant tags/types are recursively byte-identical; preserve opaque values verbatim.
-            // The native top-level switch list moved from legacy field 5 to field 8.
-            for (var info : data.getSwitchInfoList()) out.writeMessage(8, info);
+            // 4.8.51 top-level switch_info_list is field 12.
+            for (var info : data.getSwitchInfoList()) out.writeMessage(12, info);
         });
     }
 
@@ -106,13 +106,10 @@ public final class NativeInitialization4752 {
     }
 
     public static byte[] encode(BattlePassInfoNotify data) {
-        // Only level and exp are verified. The old constructor's fixed reward masks, period id,
-        // tier and weekly-exp markers remain unsupported and are retired from this wire response.
-        // Keeping the old tags misreads a reward mask as native level/exp (uint32 overflow).
-        // This does not create, claim, erase or migrate any battle-pass progress or rewards.
+        // 4.8.51 BattlePassInfoNotify: level=10, exp=7.
         return message(out -> {
-            if (data.hasLevel()) out.writeUInt32(3, data.getLevel());
-            if (data.hasExp()) out.writeUInt32(15, data.getExp());
+            if (data.hasLevel()) out.writeUInt32(10, data.getLevel());
+            if (data.hasExp()) out.writeUInt32(7, data.getExp());
         });
     }
 

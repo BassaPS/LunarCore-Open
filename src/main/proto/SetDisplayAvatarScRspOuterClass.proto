@@ -9,5 +9,5 @@ import "DisplayAvatarOuterClass.proto";
 
 message SetDisplayAvatarScRsp {
   optional uint32 retcode = 1;
-  repeated .DisplayAvatar display_avatar_list = 5;
+  repeated .DisplayAvatar display_avatar_list = 3;
 }

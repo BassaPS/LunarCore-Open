@@ -6,11 +6,11 @@ option java_outer_classname = "ItemOuterClass";
 option java_multiple_files = false;
 
 message Item {
-  optional uint32 unique_id = 4;
-  optional uint32 num = 5;
-  optional uint32 promotion = 10;
-  optional uint32 rank = 11;
-  optional uint32 main_affix_id = 13;
-  optional uint32 level = 14;
-  optional uint32 item_id = 15;
+  optional uint32 unique_id = 11;
+  optional uint32 num = 7;
+  optional uint32 promotion = 9;
+  optional uint32 rank = 13;
+  optional uint32 main_affix_id = 1;
+  optional uint32 level = 3;
+  optional uint32 item_id = 6;
 }

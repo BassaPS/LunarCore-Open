@@ -8,6 +8,6 @@ option java_multiple_files = false;
 import "VectorOuterClass.proto";
 
 message MotionInfo {
-  optional .Vector pos = 4;
+  optional .Vector pos = 7;
   optional .Vector rot = 10;
 }

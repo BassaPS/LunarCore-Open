@@ -8,7 +8,7 @@ option java_multiple_files = false;
 import "MotionInfoOuterClass.proto";
 
 message RotateMapScRsp {
-  optional uint32 retcode = 5;
-  optional .MotionInfo motion = 10;
-  optional uint32 client_pos_version = 13;
+  optional uint32 retcode = 13;
+  optional .MotionInfo motion = 1;
+  optional uint32 client_pos_version = 2;
 }

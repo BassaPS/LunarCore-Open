@@ -6,5 +6,5 @@ option java_outer_classname = "SetNicknameCsReqOuterClass";
 option java_multiple_files = false;
 
 message SetNicknameCsReq {
-  optional string nickname = 4;
+  optional string nickname = 3;
 }

@@ -8,6 +8,6 @@ option java_multiple_files = false;
 import "SceneGroupRefreshInfoOuterClass.proto";
 
 message SceneGroupRefreshScNotify {
-  repeated .SceneGroupRefreshInfo group_refresh_info = 7;
-  optional uint32 floor_id = 11;
+  repeated .SceneGroupRefreshInfo group_refresh_info = 12;
+  optional uint32 floor_id = 13;
 }

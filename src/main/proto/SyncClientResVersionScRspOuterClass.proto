@@ -6,6 +6,6 @@ option java_outer_classname = "SyncClientResVersionScRspOuterClass";
 option java_multiple_files = false;
 
 message SyncClientResVersionScRsp {
-  optional uint32 retcode = 6;
-  optional uint32 client_res_version = 14;
+  optional uint32 retcode = 12;
+  optional uint32 client_res_version = 5;
 }

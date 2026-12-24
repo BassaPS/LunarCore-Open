@@ -8,7 +8,7 @@ option java_multiple_files = false;
 import "ItemListOuterClass.proto";
 
 message ComposeSelectedRelicScRsp {
-  optional uint32 retcode = 4;
-  optional uint32 compose_id = 7;
-  optional .ItemList return_item_list = 14;
+  optional uint32 retcode = 11;
+  optional uint32 compose_id = 9;
+  optional .ItemList return_item_list = 6;
 }

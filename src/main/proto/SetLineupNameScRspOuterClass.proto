@@ -7,6 +7,6 @@ option java_multiple_files = false;
 
 message SetLineupNameScRsp {
   optional string name = 1;
-  optional uint32 retcode = 2;
-  optional uint32 index = 5;
+  optional uint32 retcode = 7;
+  optional uint32 index = 10;
 }

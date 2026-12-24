@@ -7,11 +7,12 @@ import us.hebi.quickbuf.ProtoSink;
 
 /** Current wire representation of the existing quest query, without changing quest state. */
 public final class NativeQuestData4752 {
-    private static final int QUEST_LIST = 11;
-    private static final int PROGRESS = 2;
-    private static final int FINISH_TIME = 6;
-    private static final int STATUS = 9;
-    private static final int ID = 12;
+    // 4.8.51 GetQuestDataScRsp (901): quest_list=10; Quest: finish_time=1, progress=7, id=9, status=13
+    private static final int QUEST_LIST = 10;
+    private static final int FINISH_TIME = 1;
+    private static final int PROGRESS = 7;
+    private static final int ID = 9;
+    private static final int STATUS = 13;
 
     private NativeQuestData4752() {
     }

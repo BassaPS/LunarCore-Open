@@ -20,12 +20,12 @@ public final class SceneMonsterWaveOuterClass {
     private static final long serialVersionUID = 0L;
 
     /**
-     * <code>optional uint32 stage_id = 1;</code>
+     * <code>optional uint32 stage_id = 11;</code>
      */
     private int stageId;
 
     /**
-     * <code>optional uint32 wave_id = 7;</code>
+     * <code>optional uint32 wave_id = 15;</code>
      */
     private int waveId;
 
@@ -35,7 +35,7 @@ public final class SceneMonsterWaveOuterClass {
     private final SceneMonsterWaveParamOuterClass.SceneMonsterWaveParam waveParam = SceneMonsterWaveParamOuterClass.SceneMonsterWaveParam.newInstance();
 
     /**
-     * <code>repeated .SceneMonster monster_list = 15;</code>
+     * <code>repeated .SceneMonster monster_list = 5;</code>
      */
     private final RepeatedMessage<SceneMonsterOuterClass.SceneMonster> monsterList = RepeatedMessage.newEmptyInstance(SceneMonsterOuterClass.SceneMonster.getFactory());
 
@@ -50,7 +50,7 @@ public final class SceneMonsterWaveOuterClass {
     }
 
     /**
-     * <code>optional uint32 stage_id = 1;</code>
+     * <code>optional uint32 stage_id = 11;</code>
      * @return whether the stageId field is set
      */
     public boolean hasStageId() {
@@ -58,7 +58,7 @@ public final class SceneMonsterWaveOuterClass {
     }
 
     /**
-     * <code>optional uint32 stage_id = 1;</code>
+     * <code>optional uint32 stage_id = 11;</code>
      * @return this
      */
     public SceneMonsterWave clearStageId() {
@@ -68,7 +68,7 @@ public final class SceneMonsterWaveOuterClass {
     }
 
     /**
-     * <code>optional uint32 stage_id = 1;</code>
+     * <code>optional uint32 stage_id = 11;</code>
      * @return the stageId
      */
     public int getStageId() {
@@ -76,7 +76,7 @@ public final class SceneMonsterWaveOuterClass {
     }
 
     /**
-     * <code>optional uint32 stage_id = 1;</code>
+     * <code>optional uint32 stage_id = 11;</code>
      * @param value the stageId to set
      * @return this
      */
@@ -87,7 +87,7 @@ public final class SceneMonsterWaveOuterClass {
     }
 
     /**
-     * <code>optional uint32 wave_id = 7;</code>
+     * <code>optional uint32 wave_id = 15;</code>
      * @return whether the waveId field is set
      */
     public boolean hasWaveId() {
@@ -95,7 +95,7 @@ public final class SceneMonsterWaveOuterClass {
     }
 
     /**
-     * <code>optional uint32 wave_id = 7;</code>
+     * <code>optional uint32 wave_id = 15;</code>
      * @return this
      */
     public SceneMonsterWave clearWaveId() {
@@ -105,7 +105,7 @@ public final class SceneMonsterWaveOuterClass {
     }
 
     /**
-     * <code>optional uint32 wave_id = 7;</code>
+     * <code>optional uint32 wave_id = 15;</code>
      * @return the waveId
      */
     public int getWaveId() {
@@ -113,7 +113,7 @@ public final class SceneMonsterWaveOuterClass {
     }
 
     /**
-     * <code>optional uint32 wave_id = 7;</code>
+     * <code>optional uint32 wave_id = 15;</code>
      * @param value the waveId to set
      * @return this
      */
@@ -182,7 +182,7 @@ public final class SceneMonsterWaveOuterClass {
     }
 
     /**
-     * <code>repeated .SceneMonster monster_list = 15;</code>
+     * <code>repeated .SceneMonster monster_list = 5;</code>
      * @return whether the monsterList field is set
      */
     public boolean hasMonsterList() {
@@ -190,7 +190,7 @@ public final class SceneMonsterWaveOuterClass {
     }
 
     /**
-     * <code>repeated .SceneMonster monster_list = 15;</code>
+     * <code>repeated .SceneMonster monster_list = 5;</code>
      * @return this
      */
     public SceneMonsterWave clearMonsterList() {
@@ -200,7 +200,7 @@ public final class SceneMonsterWaveOuterClass {
     }
 
     /**
-     * <code>repeated .SceneMonster monster_list = 15;</code>
+     * <code>repeated .SceneMonster monster_list = 5;</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -214,7 +214,7 @@ public final class SceneMonsterWaveOuterClass {
     }
 
     /**
-     * <code>repeated .SceneMonster monster_list = 15;</code>
+     * <code>repeated .SceneMonster monster_list = 5;</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -228,7 +228,7 @@ public final class SceneMonsterWaveOuterClass {
     }
 
     /**
-     * <code>repeated .SceneMonster monster_list = 15;</code>
+     * <code>repeated .SceneMonster monster_list = 5;</code>
      * @param value the monsterList to add
      * @return this
      */
@@ -239,7 +239,7 @@ public final class SceneMonsterWaveOuterClass {
     }
 
     /**
-     * <code>repeated .SceneMonster monster_list = 15;</code>
+     * <code>repeated .SceneMonster monster_list = 5;</code>
      * @param values the monsterList to add
      * @return this
      */
@@ -328,11 +328,11 @@ public final class SceneMonsterWaveOuterClass {
     @Override
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeRawByte((byte) 8);
+        output.writeRawByte((byte) 88);
         output.writeUInt32NoTag(stageId);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        output.writeRawByte((byte) 56);
+        output.writeRawByte((byte) 120);
         output.writeUInt32NoTag(waveId);
       }
       if ((bitField0_ & 0x00000004) != 0) {
@@ -341,7 +341,7 @@ public final class SceneMonsterWaveOuterClass {
       }
       if ((bitField0_ & 0x00000008) != 0) {
         for (int i = 0; i < monsterList.length(); i++) {
-          output.writeRawByte((byte) 122);
+          output.writeRawByte((byte) 42);
           output.writeMessageNoTag(monsterList.get(i));
         }
       }
@@ -372,16 +372,16 @@ public final class SceneMonsterWaveOuterClass {
       int tag = input.readTag();
       while (true) {
         switch (tag) {
-          case 8: {
+          case 88: {
             // stageId
             stageId = input.readUInt32();
             bitField0_ |= 0x00000001;
             tag = input.readTag();
-            if (tag != 56) {
+            if (tag != 120) {
               break;
             }
           }
-          case 56: {
+          case 120: {
             // waveId
             waveId = input.readUInt32();
             bitField0_ |= 0x00000002;
@@ -395,11 +395,11 @@ public final class SceneMonsterWaveOuterClass {
             input.readMessage(waveParam);
             bitField0_ |= 0x00000004;
             tag = input.readTag();
-            if (tag != 122) {
+            if (tag != 42) {
               break;
             }
           }
-          case 122: {
+          case 42: {
             // monsterList
             tag = input.readRepeatedMessage(monsterList, tag);
             bitField0_ |= 0x00000008;

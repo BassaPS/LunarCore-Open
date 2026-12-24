@@ -10,6 +10,7 @@ import java.util.Set;
 import emu.lunarcore.game.gacha.GachaService;
 import emu.lunarcore.server.game.GameSession;
 import emu.lunarcore.server.packet.BasePacket;
+import emu.lunarcore.server.packet.CmdId;
 import emu.lunarcore.server.packet.Opcodes;
 import emu.lunarcore.server.packet.PacketHandler;
 import emu.lunarcore.util.Utils;
@@ -17,15 +18,16 @@ import us.hebi.quickbuf.ProtoSink;
 import us.hebi.quickbuf.ProtoSource;
 
 /**
- * Handles SetGachaDecideItemCsReq (1926) -> SetGachaDecideItemScRsp (1978):
- * Celestial Invitation (星縁の誘い) 7-character 5-star non-featured loss pool customization.
+ * Handles SetGachaDecideItemCsReq (4.8.51: 1903) -> SetGachaDecideItemScRsp (4.8.51: 1942):
+ * Celestial Invitation 7-character 5-star non-featured loss pool customization.
  */
-@Opcodes(1926)
+@Opcodes(CmdId.SetGachaDecideItemCsReq)
 public class HandlerSetGachaDecideItemCsReq extends PacketHandler {
-    public static final int CMD_SET_GACHA_DECIDE_ITEM_SC_RSP = 1978;
+    public static final int CMD_SET_GACHA_DECIDE_ITEM_SC_RSP = CmdId.SetGachaDecideItemScRsp;
 
     @Override
     public void handle(GameSession session, byte[] data) throws Exception {
+        // 4.8.51 SetGachaDecideItemCsReq (1903): 3=group_id(GFANBHAEKOK), 11=loss_list(OJNEFBJHCCK), 15=gacha_type(BJINICFKGNE)
         var in = ProtoSource.newInstance(data);
         List<Integer> requested = new ArrayList<>();
         int gachaType = 0;
@@ -33,7 +35,7 @@ public class HandlerSetGachaDecideItemCsReq extends PacketHandler {
         for (int tag; (tag = in.readTag()) != 0;) {
             int f = tag >>> 3;
             int wt = tag & 7;
-            if (f == 5) {
+            if (f == 11) {
                 if (wt == 0) requested.add(in.readUInt32());
                 else if (wt == 2) {
                     int len = in.readLength();
@@ -41,9 +43,9 @@ public class HandlerSetGachaDecideItemCsReq extends PacketHandler {
                     while (!in.isAtEnd()) requested.add(in.readUInt32());
                     in.popLimit(lim);
                 }
-            } else if (f == 6 && wt == 0) {
+            } else if (f == 15 && wt == 0) {
                 gachaType = in.readUInt32();
-            } else if (f == 11 && wt == 0) {
+            } else if (f == 3 && wt == 0) {
                 groupId = in.readUInt32();
             } else if (!in.skipField(tag)) {
                 break;
@@ -74,17 +76,18 @@ public class HandlerSetGachaDecideItemCsReq extends PacketHandler {
     }
 
     public static byte[] encodeRsp(int retcode, int groupId, int gachaType, List<Integer> pool) {
+        // 4.8.51 SetGachaDecideItemScRsp (1942): 4=NEIMLKNMDBM, 12=retcode
         var baos = new ByteArrayOutputStream();
         try {
             var out = ProtoSink.newInstance(baos);
-            if (retcode != 0) out.writeUInt32(3, retcode);
+            if (retcode != 0) out.writeUInt32(12, retcode);
             var childOut = new ByteArrayOutputStream();
             var c = ProtoSink.newInstance(childOut);
             if (groupId > 0) c.writeUInt32(8, groupId);
             if (gachaType > 0) c.writeUInt32(9, gachaType);
             for (int id : pool) c.writeUInt32(15, id);
             byte[] cb = childOut.toByteArray();
-            out.writeUInt32NoTag((14 << 3) | 2);
+            out.writeUInt32NoTag((4 << 3) | 2);
             out.writeUInt32NoTag(cb.length);
             out.writeRawBytes(cb);
         } catch (IOException e) {

@@ -22,7 +22,7 @@ public final class RogueDialogueProtocol4752 {
     private static final long serialVersionUID = 0L;
 
     /**
-     * <code>optional int32 change_value = 6;</code>
+     * <code>optional int32 change_value = 3;</code>
      */
     private int changeValue;
 
@@ -37,7 +37,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional int32 change_value = 6;</code>
+     * <code>optional int32 change_value = 3;</code>
      * @return whether the changeValue field is set
      */
     public boolean hasChangeValue() {
@@ -45,7 +45,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional int32 change_value = 6;</code>
+     * <code>optional int32 change_value = 3;</code>
      * @return this
      */
     public BPOKOPCGMAJ clearChangeValue() {
@@ -55,7 +55,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional int32 change_value = 6;</code>
+     * <code>optional int32 change_value = 3;</code>
      * @return the changeValue
      */
     public int getChangeValue() {
@@ -63,7 +63,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional int32 change_value = 6;</code>
+     * <code>optional int32 change_value = 3;</code>
      * @param value the changeValue to set
      * @return this
      */
@@ -132,7 +132,7 @@ public final class RogueDialogueProtocol4752 {
     @Override
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeRawByte((byte) 48);
+        output.writeRawByte((byte) 24);
         output.writeInt32NoTag(changeValue);
       }
     }
@@ -153,7 +153,7 @@ public final class RogueDialogueProtocol4752 {
       int tag = input.readTag();
       while (true) {
         switch (tag) {
-          case 48: {
+          case 24: {
             // changeValue
             changeValue = input.readInt32();
             bitField0_ |= 0x00000001;
@@ -267,7 +267,7 @@ public final class RogueDialogueProtocol4752 {
     private static final long serialVersionUID = 0L;
 
     /**
-     * <code>optional uint32 KAHMGPGPOII = 3;</code>
+     * <code>optional uint32 KAHMGPGPOII = 12;</code>
      */
     private int kAHMGPGPOII;
 
@@ -282,7 +282,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 KAHMGPGPOII = 3;</code>
+     * <code>optional uint32 KAHMGPGPOII = 12;</code>
      * @return whether the kAHMGPGPOII field is set
      */
     public boolean hasKAHMGPGPOII() {
@@ -290,7 +290,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 KAHMGPGPOII = 3;</code>
+     * <code>optional uint32 KAHMGPGPOII = 12;</code>
      * @return this
      */
     public FOINGKNPBLJ clearKAHMGPGPOII() {
@@ -300,7 +300,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 KAHMGPGPOII = 3;</code>
+     * <code>optional uint32 KAHMGPGPOII = 12;</code>
      * @return the kAHMGPGPOII
      */
     public int getKAHMGPGPOII() {
@@ -308,7 +308,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 KAHMGPGPOII = 3;</code>
+     * <code>optional uint32 KAHMGPGPOII = 12;</code>
      * @param value the kAHMGPGPOII to set
      * @return this
      */
@@ -377,7 +377,7 @@ public final class RogueDialogueProtocol4752 {
     @Override
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeRawByte((byte) 24);
+        output.writeRawByte((byte) 96);
         output.writeUInt32NoTag(kAHMGPGPOII);
       }
     }
@@ -398,7 +398,7 @@ public final class RogueDialogueProtocol4752 {
       int tag = input.readTag();
       while (true) {
         switch (tag) {
-          case 24: {
+          case 96: {
             // kAHMGPGPOII
             kAHMGPGPOII = input.readUInt32();
             bitField0_ |= 0x00000001;
@@ -511,7 +511,7 @@ public final class RogueDialogueProtocol4752 {
     private static final long serialVersionUID = 0L;
 
     /**
-     * <code>optional uint32 AIAFEKGBFIF = 2;</code>
+     * <code>optional uint32 AIAFEKGBFIF = 14;</code>
      */
     private int aIAFEKGBFIF;
 
@@ -526,7 +526,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 AIAFEKGBFIF = 2;</code>
+     * <code>optional uint32 AIAFEKGBFIF = 14;</code>
      * @return whether the aIAFEKGBFIF field is set
      */
     public boolean hasAIAFEKGBFIF() {
@@ -534,7 +534,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 AIAFEKGBFIF = 2;</code>
+     * <code>optional uint32 AIAFEKGBFIF = 14;</code>
      * @return this
      */
     public FinishRogueCommonDialogueCsReq clearAIAFEKGBFIF() {
@@ -544,7 +544,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 AIAFEKGBFIF = 2;</code>
+     * <code>optional uint32 AIAFEKGBFIF = 14;</code>
      * @return the aIAFEKGBFIF
      */
     public int getAIAFEKGBFIF() {
@@ -552,7 +552,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 AIAFEKGBFIF = 2;</code>
+     * <code>optional uint32 AIAFEKGBFIF = 14;</code>
      * @param value the aIAFEKGBFIF to set
      * @return this
      */
@@ -621,7 +621,7 @@ public final class RogueDialogueProtocol4752 {
     @Override
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeRawByte((byte) 16);
+        output.writeRawByte((byte) 112);
         output.writeUInt32NoTag(aIAFEKGBFIF);
       }
     }
@@ -642,7 +642,7 @@ public final class RogueDialogueProtocol4752 {
       int tag = input.readTag();
       while (true) {
         switch (tag) {
-          case 16: {
+          case 112: {
             // aIAFEKGBFIF
             aIAFEKGBFIF = input.readUInt32();
             bitField0_ |= 0x00000001;
@@ -758,12 +758,12 @@ public final class RogueDialogueProtocol4752 {
     private static final long serialVersionUID = 0L;
 
     /**
-     * <code>optional uint32 retcode = 7;</code>
+     * <code>optional uint32 retcode = 11;</code>
      */
     private int retcode;
 
     /**
-     * <code>repeated .lunar.dialogue4752.HFEOGNAMHCG dialogue_list = 6;</code>
+     * <code>repeated .lunar.dialogue4752.HFEOGNAMHCG dialogue_list = 10;</code>
      */
     private final RepeatedMessage<HFEOGNAMHCG> dialogueList = RepeatedMessage.newEmptyInstance(HFEOGNAMHCG.getFactory());
 
@@ -778,7 +778,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 retcode = 7;</code>
+     * <code>optional uint32 retcode = 11;</code>
      * @return whether the retcode field is set
      */
     public boolean hasRetcode() {
@@ -786,7 +786,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 retcode = 7;</code>
+     * <code>optional uint32 retcode = 11;</code>
      * @return this
      */
     public GetRogueCommonDialogueDataScRsp clearRetcode() {
@@ -796,7 +796,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 retcode = 7;</code>
+     * <code>optional uint32 retcode = 11;</code>
      * @return the retcode
      */
     public int getRetcode() {
@@ -804,7 +804,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 retcode = 7;</code>
+     * <code>optional uint32 retcode = 11;</code>
      * @param value the retcode to set
      * @return this
      */
@@ -815,7 +815,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>repeated .lunar.dialogue4752.HFEOGNAMHCG dialogue_list = 6;</code>
+     * <code>repeated .lunar.dialogue4752.HFEOGNAMHCG dialogue_list = 10;</code>
      * @return whether the dialogueList field is set
      */
     public boolean hasDialogueList() {
@@ -823,7 +823,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>repeated .lunar.dialogue4752.HFEOGNAMHCG dialogue_list = 6;</code>
+     * <code>repeated .lunar.dialogue4752.HFEOGNAMHCG dialogue_list = 10;</code>
      * @return this
      */
     public GetRogueCommonDialogueDataScRsp clearDialogueList() {
@@ -833,7 +833,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>repeated .lunar.dialogue4752.HFEOGNAMHCG dialogue_list = 6;</code>
+     * <code>repeated .lunar.dialogue4752.HFEOGNAMHCG dialogue_list = 10;</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -847,7 +847,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>repeated .lunar.dialogue4752.HFEOGNAMHCG dialogue_list = 6;</code>
+     * <code>repeated .lunar.dialogue4752.HFEOGNAMHCG dialogue_list = 10;</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -861,7 +861,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>repeated .lunar.dialogue4752.HFEOGNAMHCG dialogue_list = 6;</code>
+     * <code>repeated .lunar.dialogue4752.HFEOGNAMHCG dialogue_list = 10;</code>
      * @param value the dialogueList to add
      * @return this
      */
@@ -872,7 +872,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>repeated .lunar.dialogue4752.HFEOGNAMHCG dialogue_list = 6;</code>
+     * <code>repeated .lunar.dialogue4752.HFEOGNAMHCG dialogue_list = 10;</code>
      * @param values the dialogueList to add
      * @return this
      */
@@ -948,12 +948,12 @@ public final class RogueDialogueProtocol4752 {
     @Override
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeRawByte((byte) 56);
+        output.writeRawByte((byte) 88);
         output.writeUInt32NoTag(retcode);
       }
       if ((bitField0_ & 0x00000002) != 0) {
         for (int i = 0; i < dialogueList.length(); i++) {
-          output.writeRawByte((byte) 50);
+          output.writeRawByte((byte) 82);
           output.writeMessageNoTag(dialogueList.get(i));
         }
       }
@@ -978,16 +978,16 @@ public final class RogueDialogueProtocol4752 {
       int tag = input.readTag();
       while (true) {
         switch (tag) {
-          case 56: {
+          case 88: {
             // retcode
             retcode = input.readUInt32();
             bitField0_ |= 0x00000001;
             tag = input.readTag();
-            if (tag != 50) {
+            if (tag != 82) {
               break;
             }
           }
-          case 50: {
+          case 82: {
             // dialogueList
             tag = input.readRepeatedMessage(dialogueList, tag);
             bitField0_ |= 0x00000002;
@@ -1119,12 +1119,12 @@ public final class RogueDialogueProtocol4752 {
     private static final long serialVersionUID = 0L;
 
     /**
-     * <code>optional uint32 MJBKNMJHOGP = 6;</code>
+     * <code>optional uint32 MJBKNMJHOGP = 1;</code>
      */
     private int mJBKNMJHOGP;
 
     /**
-     * <code>optional uint32 OEANPIHCHHF = 11;</code>
+     * <code>optional uint32 OEANPIHCHHF = 9;</code>
      */
     private int oEANPIHCHHF;
 
@@ -1139,7 +1139,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 MJBKNMJHOGP = 6;</code>
+     * <code>optional uint32 MJBKNMJHOGP = 1;</code>
      * @return whether the mJBKNMJHOGP field is set
      */
     public boolean hasMJBKNMJHOGP() {
@@ -1147,7 +1147,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 MJBKNMJHOGP = 6;</code>
+     * <code>optional uint32 MJBKNMJHOGP = 1;</code>
      * @return this
      */
     public HEOBLDJAOPE clearMJBKNMJHOGP() {
@@ -1157,7 +1157,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 MJBKNMJHOGP = 6;</code>
+     * <code>optional uint32 MJBKNMJHOGP = 1;</code>
      * @return the mJBKNMJHOGP
      */
     public int getMJBKNMJHOGP() {
@@ -1165,7 +1165,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 MJBKNMJHOGP = 6;</code>
+     * <code>optional uint32 MJBKNMJHOGP = 1;</code>
      * @param value the mJBKNMJHOGP to set
      * @return this
      */
@@ -1176,7 +1176,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 OEANPIHCHHF = 11;</code>
+     * <code>optional uint32 OEANPIHCHHF = 9;</code>
      * @return whether the oEANPIHCHHF field is set
      */
     public boolean hasOEANPIHCHHF() {
@@ -1184,7 +1184,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 OEANPIHCHHF = 11;</code>
+     * <code>optional uint32 OEANPIHCHHF = 9;</code>
      * @return this
      */
     public HEOBLDJAOPE clearOEANPIHCHHF() {
@@ -1194,7 +1194,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 OEANPIHCHHF = 11;</code>
+     * <code>optional uint32 OEANPIHCHHF = 9;</code>
      * @return the oEANPIHCHHF
      */
     public int getOEANPIHCHHF() {
@@ -1202,7 +1202,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 OEANPIHCHHF = 11;</code>
+     * <code>optional uint32 OEANPIHCHHF = 9;</code>
      * @param value the oEANPIHCHHF to set
      * @return this
      */
@@ -1277,11 +1277,11 @@ public final class RogueDialogueProtocol4752 {
     @Override
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeRawByte((byte) 48);
+        output.writeRawByte((byte) 8);
         output.writeUInt32NoTag(mJBKNMJHOGP);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        output.writeRawByte((byte) 88);
+        output.writeRawByte((byte) 72);
         output.writeUInt32NoTag(oEANPIHCHHF);
       }
     }
@@ -1305,16 +1305,16 @@ public final class RogueDialogueProtocol4752 {
       int tag = input.readTag();
       while (true) {
         switch (tag) {
-          case 48: {
+          case 8: {
             // mJBKNMJHOGP
             mJBKNMJHOGP = input.readUInt32();
             bitField0_ |= 0x00000001;
             tag = input.readTag();
-            if (tag != 88) {
+            if (tag != 72) {
               break;
             }
           }
-          case 88: {
+          case 72: {
             // oEANPIHCHHF
             oEANPIHCHHF = input.readUInt32();
             bitField0_ |= 0x00000002;
@@ -1443,17 +1443,17 @@ public final class RogueDialogueProtocol4752 {
     private static final long serialVersionUID = 0L;
 
     /**
-     * <code>optional uint32 AIAFEKGBFIF = 10;</code>
+     * <code>optional uint32 AIAFEKGBFIF = 11;</code>
      */
     private int aIAFEKGBFIF;
 
     /**
-     * <code>optional .lunar.dialogue4752.LEHBIBDGEHG owner = 2;</code>
+     * <code>optional .lunar.dialogue4752.LEHBIBDGEHG owner = 15;</code>
      */
     private final LEHBIBDGEHG owner = LEHBIBDGEHG.newInstance();
 
     /**
-     * <code>repeated .lunar.dialogue4752.KDODFHMDAJI KFNMIEMBJGD = 3;</code>
+     * <code>repeated .lunar.dialogue4752.KDODFHMDAJI KFNMIEMBJGD = 10;</code>
      */
     private final RepeatedMessage<KDODFHMDAJI> kFNMIEMBJGD = RepeatedMessage.newEmptyInstance(KDODFHMDAJI.getFactory());
 
@@ -1468,7 +1468,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 AIAFEKGBFIF = 10;</code>
+     * <code>optional uint32 AIAFEKGBFIF = 11;</code>
      * @return whether the aIAFEKGBFIF field is set
      */
     public boolean hasAIAFEKGBFIF() {
@@ -1476,7 +1476,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 AIAFEKGBFIF = 10;</code>
+     * <code>optional uint32 AIAFEKGBFIF = 11;</code>
      * @return this
      */
     public HFEOGNAMHCG clearAIAFEKGBFIF() {
@@ -1486,7 +1486,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 AIAFEKGBFIF = 10;</code>
+     * <code>optional uint32 AIAFEKGBFIF = 11;</code>
      * @return the aIAFEKGBFIF
      */
     public int getAIAFEKGBFIF() {
@@ -1494,7 +1494,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 AIAFEKGBFIF = 10;</code>
+     * <code>optional uint32 AIAFEKGBFIF = 11;</code>
      * @param value the aIAFEKGBFIF to set
      * @return this
      */
@@ -1505,7 +1505,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional .lunar.dialogue4752.LEHBIBDGEHG owner = 2;</code>
+     * <code>optional .lunar.dialogue4752.LEHBIBDGEHG owner = 15;</code>
      * @return whether the owner field is set
      */
     public boolean hasOwner() {
@@ -1513,7 +1513,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional .lunar.dialogue4752.LEHBIBDGEHG owner = 2;</code>
+     * <code>optional .lunar.dialogue4752.LEHBIBDGEHG owner = 15;</code>
      * @return this
      */
     public HFEOGNAMHCG clearOwner() {
@@ -1523,7 +1523,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional .lunar.dialogue4752.LEHBIBDGEHG owner = 2;</code>
+     * <code>optional .lunar.dialogue4752.LEHBIBDGEHG owner = 15;</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -1537,7 +1537,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional .lunar.dialogue4752.LEHBIBDGEHG owner = 2;</code>
+     * <code>optional .lunar.dialogue4752.LEHBIBDGEHG owner = 15;</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -1551,7 +1551,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional .lunar.dialogue4752.LEHBIBDGEHG owner = 2;</code>
+     * <code>optional .lunar.dialogue4752.LEHBIBDGEHG owner = 15;</code>
      * @param value the owner to set
      * @return this
      */
@@ -1562,7 +1562,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>repeated .lunar.dialogue4752.KDODFHMDAJI KFNMIEMBJGD = 3;</code>
+     * <code>repeated .lunar.dialogue4752.KDODFHMDAJI KFNMIEMBJGD = 10;</code>
      * @return whether the kFNMIEMBJGD field is set
      */
     public boolean hasKFNMIEMBJGD() {
@@ -1570,7 +1570,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>repeated .lunar.dialogue4752.KDODFHMDAJI KFNMIEMBJGD = 3;</code>
+     * <code>repeated .lunar.dialogue4752.KDODFHMDAJI KFNMIEMBJGD = 10;</code>
      * @return this
      */
     public HFEOGNAMHCG clearKFNMIEMBJGD() {
@@ -1580,7 +1580,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>repeated .lunar.dialogue4752.KDODFHMDAJI KFNMIEMBJGD = 3;</code>
+     * <code>repeated .lunar.dialogue4752.KDODFHMDAJI KFNMIEMBJGD = 10;</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -1594,7 +1594,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>repeated .lunar.dialogue4752.KDODFHMDAJI KFNMIEMBJGD = 3;</code>
+     * <code>repeated .lunar.dialogue4752.KDODFHMDAJI KFNMIEMBJGD = 10;</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -1608,7 +1608,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>repeated .lunar.dialogue4752.KDODFHMDAJI KFNMIEMBJGD = 3;</code>
+     * <code>repeated .lunar.dialogue4752.KDODFHMDAJI KFNMIEMBJGD = 10;</code>
      * @param value the kFNMIEMBJGD to add
      * @return this
      */
@@ -1619,7 +1619,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>repeated .lunar.dialogue4752.KDODFHMDAJI KFNMIEMBJGD = 3;</code>
+     * <code>repeated .lunar.dialogue4752.KDODFHMDAJI KFNMIEMBJGD = 10;</code>
      * @param values the kFNMIEMBJGD to add
      * @return this
      */
@@ -1702,16 +1702,16 @@ public final class RogueDialogueProtocol4752 {
     @Override
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeRawByte((byte) 80);
+        output.writeRawByte((byte) 88);
         output.writeUInt32NoTag(aIAFEKGBFIF);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        output.writeRawByte((byte) 18);
+        output.writeRawByte((byte) 122);
         output.writeMessageNoTag(owner);
       }
       if ((bitField0_ & 0x00000004) != 0) {
         for (int i = 0; i < kFNMIEMBJGD.length(); i++) {
-          output.writeRawByte((byte) 26);
+          output.writeRawByte((byte) 82);
           output.writeMessageNoTag(kFNMIEMBJGD.get(i));
         }
       }
@@ -1739,25 +1739,25 @@ public final class RogueDialogueProtocol4752 {
       int tag = input.readTag();
       while (true) {
         switch (tag) {
-          case 80: {
+          case 88: {
             // aIAFEKGBFIF
             aIAFEKGBFIF = input.readUInt32();
             bitField0_ |= 0x00000001;
             tag = input.readTag();
-            if (tag != 18) {
+            if (tag != 122) {
               break;
             }
           }
-          case 18: {
+          case 122: {
             // owner
             input.readMessage(owner);
             bitField0_ |= 0x00000002;
             tag = input.readTag();
-            if (tag != 26) {
+            if (tag != 82) {
               break;
             }
           }
-          case 26: {
+          case 82: {
             // kFNMIEMBJGD
             tag = input.readRepeatedMessage(kFNMIEMBJGD, tag);
             bitField0_ |= 0x00000004;
@@ -1901,32 +1901,32 @@ public final class RogueDialogueProtocol4752 {
     private static final long serialVersionUID = 0L;
 
     /**
-     * <code>optional uint32 HAFOKMHCGFM = 7;</code>
+     * <code>optional uint32 HAFOKMHCGFM = 8;</code>
      */
     private int hAFOKMHCGFM;
 
     /**
-     * <code>optional uint32 arg_id = 13;</code>
+     * <code>optional uint32 arg_id = 15;</code>
      */
     private int argId;
 
     /**
-     * <code>optional bool is_valid = 6;</code>
-     */
-    private boolean isValid;
-
-    /**
-     * <code>optional bool is_selected = 14;</code>
+     * <code>optional bool is_selected = 2;</code>
      */
     private boolean isSelected;
 
     /**
-     * <code>optional .lunar.dialogue4752.KNMNEJCMHGE param = 2;</code>
+     * <code>optional bool is_valid = 9;</code>
+     */
+    private boolean isValid;
+
+    /**
+     * <code>optional .lunar.dialogue4752.KNMNEJCMHGE param = 3;</code>
      */
     private final KNMNEJCMHGE param = KNMNEJCMHGE.newInstance();
 
     /**
-     * <code>repeated .lunar.dialogue4752.MAEEIBPEOFN LDCJONHGDAN = 8;</code>
+     * <code>repeated .lunar.dialogue4752.MAEEIBPEOFN LDCJONHGDAN = 11;</code>
      */
     private final RepeatedMessage<MAEEIBPEOFN> lDCJONHGDAN = RepeatedMessage.newEmptyInstance(MAEEIBPEOFN.getFactory());
 
@@ -1941,7 +1941,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 HAFOKMHCGFM = 7;</code>
+     * <code>optional uint32 HAFOKMHCGFM = 8;</code>
      * @return whether the hAFOKMHCGFM field is set
      */
     public boolean hasHAFOKMHCGFM() {
@@ -1949,7 +1949,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 HAFOKMHCGFM = 7;</code>
+     * <code>optional uint32 HAFOKMHCGFM = 8;</code>
      * @return this
      */
     public KDODFHMDAJI clearHAFOKMHCGFM() {
@@ -1959,7 +1959,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 HAFOKMHCGFM = 7;</code>
+     * <code>optional uint32 HAFOKMHCGFM = 8;</code>
      * @return the hAFOKMHCGFM
      */
     public int getHAFOKMHCGFM() {
@@ -1967,7 +1967,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 HAFOKMHCGFM = 7;</code>
+     * <code>optional uint32 HAFOKMHCGFM = 8;</code>
      * @param value the hAFOKMHCGFM to set
      * @return this
      */
@@ -1978,7 +1978,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 arg_id = 13;</code>
+     * <code>optional uint32 arg_id = 15;</code>
      * @return whether the argId field is set
      */
     public boolean hasArgId() {
@@ -1986,7 +1986,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 arg_id = 13;</code>
+     * <code>optional uint32 arg_id = 15;</code>
      * @return this
      */
     public KDODFHMDAJI clearArgId() {
@@ -1996,7 +1996,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 arg_id = 13;</code>
+     * <code>optional uint32 arg_id = 15;</code>
      * @return the argId
      */
     public int getArgId() {
@@ -2004,7 +2004,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 arg_id = 13;</code>
+     * <code>optional uint32 arg_id = 15;</code>
      * @param value the argId to set
      * @return this
      */
@@ -2015,62 +2015,25 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional bool is_valid = 6;</code>
-     * @return whether the isValid field is set
+     * <code>optional bool is_selected = 2;</code>
+     * @return whether the isSelected field is set
      */
-    public boolean hasIsValid() {
+    public boolean hasIsSelected() {
       return (bitField0_ & 0x00000004) != 0;
     }
 
     /**
-     * <code>optional bool is_valid = 6;</code>
-     * @return this
-     */
-    public KDODFHMDAJI clearIsValid() {
-      bitField0_ &= ~0x00000004;
-      isValid = false;
-      return this;
-    }
-
-    /**
-     * <code>optional bool is_valid = 6;</code>
-     * @return the isValid
-     */
-    public boolean getIsValid() {
-      return isValid;
-    }
-
-    /**
-     * <code>optional bool is_valid = 6;</code>
-     * @param value the isValid to set
-     * @return this
-     */
-    public KDODFHMDAJI setIsValid(final boolean value) {
-      bitField0_ |= 0x00000004;
-      isValid = value;
-      return this;
-    }
-
-    /**
-     * <code>optional bool is_selected = 14;</code>
-     * @return whether the isSelected field is set
-     */
-    public boolean hasIsSelected() {
-      return (bitField0_ & 0x00000008) != 0;
-    }
-
-    /**
-     * <code>optional bool is_selected = 14;</code>
+     * <code>optional bool is_selected = 2;</code>
      * @return this
      */
     public KDODFHMDAJI clearIsSelected() {
-      bitField0_ &= ~0x00000008;
+      bitField0_ &= ~0x00000004;
       isSelected = false;
       return this;
     }
 
     /**
-     * <code>optional bool is_selected = 14;</code>
+     * <code>optional bool is_selected = 2;</code>
      * @return the isSelected
      */
     public boolean getIsSelected() {
@@ -2078,18 +2041,55 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional bool is_selected = 14;</code>
+     * <code>optional bool is_selected = 2;</code>
      * @param value the isSelected to set
      * @return this
      */
     public KDODFHMDAJI setIsSelected(final boolean value) {
-      bitField0_ |= 0x00000008;
+      bitField0_ |= 0x00000004;
       isSelected = value;
       return this;
     }
 
     /**
-     * <code>optional .lunar.dialogue4752.KNMNEJCMHGE param = 2;</code>
+     * <code>optional bool is_valid = 9;</code>
+     * @return whether the isValid field is set
+     */
+    public boolean hasIsValid() {
+      return (bitField0_ & 0x00000008) != 0;
+    }
+
+    /**
+     * <code>optional bool is_valid = 9;</code>
+     * @return this
+     */
+    public KDODFHMDAJI clearIsValid() {
+      bitField0_ &= ~0x00000008;
+      isValid = false;
+      return this;
+    }
+
+    /**
+     * <code>optional bool is_valid = 9;</code>
+     * @return the isValid
+     */
+    public boolean getIsValid() {
+      return isValid;
+    }
+
+    /**
+     * <code>optional bool is_valid = 9;</code>
+     * @param value the isValid to set
+     * @return this
+     */
+    public KDODFHMDAJI setIsValid(final boolean value) {
+      bitField0_ |= 0x00000008;
+      isValid = value;
+      return this;
+    }
+
+    /**
+     * <code>optional .lunar.dialogue4752.KNMNEJCMHGE param = 3;</code>
      * @return whether the param field is set
      */
     public boolean hasParam() {
@@ -2097,7 +2097,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional .lunar.dialogue4752.KNMNEJCMHGE param = 2;</code>
+     * <code>optional .lunar.dialogue4752.KNMNEJCMHGE param = 3;</code>
      * @return this
      */
     public KDODFHMDAJI clearParam() {
@@ -2107,7 +2107,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional .lunar.dialogue4752.KNMNEJCMHGE param = 2;</code>
+     * <code>optional .lunar.dialogue4752.KNMNEJCMHGE param = 3;</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -2121,7 +2121,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional .lunar.dialogue4752.KNMNEJCMHGE param = 2;</code>
+     * <code>optional .lunar.dialogue4752.KNMNEJCMHGE param = 3;</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -2135,7 +2135,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional .lunar.dialogue4752.KNMNEJCMHGE param = 2;</code>
+     * <code>optional .lunar.dialogue4752.KNMNEJCMHGE param = 3;</code>
      * @param value the param to set
      * @return this
      */
@@ -2146,7 +2146,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>repeated .lunar.dialogue4752.MAEEIBPEOFN LDCJONHGDAN = 8;</code>
+     * <code>repeated .lunar.dialogue4752.MAEEIBPEOFN LDCJONHGDAN = 11;</code>
      * @return whether the lDCJONHGDAN field is set
      */
     public boolean hasLDCJONHGDAN() {
@@ -2154,7 +2154,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>repeated .lunar.dialogue4752.MAEEIBPEOFN LDCJONHGDAN = 8;</code>
+     * <code>repeated .lunar.dialogue4752.MAEEIBPEOFN LDCJONHGDAN = 11;</code>
      * @return this
      */
     public KDODFHMDAJI clearLDCJONHGDAN() {
@@ -2164,7 +2164,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>repeated .lunar.dialogue4752.MAEEIBPEOFN LDCJONHGDAN = 8;</code>
+     * <code>repeated .lunar.dialogue4752.MAEEIBPEOFN LDCJONHGDAN = 11;</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -2178,7 +2178,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>repeated .lunar.dialogue4752.MAEEIBPEOFN LDCJONHGDAN = 8;</code>
+     * <code>repeated .lunar.dialogue4752.MAEEIBPEOFN LDCJONHGDAN = 11;</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -2192,7 +2192,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>repeated .lunar.dialogue4752.MAEEIBPEOFN LDCJONHGDAN = 8;</code>
+     * <code>repeated .lunar.dialogue4752.MAEEIBPEOFN LDCJONHGDAN = 11;</code>
      * @param value the lDCJONHGDAN to add
      * @return this
      */
@@ -2203,7 +2203,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>repeated .lunar.dialogue4752.MAEEIBPEOFN LDCJONHGDAN = 8;</code>
+     * <code>repeated .lunar.dialogue4752.MAEEIBPEOFN LDCJONHGDAN = 11;</code>
      * @param values the lDCJONHGDAN to add
      * @return this
      */
@@ -2220,8 +2220,8 @@ public final class RogueDialogueProtocol4752 {
         bitField0_ = other.bitField0_;
         hAFOKMHCGFM = other.hAFOKMHCGFM;
         argId = other.argId;
-        isValid = other.isValid;
         isSelected = other.isSelected;
+        isValid = other.isValid;
         param.copyFrom(other.param);
         lDCJONHGDAN.copyFrom(other.lDCJONHGDAN);
       }
@@ -2240,11 +2240,11 @@ public final class RogueDialogueProtocol4752 {
       if (other.hasArgId()) {
         setArgId(other.argId);
       }
-      if (other.hasIsValid()) {
-        setIsValid(other.isValid);
-      }
       if (other.hasIsSelected()) {
         setIsSelected(other.isSelected);
+      }
+      if (other.hasIsValid()) {
+        setIsValid(other.isValid);
       }
       if (other.hasParam()) {
         getMutableParam().mergeFrom(other.param);
@@ -2264,8 +2264,8 @@ public final class RogueDialogueProtocol4752 {
       bitField0_ = 0;
       hAFOKMHCGFM = 0;
       argId = 0;
-      isValid = false;
       isSelected = false;
+      isValid = false;
       param.clear();
       lDCJONHGDAN.clear();
       return this;
@@ -2295,8 +2295,8 @@ public final class RogueDialogueProtocol4752 {
       return bitField0_ == other.bitField0_
         && (!hasHAFOKMHCGFM() || hAFOKMHCGFM == other.hAFOKMHCGFM)
         && (!hasArgId() || argId == other.argId)
-        && (!hasIsValid() || isValid == other.isValid)
         && (!hasIsSelected() || isSelected == other.isSelected)
+        && (!hasIsValid() || isValid == other.isValid)
         && (!hasParam() || param.equals(other.param))
         && (!hasLDCJONHGDAN() || lDCJONHGDAN.equals(other.lDCJONHGDAN));
     }
@@ -2304,28 +2304,28 @@ public final class RogueDialogueProtocol4752 {
     @Override
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeRawByte((byte) 56);
+        output.writeRawByte((byte) 64);
         output.writeUInt32NoTag(hAFOKMHCGFM);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        output.writeRawByte((byte) 104);
+        output.writeRawByte((byte) 120);
         output.writeUInt32NoTag(argId);
       }
       if ((bitField0_ & 0x00000004) != 0) {
-        output.writeRawByte((byte) 48);
-        output.writeBoolNoTag(isValid);
-      }
-      if ((bitField0_ & 0x00000008) != 0) {
-        output.writeRawByte((byte) 112);
+        output.writeRawByte((byte) 16);
         output.writeBoolNoTag(isSelected);
       }
+      if ((bitField0_ & 0x00000008) != 0) {
+        output.writeRawByte((byte) 72);
+        output.writeBoolNoTag(isValid);
+      }
       if ((bitField0_ & 0x00000010) != 0) {
-        output.writeRawByte((byte) 18);
+        output.writeRawByte((byte) 26);
         output.writeMessageNoTag(param);
       }
       if ((bitField0_ & 0x00000020) != 0) {
         for (int i = 0; i < lDCJONHGDAN.length(); i++) {
-          output.writeRawByte((byte) 66);
+          output.writeRawByte((byte) 90);
           output.writeMessageNoTag(lDCJONHGDAN.get(i));
         }
       }
@@ -2362,52 +2362,52 @@ public final class RogueDialogueProtocol4752 {
       int tag = input.readTag();
       while (true) {
         switch (tag) {
-          case 56: {
+          case 64: {
             // hAFOKMHCGFM
             hAFOKMHCGFM = input.readUInt32();
             bitField0_ |= 0x00000001;
             tag = input.readTag();
-            if (tag != 104) {
+            if (tag != 120) {
               break;
             }
           }
-          case 104: {
+          case 120: {
             // argId
             argId = input.readUInt32();
             bitField0_ |= 0x00000002;
             tag = input.readTag();
-            if (tag != 48) {
+            if (tag != 16) {
               break;
             }
           }
-          case 48: {
-            // isValid
-            isValid = input.readBool();
-            bitField0_ |= 0x00000004;
-            tag = input.readTag();
-            if (tag != 112) {
-              break;
-            }
-          }
-          case 112: {
+          case 16: {
             // isSelected
             isSelected = input.readBool();
-            bitField0_ |= 0x00000008;
+            bitField0_ |= 0x00000004;
             tag = input.readTag();
-            if (tag != 18) {
+            if (tag != 72) {
               break;
             }
           }
-          case 18: {
+          case 72: {
+            // isValid
+            isValid = input.readBool();
+            bitField0_ |= 0x00000008;
+            tag = input.readTag();
+            if (tag != 26) {
+              break;
+            }
+          }
+          case 26: {
             // param
             input.readMessage(param);
             bitField0_ |= 0x00000010;
             tag = input.readTag();
-            if (tag != 66) {
+            if (tag != 90) {
               break;
             }
           }
-          case 66: {
+          case 90: {
             // lDCJONHGDAN
             tag = input.readRepeatedMessage(lDCJONHGDAN, tag);
             bitField0_ |= 0x00000020;
@@ -2439,10 +2439,10 @@ public final class RogueDialogueProtocol4752 {
         output.writeUInt32(FieldNames.argId, argId);
       }
       if ((bitField0_ & 0x00000004) != 0) {
-        output.writeBool(FieldNames.isValid, isValid);
+        output.writeBool(FieldNames.isSelected, isSelected);
       }
       if ((bitField0_ & 0x00000008) != 0) {
-        output.writeBool(FieldNames.isSelected, isSelected);
+        output.writeBool(FieldNames.isValid, isValid);
       }
       if ((bitField0_ & 0x00000010) != 0) {
         output.writeMessage(FieldNames.param, param);
@@ -2483,11 +2483,11 @@ public final class RogueDialogueProtocol4752 {
             }
             break;
           }
-          case 2073378034:
-          case 126941351: {
-            if (input.isAtField(FieldNames.isValid)) {
+          case 398301669:
+          case 456541712: {
+            if (input.isAtField(FieldNames.isSelected)) {
               if (!input.trySkipNullValue()) {
-                isValid = input.readBool();
+                isSelected = input.readBool();
                 bitField0_ |= 0x00000004;
               }
             } else {
@@ -2495,11 +2495,11 @@ public final class RogueDialogueProtocol4752 {
             }
             break;
           }
-          case 398301669:
-          case 456541712: {
-            if (input.isAtField(FieldNames.isSelected)) {
+          case 2073378034:
+          case 126941351: {
+            if (input.isAtField(FieldNames.isValid)) {
               if (!input.trySkipNullValue()) {
-                isSelected = input.readBool();
+                isValid = input.readBool();
                 bitField0_ |= 0x00000008;
               }
             } else {
@@ -2585,9 +2585,9 @@ public final class RogueDialogueProtocol4752 {
 
       static final FieldName argId = FieldName.forField("argId", "arg_id");
 
-      static final FieldName isValid = FieldName.forField("isValid", "is_valid");
-
       static final FieldName isSelected = FieldName.forField("isSelected", "is_selected");
+
+      static final FieldName isValid = FieldName.forField("isValid", "is_valid");
 
       static final FieldName param = FieldName.forField("param");
 
@@ -2602,12 +2602,12 @@ public final class RogueDialogueProtocol4752 {
     private static final long serialVersionUID = 0L;
 
     /**
-     * <code>optional float GMPKBKLGDMA = 5;</code>
+     * <code>optional float GMPKBKLGDMA = 13;</code>
      */
     private float gMPKBKLGDMA;
 
     /**
-     * <code>optional int32 MNLINFEODPJ = 13;</code>
+     * <code>optional int32 MNLINFEODPJ = 11;</code>
      */
     private int mNLINFEODPJ;
 
@@ -2622,7 +2622,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional float GMPKBKLGDMA = 5;</code>
+     * <code>optional float GMPKBKLGDMA = 13;</code>
      * @return whether the gMPKBKLGDMA field is set
      */
     public boolean hasGMPKBKLGDMA() {
@@ -2630,7 +2630,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional float GMPKBKLGDMA = 5;</code>
+     * <code>optional float GMPKBKLGDMA = 13;</code>
      * @return this
      */
     public KNMNEJCMHGE clearGMPKBKLGDMA() {
@@ -2640,7 +2640,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional float GMPKBKLGDMA = 5;</code>
+     * <code>optional float GMPKBKLGDMA = 13;</code>
      * @return the gMPKBKLGDMA
      */
     public float getGMPKBKLGDMA() {
@@ -2648,7 +2648,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional float GMPKBKLGDMA = 5;</code>
+     * <code>optional float GMPKBKLGDMA = 13;</code>
      * @param value the gMPKBKLGDMA to set
      * @return this
      */
@@ -2659,7 +2659,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional int32 MNLINFEODPJ = 13;</code>
+     * <code>optional int32 MNLINFEODPJ = 11;</code>
      * @return whether the mNLINFEODPJ field is set
      */
     public boolean hasMNLINFEODPJ() {
@@ -2667,7 +2667,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional int32 MNLINFEODPJ = 13;</code>
+     * <code>optional int32 MNLINFEODPJ = 11;</code>
      * @return this
      */
     public KNMNEJCMHGE clearMNLINFEODPJ() {
@@ -2677,7 +2677,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional int32 MNLINFEODPJ = 13;</code>
+     * <code>optional int32 MNLINFEODPJ = 11;</code>
      * @return the mNLINFEODPJ
      */
     public int getMNLINFEODPJ() {
@@ -2685,7 +2685,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional int32 MNLINFEODPJ = 13;</code>
+     * <code>optional int32 MNLINFEODPJ = 11;</code>
      * @param value the mNLINFEODPJ to set
      * @return this
      */
@@ -2760,11 +2760,11 @@ public final class RogueDialogueProtocol4752 {
     @Override
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeRawByte((byte) 45);
+        output.writeRawByte((byte) 109);
         output.writeFloatNoTag(gMPKBKLGDMA);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        output.writeRawByte((byte) 104);
+        output.writeRawByte((byte) 88);
         output.writeInt32NoTag(mNLINFEODPJ);
       }
     }
@@ -2788,16 +2788,16 @@ public final class RogueDialogueProtocol4752 {
       int tag = input.readTag();
       while (true) {
         switch (tag) {
-          case 45: {
+          case 109: {
             // gMPKBKLGDMA
             gMPKBKLGDMA = input.readFloat();
             bitField0_ |= 0x00000001;
             tag = input.readTag();
-            if (tag != 104) {
+            if (tag != 88) {
               break;
             }
           }
-          case 104: {
+          case 88: {
             // mNLINFEODPJ
             mNLINFEODPJ = input.readInt32();
             bitField0_ |= 0x00000002;
@@ -2926,7 +2926,7 @@ public final class RogueDialogueProtocol4752 {
     private static final long serialVersionUID = 0L;
 
     /**
-     * <code>optional uint32 LNAHJENGELA = 14;</code>
+     * <code>optional uint32 LNAHJENGELA = 8;</code>
      */
     private int lNAHJENGELA;
 
@@ -2941,7 +2941,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 LNAHJENGELA = 14;</code>
+     * <code>optional uint32 LNAHJENGELA = 8;</code>
      * @return whether the lNAHJENGELA field is set
      */
     public boolean hasLNAHJENGELA() {
@@ -2949,7 +2949,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 LNAHJENGELA = 14;</code>
+     * <code>optional uint32 LNAHJENGELA = 8;</code>
      * @return this
      */
     public KNPMLBOBKPI clearLNAHJENGELA() {
@@ -2959,7 +2959,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 LNAHJENGELA = 14;</code>
+     * <code>optional uint32 LNAHJENGELA = 8;</code>
      * @return the lNAHJENGELA
      */
     public int getLNAHJENGELA() {
@@ -2967,7 +2967,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 LNAHJENGELA = 14;</code>
+     * <code>optional uint32 LNAHJENGELA = 8;</code>
      * @param value the lNAHJENGELA to set
      * @return this
      */
@@ -3036,7 +3036,7 @@ public final class RogueDialogueProtocol4752 {
     @Override
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeRawByte((byte) 112);
+        output.writeRawByte((byte) 64);
         output.writeUInt32NoTag(lNAHJENGELA);
       }
     }
@@ -3057,7 +3057,7 @@ public final class RogueDialogueProtocol4752 {
       int tag = input.readTag();
       while (true) {
         switch (tag) {
-          case 112: {
+          case 64: {
             // lNAHJENGELA
             lNAHJENGELA = input.readUInt32();
             bitField0_ |= 0x00000001;
@@ -3170,22 +3170,22 @@ public final class RogueDialogueProtocol4752 {
     private static final long serialVersionUID = 0L;
 
     /**
-     * <code>optional .lunar.dialogue4752.KNPMLBOBKPI DCFILENMPCC = 2;</code>
+     * <code>optional .lunar.dialogue4752.KNPMLBOBKPI DCFILENMPCC = 5;</code>
      */
     private final KNPMLBOBKPI dCFILENMPCC = KNPMLBOBKPI.newInstance();
 
     /**
-     * <code>optional .lunar.dialogue4752.HEOBLDJAOPE MFAEGBJBJBE = 4;</code>
+     * <code>optional .lunar.dialogue4752.HEOBLDJAOPE MFAEGBJBJBE = 13;</code>
      */
     private final HEOBLDJAOPE mFAEGBJBJBE = HEOBLDJAOPE.newInstance();
 
     /**
-     * <code>optional .lunar.dialogue4752.FOINGKNPBLJ MNKGPHFJDFM = 13;</code>
+     * <code>optional .lunar.dialogue4752.FOINGKNPBLJ MNKGPHFJDFM = 14;</code>
      */
     private final FOINGKNPBLJ mNKGPHFJDFM = FOINGKNPBLJ.newInstance();
 
     /**
-     * <code>optional .lunar.dialogue4752.OEPAMDEPFLJ BDFKGFLFCFO = 14;</code>
+     * <code>optional .lunar.dialogue4752.OEPAMDEPFLJ BDFKGFLFCFO = 15;</code>
      */
     private final OEPAMDEPFLJ bDFKGFLFCFO = OEPAMDEPFLJ.newInstance();
 
@@ -3246,7 +3246,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional .lunar.dialogue4752.KNPMLBOBKPI DCFILENMPCC = 2;</code>
+     * <code>optional .lunar.dialogue4752.KNPMLBOBKPI DCFILENMPCC = 5;</code>
      * @return whether the dCFILENMPCC field is set
      */
     public boolean hasDCFILENMPCC() {
@@ -3254,7 +3254,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional .lunar.dialogue4752.KNPMLBOBKPI DCFILENMPCC = 2;</code>
+     * <code>optional .lunar.dialogue4752.KNPMLBOBKPI DCFILENMPCC = 5;</code>
      * @return this
      */
     public LEHBIBDGEHG clearDCFILENMPCC() {
@@ -3264,7 +3264,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional .lunar.dialogue4752.KNPMLBOBKPI DCFILENMPCC = 2;</code>
+     * <code>optional .lunar.dialogue4752.KNPMLBOBKPI DCFILENMPCC = 5;</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -3278,7 +3278,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional .lunar.dialogue4752.KNPMLBOBKPI DCFILENMPCC = 2;</code>
+     * <code>optional .lunar.dialogue4752.KNPMLBOBKPI DCFILENMPCC = 5;</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -3293,7 +3293,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional .lunar.dialogue4752.KNPMLBOBKPI DCFILENMPCC = 2;</code>
+     * <code>optional .lunar.dialogue4752.KNPMLBOBKPI DCFILENMPCC = 5;</code>
      * @param value the dCFILENMPCC to set
      * @return this
      */
@@ -3305,7 +3305,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional .lunar.dialogue4752.HEOBLDJAOPE MFAEGBJBJBE = 4;</code>
+     * <code>optional .lunar.dialogue4752.HEOBLDJAOPE MFAEGBJBJBE = 13;</code>
      * @return whether the mFAEGBJBJBE field is set
      */
     public boolean hasMFAEGBJBJBE() {
@@ -3313,7 +3313,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional .lunar.dialogue4752.HEOBLDJAOPE MFAEGBJBJBE = 4;</code>
+     * <code>optional .lunar.dialogue4752.HEOBLDJAOPE MFAEGBJBJBE = 13;</code>
      * @return this
      */
     public LEHBIBDGEHG clearMFAEGBJBJBE() {
@@ -3323,7 +3323,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional .lunar.dialogue4752.HEOBLDJAOPE MFAEGBJBJBE = 4;</code>
+     * <code>optional .lunar.dialogue4752.HEOBLDJAOPE MFAEGBJBJBE = 13;</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -3337,7 +3337,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional .lunar.dialogue4752.HEOBLDJAOPE MFAEGBJBJBE = 4;</code>
+     * <code>optional .lunar.dialogue4752.HEOBLDJAOPE MFAEGBJBJBE = 13;</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -3352,7 +3352,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional .lunar.dialogue4752.HEOBLDJAOPE MFAEGBJBJBE = 4;</code>
+     * <code>optional .lunar.dialogue4752.HEOBLDJAOPE MFAEGBJBJBE = 13;</code>
      * @param value the mFAEGBJBJBE to set
      * @return this
      */
@@ -3364,7 +3364,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional .lunar.dialogue4752.FOINGKNPBLJ MNKGPHFJDFM = 13;</code>
+     * <code>optional .lunar.dialogue4752.FOINGKNPBLJ MNKGPHFJDFM = 14;</code>
      * @return whether the mNKGPHFJDFM field is set
      */
     public boolean hasMNKGPHFJDFM() {
@@ -3372,7 +3372,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional .lunar.dialogue4752.FOINGKNPBLJ MNKGPHFJDFM = 13;</code>
+     * <code>optional .lunar.dialogue4752.FOINGKNPBLJ MNKGPHFJDFM = 14;</code>
      * @return this
      */
     public LEHBIBDGEHG clearMNKGPHFJDFM() {
@@ -3382,7 +3382,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional .lunar.dialogue4752.FOINGKNPBLJ MNKGPHFJDFM = 13;</code>
+     * <code>optional .lunar.dialogue4752.FOINGKNPBLJ MNKGPHFJDFM = 14;</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -3396,7 +3396,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional .lunar.dialogue4752.FOINGKNPBLJ MNKGPHFJDFM = 13;</code>
+     * <code>optional .lunar.dialogue4752.FOINGKNPBLJ MNKGPHFJDFM = 14;</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -3411,7 +3411,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional .lunar.dialogue4752.FOINGKNPBLJ MNKGPHFJDFM = 13;</code>
+     * <code>optional .lunar.dialogue4752.FOINGKNPBLJ MNKGPHFJDFM = 14;</code>
      * @param value the mNKGPHFJDFM to set
      * @return this
      */
@@ -3423,7 +3423,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional .lunar.dialogue4752.OEPAMDEPFLJ BDFKGFLFCFO = 14;</code>
+     * <code>optional .lunar.dialogue4752.OEPAMDEPFLJ BDFKGFLFCFO = 15;</code>
      * @return whether the bDFKGFLFCFO field is set
      */
     public boolean hasBDFKGFLFCFO() {
@@ -3431,7 +3431,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional .lunar.dialogue4752.OEPAMDEPFLJ BDFKGFLFCFO = 14;</code>
+     * <code>optional .lunar.dialogue4752.OEPAMDEPFLJ BDFKGFLFCFO = 15;</code>
      * @return this
      */
     public LEHBIBDGEHG clearBDFKGFLFCFO() {
@@ -3441,7 +3441,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional .lunar.dialogue4752.OEPAMDEPFLJ BDFKGFLFCFO = 14;</code>
+     * <code>optional .lunar.dialogue4752.OEPAMDEPFLJ BDFKGFLFCFO = 15;</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -3455,7 +3455,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional .lunar.dialogue4752.OEPAMDEPFLJ BDFKGFLFCFO = 14;</code>
+     * <code>optional .lunar.dialogue4752.OEPAMDEPFLJ BDFKGFLFCFO = 15;</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -3470,7 +3470,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional .lunar.dialogue4752.OEPAMDEPFLJ BDFKGFLFCFO = 14;</code>
+     * <code>optional .lunar.dialogue4752.OEPAMDEPFLJ BDFKGFLFCFO = 15;</code>
      * @param value the bDFKGFLFCFO to set
      * @return this
      */
@@ -3562,19 +3562,19 @@ public final class RogueDialogueProtocol4752 {
     @Override
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeRawByte((byte) 18);
+        output.writeRawByte((byte) 42);
         output.writeMessageNoTag(dCFILENMPCC);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        output.writeRawByte((byte) 34);
+        output.writeRawByte((byte) 106);
         output.writeMessageNoTag(mFAEGBJBJBE);
       }
       if ((bitField0_ & 0x00000004) != 0) {
-        output.writeRawByte((byte) 106);
+        output.writeRawByte((byte) 114);
         output.writeMessageNoTag(mNKGPHFJDFM);
       }
       if ((bitField0_ & 0x00000008) != 0) {
-        output.writeRawByte((byte) 114);
+        output.writeRawByte((byte) 122);
         output.writeMessageNoTag(bDFKGFLFCFO);
       }
     }
@@ -3604,37 +3604,37 @@ public final class RogueDialogueProtocol4752 {
       int tag = input.readTag();
       while (true) {
         switch (tag) {
-          case 18: {
+          case 42: {
             // dCFILENMPCC
             clearJGOLOIOMGFOOtherDCFILENMPCC();
             input.readMessage(dCFILENMPCC);
             bitField0_ |= 0x00000001;
-            tag = input.readTag();
-            if (tag != 34) {
-              break;
-            }
-          }
-          case 34: {
-            // mFAEGBJBJBE
-            clearJGOLOIOMGFOOtherMFAEGBJBJBE();
-            input.readMessage(mFAEGBJBJBE);
-            bitField0_ |= 0x00000002;
             tag = input.readTag();
             if (tag != 106) {
               break;
             }
           }
           case 106: {
-            // mNKGPHFJDFM
-            clearJGOLOIOMGFOOtherMNKGPHFJDFM();
-            input.readMessage(mNKGPHFJDFM);
-            bitField0_ |= 0x00000004;
+            // mFAEGBJBJBE
+            clearJGOLOIOMGFOOtherMFAEGBJBJBE();
+            input.readMessage(mFAEGBJBJBE);
+            bitField0_ |= 0x00000002;
             tag = input.readTag();
             if (tag != 114) {
               break;
             }
           }
           case 114: {
+            // mNKGPHFJDFM
+            clearJGOLOIOMGFOOtherMNKGPHFJDFM();
+            input.readMessage(mNKGPHFJDFM);
+            bitField0_ |= 0x00000004;
+            tag = input.readTag();
+            if (tag != 122) {
+              break;
+            }
+          }
+          case 122: {
             // bDFKGFLFCFO
             clearJGOLOIOMGFOOtherBDFKGFLFCFO();
             input.readMessage(bDFKGFLFCFO);
@@ -4044,14 +4044,14 @@ public final class RogueDialogueProtocol4752 {
     private static final long serialVersionUID = 0L;
 
     /**
-     * <code>optional .lunar.dialogue4752.PIACCCGNOOF BACBKGJJOGA = 6;</code>
-     */
-    private final PIACCCGNOOF bACBKGJJOGA = PIACCCGNOOF.newInstance();
-
-    /**
-     * <code>optional .lunar.dialogue4752.BPOKOPCGMAJ CNKCDGOJGJH = 10;</code>
+     * <code>optional .lunar.dialogue4752.BPOKOPCGMAJ CNKCDGOJGJH = 1;</code>
      */
     private final BPOKOPCGMAJ cNKCDGOJGJH = BPOKOPCGMAJ.newInstance();
+
+    /**
+     * <code>optional .lunar.dialogue4752.PIACCCGNOOF BACBKGJJOGA = 13;</code>
+     */
+    private final PIACCCGNOOF bACBKGJJOGA = PIACCCGNOOF.newInstance();
 
     private MAEEIBPEOFN() {
     }
@@ -4069,103 +4069,44 @@ public final class RogueDialogueProtocol4752 {
 
     public MAEEIBPEOFN clearPGNIENCDODA() {
       if (hasPGNIENCDODA()) {
-        clearBACBKGJJOGA();
         clearCNKCDGOJGJH();
+        clearBACBKGJJOGA();
       }
       return this;
     }
 
-    private void clearPGNIENCDODAOtherBACBKGJJOGA() {
-      if ((((bitField0_ & 0x00000002)) != 0)) {
-        clearCNKCDGOJGJH();
-      }
-    }
-
     private void clearPGNIENCDODAOtherCNKCDGOJGJH() {
-      if ((((bitField0_ & 0x00000001)) != 0)) {
+      if ((((bitField0_ & 0x00000002)) != 0)) {
         clearBACBKGJJOGA();
       }
     }
 
+    private void clearPGNIENCDODAOtherBACBKGJJOGA() {
+      if ((((bitField0_ & 0x00000001)) != 0)) {
+        clearCNKCDGOJGJH();
+      }
+    }
+
     /**
-     * <code>optional .lunar.dialogue4752.PIACCCGNOOF BACBKGJJOGA = 6;</code>
-     * @return whether the bACBKGJJOGA field is set
+     * <code>optional .lunar.dialogue4752.BPOKOPCGMAJ CNKCDGOJGJH = 1;</code>
+     * @return whether the cNKCDGOJGJH field is set
      */
-    public boolean hasBACBKGJJOGA() {
+    public boolean hasCNKCDGOJGJH() {
       return (bitField0_ & 0x00000001) != 0;
     }
 
     /**
-     * <code>optional .lunar.dialogue4752.PIACCCGNOOF BACBKGJJOGA = 6;</code>
-     * @return this
-     */
-    public MAEEIBPEOFN clearBACBKGJJOGA() {
-      bitField0_ &= ~0x00000001;
-      bACBKGJJOGA.clear();
-      return this;
-    }
-
-    /**
-     * <code>optional .lunar.dialogue4752.PIACCCGNOOF BACBKGJJOGA = 6;</code>
-     *
-     * This method returns the internal storage object without modifying any has state.
-     * The returned object should not be modified and be treated as read-only.
-     *
-     * Use {@link #getMutableBACBKGJJOGA()} if you want to modify it.
-     *
-     * @return internal storage object for reading
-     */
-    public PIACCCGNOOF getBACBKGJJOGA() {
-      return bACBKGJJOGA;
-    }
-
-    /**
-     * <code>optional .lunar.dialogue4752.PIACCCGNOOF BACBKGJJOGA = 6;</code>
-     *
-     * This method returns the internal storage object and sets the corresponding
-     * has state. The returned object will become part of this message and its
-     * contents may be modified as long as the has state is not cleared.
-     *
-     * @return internal storage object for modifications
-     */
-    public PIACCCGNOOF getMutableBACBKGJJOGA() {
-      clearPGNIENCDODAOtherBACBKGJJOGA();
-      bitField0_ |= 0x00000001;
-      return bACBKGJJOGA;
-    }
-
-    /**
-     * <code>optional .lunar.dialogue4752.PIACCCGNOOF BACBKGJJOGA = 6;</code>
-     * @param value the bACBKGJJOGA to set
-     * @return this
-     */
-    public MAEEIBPEOFN setBACBKGJJOGA(final PIACCCGNOOF value) {
-      clearPGNIENCDODAOtherBACBKGJJOGA();
-      bitField0_ |= 0x00000001;
-      bACBKGJJOGA.copyFrom(value);
-      return this;
-    }
-
-    /**
-     * <code>optional .lunar.dialogue4752.BPOKOPCGMAJ CNKCDGOJGJH = 10;</code>
-     * @return whether the cNKCDGOJGJH field is set
-     */
-    public boolean hasCNKCDGOJGJH() {
-      return (bitField0_ & 0x00000002) != 0;
-    }
-
-    /**
-     * <code>optional .lunar.dialogue4752.BPOKOPCGMAJ CNKCDGOJGJH = 10;</code>
+     * <code>optional .lunar.dialogue4752.BPOKOPCGMAJ CNKCDGOJGJH = 1;</code>
      * @return this
      */
     public MAEEIBPEOFN clearCNKCDGOJGJH() {
-      bitField0_ &= ~0x00000002;
+      bitField0_ &= ~0x00000001;
       cNKCDGOJGJH.clear();
       return this;
     }
 
     /**
-     * <code>optional .lunar.dialogue4752.BPOKOPCGMAJ CNKCDGOJGJH = 10;</code>
+     * <code>optional .lunar.dialogue4752.BPOKOPCGMAJ CNKCDGOJGJH = 1;</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -4179,7 +4120,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional .lunar.dialogue4752.BPOKOPCGMAJ CNKCDGOJGJH = 10;</code>
+     * <code>optional .lunar.dialogue4752.BPOKOPCGMAJ CNKCDGOJGJH = 1;</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -4189,19 +4130,78 @@ public final class RogueDialogueProtocol4752 {
      */
     public BPOKOPCGMAJ getMutableCNKCDGOJGJH() {
       clearPGNIENCDODAOtherCNKCDGOJGJH();
-      bitField0_ |= 0x00000002;
+      bitField0_ |= 0x00000001;
       return cNKCDGOJGJH;
     }
 
     /**
-     * <code>optional .lunar.dialogue4752.BPOKOPCGMAJ CNKCDGOJGJH = 10;</code>
+     * <code>optional .lunar.dialogue4752.BPOKOPCGMAJ CNKCDGOJGJH = 1;</code>
      * @param value the cNKCDGOJGJH to set
      * @return this
      */
     public MAEEIBPEOFN setCNKCDGOJGJH(final BPOKOPCGMAJ value) {
       clearPGNIENCDODAOtherCNKCDGOJGJH();
-      bitField0_ |= 0x00000002;
+      bitField0_ |= 0x00000001;
       cNKCDGOJGJH.copyFrom(value);
+      return this;
+    }
+
+    /**
+     * <code>optional .lunar.dialogue4752.PIACCCGNOOF BACBKGJJOGA = 13;</code>
+     * @return whether the bACBKGJJOGA field is set
+     */
+    public boolean hasBACBKGJJOGA() {
+      return (bitField0_ & 0x00000002) != 0;
+    }
+
+    /**
+     * <code>optional .lunar.dialogue4752.PIACCCGNOOF BACBKGJJOGA = 13;</code>
+     * @return this
+     */
+    public MAEEIBPEOFN clearBACBKGJJOGA() {
+      bitField0_ &= ~0x00000002;
+      bACBKGJJOGA.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional .lunar.dialogue4752.PIACCCGNOOF BACBKGJJOGA = 13;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableBACBKGJJOGA()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public PIACCCGNOOF getBACBKGJJOGA() {
+      return bACBKGJJOGA;
+    }
+
+    /**
+     * <code>optional .lunar.dialogue4752.PIACCCGNOOF BACBKGJJOGA = 13;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public PIACCCGNOOF getMutableBACBKGJJOGA() {
+      clearPGNIENCDODAOtherBACBKGJJOGA();
+      bitField0_ |= 0x00000002;
+      return bACBKGJJOGA;
+    }
+
+    /**
+     * <code>optional .lunar.dialogue4752.PIACCCGNOOF BACBKGJJOGA = 13;</code>
+     * @param value the bACBKGJJOGA to set
+     * @return this
+     */
+    public MAEEIBPEOFN setBACBKGJJOGA(final PIACCCGNOOF value) {
+      clearPGNIENCDODAOtherBACBKGJJOGA();
+      bitField0_ |= 0x00000002;
+      bACBKGJJOGA.copyFrom(value);
       return this;
     }
 
@@ -4210,8 +4210,8 @@ public final class RogueDialogueProtocol4752 {
       cachedSize = other.cachedSize;
       if ((bitField0_ | other.bitField0_) != 0) {
         bitField0_ = other.bitField0_;
-        bACBKGJJOGA.copyFrom(other.bACBKGJJOGA);
         cNKCDGOJGJH.copyFrom(other.cNKCDGOJGJH);
+        bACBKGJJOGA.copyFrom(other.bACBKGJJOGA);
       }
       return this;
     }
@@ -4222,11 +4222,11 @@ public final class RogueDialogueProtocol4752 {
         return this;
       }
       cachedSize = -1;
-      if (other.hasBACBKGJJOGA()) {
-        getMutableBACBKGJJOGA().mergeFrom(other.bACBKGJJOGA);
-      }
       if (other.hasCNKCDGOJGJH()) {
         getMutableCNKCDGOJGJH().mergeFrom(other.cNKCDGOJGJH);
+      }
+      if (other.hasBACBKGJJOGA()) {
+        getMutableBACBKGJJOGA().mergeFrom(other.bACBKGJJOGA);
       }
       return this;
     }
@@ -4238,8 +4238,8 @@ public final class RogueDialogueProtocol4752 {
       }
       cachedSize = -1;
       bitField0_ = 0;
-      bACBKGJJOGA.clear();
       cNKCDGOJGJH.clear();
+      bACBKGJJOGA.clear();
       return this;
     }
 
@@ -4250,8 +4250,8 @@ public final class RogueDialogueProtocol4752 {
       }
       cachedSize = -1;
       bitField0_ = 0;
-      bACBKGJJOGA.clearQuick();
       cNKCDGOJGJH.clearQuick();
+      bACBKGJJOGA.clearQuick();
       return this;
     }
 
@@ -4265,19 +4265,19 @@ public final class RogueDialogueProtocol4752 {
       }
       MAEEIBPEOFN other = (MAEEIBPEOFN) o;
       return bitField0_ == other.bitField0_
-        && (!hasBACBKGJJOGA() || bACBKGJJOGA.equals(other.bACBKGJJOGA))
-        && (!hasCNKCDGOJGJH() || cNKCDGOJGJH.equals(other.cNKCDGOJGJH));
+        && (!hasCNKCDGOJGJH() || cNKCDGOJGJH.equals(other.cNKCDGOJGJH))
+        && (!hasBACBKGJJOGA() || bACBKGJJOGA.equals(other.bACBKGJJOGA));
     }
 
     @Override
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeRawByte((byte) 50);
-        output.writeMessageNoTag(bACBKGJJOGA);
+        output.writeRawByte((byte) 10);
+        output.writeMessageNoTag(cNKCDGOJGJH);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        output.writeRawByte((byte) 82);
-        output.writeMessageNoTag(cNKCDGOJGJH);
+        output.writeRawByte((byte) 106);
+        output.writeMessageNoTag(bACBKGJJOGA);
       }
     }
 
@@ -4285,10 +4285,10 @@ public final class RogueDialogueProtocol4752 {
     protected int computeSerializedSize() {
       int size = 0;
       if ((bitField0_ & 0x00000001) != 0) {
-        size += 1 + ProtoSink.computeMessageSizeNoTag(bACBKGJJOGA);
+        size += 1 + ProtoSink.computeMessageSizeNoTag(cNKCDGOJGJH);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        size += 1 + ProtoSink.computeMessageSizeNoTag(cNKCDGOJGJH);
+        size += 1 + ProtoSink.computeMessageSizeNoTag(bACBKGJJOGA);
       }
       return size;
     }
@@ -4300,20 +4300,20 @@ public final class RogueDialogueProtocol4752 {
       int tag = input.readTag();
       while (true) {
         switch (tag) {
-          case 50: {
-            // bACBKGJJOGA
-            clearPGNIENCDODAOtherBACBKGJJOGA();
-            input.readMessage(bACBKGJJOGA);
-            bitField0_ |= 0x00000001;
-            tag = input.readTag();
-            if (tag != 82) {
-              break;
-            }
-          }
-          case 82: {
+          case 10: {
             // cNKCDGOJGJH
             clearPGNIENCDODAOtherCNKCDGOJGJH();
             input.readMessage(cNKCDGOJGJH);
+            bitField0_ |= 0x00000001;
+            tag = input.readTag();
+            if (tag != 106) {
+              break;
+            }
+          }
+          case 106: {
+            // bACBKGJJOGA
+            clearPGNIENCDODAOtherBACBKGJJOGA();
+            input.readMessage(bACBKGJJOGA);
             bitField0_ |= 0x00000002;
             tag = input.readTag();
             if (tag != 0) {
@@ -4338,10 +4338,10 @@ public final class RogueDialogueProtocol4752 {
     public void writeTo(final JsonSink output) throws IOException {
       output.beginObject();
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeMessage(FieldNames.bACBKGJJOGA, bACBKGJJOGA);
+        output.writeMessage(FieldNames.cNKCDGOJGJH, cNKCDGOJGJH);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        output.writeMessage(FieldNames.cNKCDGOJGJH, cNKCDGOJGJH);
+        output.writeMessage(FieldNames.bACBKGJJOGA, bACBKGJJOGA);
       }
       output.endObject();
     }
@@ -4353,11 +4353,11 @@ public final class RogueDialogueProtocol4752 {
       }
       while (!input.isAtEnd()) {
         switch (input.readFieldHash()) {
-          case -60588625: {
-            if (input.isAtField(FieldNames.bACBKGJJOGA)) {
+          case -1862120188: {
+            if (input.isAtField(FieldNames.cNKCDGOJGJH)) {
               if (!input.trySkipNullValue()) {
-                clearPGNIENCDODAOtherBACBKGJJOGA();
-                input.readMessage(bACBKGJJOGA);
+                clearPGNIENCDODAOtherCNKCDGOJGJH();
+                input.readMessage(cNKCDGOJGJH);
                 bitField0_ |= 0x00000001;
               }
             } else {
@@ -4365,11 +4365,11 @@ public final class RogueDialogueProtocol4752 {
             }
             break;
           }
-          case -1862120188: {
-            if (input.isAtField(FieldNames.cNKCDGOJGJH)) {
+          case -60588625: {
+            if (input.isAtField(FieldNames.bACBKGJJOGA)) {
               if (!input.trySkipNullValue()) {
-                clearPGNIENCDODAOtherCNKCDGOJGJH();
-                input.readMessage(cNKCDGOJGJH);
+                clearPGNIENCDODAOtherBACBKGJJOGA();
+                input.readMessage(bACBKGJJOGA);
                 bitField0_ |= 0x00000002;
               }
             } else {
@@ -4429,9 +4429,9 @@ public final class RogueDialogueProtocol4752 {
      * Contains name constants used for serializing JSON
      */
     static class FieldNames {
-      static final FieldName bACBKGJJOGA = FieldName.forField("BACBKGJJOGA");
-
       static final FieldName cNKCDGOJGJH = FieldName.forField("CNKCDGOJGJH");
+
+      static final FieldName bACBKGJJOGA = FieldName.forField("BACBKGJJOGA");
     }
   }
 
@@ -5525,7 +5525,7 @@ public final class RogueDialogueProtocol4752 {
     private static final long serialVersionUID = 0L;
 
     /**
-     * <code>optional uint32 dialogue_id = 3;</code>
+     * <code>optional uint32 dialogue_id = 2;</code>
      */
     private int dialogueId;
 
@@ -5540,7 +5540,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 dialogue_id = 3;</code>
+     * <code>optional uint32 dialogue_id = 2;</code>
      * @return whether the dialogueId field is set
      */
     public boolean hasDialogueId() {
@@ -5548,7 +5548,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 dialogue_id = 3;</code>
+     * <code>optional uint32 dialogue_id = 2;</code>
      * @return this
      */
     public OEPAMDEPFLJ clearDialogueId() {
@@ -5558,7 +5558,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 dialogue_id = 3;</code>
+     * <code>optional uint32 dialogue_id = 2;</code>
      * @return the dialogueId
      */
     public int getDialogueId() {
@@ -5566,7 +5566,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 dialogue_id = 3;</code>
+     * <code>optional uint32 dialogue_id = 2;</code>
      * @param value the dialogueId to set
      * @return this
      */
@@ -5635,7 +5635,7 @@ public final class RogueDialogueProtocol4752 {
     @Override
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeRawByte((byte) 24);
+        output.writeRawByte((byte) 16);
         output.writeUInt32NoTag(dialogueId);
       }
     }
@@ -5656,7 +5656,7 @@ public final class RogueDialogueProtocol4752 {
       int tag = input.readTag();
       while (true) {
         switch (tag) {
-          case 24: {
+          case 16: {
             // dialogueId
             dialogueId = input.readUInt32();
             bitField0_ |= 0x00000001;
@@ -5770,7 +5770,7 @@ public final class RogueDialogueProtocol4752 {
     private static final long serialVersionUID = 0L;
 
     /**
-     * <code>optional uint32 battle_event_id = 8;</code>
+     * <code>optional uint32 battle_event_id = 15;</code>
      */
     private int battleEventId;
 
@@ -5785,7 +5785,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 battle_event_id = 8;</code>
+     * <code>optional uint32 battle_event_id = 15;</code>
      * @return whether the battleEventId field is set
      */
     public boolean hasBattleEventId() {
@@ -5793,7 +5793,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 battle_event_id = 8;</code>
+     * <code>optional uint32 battle_event_id = 15;</code>
      * @return this
      */
     public PIACCCGNOOF clearBattleEventId() {
@@ -5803,7 +5803,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 battle_event_id = 8;</code>
+     * <code>optional uint32 battle_event_id = 15;</code>
      * @return the battleEventId
      */
     public int getBattleEventId() {
@@ -5811,7 +5811,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 battle_event_id = 8;</code>
+     * <code>optional uint32 battle_event_id = 15;</code>
      * @param value the battleEventId to set
      * @return this
      */
@@ -5880,7 +5880,7 @@ public final class RogueDialogueProtocol4752 {
     @Override
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeRawByte((byte) 64);
+        output.writeRawByte((byte) 120);
         output.writeUInt32NoTag(battleEventId);
       }
     }
@@ -5901,7 +5901,7 @@ public final class RogueDialogueProtocol4752 {
       int tag = input.readTag();
       while (true) {
         switch (tag) {
-          case 64: {
+          case 120: {
             // battleEventId
             battleEventId = input.readUInt32();
             bitField0_ |= 0x00000001;
@@ -6015,14 +6015,14 @@ public final class RogueDialogueProtocol4752 {
     private static final long serialVersionUID = 0L;
 
     /**
-     * <code>optional uint32 HAFOKMHCGFM = 8;</code>
-     */
-    private int hAFOKMHCGFM;
-
-    /**
-     * <code>optional uint32 AIAFEKGBFIF = 12;</code>
+     * <code>optional uint32 AIAFEKGBFIF = 6;</code>
      */
     private int aIAFEKGBFIF;
+
+    /**
+     * <code>optional uint32 HAFOKMHCGFM = 15;</code>
+     */
+    private int hAFOKMHCGFM;
 
     private SelectRogueCommonDialogueOptionCsReq() {
     }
@@ -6035,62 +6035,25 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 HAFOKMHCGFM = 8;</code>
-     * @return whether the hAFOKMHCGFM field is set
+     * <code>optional uint32 AIAFEKGBFIF = 6;</code>
+     * @return whether the aIAFEKGBFIF field is set
      */
-    public boolean hasHAFOKMHCGFM() {
+    public boolean hasAIAFEKGBFIF() {
       return (bitField0_ & 0x00000001) != 0;
     }
 
     /**
-     * <code>optional uint32 HAFOKMHCGFM = 8;</code>
-     * @return this
-     */
-    public SelectRogueCommonDialogueOptionCsReq clearHAFOKMHCGFM() {
-      bitField0_ &= ~0x00000001;
-      hAFOKMHCGFM = 0;
-      return this;
-    }
-
-    /**
-     * <code>optional uint32 HAFOKMHCGFM = 8;</code>
-     * @return the hAFOKMHCGFM
-     */
-    public int getHAFOKMHCGFM() {
-      return hAFOKMHCGFM;
-    }
-
-    /**
-     * <code>optional uint32 HAFOKMHCGFM = 8;</code>
-     * @param value the hAFOKMHCGFM to set
-     * @return this
-     */
-    public SelectRogueCommonDialogueOptionCsReq setHAFOKMHCGFM(final int value) {
-      bitField0_ |= 0x00000001;
-      hAFOKMHCGFM = value;
-      return this;
-    }
-
-    /**
-     * <code>optional uint32 AIAFEKGBFIF = 12;</code>
-     * @return whether the aIAFEKGBFIF field is set
-     */
-    public boolean hasAIAFEKGBFIF() {
-      return (bitField0_ & 0x00000002) != 0;
-    }
-
-    /**
-     * <code>optional uint32 AIAFEKGBFIF = 12;</code>
+     * <code>optional uint32 AIAFEKGBFIF = 6;</code>
      * @return this
      */
     public SelectRogueCommonDialogueOptionCsReq clearAIAFEKGBFIF() {
-      bitField0_ &= ~0x00000002;
+      bitField0_ &= ~0x00000001;
       aIAFEKGBFIF = 0;
       return this;
     }
 
     /**
-     * <code>optional uint32 AIAFEKGBFIF = 12;</code>
+     * <code>optional uint32 AIAFEKGBFIF = 6;</code>
      * @return the aIAFEKGBFIF
      */
     public int getAIAFEKGBFIF() {
@@ -6098,13 +6061,50 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 AIAFEKGBFIF = 12;</code>
+     * <code>optional uint32 AIAFEKGBFIF = 6;</code>
      * @param value the aIAFEKGBFIF to set
      * @return this
      */
     public SelectRogueCommonDialogueOptionCsReq setAIAFEKGBFIF(final int value) {
-      bitField0_ |= 0x00000002;
+      bitField0_ |= 0x00000001;
       aIAFEKGBFIF = value;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 HAFOKMHCGFM = 15;</code>
+     * @return whether the hAFOKMHCGFM field is set
+     */
+    public boolean hasHAFOKMHCGFM() {
+      return (bitField0_ & 0x00000002) != 0;
+    }
+
+    /**
+     * <code>optional uint32 HAFOKMHCGFM = 15;</code>
+     * @return this
+     */
+    public SelectRogueCommonDialogueOptionCsReq clearHAFOKMHCGFM() {
+      bitField0_ &= ~0x00000002;
+      hAFOKMHCGFM = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 HAFOKMHCGFM = 15;</code>
+     * @return the hAFOKMHCGFM
+     */
+    public int getHAFOKMHCGFM() {
+      return hAFOKMHCGFM;
+    }
+
+    /**
+     * <code>optional uint32 HAFOKMHCGFM = 15;</code>
+     * @param value the hAFOKMHCGFM to set
+     * @return this
+     */
+    public SelectRogueCommonDialogueOptionCsReq setHAFOKMHCGFM(final int value) {
+      bitField0_ |= 0x00000002;
+      hAFOKMHCGFM = value;
       return this;
     }
 
@@ -6114,8 +6114,8 @@ public final class RogueDialogueProtocol4752 {
       cachedSize = other.cachedSize;
       if ((bitField0_ | other.bitField0_) != 0) {
         bitField0_ = other.bitField0_;
-        hAFOKMHCGFM = other.hAFOKMHCGFM;
         aIAFEKGBFIF = other.aIAFEKGBFIF;
+        hAFOKMHCGFM = other.hAFOKMHCGFM;
       }
       return this;
     }
@@ -6127,11 +6127,11 @@ public final class RogueDialogueProtocol4752 {
         return this;
       }
       cachedSize = -1;
-      if (other.hasHAFOKMHCGFM()) {
-        setHAFOKMHCGFM(other.hAFOKMHCGFM);
-      }
       if (other.hasAIAFEKGBFIF()) {
         setAIAFEKGBFIF(other.aIAFEKGBFIF);
+      }
+      if (other.hasHAFOKMHCGFM()) {
+        setHAFOKMHCGFM(other.hAFOKMHCGFM);
       }
       return this;
     }
@@ -6143,8 +6143,8 @@ public final class RogueDialogueProtocol4752 {
       }
       cachedSize = -1;
       bitField0_ = 0;
-      hAFOKMHCGFM = 0;
       aIAFEKGBFIF = 0;
+      hAFOKMHCGFM = 0;
       return this;
     }
 
@@ -6168,19 +6168,19 @@ public final class RogueDialogueProtocol4752 {
       }
       SelectRogueCommonDialogueOptionCsReq other = (SelectRogueCommonDialogueOptionCsReq) o;
       return bitField0_ == other.bitField0_
-        && (!hasHAFOKMHCGFM() || hAFOKMHCGFM == other.hAFOKMHCGFM)
-        && (!hasAIAFEKGBFIF() || aIAFEKGBFIF == other.aIAFEKGBFIF);
+        && (!hasAIAFEKGBFIF() || aIAFEKGBFIF == other.aIAFEKGBFIF)
+        && (!hasHAFOKMHCGFM() || hAFOKMHCGFM == other.hAFOKMHCGFM);
     }
 
     @Override
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeRawByte((byte) 64);
-        output.writeUInt32NoTag(hAFOKMHCGFM);
+        output.writeRawByte((byte) 48);
+        output.writeUInt32NoTag(aIAFEKGBFIF);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        output.writeRawByte((byte) 96);
-        output.writeUInt32NoTag(aIAFEKGBFIF);
+        output.writeRawByte((byte) 120);
+        output.writeUInt32NoTag(hAFOKMHCGFM);
       }
     }
 
@@ -6188,10 +6188,10 @@ public final class RogueDialogueProtocol4752 {
     protected int computeSerializedSize() {
       int size = 0;
       if ((bitField0_ & 0x00000001) != 0) {
-        size += 1 + ProtoSink.computeUInt32SizeNoTag(hAFOKMHCGFM);
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(aIAFEKGBFIF);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        size += 1 + ProtoSink.computeUInt32SizeNoTag(aIAFEKGBFIF);
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(hAFOKMHCGFM);
       }
       return size;
     }
@@ -6204,18 +6204,18 @@ public final class RogueDialogueProtocol4752 {
       int tag = input.readTag();
       while (true) {
         switch (tag) {
-          case 64: {
-            // hAFOKMHCGFM
-            hAFOKMHCGFM = input.readUInt32();
+          case 48: {
+            // aIAFEKGBFIF
+            aIAFEKGBFIF = input.readUInt32();
             bitField0_ |= 0x00000001;
             tag = input.readTag();
-            if (tag != 96) {
+            if (tag != 120) {
               break;
             }
           }
-          case 96: {
-            // aIAFEKGBFIF
-            aIAFEKGBFIF = input.readUInt32();
+          case 120: {
+            // hAFOKMHCGFM
+            hAFOKMHCGFM = input.readUInt32();
             bitField0_ |= 0x00000002;
             tag = input.readTag();
             if (tag != 0) {
@@ -6240,10 +6240,10 @@ public final class RogueDialogueProtocol4752 {
     public void writeTo(final JsonSink output) throws IOException {
       output.beginObject();
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeUInt32(FieldNames.hAFOKMHCGFM, hAFOKMHCGFM);
+        output.writeUInt32(FieldNames.aIAFEKGBFIF, aIAFEKGBFIF);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        output.writeUInt32(FieldNames.aIAFEKGBFIF, aIAFEKGBFIF);
+        output.writeUInt32(FieldNames.hAFOKMHCGFM, hAFOKMHCGFM);
       }
       output.endObject();
     }
@@ -6256,10 +6256,10 @@ public final class RogueDialogueProtocol4752 {
       }
       while (!input.isAtEnd()) {
         switch (input.readFieldHash()) {
-          case -2028348785: {
-            if (input.isAtField(FieldNames.hAFOKMHCGFM)) {
+          case 1241914709: {
+            if (input.isAtField(FieldNames.aIAFEKGBFIF)) {
               if (!input.trySkipNullValue()) {
-                hAFOKMHCGFM = input.readUInt32();
+                aIAFEKGBFIF = input.readUInt32();
                 bitField0_ |= 0x00000001;
               }
             } else {
@@ -6267,10 +6267,10 @@ public final class RogueDialogueProtocol4752 {
             }
             break;
           }
-          case 1241914709: {
-            if (input.isAtField(FieldNames.aIAFEKGBFIF)) {
+          case -2028348785: {
+            if (input.isAtField(FieldNames.hAFOKMHCGFM)) {
               if (!input.trySkipNullValue()) {
-                aIAFEKGBFIF = input.readUInt32();
+                hAFOKMHCGFM = input.readUInt32();
                 bitField0_ |= 0x00000002;
               }
             } else {
@@ -6333,9 +6333,9 @@ public final class RogueDialogueProtocol4752 {
      * Contains name constants used for serializing JSON
      */
     static class FieldNames {
-      static final FieldName hAFOKMHCGFM = FieldName.forField("HAFOKMHCGFM");
-
       static final FieldName aIAFEKGBFIF = FieldName.forField("AIAFEKGBFIF");
+
+      static final FieldName hAFOKMHCGFM = FieldName.forField("HAFOKMHCGFM");
     }
   }
 
@@ -6346,27 +6346,27 @@ public final class RogueDialogueProtocol4752 {
     private static final long serialVersionUID = 0L;
 
     /**
-     * <code>optional uint32 HAFOKMHCGFM = 6;</code>
+     * <code>optional uint32 HAFOKMHCGFM = 3;</code>
      */
     private int hAFOKMHCGFM;
 
     /**
-     * <code>optional uint32 AIAFEKGBFIF = 7;</code>
+     * <code>optional uint32 AIAFEKGBFIF = 8;</code>
      */
     private int aIAFEKGBFIF;
 
     /**
-     * <code>optional uint32 retcode = 15;</code>
+     * <code>optional uint32 retcode = 12;</code>
      */
     private int retcode;
 
     /**
-     * <code>optional .lunar.dialogue4752.HFEOGNAMHCG ONOLNGOHEMF = 14;</code>
+     * <code>optional .lunar.dialogue4752.HFEOGNAMHCG ONOLNGOHEMF = 10;</code>
      */
     private final HFEOGNAMHCG oNOLNGOHEMF = HFEOGNAMHCG.newInstance();
 
     /**
-     * <code>repeated uint32 CGINGCNCPCO = 2;</code>
+     * <code>repeated uint32 CGINGCNCPCO = 14;</code>
      */
     private final RepeatedInt cGINGCNCPCO = RepeatedInt.newEmptyInstance();
 
@@ -6381,7 +6381,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 HAFOKMHCGFM = 6;</code>
+     * <code>optional uint32 HAFOKMHCGFM = 3;</code>
      * @return whether the hAFOKMHCGFM field is set
      */
     public boolean hasHAFOKMHCGFM() {
@@ -6389,7 +6389,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 HAFOKMHCGFM = 6;</code>
+     * <code>optional uint32 HAFOKMHCGFM = 3;</code>
      * @return this
      */
     public SelectRogueCommonDialogueOptionScRsp clearHAFOKMHCGFM() {
@@ -6399,7 +6399,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 HAFOKMHCGFM = 6;</code>
+     * <code>optional uint32 HAFOKMHCGFM = 3;</code>
      * @return the hAFOKMHCGFM
      */
     public int getHAFOKMHCGFM() {
@@ -6407,7 +6407,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 HAFOKMHCGFM = 6;</code>
+     * <code>optional uint32 HAFOKMHCGFM = 3;</code>
      * @param value the hAFOKMHCGFM to set
      * @return this
      */
@@ -6418,7 +6418,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 AIAFEKGBFIF = 7;</code>
+     * <code>optional uint32 AIAFEKGBFIF = 8;</code>
      * @return whether the aIAFEKGBFIF field is set
      */
     public boolean hasAIAFEKGBFIF() {
@@ -6426,7 +6426,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 AIAFEKGBFIF = 7;</code>
+     * <code>optional uint32 AIAFEKGBFIF = 8;</code>
      * @return this
      */
     public SelectRogueCommonDialogueOptionScRsp clearAIAFEKGBFIF() {
@@ -6436,7 +6436,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 AIAFEKGBFIF = 7;</code>
+     * <code>optional uint32 AIAFEKGBFIF = 8;</code>
      * @return the aIAFEKGBFIF
      */
     public int getAIAFEKGBFIF() {
@@ -6444,7 +6444,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 AIAFEKGBFIF = 7;</code>
+     * <code>optional uint32 AIAFEKGBFIF = 8;</code>
      * @param value the aIAFEKGBFIF to set
      * @return this
      */
@@ -6455,7 +6455,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 retcode = 15;</code>
+     * <code>optional uint32 retcode = 12;</code>
      * @return whether the retcode field is set
      */
     public boolean hasRetcode() {
@@ -6463,7 +6463,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 retcode = 15;</code>
+     * <code>optional uint32 retcode = 12;</code>
      * @return this
      */
     public SelectRogueCommonDialogueOptionScRsp clearRetcode() {
@@ -6473,7 +6473,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 retcode = 15;</code>
+     * <code>optional uint32 retcode = 12;</code>
      * @return the retcode
      */
     public int getRetcode() {
@@ -6481,7 +6481,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 retcode = 15;</code>
+     * <code>optional uint32 retcode = 12;</code>
      * @param value the retcode to set
      * @return this
      */
@@ -6492,7 +6492,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional .lunar.dialogue4752.HFEOGNAMHCG ONOLNGOHEMF = 14;</code>
+     * <code>optional .lunar.dialogue4752.HFEOGNAMHCG ONOLNGOHEMF = 10;</code>
      * @return whether the oNOLNGOHEMF field is set
      */
     public boolean hasONOLNGOHEMF() {
@@ -6500,7 +6500,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional .lunar.dialogue4752.HFEOGNAMHCG ONOLNGOHEMF = 14;</code>
+     * <code>optional .lunar.dialogue4752.HFEOGNAMHCG ONOLNGOHEMF = 10;</code>
      * @return this
      */
     public SelectRogueCommonDialogueOptionScRsp clearONOLNGOHEMF() {
@@ -6510,7 +6510,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional .lunar.dialogue4752.HFEOGNAMHCG ONOLNGOHEMF = 14;</code>
+     * <code>optional .lunar.dialogue4752.HFEOGNAMHCG ONOLNGOHEMF = 10;</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -6524,7 +6524,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional .lunar.dialogue4752.HFEOGNAMHCG ONOLNGOHEMF = 14;</code>
+     * <code>optional .lunar.dialogue4752.HFEOGNAMHCG ONOLNGOHEMF = 10;</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -6538,7 +6538,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional .lunar.dialogue4752.HFEOGNAMHCG ONOLNGOHEMF = 14;</code>
+     * <code>optional .lunar.dialogue4752.HFEOGNAMHCG ONOLNGOHEMF = 10;</code>
      * @param value the oNOLNGOHEMF to set
      * @return this
      */
@@ -6549,7 +6549,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>repeated uint32 CGINGCNCPCO = 2;</code>
+     * <code>repeated uint32 CGINGCNCPCO = 14;</code>
      * @return whether the cGINGCNCPCO field is set
      */
     public boolean hasCGINGCNCPCO() {
@@ -6557,7 +6557,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>repeated uint32 CGINGCNCPCO = 2;</code>
+     * <code>repeated uint32 CGINGCNCPCO = 14;</code>
      * @return this
      */
     public SelectRogueCommonDialogueOptionScRsp clearCGINGCNCPCO() {
@@ -6567,7 +6567,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>repeated uint32 CGINGCNCPCO = 2;</code>
+     * <code>repeated uint32 CGINGCNCPCO = 14;</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -6581,7 +6581,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>repeated uint32 CGINGCNCPCO = 2;</code>
+     * <code>repeated uint32 CGINGCNCPCO = 14;</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -6595,7 +6595,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>repeated uint32 CGINGCNCPCO = 2;</code>
+     * <code>repeated uint32 CGINGCNCPCO = 14;</code>
      * @param value the cGINGCNCPCO to add
      * @return this
      */
@@ -6606,7 +6606,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>repeated uint32 CGINGCNCPCO = 2;</code>
+     * <code>repeated uint32 CGINGCNCPCO = 14;</code>
      * @param values the cGINGCNCPCO to add
      * @return this
      */
@@ -6703,24 +6703,24 @@ public final class RogueDialogueProtocol4752 {
     @Override
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeRawByte((byte) 48);
+        output.writeRawByte((byte) 24);
         output.writeUInt32NoTag(hAFOKMHCGFM);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        output.writeRawByte((byte) 56);
+        output.writeRawByte((byte) 64);
         output.writeUInt32NoTag(aIAFEKGBFIF);
       }
       if ((bitField0_ & 0x00000004) != 0) {
-        output.writeRawByte((byte) 120);
+        output.writeRawByte((byte) 96);
         output.writeUInt32NoTag(retcode);
       }
       if ((bitField0_ & 0x00000008) != 0) {
-        output.writeRawByte((byte) 114);
+        output.writeRawByte((byte) 82);
         output.writeMessageNoTag(oNOLNGOHEMF);
       }
       if ((bitField0_ & 0x00000010) != 0) {
         for (int i = 0; i < cGINGCNCPCO.length(); i++) {
-          output.writeRawByte((byte) 16);
+          output.writeRawByte((byte) 112);
           output.writeUInt32NoTag(cGINGCNCPCO.array()[i]);
         }
       }
@@ -6755,43 +6755,43 @@ public final class RogueDialogueProtocol4752 {
       int tag = input.readTag();
       while (true) {
         switch (tag) {
-          case 48: {
+          case 24: {
             // hAFOKMHCGFM
             hAFOKMHCGFM = input.readUInt32();
             bitField0_ |= 0x00000001;
             tag = input.readTag();
-            if (tag != 56) {
+            if (tag != 64) {
               break;
             }
           }
-          case 56: {
+          case 64: {
             // aIAFEKGBFIF
             aIAFEKGBFIF = input.readUInt32();
             bitField0_ |= 0x00000002;
             tag = input.readTag();
-            if (tag != 120) {
+            if (tag != 96) {
               break;
             }
           }
-          case 120: {
+          case 96: {
             // retcode
             retcode = input.readUInt32();
             bitField0_ |= 0x00000004;
+            tag = input.readTag();
+            if (tag != 82) {
+              break;
+            }
+          }
+          case 82: {
+            // oNOLNGOHEMF
+            input.readMessage(oNOLNGOHEMF);
+            bitField0_ |= 0x00000008;
             tag = input.readTag();
             if (tag != 114) {
               break;
             }
           }
           case 114: {
-            // oNOLNGOHEMF
-            input.readMessage(oNOLNGOHEMF);
-            bitField0_ |= 0x00000008;
-            tag = input.readTag();
-            if (tag != 18) {
-              break;
-            }
-          }
-          case 18: {
             // cGINGCNCPCO [packed=true]
             input.readPackedUInt32(cGINGCNCPCO, tag);
             bitField0_ |= 0x00000010;
@@ -6810,7 +6810,7 @@ public final class RogueDialogueProtocol4752 {
             tag = input.readTag();
             break;
           }
-          case 16: {
+          case 112: {
             // cGINGCNCPCO [packed=false]
             tag = input.readRepeatedUInt32(cGINGCNCPCO, tag);
             bitField0_ |= 0x00000010;
@@ -6978,7 +6978,7 @@ public final class RogueDialogueProtocol4752 {
     private static final long serialVersionUID = 0L;
 
     /**
-     * <code>repeated .lunar.dialogue4752.HFEOGNAMHCG dialogue_list = 7;</code>
+     * <code>repeated .lunar.dialogue4752.HFEOGNAMHCG dialogue_list = 10;</code>
      */
     private final RepeatedMessage<HFEOGNAMHCG> dialogueList = RepeatedMessage.newEmptyInstance(HFEOGNAMHCG.getFactory());
 
@@ -6993,7 +6993,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>repeated .lunar.dialogue4752.HFEOGNAMHCG dialogue_list = 7;</code>
+     * <code>repeated .lunar.dialogue4752.HFEOGNAMHCG dialogue_list = 10;</code>
      * @return whether the dialogueList field is set
      */
     public boolean hasDialogueList() {
@@ -7001,7 +7001,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>repeated .lunar.dialogue4752.HFEOGNAMHCG dialogue_list = 7;</code>
+     * <code>repeated .lunar.dialogue4752.HFEOGNAMHCG dialogue_list = 10;</code>
      * @return this
      */
     public SyncRogueCommonDialogueDataScNotify clearDialogueList() {
@@ -7011,7 +7011,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>repeated .lunar.dialogue4752.HFEOGNAMHCG dialogue_list = 7;</code>
+     * <code>repeated .lunar.dialogue4752.HFEOGNAMHCG dialogue_list = 10;</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -7025,7 +7025,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>repeated .lunar.dialogue4752.HFEOGNAMHCG dialogue_list = 7;</code>
+     * <code>repeated .lunar.dialogue4752.HFEOGNAMHCG dialogue_list = 10;</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -7039,7 +7039,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>repeated .lunar.dialogue4752.HFEOGNAMHCG dialogue_list = 7;</code>
+     * <code>repeated .lunar.dialogue4752.HFEOGNAMHCG dialogue_list = 10;</code>
      * @param value the dialogueList to add
      * @return this
      */
@@ -7050,7 +7050,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>repeated .lunar.dialogue4752.HFEOGNAMHCG dialogue_list = 7;</code>
+     * <code>repeated .lunar.dialogue4752.HFEOGNAMHCG dialogue_list = 10;</code>
      * @param values the dialogueList to add
      * @return this
      */
@@ -7123,7 +7123,7 @@ public final class RogueDialogueProtocol4752 {
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
         for (int i = 0; i < dialogueList.length(); i++) {
-          output.writeRawByte((byte) 58);
+          output.writeRawByte((byte) 82);
           output.writeMessageNoTag(dialogueList.get(i));
         }
       }
@@ -7146,7 +7146,7 @@ public final class RogueDialogueProtocol4752 {
       int tag = input.readTag();
       while (true) {
         switch (tag) {
-          case 58: {
+          case 82: {
             // dialogueList
             tag = input.readRepeatedMessage(dialogueList, tag);
             bitField0_ |= 0x00000001;
@@ -7263,17 +7263,17 @@ public final class RogueDialogueProtocol4752 {
     private static final long serialVersionUID = 0L;
 
     /**
-     * <code>optional uint32 AIAFEKGBFIF = 14;</code>
+     * <code>optional uint32 AIAFEKGBFIF = 4;</code>
      */
     private int aIAFEKGBFIF;
 
     /**
-     * <code>optional uint32 HAFOKMHCGFM = 15;</code>
+     * <code>optional uint32 HAFOKMHCGFM = 10;</code>
      */
     private int hAFOKMHCGFM;
 
     /**
-     * <code>optional .lunar.dialogue4752.KDODFHMDAJI FJPGAOHGEBH = 3;</code>
+     * <code>optional .lunar.dialogue4752.KDODFHMDAJI FJPGAOHGEBH = 8;</code>
      */
     private final KDODFHMDAJI fJPGAOHGEBH = KDODFHMDAJI.newInstance();
 
@@ -7288,7 +7288,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 AIAFEKGBFIF = 14;</code>
+     * <code>optional uint32 AIAFEKGBFIF = 4;</code>
      * @return whether the aIAFEKGBFIF field is set
      */
     public boolean hasAIAFEKGBFIF() {
@@ -7296,7 +7296,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 AIAFEKGBFIF = 14;</code>
+     * <code>optional uint32 AIAFEKGBFIF = 4;</code>
      * @return this
      */
     public SyncRogueCommonDialogueOptionFinishScNotify clearAIAFEKGBFIF() {
@@ -7306,7 +7306,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 AIAFEKGBFIF = 14;</code>
+     * <code>optional uint32 AIAFEKGBFIF = 4;</code>
      * @return the aIAFEKGBFIF
      */
     public int getAIAFEKGBFIF() {
@@ -7314,7 +7314,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 AIAFEKGBFIF = 14;</code>
+     * <code>optional uint32 AIAFEKGBFIF = 4;</code>
      * @param value the aIAFEKGBFIF to set
      * @return this
      */
@@ -7325,7 +7325,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 HAFOKMHCGFM = 15;</code>
+     * <code>optional uint32 HAFOKMHCGFM = 10;</code>
      * @return whether the hAFOKMHCGFM field is set
      */
     public boolean hasHAFOKMHCGFM() {
@@ -7333,7 +7333,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 HAFOKMHCGFM = 15;</code>
+     * <code>optional uint32 HAFOKMHCGFM = 10;</code>
      * @return this
      */
     public SyncRogueCommonDialogueOptionFinishScNotify clearHAFOKMHCGFM() {
@@ -7343,7 +7343,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 HAFOKMHCGFM = 15;</code>
+     * <code>optional uint32 HAFOKMHCGFM = 10;</code>
      * @return the hAFOKMHCGFM
      */
     public int getHAFOKMHCGFM() {
@@ -7351,7 +7351,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 HAFOKMHCGFM = 15;</code>
+     * <code>optional uint32 HAFOKMHCGFM = 10;</code>
      * @param value the hAFOKMHCGFM to set
      * @return this
      */
@@ -7362,7 +7362,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional .lunar.dialogue4752.KDODFHMDAJI FJPGAOHGEBH = 3;</code>
+     * <code>optional .lunar.dialogue4752.KDODFHMDAJI FJPGAOHGEBH = 8;</code>
      * @return whether the fJPGAOHGEBH field is set
      */
     public boolean hasFJPGAOHGEBH() {
@@ -7370,7 +7370,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional .lunar.dialogue4752.KDODFHMDAJI FJPGAOHGEBH = 3;</code>
+     * <code>optional .lunar.dialogue4752.KDODFHMDAJI FJPGAOHGEBH = 8;</code>
      * @return this
      */
     public SyncRogueCommonDialogueOptionFinishScNotify clearFJPGAOHGEBH() {
@@ -7380,7 +7380,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional .lunar.dialogue4752.KDODFHMDAJI FJPGAOHGEBH = 3;</code>
+     * <code>optional .lunar.dialogue4752.KDODFHMDAJI FJPGAOHGEBH = 8;</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -7394,7 +7394,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional .lunar.dialogue4752.KDODFHMDAJI FJPGAOHGEBH = 3;</code>
+     * <code>optional .lunar.dialogue4752.KDODFHMDAJI FJPGAOHGEBH = 8;</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -7408,7 +7408,7 @@ public final class RogueDialogueProtocol4752 {
     }
 
     /**
-     * <code>optional .lunar.dialogue4752.KDODFHMDAJI FJPGAOHGEBH = 3;</code>
+     * <code>optional .lunar.dialogue4752.KDODFHMDAJI FJPGAOHGEBH = 8;</code>
      * @param value the fJPGAOHGEBH to set
      * @return this
      */
@@ -7492,15 +7492,15 @@ public final class RogueDialogueProtocol4752 {
     @Override
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeRawByte((byte) 112);
+        output.writeRawByte((byte) 32);
         output.writeUInt32NoTag(aIAFEKGBFIF);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        output.writeRawByte((byte) 120);
+        output.writeRawByte((byte) 80);
         output.writeUInt32NoTag(hAFOKMHCGFM);
       }
       if ((bitField0_ & 0x00000004) != 0) {
-        output.writeRawByte((byte) 26);
+        output.writeRawByte((byte) 66);
         output.writeMessageNoTag(fJPGAOHGEBH);
       }
     }
@@ -7528,25 +7528,25 @@ public final class RogueDialogueProtocol4752 {
       int tag = input.readTag();
       while (true) {
         switch (tag) {
-          case 112: {
+          case 32: {
             // aIAFEKGBFIF
             aIAFEKGBFIF = input.readUInt32();
             bitField0_ |= 0x00000001;
             tag = input.readTag();
-            if (tag != 120) {
+            if (tag != 80) {
               break;
             }
           }
-          case 120: {
+          case 80: {
             // hAFOKMHCGFM
             hAFOKMHCGFM = input.readUInt32();
             bitField0_ |= 0x00000002;
             tag = input.readTag();
-            if (tag != 26) {
+            if (tag != 66) {
               break;
             }
           }
-          case 26: {
+          case 66: {
             // fJPGAOHGEBH
             input.readMessage(fJPGAOHGEBH);
             bitField0_ |= 0x00000004;

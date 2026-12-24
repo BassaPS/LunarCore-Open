@@ -19,32 +19,32 @@ public final class LineupAvatarOuterClass {
     private static final long serialVersionUID = 0L;
 
     /**
-     * <code>optional uint32 satiety = 5;</code>
-     */
-    private int satiety;
-
-    /**
-     * <code>optional uint32 hp = 8;</code>
-     */
-    private int hp;
-
-    /**
-     * <code>optional uint32 id = 9;</code>
-     */
-    private int id;
-
-    /**
-     * <code>optional uint32 slot = 14;</code>
+     * <code>optional uint32 slot = 1;</code>
      */
     private int slot;
 
     /**
-     * <code>optional .AvatarType avatar_type = 12;</code>
+     * <code>optional uint32 id = 3;</code>
+     */
+    private int id;
+
+    /**
+     * <code>optional uint32 satiety = 14;</code>
+     */
+    private int satiety;
+
+    /**
+     * <code>optional uint32 hp = 15;</code>
+     */
+    private int hp;
+
+    /**
+     * <code>optional .AvatarType avatar_type = 8;</code>
      */
     private int avatarType;
 
     /**
-     * <code>optional .SpBarInfo sp_bar = 7;</code>
+     * <code>optional .SpBarInfo sp_bar = 10;</code>
      */
     private final SpBarInfoOuterClass.SpBarInfo spBar = SpBarInfoOuterClass.SpBarInfo.newInstance();
 
@@ -59,136 +59,25 @@ public final class LineupAvatarOuterClass {
     }
 
     /**
-     * <code>optional uint32 satiety = 5;</code>
-     * @return whether the satiety field is set
+     * <code>optional uint32 slot = 1;</code>
+     * @return whether the slot field is set
      */
-    public boolean hasSatiety() {
+    public boolean hasSlot() {
       return (bitField0_ & 0x00000001) != 0;
     }
 
     /**
-     * <code>optional uint32 satiety = 5;</code>
-     * @return this
-     */
-    public LineupAvatar clearSatiety() {
-      bitField0_ &= ~0x00000001;
-      satiety = 0;
-      return this;
-    }
-
-    /**
-     * <code>optional uint32 satiety = 5;</code>
-     * @return the satiety
-     */
-    public int getSatiety() {
-      return satiety;
-    }
-
-    /**
-     * <code>optional uint32 satiety = 5;</code>
-     * @param value the satiety to set
-     * @return this
-     */
-    public LineupAvatar setSatiety(final int value) {
-      bitField0_ |= 0x00000001;
-      satiety = value;
-      return this;
-    }
-
-    /**
-     * <code>optional uint32 hp = 8;</code>
-     * @return whether the hp field is set
-     */
-    public boolean hasHp() {
-      return (bitField0_ & 0x00000002) != 0;
-    }
-
-    /**
-     * <code>optional uint32 hp = 8;</code>
-     * @return this
-     */
-    public LineupAvatar clearHp() {
-      bitField0_ &= ~0x00000002;
-      hp = 0;
-      return this;
-    }
-
-    /**
-     * <code>optional uint32 hp = 8;</code>
-     * @return the hp
-     */
-    public int getHp() {
-      return hp;
-    }
-
-    /**
-     * <code>optional uint32 hp = 8;</code>
-     * @param value the hp to set
-     * @return this
-     */
-    public LineupAvatar setHp(final int value) {
-      bitField0_ |= 0x00000002;
-      hp = value;
-      return this;
-    }
-
-    /**
-     * <code>optional uint32 id = 9;</code>
-     * @return whether the id field is set
-     */
-    public boolean hasId() {
-      return (bitField0_ & 0x00000004) != 0;
-    }
-
-    /**
-     * <code>optional uint32 id = 9;</code>
-     * @return this
-     */
-    public LineupAvatar clearId() {
-      bitField0_ &= ~0x00000004;
-      id = 0;
-      return this;
-    }
-
-    /**
-     * <code>optional uint32 id = 9;</code>
-     * @return the id
-     */
-    public int getId() {
-      return id;
-    }
-
-    /**
-     * <code>optional uint32 id = 9;</code>
-     * @param value the id to set
-     * @return this
-     */
-    public LineupAvatar setId(final int value) {
-      bitField0_ |= 0x00000004;
-      id = value;
-      return this;
-    }
-
-    /**
-     * <code>optional uint32 slot = 14;</code>
-     * @return whether the slot field is set
-     */
-    public boolean hasSlot() {
-      return (bitField0_ & 0x00000008) != 0;
-    }
-
-    /**
-     * <code>optional uint32 slot = 14;</code>
+     * <code>optional uint32 slot = 1;</code>
      * @return this
      */
     public LineupAvatar clearSlot() {
-      bitField0_ &= ~0x00000008;
+      bitField0_ &= ~0x00000001;
       slot = 0;
       return this;
     }
 
     /**
-     * <code>optional uint32 slot = 14;</code>
+     * <code>optional uint32 slot = 1;</code>
      * @return the slot
      */
     public int getSlot() {
@@ -196,18 +85,129 @@ public final class LineupAvatarOuterClass {
     }
 
     /**
-     * <code>optional uint32 slot = 14;</code>
+     * <code>optional uint32 slot = 1;</code>
      * @param value the slot to set
      * @return this
      */
     public LineupAvatar setSlot(final int value) {
-      bitField0_ |= 0x00000008;
+      bitField0_ |= 0x00000001;
       slot = value;
       return this;
     }
 
     /**
-     * <code>optional .AvatarType avatar_type = 12;</code>
+     * <code>optional uint32 id = 3;</code>
+     * @return whether the id field is set
+     */
+    public boolean hasId() {
+      return (bitField0_ & 0x00000002) != 0;
+    }
+
+    /**
+     * <code>optional uint32 id = 3;</code>
+     * @return this
+     */
+    public LineupAvatar clearId() {
+      bitField0_ &= ~0x00000002;
+      id = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 id = 3;</code>
+     * @return the id
+     */
+    public int getId() {
+      return id;
+    }
+
+    /**
+     * <code>optional uint32 id = 3;</code>
+     * @param value the id to set
+     * @return this
+     */
+    public LineupAvatar setId(final int value) {
+      bitField0_ |= 0x00000002;
+      id = value;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 satiety = 14;</code>
+     * @return whether the satiety field is set
+     */
+    public boolean hasSatiety() {
+      return (bitField0_ & 0x00000004) != 0;
+    }
+
+    /**
+     * <code>optional uint32 satiety = 14;</code>
+     * @return this
+     */
+    public LineupAvatar clearSatiety() {
+      bitField0_ &= ~0x00000004;
+      satiety = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 satiety = 14;</code>
+     * @return the satiety
+     */
+    public int getSatiety() {
+      return satiety;
+    }
+
+    /**
+     * <code>optional uint32 satiety = 14;</code>
+     * @param value the satiety to set
+     * @return this
+     */
+    public LineupAvatar setSatiety(final int value) {
+      bitField0_ |= 0x00000004;
+      satiety = value;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 hp = 15;</code>
+     * @return whether the hp field is set
+     */
+    public boolean hasHp() {
+      return (bitField0_ & 0x00000008) != 0;
+    }
+
+    /**
+     * <code>optional uint32 hp = 15;</code>
+     * @return this
+     */
+    public LineupAvatar clearHp() {
+      bitField0_ &= ~0x00000008;
+      hp = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 hp = 15;</code>
+     * @return the hp
+     */
+    public int getHp() {
+      return hp;
+    }
+
+    /**
+     * <code>optional uint32 hp = 15;</code>
+     * @param value the hp to set
+     * @return this
+     */
+    public LineupAvatar setHp(final int value) {
+      bitField0_ |= 0x00000008;
+      hp = value;
+      return this;
+    }
+
+    /**
+     * <code>optional .AvatarType avatar_type = 8;</code>
      * @return whether the avatarType field is set
      */
     public boolean hasAvatarType() {
@@ -215,7 +215,7 @@ public final class LineupAvatarOuterClass {
     }
 
     /**
-     * <code>optional .AvatarType avatar_type = 12;</code>
+     * <code>optional .AvatarType avatar_type = 8;</code>
      * @return this
      */
     public LineupAvatar clearAvatarType() {
@@ -225,7 +225,7 @@ public final class LineupAvatarOuterClass {
     }
 
     /**
-     * <code>optional .AvatarType avatar_type = 12;</code>
+     * <code>optional .AvatarType avatar_type = 8;</code>
      * @return the avatarType
      */
     public AvatarTypeOuterClass.AvatarType getAvatarType() {
@@ -258,7 +258,7 @@ public final class LineupAvatarOuterClass {
     }
 
     /**
-     * <code>optional .AvatarType avatar_type = 12;</code>
+     * <code>optional .AvatarType avatar_type = 8;</code>
      * @param value the avatarType to set
      * @return this
      */
@@ -269,7 +269,7 @@ public final class LineupAvatarOuterClass {
     }
 
     /**
-     * <code>optional .SpBarInfo sp_bar = 7;</code>
+     * <code>optional .SpBarInfo sp_bar = 10;</code>
      * @return whether the spBar field is set
      */
     public boolean hasSpBar() {
@@ -277,7 +277,7 @@ public final class LineupAvatarOuterClass {
     }
 
     /**
-     * <code>optional .SpBarInfo sp_bar = 7;</code>
+     * <code>optional .SpBarInfo sp_bar = 10;</code>
      * @return this
      */
     public LineupAvatar clearSpBar() {
@@ -287,7 +287,7 @@ public final class LineupAvatarOuterClass {
     }
 
     /**
-     * <code>optional .SpBarInfo sp_bar = 7;</code>
+     * <code>optional .SpBarInfo sp_bar = 10;</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -301,7 +301,7 @@ public final class LineupAvatarOuterClass {
     }
 
     /**
-     * <code>optional .SpBarInfo sp_bar = 7;</code>
+     * <code>optional .SpBarInfo sp_bar = 10;</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -315,7 +315,7 @@ public final class LineupAvatarOuterClass {
     }
 
     /**
-     * <code>optional .SpBarInfo sp_bar = 7;</code>
+     * <code>optional .SpBarInfo sp_bar = 10;</code>
      * @param value the spBar to set
      * @return this
      */
@@ -330,10 +330,10 @@ public final class LineupAvatarOuterClass {
       cachedSize = other.cachedSize;
       if ((bitField0_ | other.bitField0_) != 0) {
         bitField0_ = other.bitField0_;
+        slot = other.slot;
+        id = other.id;
         satiety = other.satiety;
         hp = other.hp;
-        id = other.id;
-        slot = other.slot;
         avatarType = other.avatarType;
         spBar.copyFrom(other.spBar);
       }
@@ -346,17 +346,17 @@ public final class LineupAvatarOuterClass {
         return this;
       }
       cachedSize = -1;
+      if (other.hasSlot()) {
+        setSlot(other.slot);
+      }
+      if (other.hasId()) {
+        setId(other.id);
+      }
       if (other.hasSatiety()) {
         setSatiety(other.satiety);
       }
       if (other.hasHp()) {
         setHp(other.hp);
-      }
-      if (other.hasId()) {
-        setId(other.id);
-      }
-      if (other.hasSlot()) {
-        setSlot(other.slot);
       }
       if (other.hasAvatarType()) {
         setAvatarTypeValue(other.avatarType);
@@ -374,10 +374,10 @@ public final class LineupAvatarOuterClass {
       }
       cachedSize = -1;
       bitField0_ = 0;
+      slot = 0;
+      id = 0;
       satiety = 0;
       hp = 0;
-      id = 0;
-      slot = 0;
       avatarType = 0;
       spBar.clear();
       return this;
@@ -404,10 +404,10 @@ public final class LineupAvatarOuterClass {
       }
       LineupAvatar other = (LineupAvatar) o;
       return bitField0_ == other.bitField0_
+        && (!hasSlot() || slot == other.slot)
+        && (!hasId() || id == other.id)
         && (!hasSatiety() || satiety == other.satiety)
         && (!hasHp() || hp == other.hp)
-        && (!hasId() || id == other.id)
-        && (!hasSlot() || slot == other.slot)
         && (!hasAvatarType() || avatarType == other.avatarType)
         && (!hasSpBar() || spBar.equals(other.spBar));
     }
@@ -415,27 +415,27 @@ public final class LineupAvatarOuterClass {
     @Override
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeRawByte((byte) 40);
-        output.writeUInt32NoTag(satiety);
-      }
-      if ((bitField0_ & 0x00000002) != 0) {
-        output.writeRawByte((byte) 64);
-        output.writeUInt32NoTag(hp);
-      }
-      if ((bitField0_ & 0x00000004) != 0) {
-        output.writeRawByte((byte) 72);
-        output.writeUInt32NoTag(id);
-      }
-      if ((bitField0_ & 0x00000008) != 0) {
-        output.writeRawByte((byte) 112);
+        output.writeRawByte((byte) 8);
         output.writeUInt32NoTag(slot);
       }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeRawByte((byte) 24);
+        output.writeUInt32NoTag(id);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        output.writeRawByte((byte) 112);
+        output.writeUInt32NoTag(satiety);
+      }
+      if ((bitField0_ & 0x00000008) != 0) {
+        output.writeRawByte((byte) 120);
+        output.writeUInt32NoTag(hp);
+      }
       if ((bitField0_ & 0x00000010) != 0) {
-        output.writeRawByte((byte) 96);
+        output.writeRawByte((byte) 64);
         output.writeEnumNoTag(avatarType);
       }
       if ((bitField0_ & 0x00000020) != 0) {
-        output.writeRawByte((byte) 58);
+        output.writeRawByte((byte) 82);
         output.writeMessageNoTag(spBar);
       }
     }
@@ -444,16 +444,16 @@ public final class LineupAvatarOuterClass {
     protected int computeSerializedSize() {
       int size = 0;
       if ((bitField0_ & 0x00000001) != 0) {
-        size += 1 + ProtoSink.computeUInt32SizeNoTag(satiety);
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(slot);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        size += 1 + ProtoSink.computeUInt32SizeNoTag(hp);
-      }
-      if ((bitField0_ & 0x00000004) != 0) {
         size += 1 + ProtoSink.computeUInt32SizeNoTag(id);
       }
+      if ((bitField0_ & 0x00000004) != 0) {
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(satiety);
+      }
       if ((bitField0_ & 0x00000008) != 0) {
-        size += 1 + ProtoSink.computeUInt32SizeNoTag(slot);
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(hp);
       }
       if ((bitField0_ & 0x00000010) != 0) {
         size += 1 + ProtoSink.computeEnumSizeNoTag(avatarType);
@@ -471,43 +471,43 @@ public final class LineupAvatarOuterClass {
       int tag = input.readTag();
       while (true) {
         switch (tag) {
-          case 40: {
-            // satiety
-            satiety = input.readUInt32();
+          case 8: {
+            // slot
+            slot = input.readUInt32();
             bitField0_ |= 0x00000001;
             tag = input.readTag();
-            if (tag != 64) {
+            if (tag != 24) {
               break;
             }
           }
-          case 64: {
-            // hp
-            hp = input.readUInt32();
-            bitField0_ |= 0x00000002;
-            tag = input.readTag();
-            if (tag != 72) {
-              break;
-            }
-          }
-          case 72: {
+          case 24: {
             // id
             id = input.readUInt32();
-            bitField0_ |= 0x00000004;
+            bitField0_ |= 0x00000002;
             tag = input.readTag();
             if (tag != 112) {
               break;
             }
           }
           case 112: {
-            // slot
-            slot = input.readUInt32();
-            bitField0_ |= 0x00000008;
+            // satiety
+            satiety = input.readUInt32();
+            bitField0_ |= 0x00000004;
             tag = input.readTag();
-            if (tag != 96) {
+            if (tag != 120) {
               break;
             }
           }
-          case 96: {
+          case 120: {
+            // hp
+            hp = input.readUInt32();
+            bitField0_ |= 0x00000008;
+            tag = input.readTag();
+            if (tag != 64) {
+              break;
+            }
+          }
+          case 64: {
             // avatarType
             final int value = input.readInt32();
             if (AvatarTypeOuterClass.AvatarType.forNumber(value) != null) {
@@ -515,11 +515,11 @@ public final class LineupAvatarOuterClass {
               bitField0_ |= 0x00000010;
             }
             tag = input.readTag();
-            if (tag != 58) {
+            if (tag != 82) {
               break;
             }
           }
-          case 58: {
+          case 82: {
             // spBar
             input.readMessage(spBar);
             bitField0_ |= 0x00000020;
@@ -546,16 +546,16 @@ public final class LineupAvatarOuterClass {
     public void writeTo(final JsonSink output) throws IOException {
       output.beginObject();
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeUInt32(FieldNames.satiety, satiety);
+        output.writeUInt32(FieldNames.slot, slot);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        output.writeUInt32(FieldNames.hp, hp);
-      }
-      if ((bitField0_ & 0x00000004) != 0) {
         output.writeUInt32(FieldNames.id, id);
       }
+      if ((bitField0_ & 0x00000004) != 0) {
+        output.writeUInt32(FieldNames.satiety, satiety);
+      }
       if ((bitField0_ & 0x00000008) != 0) {
-        output.writeUInt32(FieldNames.slot, slot);
+        output.writeUInt32(FieldNames.hp, hp);
       }
       if ((bitField0_ & 0x00000010) != 0) {
         output.writeEnum(FieldNames.avatarType, avatarType, AvatarTypeOuterClass.AvatarType.converter());
@@ -573,22 +573,11 @@ public final class LineupAvatarOuterClass {
       }
       while (!input.isAtEnd()) {
         switch (input.readFieldHash()) {
-          case 1871093127: {
-            if (input.isAtField(FieldNames.satiety)) {
+          case 3533310: {
+            if (input.isAtField(FieldNames.slot)) {
               if (!input.trySkipNullValue()) {
-                satiety = input.readUInt32();
+                slot = input.readUInt32();
                 bitField0_ |= 0x00000001;
-              }
-            } else {
-              input.skipUnknownField();
-            }
-            break;
-          }
-          case 3336: {
-            if (input.isAtField(FieldNames.hp)) {
-              if (!input.trySkipNullValue()) {
-                hp = input.readUInt32();
-                bitField0_ |= 0x00000002;
               }
             } else {
               input.skipUnknownField();
@@ -599,6 +588,17 @@ public final class LineupAvatarOuterClass {
             if (input.isAtField(FieldNames.id)) {
               if (!input.trySkipNullValue()) {
                 id = input.readUInt32();
+                bitField0_ |= 0x00000002;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case 1871093127: {
+            if (input.isAtField(FieldNames.satiety)) {
+              if (!input.trySkipNullValue()) {
+                satiety = input.readUInt32();
                 bitField0_ |= 0x00000004;
               }
             } else {
@@ -606,10 +606,10 @@ public final class LineupAvatarOuterClass {
             }
             break;
           }
-          case 3533310: {
-            if (input.isAtField(FieldNames.slot)) {
+          case 3336: {
+            if (input.isAtField(FieldNames.hp)) {
               if (!input.trySkipNullValue()) {
-                slot = input.readUInt32();
+                hp = input.readUInt32();
                 bitField0_ |= 0x00000008;
               }
             } else {
@@ -698,13 +698,13 @@ public final class LineupAvatarOuterClass {
      * Contains name constants used for serializing JSON
      */
     static class FieldNames {
-      static final FieldName satiety = FieldName.forField("satiety");
-
-      static final FieldName hp = FieldName.forField("hp");
+      static final FieldName slot = FieldName.forField("slot");
 
       static final FieldName id = FieldName.forField("id");
 
-      static final FieldName slot = FieldName.forField("slot");
+      static final FieldName satiety = FieldName.forField("satiety");
+
+      static final FieldName hp = FieldName.forField("hp");
 
       static final FieldName avatarType = FieldName.forField("avatarType", "avatar_type");
 

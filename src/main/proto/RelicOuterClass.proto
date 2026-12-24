@@ -8,16 +8,16 @@ option java_multiple_files = false;
 import "RelicAffixOuterClass.proto";
 
 message Relic {
-  optional uint32 reforge_block_sub_affix_id = 1;
-  optional uint32 equip_avatar_id = 4;
+  optional uint32 reforge_block_sub_affix_id = 2;
+  optional uint32 equip_avatar_id = 15;
   optional bool is_discarded = 5;
-  optional bool is_protected = 6;
-  optional uint32 exp = 8;
-  repeated .RelicAffix reforge_sub_affix_list = 9;
-  optional uint32 tid = 10;
-  optional uint32 main_affix_id = 11;
-  optional uint32 level = 12;
-  optional uint32 unique_id = 13;
-  repeated .RelicAffix sub_affix_list = 14;
-  repeated .RelicAffix preview_sub_affix_list = 15;
+  optional bool is_protected = 14;
+  optional uint32 exp = 3;
+  repeated .RelicAffix reforge_sub_affix_list = 12;
+  optional uint32 tid = 11;
+  optional uint32 main_affix_id = 13;
+  optional uint32 level = 7;
+  optional uint32 unique_id = 10;
+  repeated .RelicAffix sub_affix_list = 9;
+  repeated .RelicAffix preview_sub_affix_list = 1;
 }

@@ -6,5 +6,5 @@ option java_outer_classname = "GetMainMissionCustomValueCsReqOuterClass";
 option java_multiple_files = false;
 
 message GetMainMissionCustomValueCsReq {
-  repeated uint32 main_mission_id_list = 11 [packed = true];
+  repeated uint32 main_mission_id_list = 15 [packed = true];
 }

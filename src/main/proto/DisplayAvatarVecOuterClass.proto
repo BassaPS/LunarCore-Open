@@ -8,6 +8,6 @@ option java_multiple_files = false;
 import "DisplayAvatarOuterClass.proto";
 
 message DisplayAvatarVec {
-  repeated .DisplayAvatar display_avatar_list = 2;
-  optional bool is_display = 11;
+  repeated .DisplayAvatar display_avatar_list = 14;
+  optional bool is_display = 10;
 }

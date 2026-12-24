@@ -65,8 +65,10 @@ public final class NativeChallenge4752 {
     }
 
     public static byte[] encode(GetChallengeScRsp data, Iterable<Integer> configuredGroups, boolean unlockAll, Player player) {
+        // 4.8.51 GetChallengeScRsp (1701): retcode=1, challenge_list=7, group_list=9, tierce_ext=12, max_level_list=13
         return message(out -> {
-            for (var value : data.getChallengeList()) child(out, 1, challenge(value));
+            if (data.hasRetcode()) out.writeUInt32(1, data.getRetcode());
+            for (var value : data.getChallengeList()) child(out, 7, challenge(value));
             // Compute Tierce medal & special-reward flags per group and per ChallengeGroupType.
             var badgeByGroup = new TreeMap<Integer, Boolean>();
             var specialTakenByGroup = new TreeMap<Integer, Boolean>();
@@ -94,53 +96,52 @@ public final class NativeChallenge4752 {
                     }
                 }
             }
-            // Existing unlockAllChallenges is a display policy, never a completion/reward write.
-            // These three display limits are the exact pinned M7H policy for native MoC/PF/AS.
-            if (unlockAll) {
-                child(out, 3, maxLevel(1, 12, memoryMedal));
-                child(out, 3, maxLevel(2, 4, storyMedal));
-                child(out, 3, maxLevel(3, 4, bossMedal));
-            }
             var rewards = new TreeMap<Integer, Long>();
             for (var value : data.getChallengeRewardList())
                 rewards.put(value.getGroupId(), value.getTakenChallengeReward());
             var groups = new TreeSet<Integer>();
             if (unlockAll) for (int group : configuredGroups) groups.add(group);
             groups.addAll(rewards.keySet());
-            for (int group : groups) child(out, 10, message(p -> {
-                p.writeUInt64(4, rewards.getOrDefault(group, 0L));
-                p.writeUInt32(10, group);
+            for (int group : groups) child(out, 9, message(p -> {
+                p.writeUInt64(5, rewards.getOrDefault(group, 0L));
+                p.writeUInt32(9, group);
             }));
-            if (data.hasRetcode()) out.writeUInt32(13, data.getRetcode());
-            // Native 4.7.52 field 14 (KKIAFPFKLGE / FMDAAIKLAJA): restores Tierce HasObtainedBadge & HasTakenSpecialReward on login.
+            // 4.8.51 field 12 (KKIAFPFKLGE / FMDAAIKLAJA): restores Tierce HasObtainedBadge & HasTakenSpecialReward on login.
             for (int gid : badgeByGroup.keySet()) {
                 boolean hasBadge = badgeByGroup.getOrDefault(gid, false);
                 boolean hasTaken = specialTakenByGroup.getOrDefault(gid, false);
-                child(out, 14, message(p -> {
+                child(out, 12, message(p -> {
                     p.writeUInt32(1, gid);
                     if (hasBadge) p.writeBool(2, true);
                     if (hasTaken) p.writeBool(3, true);
                 }));
             }
+            if (unlockAll) {
+                child(out, 13, maxLevel(1, 12, memoryMedal));
+                child(out, 13, maxLevel(2, 4, storyMedal));
+                child(out, 13, maxLevel(3, 4, bossMedal));
+            }
         });
     }
 
     private static byte[] maxLevel(int type, int level, boolean hasMedal) {
+        // 4.8.51 ChallengeHistoryMaxLevel: medal=4, type=7, level=8
         return message(out -> {
+            if (hasMedal) out.writeBool(4, true);
             out.writeUInt32(7, type);
             out.writeUInt32(8, level);
-            if (hasMedal) out.writeBool(14, true);
         });
     }
 
     private static byte[] challenge(Challenge data) {
+        // 4.8.51 NFLHJCKLPMO: score=1, score_two=3, taken_reward=4, challenge_id=8, stars=10, ext_info=15
         return message(out -> {
-            if (data.hasChallengeId()) out.writeUInt32(5, data.getChallengeId());
-            if (data.hasScoreTwo()) out.writeUInt32(6, data.getScoreTwo());
-            if (data.hasTakenReward()) out.writeUInt32(7, data.getTakenReward());
-            if (data.hasStars()) out.writeUInt32(8, data.getStars());
-            if (data.hasExtInfo()) child(out, 10, stage(data.getExtInfo()));
-            if (data.hasScore()) out.writeUInt32(14, data.getScore());
+            if (data.hasScore()) out.writeUInt32(1, data.getScore());
+            if (data.hasScoreTwo()) out.writeUInt32(3, data.getScoreTwo());
+            if (data.hasTakenReward()) out.writeUInt32(4, data.getTakenReward());
+            if (data.hasChallengeId()) out.writeUInt32(8, data.getChallengeId());
+            if (data.hasStars()) out.writeUInt32(10, data.getStars());
+            if (data.hasExtInfo()) child(out, 15, stage(data.getExtInfo()));
         });
     }
 
@@ -149,96 +150,104 @@ public final class NativeChallenge4752 {
     }
 
     public static byte[] encode(GetCurChallengeScRsp data, Iterable<LineupInfo> lineups) {
+        // 4.8.51 GetCurChallengeScRsp (1712): cur=3, lineups=9, retcode=15
         return message(out -> {
-            for (var lineup : lineups) out.writeMessage(8, lineup);
-            if (data.hasChallengeInfo()) child(out, 11, current(data.getChallengeInfo()));
-            if (data.hasRetcode()) out.writeUInt32(12, data.getRetcode());
+            if (data.hasChallengeInfo()) child(out, 3, current(data.getChallengeInfo()));
+            for (var lineup : lineups) out.writeMessage(9, lineup);
+            if (data.hasRetcode()) out.writeUInt32(15, data.getRetcode());
         });
     }
 
     public static byte[] encode(StartChallengeScRsp data) {
+        // 4.8.51 StartChallengeScRsp (1788): retcode=1, lineups=3, scene=4, ext=12, cur=15
         return message(out -> {
             if (data.hasRetcode()) out.writeUInt32(1, data.getRetcode());
-            if (data.hasChallengeInfo()) child(out, 2, current(data.getChallengeInfo()));
-            // SceneInfo and LineupInfo already use adopted native generated classes.
-            if (data.hasScene()) out.writeMessage(5, data.getScene());
-            for (var lineup : data.getLineupList()) out.writeMessage(8, lineup);
-            if (data.hasExtInfo()) child(out, 14, stage(data.getExtInfo()));
+            for (var lineup : data.getLineupList()) out.writeMessage(3, lineup);
+            if (data.hasScene()) out.writeMessage(4, data.getScene());
+            if (data.hasExtInfo()) child(out, 12, stage(data.getExtInfo()));
+            if (data.hasChallengeInfo()) child(out, 15, current(data.getChallengeInfo()));
         });
     }
 
     private static byte[] current(ChallengeInfo data) {
+        // 4.8.51 CurChallenge: status=2, rounds=4, score=5, extra_lineup_type=6, score_two=7, ext=11, challenge_id=14
         return message(out -> {
-            if (data.hasRoundCount()) out.writeUInt32(1, data.getRoundCount());
-            if (data.hasExtInfo()) child(out, 2, currentBuffs(data.getExtInfo()));
+            if (data.hasStatus()) out.writeEnum(2, data.getStatusValue());
+            if (data.hasRoundCount()) out.writeUInt32(4, data.getRoundCount());
+            if (data.hasScore()) out.writeUInt32(5, data.getScore());
             if (data.hasExtraLineupType()) out.writeEnum(6, data.getExtraLineupTypeValue());
-            if (data.hasStatus()) out.writeEnum(8, data.getStatusValue());
-            if (data.hasScoreTwo()) out.writeUInt32(10, data.getScoreTwo());
-            if (data.hasScore()) out.writeUInt32(11, data.getScore());
-            if (data.hasChallengeId()) out.writeUInt32(15, data.getChallengeId());
+            if (data.hasScoreTwo()) out.writeUInt32(7, data.getScoreTwo());
+            if (data.hasExtInfo()) child(out, 11, currentBuffs(data.getExtInfo()));
+            if (data.hasChallengeId()) out.writeUInt32(14, data.getChallengeId());
         });
     }
 
     private static byte[] currentBuffs(ChallengeStoryInfo data) {
         if (data.hasCurStoryBuffs() && data.hasCurBossBuffs())
             throw new IllegalArgumentException("Challenge buff union has both branches");
+        // 4.8.51 GGLDCFNHCML: story=6 (BMCLGNGCCEO: buff_list=7), boss=10 (LOGLKPIIOKA: buff_list=7, const=13)
         return message(out -> {
-            if (data.hasCurStoryBuffs()) child(out, 8,
+            if (data.hasCurStoryBuffs()) child(out, 6,
                     message(p -> packed(p, 7, data.getCurStoryBuffs().getBuffList())));
-            if (data.hasCurBossBuffs()) child(out, 15, message(p -> {
-                packed(p, 3, data.getCurBossBuffs().getBuffList());
-                p.writeUInt32(10, 1); // Native ChallengeBossConst, pinned M7H output policy.
+            if (data.hasCurBossBuffs()) child(out, 10, message(p -> {
+                packed(p, 7, data.getCurBossBuffs().getBuffList());
+                p.writeUInt32(13, 1);
             }));
         });
     }
 
     private static byte[] stage(ChallengeExtInfo data) {
+        // 4.8.51 ChallengeStageInfo: boss=14 (EKHHPLNOPCF)
         return message(out -> {
-            if (data.hasBossInfo()) child(out, 6, boss(data.getBossInfo()));
+            if (data.hasBossInfo()) child(out, 14, boss(data.getBossInfo()));
         });
     }
 
     private static byte[] boss(ChallengeBossInfo data) {
+        // 4.8.51 EKHHPLNOPCF: flag=2, firstNode=3, secondNode=12, firstLineup=14, secondLineup=15
         return message(out -> {
-            out.writeBool(1, true); // Pinned M7H boss-stage presentation flag.
-            for (int id : data.getSecondHalfLineup()) child(out, 2, avatar(id));
-            if (data.hasFirstNode()) child(out, 7, bossNode(data.getFirstNode()));
-            for (int id : data.getFirstHalfLineup()) child(out, 12, avatar(id));
-            if (data.hasSecondNode()) child(out, 13, bossNode(data.getSecondNode()));
+            out.writeBool(2, true);
+            if (data.hasFirstNode()) child(out, 3, bossNode(data.getFirstNode()));
+            if (data.hasSecondNode()) child(out, 12, bossNode(data.getSecondNode()));
+            for (int id : data.getFirstHalfLineup()) child(out, 14, avatar(id));
+            for (int id : data.getSecondHalfLineup()) child(out, 15, avatar(id));
         });
     }
 
     private static byte[] avatar(int id) {
-        // Same finite representation as M7H ToStageInfo: AvatarIdentifier with Id only.
-        return message(out -> out.writeUInt32(13, id));
+        // 4.8.51 AvatarLineup: assist=7, type=11, id=12
+        return message(out -> out.writeUInt32(12, id));
     }
 
     private static byte[] bossNode(ChallengeBossSingleNodeInfo data) {
         if (data.hasHasBeenChallenged())
             throw new UnsupportedOperationException("Legacy challenged flag has no proven native semantic alias");
+        // 4.8.51 ChallengeBossSingleNodeInfo: is_win=7, buff_id=9, max_score=10
         return message(out -> {
-            if (data.hasMaxScore()) out.writeUInt32(8, data.getMaxScore());
-            if (data.hasIsWin()) out.writeBool(13, data.getIsWin());
-            if (data.hasBuffId()) out.writeUInt32(14, data.getBuffId());
+            if (data.hasIsWin()) out.writeBool(7, data.getIsWin());
+            if (data.hasBuffId()) out.writeUInt32(9, data.getBuffId());
+            if (data.hasMaxScore()) out.writeUInt32(10, data.getMaxScore());
         });
     }
 
     public static byte[] encode(ChallengeLineupNotify data) {
+        // 4.8.51 ChallengeLineupNotify (1774): extra_lineup_type=8
         return message(out -> {
-            if (data.hasExtraLineupType()) out.writeEnum(10, data.getExtraLineupTypeValue());
+            if (data.hasExtraLineupType()) out.writeEnum(8, data.getExtraLineupTypeValue());
         });
     }
 
     public static byte[] encode(ChallengeSettleNotify data) {
         if (data.getChallengeIdList().length() != 0 || data.hasChallengeInfo())
             throw new UnsupportedOperationException("Unused legacy settlement extras have no proven alias");
+        // 4.8.51 ChallengeSettleNotify (1746): stars=1, score=3, challenge_id=4, reward=5, score_two=9, is_win=11
         return message(out -> {
-            if (data.hasChallengeId()) out.writeUInt32(3, data.getChallengeId());
-            if (data.hasStars()) out.writeUInt32(4, data.getStars());
-            if (data.hasIsWin()) out.writeBool(7, data.getIsWin());
-            if (data.hasChallengeScore()) out.writeUInt32(9, data.getChallengeScore());
-            if (data.hasRewardList()) out.writeMessage(10, data.getRewardList());
-            if (data.hasScoreTwo()) out.writeUInt32(14, data.getScoreTwo());
+            if (data.hasStars()) out.writeUInt32(1, data.getStars());
+            if (data.hasChallengeScore()) out.writeUInt32(3, data.getChallengeScore());
+            if (data.hasChallengeId()) out.writeUInt32(4, data.getChallengeId());
+            if (data.hasRewardList()) out.writeMessage(5, data.getRewardList());
+            if (data.hasScoreTwo()) out.writeUInt32(9, data.getScoreTwo());
+            if (data.hasIsWin()) out.writeBool(11, data.getIsWin());
         });
     }
 
@@ -247,14 +256,15 @@ public final class NativeChallenge4752 {
     }
 
     public static byte[] encode(TakeChallengeRewardScRsp data, emu.lunarcore.proto.ItemListOuterClass.ItemList tierceReward) {
+        // 4.8.51 TakeChallengeRewardScRsp (1775): retcode=2, group_id=6, tierce_reward=7, taken_list=15 (EPAPEBOFJJA: reward=8, star=14)
         return message(out -> {
-            for (var reward : data.getTakenRewardList()) child(out, 4, message(p -> {
-                if (reward.hasRewardList()) p.writeMessage(7, reward.getRewardList());
-                if (reward.hasStarCount()) p.writeUInt32(8, reward.getStarCount());
+            if (data.hasRetcode()) out.writeUInt32(2, data.getRetcode());
+            if (data.hasGroupId()) out.writeUInt32(6, data.getGroupId());
+            if (tierceReward != null) out.writeMessage(7, tierceReward);
+            for (var reward : data.getTakenRewardList()) child(out, 15, message(p -> {
+                if (reward.hasRewardList()) p.writeMessage(8, reward.getRewardList());
+                if (reward.hasStarCount()) p.writeUInt32(14, reward.getStarCount());
             }));
-            if (data.hasGroupId()) out.writeUInt32(5, data.getGroupId());
-            if (tierceReward != null) out.writeMessage(14, tierceReward);
-            if (data.hasRetcode()) out.writeUInt32(15, data.getRetcode());
         });
     }
 
@@ -265,48 +275,50 @@ public final class NativeChallenge4752 {
     public static byte[] encode(GetChallengeGroupStatisticsScRsp data, ChallengeType type) {
         if (data.hasRecord1())
             throw new UnsupportedOperationException("Legacy statistics record has no verified native union mapping");
+        // 4.8.51 GetChallengeGroupStatisticsScRsp (1721): group_id=3, retcode=6, memory/story/boss = 7/2/4
         int statisticsField = switch (type) {
-            case MEMORY -> 5;
-            case STORY -> 1;
-            case BOSS -> 3;
+            case MEMORY -> 7;
+            case STORY -> 2;
+            case BOSS -> 4;
         };
         return message(out -> {
-            // The native menu needs its mode discriminator even without an earned record.
-            // An empty branch reports no statistics; it does not fabricate a completion.
             child(out, statisticsField, new byte[0]);
-            if (data.hasRetcode()) out.writeUInt32(4, data.getRetcode());
-            if (data.hasGroupId()) out.writeUInt32(8, data.getGroupId());
+            if (data.hasGroupId()) out.writeUInt32(3, data.getGroupId());
+            if (data.hasRetcode()) out.writeUInt32(6, data.getRetcode());
         });
     }
 
     public static byte[] bossPhaseSettlement(ChallengeInstance instance, BattleTargetList targets) {
+        // 4.8.51 ChallengeBossPhaseSettleNotify (1757): score1=1, is_win=2, flag3=3, score2=4, targets=6, stars=7, phase=8, mode=9, flag14=14, challenge_id=15
         return message(out -> {
-            out.writeBool(1, instance.isWin());
-            out.writeBool(2, true);
-            out.writeUInt32(3, instance.getStars());
-            out.writeUInt32(4, 1);
-            out.writeBool(8, instance.getCurrentStage() == 2);
-            if (targets != null) for (var target : targets.getBattleTargetList()) out.writeMessage(9, target);
-            out.writeUInt32(10, instance.getCurrentStage());
-            out.writeUInt32(11, instance.getChallengeId());
-            out.writeUInt32(14, instance.getScoreStage1());
-            out.writeUInt32(15, instance.getScoreStage2());
+            out.writeUInt32(1, instance.getScoreStage1());
+            out.writeBool(2, instance.isWin());
+            out.writeBool(3, true);
+            out.writeUInt32(4, instance.getScoreStage2());
+            if (targets != null) for (var target : targets.getBattleTargetList()) out.writeMessage(6, target);
+            out.writeUInt32(7, instance.getStars());
+            out.writeUInt32(8, instance.getCurrentStage());
+            out.writeUInt32(9, 1);
+            out.writeBool(14, instance.getCurrentStage() == 2);
+            out.writeUInt32(15, instance.getChallengeId());
         });
     }
 
     public static byte[] phaseResponse(SceneInfo scene, int retcode, boolean restart) {
+        // 4.8.51 RestartChallengePhaseScRsp (1711): retcode=8, scene=13; EnterChallengeNextPhaseScRsp (1706): retcode=9, scene=11
         return message(out -> {
-            if (scene != null) out.writeMessage(restart ? 1 : 10, scene);
-            out.writeUInt32(restart ? 10 : 11, retcode);
+            out.writeUInt32(restart ? 8 : 9, retcode);
+            if (scene != null) out.writeMessage(restart ? 13 : 11, scene);
         });
     }
 
     public static byte[] partialResponse(SceneInfo scene, LineupInfo lineup, ChallengeInfo challenge, int retcode) {
+        // 4.8.51 StartPartialChallengeScRsp (1783): scene=5, cur=6, lineup=8, retcode=15
         return message(out -> {
-            if (scene != null) out.writeMessage(2, scene);
-            if (lineup != null) out.writeMessage(7, lineup);
-            out.writeUInt32(9, retcode);
-            if (challenge != null) child(out, 13, current(challenge));
+            if (scene != null) out.writeMessage(5, scene);
+            if (challenge != null) child(out, 6, current(challenge));
+            if (lineup != null) out.writeMessage(8, lineup);
+            out.writeUInt32(15, retcode);
         });
     }
 
@@ -314,6 +326,7 @@ public final class NativeChallenge4752 {
             int firstBuff, int secondBuff) { }
 
     public static StartRequest parseStart(byte[] bytes) throws IOException {
+        // 4.8.51 StartChallengeCsReq (1716): first=1, nativeFirst=5, buffs=7, nativeSecond=8, second=11, id=15
         var input = ProtoSource.newInstance(bytes);
         int id = 0, firstBuff = 0, secondBuff = 0;
         var first = RepeatedInt.newEmptyInstance();
@@ -322,17 +335,17 @@ public final class NativeChallenge4752 {
         var nativeSecond = RepeatedInt.newEmptyInstance();
         for (int tag; (tag = input.readTag()) != 0;) {
             switch (tag) {
-                case 8 -> first.add(input.readUInt32());
-                case 10 -> readPacked(input, first);
-                case 40 -> id = input.readUInt32();
-                case 58 -> {
+                case (1 << 3) -> first.add(input.readUInt32());
+                case ((1 << 3) | 2) -> readPacked(input, first);
+                case ((5 << 3) | 2) -> nativeFirst.add(parseAvatar(block(input)));
+                case ((7 << 3) | 2) -> {
                     int[] buffs = parseBuffChoice(block(input));
                     firstBuff = buffs[0]; secondBuff = buffs[1];
                 }
-                case 74 -> nativeSecond.add(parseAvatar(block(input)));
-                case 80 -> second.add(input.readUInt32());
-                case 82 -> readPacked(input, second);
-                case 114 -> nativeFirst.add(parseAvatar(block(input)));
+                case ((8 << 3) | 2) -> nativeSecond.add(parseAvatar(block(input)));
+                case (11 << 3) -> second.add(input.readUInt32());
+                case ((11 << 3) | 2) -> readPacked(input, second);
+                case (15 << 3) -> id = input.readUInt32();
                 default -> skip(input, tag);
             }
         }
@@ -341,20 +354,22 @@ public final class NativeChallenge4752 {
     }
 
     private static int parseAvatar(byte[] bytes) throws IOException {
+        // 4.8.51 AvatarLineup: id=12
         var input = ProtoSource.newInstance(bytes);
         int id = 0;
         for (int tag; (tag = input.readTag()) != 0;) {
-            if (tag == 104) id = input.readUInt32();
+            if (tag == (12 << 3)) id = input.readUInt32();
             else skip(input, tag);
         }
         return id;
     }
 
     private static int[] parseBuffChoice(byte[] bytes) throws IOException {
+        // 4.8.51 HAFBKJFLGFJ: boss=7 (PBJGJDBAICF: first=4, second=11), story=15 (LHLBFIOLAIA: second=8, first=15)
         var input = ProtoSource.newInstance(bytes);
         int[] buffs = {0, 0};
         for (int tag; (tag = input.readTag()) != 0;) {
-            if (tag == 34 || tag == 122) buffs = parseBuffPair(block(input), tag == 122);
+            if (tag == ((7 << 3) | 2) || tag == ((15 << 3) | 2)) buffs = parseBuffPair(block(input), tag == ((7 << 3) | 2));
             else skip(input, tag);
         }
         return buffs;
@@ -364,30 +379,32 @@ public final class NativeChallenge4752 {
         var input = ProtoSource.newInstance(bytes);
         int first = 0, second = 0;
         for (int tag; (tag = input.readTag()) != 0;) {
-            if (tag == (boss ? 88 : 56)) first = input.readUInt32();
-            else if (tag == (boss ? 8 : 64)) second = input.readUInt32();
+            if (tag == ((boss ? 4 : 15) << 3)) first = input.readUInt32();
+            else if (tag == ((boss ? 11 : 8) << 3)) second = input.readUInt32();
             else skip(input, tag);
         }
         return new int[]{first, second};
     }
 
     public static StartPartialChallengeCsReq parsePartial(byte[] bytes) throws IOException {
+        // 4.8.51 PartialChallengeCsReq (1771): buff_id=9, challenge_id=10, is_first_half=14
         var input = ProtoSource.newInstance(bytes);
         var data = StartPartialChallengeCsReq.newInstance();
         for (int tag; (tag = input.readTag()) != 0;) {
-            if (tag == 8) data.setBuffId(input.readUInt32());
-            else if (tag == 40) data.setChallengeId(input.readUInt32());
-            else if (tag == 88) data.setIsFirstHalf(input.readBool());
+            if (tag == (9 << 3)) data.setBuffId(input.readUInt32());
+            else if (tag == (10 << 3)) data.setChallengeId(input.readUInt32());
+            else if (tag == (14 << 3)) data.setIsFirstHalf(input.readBool());
             else skip(input, tag);
         }
         return data;
     }
 
     public static int parseGroup(byte[] bytes, boolean statistics) throws IOException {
+        // 4.8.51 GetChallengeGroupStatisticsCsReq (1800): group_id=9; TakeChallengeCumulativeRewardCsReq (1754): group_id=2
         var input = ProtoSource.newInstance(bytes);
         int group = 0;
         for (int tag; (tag = input.readTag()) != 0;) {
-            if (tag == (statistics ? 120 : 88)) group = input.readUInt32();
+            if (tag == ((statistics ? 9 : 2) << 3)) group = input.readUInt32();
             else skip(input, tag);
         }
         return group;

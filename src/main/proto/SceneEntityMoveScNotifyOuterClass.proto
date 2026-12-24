@@ -9,7 +9,7 @@ import "MotionInfoOuterClass.proto";
 
 message SceneEntityMoveScNotify {
   optional .MotionInfo motion = 7;
-  optional uint32 entity_id = 10;
-  optional uint32 client_pos_version = 11;
-  optional uint32 entry_id = 13;
+  optional uint32 entity_id = 2;
+  optional uint32 client_pos_version = 14;
+  optional uint32 entry_id = 10;
 }

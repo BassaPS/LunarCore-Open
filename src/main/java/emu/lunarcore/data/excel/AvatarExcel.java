@@ -67,6 +67,10 @@ public class AvatarExcel extends GameResource {
         return RankIDList[Math.min(rank, RankIDList.length - 1)];
     }
 
+    public boolean isPlayableAvatar() {
+        return (AvatarID >= 1000 && AvatarID < 2000) || (AvatarID >= 8001 && AvatarID <= 8012);
+    }
+
     public boolean isMultiPathAvatar() {
         var excel = GameData.getMultiplePathAvatarExcelMap().get(AvatarID);
         if (excel == null) {

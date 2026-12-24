@@ -5,57 +5,57 @@ option java_package = "emu.lunarcore.proto.dialogue4752";
 option java_outer_classname = "RogueDialogueProtocol4752";
 
 message BPOKOPCGMAJ {
-  int32 change_value = 6;
+  int32 change_value = 3;
 }
 
 message FOINGKNPBLJ {
-  uint32 KAHMGPGPOII = 3;
+  uint32 KAHMGPGPOII = 12;
 }
 
 message FinishRogueCommonDialogueCsReq {
-  uint32 AIAFEKGBFIF = 2;
+  uint32 AIAFEKGBFIF = 14;
 }
 
 message GetRogueCommonDialogueDataScRsp {
-  repeated HFEOGNAMHCG dialogue_list = 6;
-  uint32 retcode = 7;
+  repeated HFEOGNAMHCG dialogue_list = 10;
+  uint32 retcode = 11;
 }
 
 message HEOBLDJAOPE {
-  uint32 MJBKNMJHOGP = 6;
-  uint32 OEANPIHCHHF = 11;
+  uint32 MJBKNMJHOGP = 1;
+  uint32 OEANPIHCHHF = 9;
 }
 
 message HFEOGNAMHCG {
-  LEHBIBDGEHG owner = 2;
-  repeated KDODFHMDAJI KFNMIEMBJGD = 3;
-  uint32 AIAFEKGBFIF = 10;
+  LEHBIBDGEHG owner = 15;
+  repeated KDODFHMDAJI KFNMIEMBJGD = 10;
+  uint32 AIAFEKGBFIF = 11;
 }
 
 message KDODFHMDAJI {
-  KNMNEJCMHGE param = 2;
-  bool is_valid = 6;
-  uint32 HAFOKMHCGFM = 7;
-  repeated MAEEIBPEOFN LDCJONHGDAN = 8;
-  uint32 arg_id = 13;
-  bool is_selected = 14;
+  KNMNEJCMHGE param = 3;
+  bool is_valid = 9;
+  uint32 HAFOKMHCGFM = 8;
+  repeated MAEEIBPEOFN LDCJONHGDAN = 11;
+  uint32 arg_id = 15;
+  bool is_selected = 2;
 }
 
 message KNMNEJCMHGE {
-  float GMPKBKLGDMA = 5;
-  int32 MNLINFEODPJ = 13;
+  float GMPKBKLGDMA = 13;
+  int32 MNLINFEODPJ = 11;
 }
 
 message KNPMLBOBKPI {
-  uint32 LNAHJENGELA = 14;
+  uint32 LNAHJENGELA = 8;
 }
 
 message LEHBIBDGEHG {
   oneof JGOLOIOMGFO {
-    KNPMLBOBKPI DCFILENMPCC = 2;
-    HEOBLDJAOPE MFAEGBJBJBE = 4;
-    FOINGKNPBLJ MNKGPHFJDFM = 13;
-    OEPAMDEPFLJ BDFKGFLFCFO = 14;
+    KNPMLBOBKPI DCFILENMPCC = 5;
+    HEOBLDJAOPE MFAEGBJBJBE = 13;
+    FOINGKNPBLJ MNKGPHFJDFM = 14;
+    OEPAMDEPFLJ BDFKGFLFCFO = 15;
   }
 }
 
@@ -65,8 +65,8 @@ message LPDPAJGFBMM {
 
 message MAEEIBPEOFN {
   oneof PGNIENCDODA {
-    PIACCCGNOOF BACBKGJJOGA = 6;
-    BPOKOPCGMAJ CNKCDGOJGJH = 10;
+    PIACCCGNOOF BACBKGJJOGA = 13;
+    BPOKOPCGMAJ CNKCDGOJGJH = 1;
   }
 }
 
@@ -81,32 +81,32 @@ message NpcRogueGameInfo {
 }
 
 message OEPAMDEPFLJ {
-  uint32 dialogue_id = 3;
+  uint32 dialogue_id = 2;
 }
 
 message PIACCCGNOOF {
-  uint32 battle_event_id = 8;
+  uint32 battle_event_id = 15;
 }
 
 message SelectRogueCommonDialogueOptionCsReq {
-  uint32 HAFOKMHCGFM = 8;
-  uint32 AIAFEKGBFIF = 12;
+  uint32 HAFOKMHCGFM = 15;
+  uint32 AIAFEKGBFIF = 6;
 }
 
 message SelectRogueCommonDialogueOptionScRsp {
-  repeated uint32 CGINGCNCPCO = 2;
-  uint32 HAFOKMHCGFM = 6;
-  uint32 AIAFEKGBFIF = 7;
-  HFEOGNAMHCG ONOLNGOHEMF = 14;
-  uint32 retcode = 15;
+  repeated uint32 CGINGCNCPCO = 14;
+  uint32 HAFOKMHCGFM = 3;
+  uint32 AIAFEKGBFIF = 8;
+  HFEOGNAMHCG ONOLNGOHEMF = 10;
+  uint32 retcode = 12;
 }
 
 message SyncRogueCommonDialogueDataScNotify {
-  repeated HFEOGNAMHCG dialogue_list = 7;
+  repeated HFEOGNAMHCG dialogue_list = 10;
 }
 
 message SyncRogueCommonDialogueOptionFinishScNotify {
-  KDODFHMDAJI FJPGAOHGEBH = 3;
-  uint32 AIAFEKGBFIF = 14;
-  uint32 HAFOKMHCGFM = 15;
+  KDODFHMDAJI FJPGAOHGEBH = 8;
+  uint32 AIAFEKGBFIF = 4;
+  uint32 HAFOKMHCGFM = 10;
 }

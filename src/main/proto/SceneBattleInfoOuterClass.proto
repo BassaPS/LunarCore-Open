@@ -13,17 +13,17 @@ import "SceneMonsterWaveOuterClass.proto";
 import "gridfight4752/GridFightProtocol4752.proto";
 
 message SceneBattleInfo {
-  optional uint32 stage_id = 1;
-  repeated .BattleAvatar battle_avatar_list = 2;
-  optional uint32 logic_random_seed = 5;
-  repeated .BattleBuff buff_list = 6;
-  optional uint32 battle_id = 8;
+  optional uint32 stage_id = 14;
+  repeated .BattleAvatar battle_avatar_list = 15;
+  optional uint32 logic_random_seed = 4;
+  repeated .BattleBuff buff_list = 7;
+  optional uint32 battle_id = 9;
   optional uint32 world_level = 11;
-  optional uint32 rounds_limit = 13;
-  repeated .SceneMonsterWave monster_wave_list = 14;
-  map<uint32, .BattleTargetList> battle_target_info = 567;
-  repeated .BattleEventBattleInfo event_battle_info_list = 1601;
-  optional .lunar.gridfight4752.GridFightInfo battle_grid_fight_data = 1651;
-  optional .lunar.gridfight4752.BattleRogueMagicInfo battle_rogue_magic_info = 1789;
+  optional uint32 rounds_limit = 10;
+  repeated .SceneMonsterWave monster_wave_list = 8;
+  map<uint32, .BattleTargetList> battle_target_info = 742;
+  repeated .BattleEventBattleInfo event_battle_info_list = 1371;
+  optional .lunar.gridfight4752.GridFightInfo battle_grid_fight_data = 1695;
+  optional .lunar.gridfight4752.BattleRogueMagicInfo battle_rogue_magic_info = 1722;
 
 }

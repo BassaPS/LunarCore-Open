@@ -10,15 +10,15 @@ import "DisplayEquipmentInfoOuterClass.proto";
 import "DisplayRelicInfoOuterClass.proto";
 
 message DisplayAvatarDetailInfo {
-  optional .DisplayEquipmentInfo equipment = 1;
-  optional uint32 avatar_id = 3;
-  optional uint32 promotion = 4;
-  optional uint32 dressed_skin_id = 6;
-  optional uint32 exp = 8;
-  repeated .DisplayRelicInfo relic_list = 9;
-  optional uint32 rank = 12;
-  optional uint32 level = 13;
-  repeated .AvatarSkillTree skilltree_list = 14;
-  optional uint32 pos = 15;
-  repeated uint32 ex_rank_id_list = 11 [packed = true];
+  optional .DisplayEquipmentInfo equipment = 11;
+  optional uint32 avatar_id = 14;
+  optional uint32 promotion = 2;
+  optional uint32 dressed_skin_id = 4;
+  optional uint32 exp = 5;
+  repeated .DisplayRelicInfo relic_list = 13;
+  optional uint32 rank = 6;
+  optional uint32 level = 15;
+  repeated .AvatarSkillTree skilltree_list = 10;
+  optional uint32 pos = 9;
+  repeated uint32 ex_rank_id_list = 12 [packed = true];
 }

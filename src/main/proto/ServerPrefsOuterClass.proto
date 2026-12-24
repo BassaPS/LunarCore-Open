@@ -6,6 +6,6 @@ option java_outer_classname = "ServerPrefsOuterClass";
 option java_multiple_files = false;
 
 message ServerPrefs {
-  optional bytes data = 7;
-  optional uint32 server_prefs_id = 12;
+  optional bytes data = 14;
+  optional uint32 server_prefs_id = 13;
 }

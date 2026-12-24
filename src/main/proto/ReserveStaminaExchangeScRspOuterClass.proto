@@ -7,5 +7,5 @@ option java_multiple_files = false;
 
 message ReserveStaminaExchangeScRsp {
   optional uint32 num = 1;
-  optional uint32 retcode = 12;
+  optional uint32 retcode = 6;
 }

@@ -6,6 +6,6 @@ option java_outer_classname = "RotatorEnergyInfoOuterClass";
 option java_multiple_files = false;
 
 message RotatorEnergyInfo {
-  optional uint32 cur_num = 1;
+  optional uint32 cur_num = 7;
   optional uint32 max_num = 2;
 }

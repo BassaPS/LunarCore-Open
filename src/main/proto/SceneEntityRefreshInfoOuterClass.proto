@@ -9,7 +9,7 @@ import "SceneEntityInfoOuterClass.proto";
 
 message SceneEntityRefreshInfo {
   oneof GDAKHEKABFD {
-    uint32 del_entity = 4;
-    .SceneEntityInfo add_entity = 5;
+    uint32 del_entity = 11;
+    .SceneEntityInfo add_entity = 9;
   }
 }

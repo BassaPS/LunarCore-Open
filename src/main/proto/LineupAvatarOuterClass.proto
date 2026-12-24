@@ -9,10 +9,10 @@ import "AvatarTypeOuterClass.proto";
 import "SpBarInfoOuterClass.proto";
 
 message LineupAvatar {
-  optional uint32 satiety = 5;
-  optional .SpBarInfo sp_bar = 7;
-  optional uint32 hp = 8;
-  optional uint32 id = 9;
-  optional .AvatarType avatar_type = 12;
-  optional uint32 slot = 14;
+  optional uint32 satiety = 14;
+  optional .SpBarInfo sp_bar = 10;
+  optional uint32 hp = 15;
+  optional uint32 id = 3;
+  optional .AvatarType avatar_type = 8;
+  optional uint32 slot = 1;
 }

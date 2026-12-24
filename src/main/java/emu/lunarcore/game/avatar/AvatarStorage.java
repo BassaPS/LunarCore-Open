@@ -210,6 +210,7 @@ public class AvatarStorage extends BasePlayerManager implements Iterable<GameAva
             path.setOwner(this.getPlayer());
             path.setExcel(excel);
             path.getData().fixSkills();
+            path.getData().ensureDefaultSkills(excel);
             
             // Add
             getMultiPaths().put(path.getExcelId(), path);
@@ -243,7 +244,7 @@ public class AvatarStorage extends BasePlayerManager implements Iterable<GameAva
         } else {
             // Load avatar excel data
             AvatarExcel excel = GameData.getAvatarExcelMap().get(avatar.getAvatarId());
-            if (excel == null) {
+            if (excel == null || !excel.isPlayableAvatar()) {
                 return false;
             }
             
@@ -254,8 +255,9 @@ public class AvatarStorage extends BasePlayerManager implements Iterable<GameAva
         // Set ownership
         avatar.setOwner(getPlayer());
         
-        // Fix skills
+        // Fix skills & backfill newly added default skill trees (e.g. Finality Point24)
         avatar.getData().fixSkills();
+        avatar.getData().ensureDefaultSkills(avatar.getExcel());
 
         // Add to avatar storage
         this.avatars.put(avatar.getAvatarId(), avatar);

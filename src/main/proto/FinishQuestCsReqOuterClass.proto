@@ -6,7 +6,7 @@ option java_outer_classname = "FinishQuestCsReqOuterClass";
 option java_multiple_files = false;
 
 message FinishQuestCsReq {
-  optional uint32 prop_id = 4;
-  optional uint32 quest_id = 8;
-  optional uint32 group_id = 13;
+  optional uint32 prop_id = 2;
+  optional uint32 quest_id = 1;
+  optional uint32 group_id = 9;
 }

@@ -9,6 +9,6 @@ import "LineupInfoOuterClass.proto";
 import "SyncLineupReasonOuterClass.proto";
 
 message SyncLineupNotify {
-  optional .LineupInfo lineup = 6;
-  repeated .SyncLineupReason reason_list = 9 [packed = true];
+  optional .LineupInfo lineup = 10;
+  repeated .SyncLineupReason reason_list = 14 [packed = true];
 }

@@ -20,45 +20,45 @@ import us.hebi.quickbuf.ProtoSource;
  * Every field number verified against primary 4.7.52 protocol.pb & commands.json.
  */
 public final class NativeActivity4752 {
-    public static final int CMD_GET_LOGIN_ACTIVITY_CS_REQ = 2683;
-    public static final int CMD_GET_LOGIN_ACTIVITY_SC_RSP = 2654;
-    public static final int CMD_TAKE_LOGIN_ACTIVITY_REWARD_CS_REQ = 2696;
-    public static final int CMD_TAKE_LOGIN_ACTIVITY_REWARD_SC_RSP = 2642;
+    public static final int CMD_GET_LOGIN_ACTIVITY_CS_REQ = 2608;
+    public static final int CMD_GET_LOGIN_ACTIVITY_SC_RSP = 2601;
+    public static final int CMD_TAKE_LOGIN_ACTIVITY_REWARD_CS_REQ = 2616;
+    public static final int CMD_TAKE_LOGIN_ACTIVITY_REWARD_SC_RSP = 2688;
 
-    public static final int CMD_GET_MULTIPLE_DROP_INFO_CS_REQ = 4683;
-    public static final int CMD_GET_MULTIPLE_DROP_INFO_SC_RSP = 4654;
+    public static final int CMD_GET_MULTIPLE_DROP_INFO_CS_REQ = 4608;
+    public static final int CMD_GET_MULTIPLE_DROP_INFO_SC_RSP = 4601;
 
-    public static final int CMD_GET_FIGHT_ACTIVITY_DATA_CS_REQ = 3683;
-    public static final int CMD_GET_FIGHT_ACTIVITY_DATA_SC_RSP = 3654;
-    public static final int CMD_ENTER_FIGHT_ACTIVITY_STAGE_CS_REQ = 3642;
-    public static final int CMD_ENTER_FIGHT_ACTIVITY_STAGE_SC_RSP = 3673;
-    public static final int CMD_TAKE_FIGHT_ACTIVITY_REWARD_CS_REQ = 3633;
-    public static final int CMD_TAKE_FIGHT_ACTIVITY_REWARD_SC_RSP = 3607;
+    public static final int CMD_GET_FIGHT_ACTIVITY_DATA_CS_REQ = 3608;
+    public static final int CMD_GET_FIGHT_ACTIVITY_DATA_SC_RSP = 3601;
+    public static final int CMD_ENTER_FIGHT_ACTIVITY_STAGE_CS_REQ = 3688;
+    public static final int CMD_ENTER_FIGHT_ACTIVITY_STAGE_SC_RSP = 3660;
+    public static final int CMD_TAKE_FIGHT_ACTIVITY_REWARD_CS_REQ = 3604;
+    public static final int CMD_TAKE_FIGHT_ACTIVITY_REWARD_SC_RSP = 3646;
 
-    public static final int CMD_GET_FEVER_TIME_DATA_CS_REQ = 7155;
-    public static final int CMD_GET_FEVER_TIME_DATA_SC_RSP = 7151;
-    public static final int CMD_ENTER_FEVER_TIME_STAGE_CS_REQ = 7156;
-    public static final int CMD_ENTER_FEVER_TIME_STAGE_SC_RSP = 7154;
+    public static final int CMD_GET_FEVER_TIME_DATA_CS_REQ = 7158;
+    public static final int CMD_GET_FEVER_TIME_DATA_SC_RSP = 7154;
+    public static final int CMD_ENTER_FEVER_TIME_STAGE_CS_REQ = 7155;
+    public static final int CMD_ENTER_FEVER_TIME_STAGE_SC_RSP = 7160;
 
-    public static final int CMD_GET_FANTASTIC_STORY_DATA_CS_REQ = 4983;
-    public static final int CMD_GET_FANTASTIC_STORY_DATA_SC_RSP = 4954;
-    public static final int CMD_ENTER_FANTASTIC_STORY_CS_REQ = 4942;
-    public static final int CMD_ENTER_FANTASTIC_STORY_SC_RSP = 4973;
+    public static final int CMD_GET_FANTASTIC_STORY_DATA_CS_REQ = 4908;
+    public static final int CMD_GET_FANTASTIC_STORY_DATA_SC_RSP = 4901;
+    public static final int CMD_ENTER_FANTASTIC_STORY_CS_REQ = 4988;
+    public static final int CMD_ENTER_FANTASTIC_STORY_SC_RSP = 4960;
 
-    public static final int CMD_GET_ROGUE_ENDLESS_DATA_CS_REQ = 6006;
-    public static final int CMD_GET_ROGUE_ENDLESS_DATA_SC_RSP = 6004;
-    public static final int CMD_ENTER_ROGUE_ENDLESS_STAGE_CS_REQ = 6008;
-    public static final int CMD_ENTER_ROGUE_ENDLESS_STAGE_SC_RSP = 6005;
+    public static final int CMD_GET_ROGUE_ENDLESS_DATA_CS_REQ = 6005;
+    public static final int CMD_GET_ROGUE_ENDLESS_DATA_SC_RSP = 6010;
+    public static final int CMD_ENTER_ROGUE_ENDLESS_STAGE_CS_REQ = 6003;
+    public static final int CMD_ENTER_ROGUE_ENDLESS_STAGE_SC_RSP = 6008;
     public static final int CMD_TAKE_ROGUE_ENDLESS_POINT_REWARD_CS_REQ = 6009;
-    public static final int CMD_TAKE_ROGUE_ENDLESS_POINT_REWARD_SC_RSP = 6003;
-    public static final int CMD_TAKE_ROGUE_ENDLESS_ALL_BONUS_CS_REQ = 6010;
-    public static final int CMD_TAKE_ROGUE_ENDLESS_ALL_BONUS_SC_RSP = 6002;
+    public static final int CMD_TAKE_ROGUE_ENDLESS_POINT_REWARD_SC_RSP = 6007;
+    public static final int CMD_TAKE_ROGUE_ENDLESS_ALL_BONUS_CS_REQ = 6002;
+    public static final int CMD_TAKE_ROGUE_ENDLESS_ALL_BONUS_SC_RSP = 6006;
 
-    public static final int CMD_GET_MATERIAL_SUBMIT_DATA_CS_REQ = 2688;
-    public static final int CMD_GET_MATERIAL_SUBMIT_DATA_SC_RSP = 2700;
-    public static final int CMD_SUBMIT_MATERIAL_CS_REQ = 2622;
-    public static final int CMD_SUBMIT_MATERIAL_SC_RSP = 2653;
-    public static final int CMD_TAKE_MATERIAL_REWARD_CS_REQ = 2656;
+    public static final int CMD_GET_MATERIAL_SUBMIT_DATA_CS_REQ = 2700;
+    public static final int CMD_GET_MATERIAL_SUBMIT_DATA_SC_RSP = 2621;
+    public static final int CMD_SUBMIT_MATERIAL_CS_REQ = 2671;
+    public static final int CMD_SUBMIT_MATERIAL_SC_RSP = 2683;
+    public static final int CMD_TAKE_MATERIAL_REWARD_CS_REQ = 2605;
     public static final int CMD_TAKE_MATERIAL_REWARD_SC_RSP = 2645;
 
     private NativeActivity4752() {}

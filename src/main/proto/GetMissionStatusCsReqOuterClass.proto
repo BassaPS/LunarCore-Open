@@ -6,6 +6,6 @@ option java_outer_classname = "GetMissionStatusCsReqOuterClass";
 option java_multiple_files = false;
 
 message GetMissionStatusCsReq {
-  repeated uint32 main_mission_id_list = 1 [packed = true];
-  repeated uint32 sub_mission_id_list = 13 [packed = true];
+  repeated uint32 main_mission_id_list = 8 [packed = true];
+  repeated uint32 sub_mission_id_list = 3 [packed = true];
 }

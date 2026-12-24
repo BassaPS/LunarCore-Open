@@ -8,7 +8,7 @@ option java_multiple_files = false;
 import "ShopOuterClass.proto";
 
 message GetShopListScRsp {
-  repeated .Shop shop_list = 11;
-  optional uint32 retcode = 12;
-  optional uint32 shop_type = 14;
+  repeated .Shop shop_list = 3;
+  optional uint32 retcode = 11;
+  optional uint32 shop_type = 13;
 }

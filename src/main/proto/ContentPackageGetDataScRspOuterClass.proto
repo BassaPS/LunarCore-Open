@@ -8,6 +8,6 @@ option java_multiple_files = false;
 import "ContentPackageDataOuterClass.proto";
 
 message ContentPackageGetDataScRsp {
-  optional uint32 retcode = 7;
-  optional .ContentPackageData data = 10;
+  optional uint32 retcode = 10;
+  optional .ContentPackageData data = 1;
 }

@@ -6,5 +6,5 @@ option java_outer_classname = "MarkReadMailCsReqOuterClass";
 option java_multiple_files = false;
 
 message MarkReadMailCsReq {
-  optional uint32 id = 4;
+  optional uint32 id = 7;
 }

@@ -19,19 +19,19 @@ public final class SetGroupCustomSaveDataScRspOuterClass {
     private static final long serialVersionUID = 0L;
 
     /**
-     * <code>optional uint32 retcode = 3;</code>
+     * <code>optional uint32 entry_id = 4;</code>
      */
-    private int retcode;
+    private int entryId;
 
     /**
-     * <code>optional uint32 group_id = 5;</code>
+     * <code>optional uint32 group_id = 11;</code>
      */
     private int groupId;
 
     /**
-     * <code>optional uint32 entry_id = 9;</code>
+     * <code>optional uint32 retcode = 12;</code>
      */
-    private int entryId;
+    private int retcode;
 
     private SetGroupCustomSaveDataScRsp() {
     }
@@ -44,44 +44,44 @@ public final class SetGroupCustomSaveDataScRspOuterClass {
     }
 
     /**
-     * <code>optional uint32 retcode = 3;</code>
-     * @return whether the retcode field is set
+     * <code>optional uint32 entry_id = 4;</code>
+     * @return whether the entryId field is set
      */
-    public boolean hasRetcode() {
+    public boolean hasEntryId() {
       return (bitField0_ & 0x00000001) != 0;
     }
 
     /**
-     * <code>optional uint32 retcode = 3;</code>
+     * <code>optional uint32 entry_id = 4;</code>
      * @return this
      */
-    public SetGroupCustomSaveDataScRsp clearRetcode() {
+    public SetGroupCustomSaveDataScRsp clearEntryId() {
       bitField0_ &= ~0x00000001;
-      retcode = 0;
+      entryId = 0;
       return this;
     }
 
     /**
-     * <code>optional uint32 retcode = 3;</code>
-     * @return the retcode
+     * <code>optional uint32 entry_id = 4;</code>
+     * @return the entryId
      */
-    public int getRetcode() {
-      return retcode;
+    public int getEntryId() {
+      return entryId;
     }
 
     /**
-     * <code>optional uint32 retcode = 3;</code>
-     * @param value the retcode to set
+     * <code>optional uint32 entry_id = 4;</code>
+     * @param value the entryId to set
      * @return this
      */
-    public SetGroupCustomSaveDataScRsp setRetcode(final int value) {
+    public SetGroupCustomSaveDataScRsp setEntryId(final int value) {
       bitField0_ |= 0x00000001;
-      retcode = value;
+      entryId = value;
       return this;
     }
 
     /**
-     * <code>optional uint32 group_id = 5;</code>
+     * <code>optional uint32 group_id = 11;</code>
      * @return whether the groupId field is set
      */
     public boolean hasGroupId() {
@@ -89,7 +89,7 @@ public final class SetGroupCustomSaveDataScRspOuterClass {
     }
 
     /**
-     * <code>optional uint32 group_id = 5;</code>
+     * <code>optional uint32 group_id = 11;</code>
      * @return this
      */
     public SetGroupCustomSaveDataScRsp clearGroupId() {
@@ -99,7 +99,7 @@ public final class SetGroupCustomSaveDataScRspOuterClass {
     }
 
     /**
-     * <code>optional uint32 group_id = 5;</code>
+     * <code>optional uint32 group_id = 11;</code>
      * @return the groupId
      */
     public int getGroupId() {
@@ -107,7 +107,7 @@ public final class SetGroupCustomSaveDataScRspOuterClass {
     }
 
     /**
-     * <code>optional uint32 group_id = 5;</code>
+     * <code>optional uint32 group_id = 11;</code>
      * @param value the groupId to set
      * @return this
      */
@@ -118,39 +118,39 @@ public final class SetGroupCustomSaveDataScRspOuterClass {
     }
 
     /**
-     * <code>optional uint32 entry_id = 9;</code>
-     * @return whether the entryId field is set
+     * <code>optional uint32 retcode = 12;</code>
+     * @return whether the retcode field is set
      */
-    public boolean hasEntryId() {
+    public boolean hasRetcode() {
       return (bitField0_ & 0x00000004) != 0;
     }
 
     /**
-     * <code>optional uint32 entry_id = 9;</code>
+     * <code>optional uint32 retcode = 12;</code>
      * @return this
      */
-    public SetGroupCustomSaveDataScRsp clearEntryId() {
+    public SetGroupCustomSaveDataScRsp clearRetcode() {
       bitField0_ &= ~0x00000004;
-      entryId = 0;
+      retcode = 0;
       return this;
     }
 
     /**
-     * <code>optional uint32 entry_id = 9;</code>
-     * @return the entryId
+     * <code>optional uint32 retcode = 12;</code>
+     * @return the retcode
      */
-    public int getEntryId() {
-      return entryId;
+    public int getRetcode() {
+      return retcode;
     }
 
     /**
-     * <code>optional uint32 entry_id = 9;</code>
-     * @param value the entryId to set
+     * <code>optional uint32 retcode = 12;</code>
+     * @param value the retcode to set
      * @return this
      */
-    public SetGroupCustomSaveDataScRsp setEntryId(final int value) {
+    public SetGroupCustomSaveDataScRsp setRetcode(final int value) {
       bitField0_ |= 0x00000004;
-      entryId = value;
+      retcode = value;
       return this;
     }
 
@@ -159,9 +159,9 @@ public final class SetGroupCustomSaveDataScRspOuterClass {
       cachedSize = other.cachedSize;
       if ((bitField0_ | other.bitField0_) != 0) {
         bitField0_ = other.bitField0_;
-        retcode = other.retcode;
-        groupId = other.groupId;
         entryId = other.entryId;
+        groupId = other.groupId;
+        retcode = other.retcode;
       }
       return this;
     }
@@ -172,14 +172,14 @@ public final class SetGroupCustomSaveDataScRspOuterClass {
         return this;
       }
       cachedSize = -1;
-      if (other.hasRetcode()) {
-        setRetcode(other.retcode);
+      if (other.hasEntryId()) {
+        setEntryId(other.entryId);
       }
       if (other.hasGroupId()) {
         setGroupId(other.groupId);
       }
-      if (other.hasEntryId()) {
-        setEntryId(other.entryId);
+      if (other.hasRetcode()) {
+        setRetcode(other.retcode);
       }
       return this;
     }
@@ -191,9 +191,9 @@ public final class SetGroupCustomSaveDataScRspOuterClass {
       }
       cachedSize = -1;
       bitField0_ = 0;
-      retcode = 0;
-      groupId = 0;
       entryId = 0;
+      groupId = 0;
+      retcode = 0;
       return this;
     }
 
@@ -217,24 +217,24 @@ public final class SetGroupCustomSaveDataScRspOuterClass {
       }
       SetGroupCustomSaveDataScRsp other = (SetGroupCustomSaveDataScRsp) o;
       return bitField0_ == other.bitField0_
-        && (!hasRetcode() || retcode == other.retcode)
+        && (!hasEntryId() || entryId == other.entryId)
         && (!hasGroupId() || groupId == other.groupId)
-        && (!hasEntryId() || entryId == other.entryId);
+        && (!hasRetcode() || retcode == other.retcode);
     }
 
     @Override
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeRawByte((byte) 24);
-        output.writeUInt32NoTag(retcode);
+        output.writeRawByte((byte) 32);
+        output.writeUInt32NoTag(entryId);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        output.writeRawByte((byte) 40);
+        output.writeRawByte((byte) 88);
         output.writeUInt32NoTag(groupId);
       }
       if ((bitField0_ & 0x00000004) != 0) {
-        output.writeRawByte((byte) 72);
-        output.writeUInt32NoTag(entryId);
+        output.writeRawByte((byte) 96);
+        output.writeUInt32NoTag(retcode);
       }
     }
 
@@ -242,13 +242,13 @@ public final class SetGroupCustomSaveDataScRspOuterClass {
     protected int computeSerializedSize() {
       int size = 0;
       if ((bitField0_ & 0x00000001) != 0) {
-        size += 1 + ProtoSink.computeUInt32SizeNoTag(retcode);
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(entryId);
       }
       if ((bitField0_ & 0x00000002) != 0) {
         size += 1 + ProtoSink.computeUInt32SizeNoTag(groupId);
       }
       if ((bitField0_ & 0x00000004) != 0) {
-        size += 1 + ProtoSink.computeUInt32SizeNoTag(entryId);
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(retcode);
       }
       return size;
     }
@@ -260,27 +260,27 @@ public final class SetGroupCustomSaveDataScRspOuterClass {
       int tag = input.readTag();
       while (true) {
         switch (tag) {
-          case 24: {
-            // retcode
-            retcode = input.readUInt32();
+          case 32: {
+            // entryId
+            entryId = input.readUInt32();
             bitField0_ |= 0x00000001;
             tag = input.readTag();
-            if (tag != 40) {
+            if (tag != 88) {
               break;
             }
           }
-          case 40: {
+          case 88: {
             // groupId
             groupId = input.readUInt32();
             bitField0_ |= 0x00000002;
             tag = input.readTag();
-            if (tag != 72) {
+            if (tag != 96) {
               break;
             }
           }
-          case 72: {
-            // entryId
-            entryId = input.readUInt32();
+          case 96: {
+            // retcode
+            retcode = input.readUInt32();
             bitField0_ |= 0x00000004;
             tag = input.readTag();
             if (tag != 0) {
@@ -305,13 +305,13 @@ public final class SetGroupCustomSaveDataScRspOuterClass {
     public void writeTo(final JsonSink output) throws IOException {
       output.beginObject();
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeUInt32(FieldNames.retcode, retcode);
+        output.writeUInt32(FieldNames.entryId, entryId);
       }
       if ((bitField0_ & 0x00000002) != 0) {
         output.writeUInt32(FieldNames.groupId, groupId);
       }
       if ((bitField0_ & 0x00000004) != 0) {
-        output.writeUInt32(FieldNames.entryId, entryId);
+        output.writeUInt32(FieldNames.retcode, retcode);
       }
       output.endObject();
     }
@@ -323,10 +323,11 @@ public final class SetGroupCustomSaveDataScRspOuterClass {
       }
       while (!input.isAtEnd()) {
         switch (input.readFieldHash()) {
-          case 1097936398: {
-            if (input.isAtField(FieldNames.retcode)) {
+          case -1591558867:
+          case -2093663224: {
+            if (input.isAtField(FieldNames.entryId)) {
               if (!input.trySkipNullValue()) {
-                retcode = input.readUInt32();
+                entryId = input.readUInt32();
                 bitField0_ |= 0x00000001;
               }
             } else {
@@ -346,11 +347,10 @@ public final class SetGroupCustomSaveDataScRspOuterClass {
             }
             break;
           }
-          case -1591558867:
-          case -2093663224: {
-            if (input.isAtField(FieldNames.entryId)) {
+          case 1097936398: {
+            if (input.isAtField(FieldNames.retcode)) {
               if (!input.trySkipNullValue()) {
-                entryId = input.readUInt32();
+                retcode = input.readUInt32();
                 bitField0_ |= 0x00000004;
               }
             } else {
@@ -412,11 +412,11 @@ public final class SetGroupCustomSaveDataScRspOuterClass {
      * Contains name constants used for serializing JSON
      */
     static class FieldNames {
-      static final FieldName retcode = FieldName.forField("retcode");
+      static final FieldName entryId = FieldName.forField("entryId", "entry_id");
 
       static final FieldName groupId = FieldName.forField("groupId", "group_id");
 
-      static final FieldName entryId = FieldName.forField("entryId", "entry_id");
+      static final FieldName retcode = FieldName.forField("retcode");
     }
   }
 }

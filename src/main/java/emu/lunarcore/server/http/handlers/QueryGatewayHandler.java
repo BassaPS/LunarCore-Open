@@ -32,7 +32,7 @@ public class QueryGatewayHandler implements Handler {
                 ctx.queryParam("sub_channel_id"),
                 LunarCore::saveHotfixData);
 
-        byte[] gateserver = GateServer4752.encode(server.getId(), server.getPublicAddress(),
+        byte[] gateserver = GateServer4752.encodeForVersion(version, server.getId(), server.getPublicAddress(),
                 server.getPublicPort(), resolvedHotfix, RuntimeTransportKeys.gateway());
 
         // Log

@@ -19,7 +19,7 @@ public final class MissionOuterClass {
     private static final long serialVersionUID = 0L;
 
     /**
-     * <code>optional uint32 progress = 5;</code>
+     * <code>optional uint32 progress = 7;</code>
      */
     private int progress;
 
@@ -29,7 +29,7 @@ public final class MissionOuterClass {
     private int id;
 
     /**
-     * <code>optional .MissionStatus status = 7;</code>
+     * <code>optional .MissionStatus status = 12;</code>
      */
     private int status;
 
@@ -44,7 +44,7 @@ public final class MissionOuterClass {
     }
 
     /**
-     * <code>optional uint32 progress = 5;</code>
+     * <code>optional uint32 progress = 7;</code>
      * @return whether the progress field is set
      */
     public boolean hasProgress() {
@@ -52,7 +52,7 @@ public final class MissionOuterClass {
     }
 
     /**
-     * <code>optional uint32 progress = 5;</code>
+     * <code>optional uint32 progress = 7;</code>
      * @return this
      */
     public Mission clearProgress() {
@@ -62,7 +62,7 @@ public final class MissionOuterClass {
     }
 
     /**
-     * <code>optional uint32 progress = 5;</code>
+     * <code>optional uint32 progress = 7;</code>
      * @return the progress
      */
     public int getProgress() {
@@ -70,7 +70,7 @@ public final class MissionOuterClass {
     }
 
     /**
-     * <code>optional uint32 progress = 5;</code>
+     * <code>optional uint32 progress = 7;</code>
      * @param value the progress to set
      * @return this
      */
@@ -118,7 +118,7 @@ public final class MissionOuterClass {
     }
 
     /**
-     * <code>optional .MissionStatus status = 7;</code>
+     * <code>optional .MissionStatus status = 12;</code>
      * @return whether the status field is set
      */
     public boolean hasStatus() {
@@ -126,7 +126,7 @@ public final class MissionOuterClass {
     }
 
     /**
-     * <code>optional .MissionStatus status = 7;</code>
+     * <code>optional .MissionStatus status = 12;</code>
      * @return this
      */
     public Mission clearStatus() {
@@ -136,7 +136,7 @@ public final class MissionOuterClass {
     }
 
     /**
-     * <code>optional .MissionStatus status = 7;</code>
+     * <code>optional .MissionStatus status = 12;</code>
      * @return the status
      */
     public MissionStatusOuterClass.MissionStatus getStatus() {
@@ -169,7 +169,7 @@ public final class MissionOuterClass {
     }
 
     /**
-     * <code>optional .MissionStatus status = 7;</code>
+     * <code>optional .MissionStatus status = 12;</code>
      * @param value the status to set
      * @return this
      */
@@ -250,7 +250,7 @@ public final class MissionOuterClass {
     @Override
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeRawByte((byte) 40);
+        output.writeRawByte((byte) 56);
         output.writeUInt32NoTag(progress);
       }
       if ((bitField0_ & 0x00000002) != 0) {
@@ -258,7 +258,7 @@ public final class MissionOuterClass {
         output.writeUInt32NoTag(id);
       }
       if ((bitField0_ & 0x00000004) != 0) {
-        output.writeRawByte((byte) 56);
+        output.writeRawByte((byte) 96);
         output.writeEnumNoTag(status);
       }
     }
@@ -285,7 +285,7 @@ public final class MissionOuterClass {
       int tag = input.readTag();
       while (true) {
         switch (tag) {
-          case 40: {
+          case 56: {
             // progress
             progress = input.readUInt32();
             bitField0_ |= 0x00000001;
@@ -299,11 +299,11 @@ public final class MissionOuterClass {
             id = input.readUInt32();
             bitField0_ |= 0x00000002;
             tag = input.readTag();
-            if (tag != 56) {
+            if (tag != 96) {
               break;
             }
           }
-          case 56: {
+          case 96: {
             // status
             final int value = input.readInt32();
             if (MissionStatusOuterClass.MissionStatus.forNumber(value) != null) {

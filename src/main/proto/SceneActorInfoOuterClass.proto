@@ -8,8 +8,8 @@ option java_multiple_files = false;
 import "AvatarTypeOuterClass.proto";
 
 message SceneActorInfo {
-  optional uint32 base_avatar_id = 3;
-  optional uint32 map_layer = 4;
-  optional uint32 uid = 8;
-  optional .AvatarType avatar_type = 10;
+  optional uint32 base_avatar_id = 2;
+  optional uint32 map_layer = 11;
+  optional uint32 uid = 1;
+  optional .AvatarType avatar_type = 8;
 }

@@ -6,6 +6,6 @@ option java_outer_classname = "ActivateFarmElementCsReqOuterClass";
 option java_multiple_files = false;
 
 message ActivateFarmElementCsReq {
-  optional uint32 world_level = 3;
-  optional uint32 entity_id = 13;
+  optional uint32 world_level = 13;
+  optional uint32 entity_id = 10;
 }

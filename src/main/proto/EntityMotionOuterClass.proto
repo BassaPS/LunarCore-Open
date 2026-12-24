@@ -8,7 +8,7 @@ option java_multiple_files = false;
 import "MotionInfoOuterClass.proto";
 
 message EntityMotion {
-  optional uint32 map_layer = 7;
-  optional uint32 entity_id = 9;
-  optional .MotionInfo motion = 13;
+  optional uint32 map_layer = 2;
+  optional uint32 entity_id = 4;
+  optional .MotionInfo motion = 3;
 }

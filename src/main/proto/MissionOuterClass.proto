@@ -8,7 +8,7 @@ option java_multiple_files = false;
 import "MissionStatusOuterClass.proto";
 
 message Mission {
-  optional uint32 progress = 5;
-  optional .MissionStatus status = 7;
+  optional uint32 progress = 7;
+  optional .MissionStatus status = 12;
   optional uint32 id = 15;
 }

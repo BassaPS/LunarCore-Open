@@ -19,26 +19,26 @@ public final class NativeMissionQuery4752 {
         if (data.getMainMissionMcvList().length() != 0) {
             throw new UnsupportedOperationException("4.7.52 mission MCV query output has no verified legacy child mapping");
         }
-        int size = packedSize(4, data.getUnfinishedMainMissionIdList());
-        size = Math.addExact(size, packedSize(5, data.getCurversionFinishedMainMissionIdList()));
-        size = Math.addExact(size, packedSize(6, data.getDisabledMainMissionIdList()));
-        size = Math.addExact(size, packedSize(7, data.getFinishedMainMissionIdList()));
-        if (data.hasRetcode()) size = Math.addExact(size, ProtoSink.computeUInt32Size(8, data.getRetcode()));
+        int size = packedSize(3, data.getUnfinishedMainMissionIdList());
+        size = Math.addExact(size, packedSize(15, data.getCurversionFinishedMainMissionIdList()));
+        size = Math.addExact(size, packedSize(4, data.getDisabledMainMissionIdList()));
+        size = Math.addExact(size, packedSize(10, data.getFinishedMainMissionIdList()));
+        if (data.hasRetcode()) size = Math.addExact(size, ProtoSink.computeUInt32Size(11, data.getRetcode()));
         for (Mission mission : data.getSubMissionStatusList()) {
-            size = Math.addExact(size, messageSize(13, missionSize(mission)));
+            size = Math.addExact(size, messageSize(5, missionSize(mission)));
         }
         byte[] bytes = new byte[size];
         ProtoSink output = ProtoSink.newInstance(bytes, 0, size);
         try {
-            writePacked(output, 4, data.getUnfinishedMainMissionIdList());
-            writePacked(output, 5, data.getCurversionFinishedMainMissionIdList());
-            writePacked(output, 6, data.getDisabledMainMissionIdList());
-            writePacked(output, 7, data.getFinishedMainMissionIdList());
-            if (data.hasRetcode()) output.writeUInt32(8, data.getRetcode());
+            writePacked(output, 3, data.getUnfinishedMainMissionIdList());
+            writePacked(output, 15, data.getCurversionFinishedMainMissionIdList());
+            writePacked(output, 4, data.getDisabledMainMissionIdList());
+            writePacked(output, 10, data.getFinishedMainMissionIdList());
+            if (data.hasRetcode()) output.writeUInt32(11, data.getRetcode());
             for (Mission mission : data.getSubMissionStatusList()) {
-                writeHeader(output, 13, missionSize(mission));
-                if (mission.hasProgress()) output.writeUInt32(5, mission.getProgress());
-                if (mission.hasStatus()) output.writeEnum(7, mission.getStatusValue());
+                writeHeader(output, 5, missionSize(mission));
+                if (mission.hasProgress()) output.writeUInt32(7, mission.getProgress());
+                if (mission.hasStatus()) output.writeEnum(12, mission.getStatusValue());
                 if (mission.hasId()) output.writeUInt32(15, mission.getId());
             }
         } catch (IOException e) {
@@ -51,14 +51,14 @@ public final class NativeMissionQuery4752 {
     public static byte[] encode(GetMainMissionCustomValueScRsp data) {
         int size = 0;
         for (MainMissionData mission : data.getMainMissionList()) {
-            size = Math.addExact(size, messageSize(5, mainMissionSize(mission)));
+            size = Math.addExact(size, messageSize(10, mainMissionSize(mission)));
         }
-        if (data.hasRetcode()) size = Math.addExact(size, ProtoSink.computeUInt32Size(11, data.getRetcode()));
+        if (data.hasRetcode()) size = Math.addExact(size, ProtoSink.computeUInt32Size(14, data.getRetcode()));
         byte[] bytes = new byte[size];
         ProtoSink output = ProtoSink.newInstance(bytes, 0, size);
         try {
             for (MainMissionData mission : data.getMainMissionList()) {
-                writeHeader(output, 5, mainMissionSize(mission));
+                writeHeader(output, 10, mainMissionSize(mission));
                 for (MissionCustomValueData value : mission.getCustomValueList()) {
                     writeHeader(output, 8, customValueSize(value));
                     if (value.hasIndex()) output.writeUInt32(2, value.getIndex());
@@ -67,7 +67,7 @@ public final class NativeMissionQuery4752 {
                 if (mission.hasId()) output.writeUInt32(10, mission.getId());
                 if (mission.hasStatus()) output.writeEnum(15, mission.getStatusValue());
             }
-            if (data.hasRetcode()) output.writeUInt32(11, data.getRetcode());
+            if (data.hasRetcode()) output.writeUInt32(14, data.getRetcode());
         } catch (IOException e) {
             throw new IllegalStateException("Could not encode native main mission custom value query", e);
         }
@@ -77,8 +77,8 @@ public final class NativeMissionQuery4752 {
 
     private static int missionSize(Mission mission) {
         int size = 0;
-        if (mission.hasProgress()) size = Math.addExact(size, ProtoSink.computeUInt32Size(5, mission.getProgress()));
-        if (mission.hasStatus()) size = Math.addExact(size, ProtoSink.computeEnumSize(7, mission.getStatusValue()));
+        if (mission.hasProgress()) size = Math.addExact(size, ProtoSink.computeUInt32Size(7, mission.getProgress()));
+        if (mission.hasStatus()) size = Math.addExact(size, ProtoSink.computeEnumSize(12, mission.getStatusValue()));
         if (mission.hasId()) size = Math.addExact(size, ProtoSink.computeUInt32Size(15, mission.getId()));
         return size;
     }

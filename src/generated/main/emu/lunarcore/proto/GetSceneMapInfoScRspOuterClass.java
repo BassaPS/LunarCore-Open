@@ -20,12 +20,12 @@ public final class GetSceneMapInfoScRspOuterClass {
     private static final long serialVersionUID = 0L;
 
     /**
-     * <code>optional uint32 retcode = 2;</code>
+     * <code>optional uint32 retcode = 5;</code>
      */
     private int retcode;
 
     /**
-     * <code>repeated .SceneMapInfo scene_map_info_list = 14;</code>
+     * <code>repeated .SceneMapInfo scene_map_info_list = 13;</code>
      */
     private final RepeatedMessage<SceneMapInfoOuterClass.SceneMapInfo> sceneMapInfoList = RepeatedMessage.newEmptyInstance(SceneMapInfoOuterClass.SceneMapInfo.getFactory());
 
@@ -40,7 +40,7 @@ public final class GetSceneMapInfoScRspOuterClass {
     }
 
     /**
-     * <code>optional uint32 retcode = 2;</code>
+     * <code>optional uint32 retcode = 5;</code>
      * @return whether the retcode field is set
      */
     public boolean hasRetcode() {
@@ -48,7 +48,7 @@ public final class GetSceneMapInfoScRspOuterClass {
     }
 
     /**
-     * <code>optional uint32 retcode = 2;</code>
+     * <code>optional uint32 retcode = 5;</code>
      * @return this
      */
     public GetSceneMapInfoScRsp clearRetcode() {
@@ -58,7 +58,7 @@ public final class GetSceneMapInfoScRspOuterClass {
     }
 
     /**
-     * <code>optional uint32 retcode = 2;</code>
+     * <code>optional uint32 retcode = 5;</code>
      * @return the retcode
      */
     public int getRetcode() {
@@ -66,7 +66,7 @@ public final class GetSceneMapInfoScRspOuterClass {
     }
 
     /**
-     * <code>optional uint32 retcode = 2;</code>
+     * <code>optional uint32 retcode = 5;</code>
      * @param value the retcode to set
      * @return this
      */
@@ -77,7 +77,7 @@ public final class GetSceneMapInfoScRspOuterClass {
     }
 
     /**
-     * <code>repeated .SceneMapInfo scene_map_info_list = 14;</code>
+     * <code>repeated .SceneMapInfo scene_map_info_list = 13;</code>
      * @return whether the sceneMapInfoList field is set
      */
     public boolean hasSceneMapInfoList() {
@@ -85,7 +85,7 @@ public final class GetSceneMapInfoScRspOuterClass {
     }
 
     /**
-     * <code>repeated .SceneMapInfo scene_map_info_list = 14;</code>
+     * <code>repeated .SceneMapInfo scene_map_info_list = 13;</code>
      * @return this
      */
     public GetSceneMapInfoScRsp clearSceneMapInfoList() {
@@ -95,7 +95,7 @@ public final class GetSceneMapInfoScRspOuterClass {
     }
 
     /**
-     * <code>repeated .SceneMapInfo scene_map_info_list = 14;</code>
+     * <code>repeated .SceneMapInfo scene_map_info_list = 13;</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -109,7 +109,7 @@ public final class GetSceneMapInfoScRspOuterClass {
     }
 
     /**
-     * <code>repeated .SceneMapInfo scene_map_info_list = 14;</code>
+     * <code>repeated .SceneMapInfo scene_map_info_list = 13;</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -123,7 +123,7 @@ public final class GetSceneMapInfoScRspOuterClass {
     }
 
     /**
-     * <code>repeated .SceneMapInfo scene_map_info_list = 14;</code>
+     * <code>repeated .SceneMapInfo scene_map_info_list = 13;</code>
      * @param value the sceneMapInfoList to add
      * @return this
      */
@@ -135,7 +135,7 @@ public final class GetSceneMapInfoScRspOuterClass {
     }
 
     /**
-     * <code>repeated .SceneMapInfo scene_map_info_list = 14;</code>
+     * <code>repeated .SceneMapInfo scene_map_info_list = 13;</code>
      * @param values the sceneMapInfoList to add
      * @return this
      */
@@ -212,12 +212,12 @@ public final class GetSceneMapInfoScRspOuterClass {
     @Override
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeRawByte((byte) 16);
+        output.writeRawByte((byte) 40);
         output.writeUInt32NoTag(retcode);
       }
       if ((bitField0_ & 0x00000002) != 0) {
         for (int i = 0; i < sceneMapInfoList.length(); i++) {
-          output.writeRawByte((byte) 114);
+          output.writeRawByte((byte) 106);
           output.writeMessageNoTag(sceneMapInfoList.get(i));
         }
       }
@@ -242,16 +242,16 @@ public final class GetSceneMapInfoScRspOuterClass {
       int tag = input.readTag();
       while (true) {
         switch (tag) {
-          case 16: {
+          case 40: {
             // retcode
             retcode = input.readUInt32();
             bitField0_ |= 0x00000001;
             tag = input.readTag();
-            if (tag != 114) {
+            if (tag != 106) {
               break;
             }
           }
-          case 114: {
+          case 106: {
             // sceneMapInfoList
             tag = input.readRepeatedMessage(sceneMapInfoList, tag);
             bitField0_ |= 0x00000002;

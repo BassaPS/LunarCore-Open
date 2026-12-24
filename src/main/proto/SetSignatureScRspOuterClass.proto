@@ -6,6 +6,6 @@ option java_outer_classname = "SetSignatureScRspOuterClass";
 option java_multiple_files = false;
 
 message SetSignatureScRsp {
-  optional uint32 retcode = 9;
-  optional string signature = 10;
+  optional uint32 retcode = 6;
+  optional string signature = 5;
 }

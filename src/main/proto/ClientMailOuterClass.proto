@@ -8,14 +8,14 @@ option java_multiple_files = false;
 import "ItemListOuterClass.proto";
 
 message ClientMail {
-  optional .ItemList attachment = 2;
-  optional string content = 3;
-  optional int64 time = 8;
-  optional string title = 9;
-  optional int64 expire_time = 10;
-  repeated string para_list = 11;
-  optional bool is_read = 12;
-  optional uint32 id = 13;
-  optional uint32 template_id = 14;
-  optional string sender = 15;
+  optional .ItemList attachment = 3;
+  optional string content = 14;
+  optional int64 time = 11;
+  optional string title = 4;
+  optional int64 expire_time = 13;
+  repeated string para_list = 9;
+  optional bool is_read = 5;
+  optional uint32 id = 7;
+  optional uint32 template_id = 15;
+  optional string sender = 2;
 }

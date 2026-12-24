@@ -42,6 +42,9 @@ import emu.lunarcore.game.challenge.peak.ChallengePeakProgress;
 import emu.lunarcore.game.challenge.tierce.ChallengeTierceInstance;
 import emu.lunarcore.game.challenge.tierce.ChallengeTierceManager;
 import emu.lunarcore.game.challenge.tierce.ChallengeTierceProgress;
+import emu.lunarcore.game.challenge.horiz.ChallengeHorizInstance;
+import emu.lunarcore.game.challenge.horiz.ChallengeHorizManager;
+import emu.lunarcore.game.challenge.horiz.ChallengeHorizProgress;
 import emu.lunarcore.game.chat.ChatManager;
 import emu.lunarcore.game.chat.ChatMessage;
 import emu.lunarcore.game.enums.PlaneType;
@@ -169,6 +172,8 @@ public class Player implements Tickable, Syncable {
     private transient ChallengePeakManager challengePeakManager;
     private ChallengeTierceProgress challengeTierceProgress;
     private transient ChallengeTierceManager challengeTierceManager;
+    private ChallengeHorizProgress challengeHorizProgress;
+    private transient ChallengeHorizManager challengeHorizManager;
     private GridFightProgress gridFightProgress;
     private transient GridFightManager gridFightManager;
     private RogueProgress rogueProgress;
@@ -311,6 +316,16 @@ public class Player implements Tickable, Syncable {
     public synchronized ChallengeTierceManager getChallengeTierceManager() {
         if (this.challengeTierceManager == null) this.challengeTierceManager = new ChallengeTierceManager(this);
         return this.challengeTierceManager;
+    }
+
+    public synchronized ChallengeHorizProgress getChallengeHorizProgress() {
+        if (this.challengeHorizProgress == null) this.challengeHorizProgress = new ChallengeHorizProgress();
+        return this.challengeHorizProgress;
+    }
+
+    public synchronized ChallengeHorizManager getChallengeHorizManager() {
+        if (this.challengeHorizManager == null) this.challengeHorizManager = new ChallengeHorizManager(this);
+        return this.challengeHorizManager;
     }
 
     /** Currency and its Tierce grant receipt share one Mongo document and one save. */
@@ -1231,7 +1246,8 @@ public class Player implements Tickable, Syncable {
             case Challenge:
                 if (this.getInstance(ChallengeInstance.class) == null
                         && this.getInstance(ChallengePeakInstance.class) == null
-                        && this.getInstance(ChallengeTierceInstance.class) == null) {
+                        && this.getInstance(ChallengeTierceInstance.class) == null
+                        && this.getInstance(ChallengeHorizInstance.class) == null) {
                     return enterScene(GameConstants.CHALLENGE_ENTRANCE, 0, false);
                 }
                 break;
@@ -1406,6 +1422,7 @@ public class Player implements Tickable, Syncable {
         // Rebind a valid saved Peak run before constructing its challenge scene.
         this.getChallengePeakManager().restoreBeforeScene();
         if (this.challengeTierceProgress != null) this.getChallengeTierceManager().restoreBeforeScene();
+        if (this.challengeHorizProgress != null) this.getChallengeHorizManager().restoreBeforeScene();
         if (this.rogueProgress != null) this.getRogueManager().restoreBeforeScene();
         if (this.rogueTournProgress != null) this.getRogueTournManager().restore();
         if (this.gridFightProgress != null) this.getGridFightManager().restoreBeforeScene();
@@ -1459,6 +1476,7 @@ public class Player implements Tickable, Syncable {
         this.lastActiveTime = System.currentTimeMillis() / 1000;
         if (this.rogueManager != null) this.rogueManager.saveRun();
         if (this.challengeTierceManager != null) this.challengeTierceManager.onLogout();
+        if (this.challengeHorizManager != null) this.challengeHorizManager.onLogout();
         if (this.rogueTournManager != null) this.rogueTournManager.saveRun();
         if (this.gridFightManager != null) this.gridFightManager.persist();
     }

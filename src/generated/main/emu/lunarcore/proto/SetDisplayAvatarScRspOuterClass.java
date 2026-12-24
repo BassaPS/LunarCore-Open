@@ -25,7 +25,7 @@ public final class SetDisplayAvatarScRspOuterClass {
     private int retcode;
 
     /**
-     * <code>repeated .DisplayAvatar display_avatar_list = 5;</code>
+     * <code>repeated .DisplayAvatar display_avatar_list = 3;</code>
      */
     private final RepeatedMessage<DisplayAvatarOuterClass.DisplayAvatar> displayAvatarList = RepeatedMessage.newEmptyInstance(DisplayAvatarOuterClass.DisplayAvatar.getFactory());
 
@@ -77,7 +77,7 @@ public final class SetDisplayAvatarScRspOuterClass {
     }
 
     /**
-     * <code>repeated .DisplayAvatar display_avatar_list = 5;</code>
+     * <code>repeated .DisplayAvatar display_avatar_list = 3;</code>
      * @return whether the displayAvatarList field is set
      */
     public boolean hasDisplayAvatarList() {
@@ -85,7 +85,7 @@ public final class SetDisplayAvatarScRspOuterClass {
     }
 
     /**
-     * <code>repeated .DisplayAvatar display_avatar_list = 5;</code>
+     * <code>repeated .DisplayAvatar display_avatar_list = 3;</code>
      * @return this
      */
     public SetDisplayAvatarScRsp clearDisplayAvatarList() {
@@ -95,7 +95,7 @@ public final class SetDisplayAvatarScRspOuterClass {
     }
 
     /**
-     * <code>repeated .DisplayAvatar display_avatar_list = 5;</code>
+     * <code>repeated .DisplayAvatar display_avatar_list = 3;</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -109,7 +109,7 @@ public final class SetDisplayAvatarScRspOuterClass {
     }
 
     /**
-     * <code>repeated .DisplayAvatar display_avatar_list = 5;</code>
+     * <code>repeated .DisplayAvatar display_avatar_list = 3;</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -123,7 +123,7 @@ public final class SetDisplayAvatarScRspOuterClass {
     }
 
     /**
-     * <code>repeated .DisplayAvatar display_avatar_list = 5;</code>
+     * <code>repeated .DisplayAvatar display_avatar_list = 3;</code>
      * @param value the displayAvatarList to add
      * @return this
      */
@@ -135,7 +135,7 @@ public final class SetDisplayAvatarScRspOuterClass {
     }
 
     /**
-     * <code>repeated .DisplayAvatar display_avatar_list = 5;</code>
+     * <code>repeated .DisplayAvatar display_avatar_list = 3;</code>
      * @param values the displayAvatarList to add
      * @return this
      */
@@ -217,7 +217,7 @@ public final class SetDisplayAvatarScRspOuterClass {
       }
       if ((bitField0_ & 0x00000002) != 0) {
         for (int i = 0; i < displayAvatarList.length(); i++) {
-          output.writeRawByte((byte) 42);
+          output.writeRawByte((byte) 26);
           output.writeMessageNoTag(displayAvatarList.get(i));
         }
       }
@@ -247,11 +247,11 @@ public final class SetDisplayAvatarScRspOuterClass {
             retcode = input.readUInt32();
             bitField0_ |= 0x00000001;
             tag = input.readTag();
-            if (tag != 42) {
+            if (tag != 26) {
               break;
             }
           }
-          case 42: {
+          case 26: {
             // displayAvatarList
             tag = input.readRepeatedMessage(displayAvatarList, tag);
             bitField0_ |= 0x00000002;

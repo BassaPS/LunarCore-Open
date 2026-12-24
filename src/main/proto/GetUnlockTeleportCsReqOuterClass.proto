@@ -6,5 +6,5 @@ option java_outer_classname = "GetUnlockTeleportCsReqOuterClass";
 option java_multiple_files = false;
 
 message GetUnlockTeleportCsReq {
-  repeated uint32 entry_id_list = 10 [packed = true];
+  repeated uint32 entry_id_list = 5 [packed = true];
 }

@@ -6,6 +6,6 @@ option java_outer_classname = "EnterSceneCsReqOuterClass";
 option java_multiple_files = false;
 
 message EnterSceneCsReq {
-  optional uint32 entry_id = 3;
-  optional uint32 teleport_id = 12;
+  optional uint32 entry_id = 13;
+  optional uint32 teleport_id = 1;
 }

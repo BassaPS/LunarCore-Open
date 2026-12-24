@@ -6,6 +6,6 @@ option java_outer_classname = "ChangeLineupLeaderScRspOuterClass";
 option java_multiple_files = false;
 
 message ChangeLineupLeaderScRsp {
-  optional uint32 slot = 7;
-  optional uint32 retcode = 10;
+  optional uint32 slot = 15;
+  optional uint32 retcode = 9;
 }

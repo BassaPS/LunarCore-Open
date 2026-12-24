@@ -20,12 +20,12 @@ public final class PropTimelineInfoOuterClass {
     private static final long serialVersionUID = 0L;
 
     /**
-     * <code>optional bool is_inited = 13;</code>
+     * <code>optional bool is_inited = 3;</code>
      */
     private boolean isInited;
 
     /**
-     * <code>optional bytes CBFCAGNBEJB = 15;</code>
+     * <code>optional bytes CBFCAGNBEJB = 10;</code>
      */
     private final RepeatedByte cBFCAGNBEJB = RepeatedByte.newEmptyInstance();
 
@@ -40,7 +40,7 @@ public final class PropTimelineInfoOuterClass {
     }
 
     /**
-     * <code>optional bool is_inited = 13;</code>
+     * <code>optional bool is_inited = 3;</code>
      * @return whether the isInited field is set
      */
     public boolean hasIsInited() {
@@ -48,7 +48,7 @@ public final class PropTimelineInfoOuterClass {
     }
 
     /**
-     * <code>optional bool is_inited = 13;</code>
+     * <code>optional bool is_inited = 3;</code>
      * @return this
      */
     public PropTimelineInfo clearIsInited() {
@@ -58,7 +58,7 @@ public final class PropTimelineInfoOuterClass {
     }
 
     /**
-     * <code>optional bool is_inited = 13;</code>
+     * <code>optional bool is_inited = 3;</code>
      * @return the isInited
      */
     public boolean getIsInited() {
@@ -66,7 +66,7 @@ public final class PropTimelineInfoOuterClass {
     }
 
     /**
-     * <code>optional bool is_inited = 13;</code>
+     * <code>optional bool is_inited = 3;</code>
      * @param value the isInited to set
      * @return this
      */
@@ -77,7 +77,7 @@ public final class PropTimelineInfoOuterClass {
     }
 
     /**
-     * <code>optional bytes CBFCAGNBEJB = 15;</code>
+     * <code>optional bytes CBFCAGNBEJB = 10;</code>
      * @return whether the cBFCAGNBEJB field is set
      */
     public boolean hasCBFCAGNBEJB() {
@@ -85,7 +85,7 @@ public final class PropTimelineInfoOuterClass {
     }
 
     /**
-     * <code>optional bytes CBFCAGNBEJB = 15;</code>
+     * <code>optional bytes CBFCAGNBEJB = 10;</code>
      * @return this
      */
     public PropTimelineInfo clearCBFCAGNBEJB() {
@@ -95,7 +95,7 @@ public final class PropTimelineInfoOuterClass {
     }
 
     /**
-     * <code>optional bytes CBFCAGNBEJB = 15;</code>
+     * <code>optional bytes CBFCAGNBEJB = 10;</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -109,7 +109,7 @@ public final class PropTimelineInfoOuterClass {
     }
 
     /**
-     * <code>optional bytes CBFCAGNBEJB = 15;</code>
+     * <code>optional bytes CBFCAGNBEJB = 10;</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -123,7 +123,7 @@ public final class PropTimelineInfoOuterClass {
     }
 
     /**
-     * <code>optional bytes CBFCAGNBEJB = 15;</code>
+     * <code>optional bytes CBFCAGNBEJB = 10;</code>
      * @param value the cBFCAGNBEJB to add
      * @return this
      */
@@ -134,7 +134,7 @@ public final class PropTimelineInfoOuterClass {
     }
 
     /**
-     * <code>optional bytes CBFCAGNBEJB = 15;</code>
+     * <code>optional bytes CBFCAGNBEJB = 10;</code>
      * @param values the cBFCAGNBEJB to add
      * @return this
      */
@@ -145,7 +145,7 @@ public final class PropTimelineInfoOuterClass {
     }
 
     /**
-     * <code>optional bytes CBFCAGNBEJB = 15;</code>
+     * <code>optional bytes CBFCAGNBEJB = 10;</code>
      * @param values the cBFCAGNBEJB to set
      * @return this
      */
@@ -221,11 +221,11 @@ public final class PropTimelineInfoOuterClass {
     @Override
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeRawByte((byte) 104);
+        output.writeRawByte((byte) 24);
         output.writeBoolNoTag(isInited);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        output.writeRawByte((byte) 122);
+        output.writeRawByte((byte) 82);
         output.writeBytesNoTag(cBFCAGNBEJB);
       }
     }
@@ -249,16 +249,16 @@ public final class PropTimelineInfoOuterClass {
       int tag = input.readTag();
       while (true) {
         switch (tag) {
-          case 104: {
+          case 24: {
             // isInited
             isInited = input.readBool();
             bitField0_ |= 0x00000001;
             tag = input.readTag();
-            if (tag != 122) {
+            if (tag != 82) {
               break;
             }
           }
-          case 122: {
+          case 82: {
             // cBFCAGNBEJB
             input.readBytes(cBFCAGNBEJB);
             bitField0_ |= 0x00000002;

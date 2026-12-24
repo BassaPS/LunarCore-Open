@@ -6,5 +6,5 @@ option java_outer_classname = "SetGameplayBirthdayCsReqOuterClass";
 option java_multiple_files = false;
 
 message SetGameplayBirthdayCsReq {
-  optional uint32 birthday = 4;
+  optional uint32 birthday = 8;
 }

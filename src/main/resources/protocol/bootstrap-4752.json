@@ -1,611 +1,629 @@
-{
-  "game_version": "OSBETAWin4.7.52",
-  "queries": [
-    {
-      "request_id": 45,
-      "response_id": 85,
-      "name": "GetLevelRewardTakenListCsReq",
-      "payload_base64": "",
-      "mode": "readonly"
-    },
-    {
-      "request_id": 559,
-      "response_id": 582,
-      "name": "GetMarkItemListCsReq",
-      "payload_base64": "",
-      "mode": "readonly"
-    },
-    {
-      "request_id": 4526,
-      "response_id": 4578,
-      "name": "PlayerReturnInfoQueryCsReq",
-      "payload_base64": "",
-      "mode": "readonly"
-    },
-    {
-      "request_id": 2959,
-      "response_id": 2982,
-      "name": "GetCurAssistCsReq",
-      "payload_base64": "EgA=",
-      "mode": "readonly"
-    },
-    {
-      "request_id": 6183,
-      "response_id": 6154,
-      "name": "GetAllServerPrefsDataCsReq",
-      "payload_base64": "",
-      "mode": "readonly"
-    },
-    {
-      "request_id": 5613,
-      "response_id": 5637,
-      "name": "GetRogueHandbookDataCsReq",
-      "payload_base64": "YgA=",
-      "mode": "readonly"
-    },
-    {
-      "request_id": 3496,
-      "response_id": 3442,
-      "name": "DailyFirstMeetPamCsReq",
-      "payload_base64": "",
-      "mode": "readonly"
-    },
-    {
-      "request_id": 5783,
-      "response_id": 5754,
-      "name": "GetBattleCollegeDataCsReq",
-      "payload_base64": "",
-      "mode": "readonly"
-    },
-    {
-      "request_id": 2796,
-      "response_id": 2742,
-      "name": "GetNpcStatusCsReq",
-      "payload_base64": "",
-      "mode": "readonly"
-    },
-    {
-      "request_id": 2708,
-      "response_id": 2781,
-      "name": "GetMissionMessageCsReq",
-      "payload_base64": "",
-      "mode": "readonly"
-    },
-    {
-      "request_id": 62,
-      "response_id": 57,
-      "name": "GetSecretKeyInfoCsReq",
-      "payload_base64": "KhUIAlIRMTAxMjA0MjU4MjUzMjk0MDM=",
-      "mode": "readonly"
-    },
-    {
-      "request_id": 6383,
-      "response_id": 6354,
-      "name": "GetHeartDialInfoCsReq",
-      "payload_base64": "",
-      "mode": "readonly"
-    },
-    {
-      "request_id": 29,
-      "response_id": 99,
-      "name": "GetVideoVersionKeyCsReq",
-      "payload_base64": "",
-      "mode": "readonly"
-    },
-    {
-      "request_id": 8106,
-      "response_id": 8119,
-      "name": "SwitchHandDataCsReq",
-      "payload_base64": "",
-      "mode": "readonly"
-    },
-    {
-      "request_id": 173,
-      "response_id": 133,
-      "name": "GetCurBattleInfoCsReq",
-      "payload_base64": "KgA=",
-      "mode": "readonly"
-    },
-    {
-      "request_id": 5883,
-      "response_id": 5854,
-      "name": "HeliobusActivityDataCsReq",
-      "payload_base64": "",
-      "mode": "readonly"
-    },
-    {
-      "request_id": 4836,
-      "response_id": 4830,
-      "name": "GetAetherDivideInfoCsReq",
-      "payload_base64": "",
-      "mode": "readonly"
-    },
-    {
-      "request_id": 8936,
-      "response_id": 8930,
-      "name": "GetCurChallengePeakCsReq",
-      "payload_base64": "",
-      "mode": "readonly"
-    },
-    {
-      "request_id": 8766,
-      "response_id": 8656,
-      "name": "GridFightGetDataCsReq",
-      "payload_base64": "MgA=",
-      "mode": "readonly"
-    },
-    {
-      "request_id": 4138,
-      "response_id": 4198,
-      "name": "CycleScoreRewardGetDataCsReq",
-      "payload_base64": "YgA=",
-      "mode": "readonly"
-    },
-    {
-      "request_id": 9504,
-      "response_id": 9536,
-      "name": "GetAiPamChatInfoCsReq",
-      "payload_base64": "",
-      "mode": "readonly"
-    },
-    {
-      "request_id": 9786,
-      "response_id": 9771,
-      "name": "PixAirGetDataCsReq",
-      "payload_base64": "",
-      "mode": "readonly"
-    },
-    {
-      "request_id": 8971,
-      "response_id": 8997,
-      "name": "GetChallengeTierceControllerCsReq",
-      "payload_base64": "",
-      "mode": "readonly"
-    },
-    {
-      "request_id": 10006,
-      "response_id": 10019,
-      "name": "MechCraftGetDataCsReq",
-      "payload_base64": "",
-      "mode": "readonly"
-    },
-    {
-      "request_id": 9864,
-      "response_id": 9887,
-      "name": "FateRinGetDataCsReq",
-      "payload_base64": "",
-      "mode": "readonly"
-    },
-    {
-      "request_id": 9486,
-      "response_id": 9499,
-      "name": "ChooseDeliveryGetDataCsReq",
-      "payload_base64": "",
-      "mode": "readonly"
-    },
-    {
-      "request_id": 1078,
-      "response_id": 1008,
-      "name": "GetMatchPlayDataCsReq",
-      "payload_base64": "",
-      "mode": "readonly"
-    },
-    {
-      "request_id": 907,
-      "response_id": 991,
-      "name": "GetQuestRecordCsReq",
-      "payload_base64": "",
-      "mode": "readonly"
-    },
-    {
-      "request_id": 4180,
-      "response_id": 4167,
-      "name": "GetPlayerForbidCsReq",
-      "payload_base64": "",
-      "mode": "readonly"
-    },
-    {
-      "request_id": 3683,
-      "response_id": 3654,
-      "name": "GetFightActivityDataCsReq",
-      "payload_base64": "",
-      "mode": "readonly"
-    },
-    {
-      "request_id": 7166,
-      "response_id": 7164,
-      "name": "GetStarFightDataCsReq",
-      "payload_base64": "",
-      "mode": "readonly"
-    },
-    {
-      "request_id": 4683,
-      "response_id": 4654,
-      "name": "GetMultipleDropInfoCsReq",
-      "payload_base64": "",
-      "mode": "readonly"
-    },
-    {
-      "request_id": 4642,
-      "response_id": 4673,
-      "name": "GetPlayerReturnMultiDropInfoCsReq",
-      "payload_base64": "",
-      "mode": "readonly"
-    },
-    {
-      "request_id": 4196,
-      "response_id": 4142,
-      "name": "GetShareDataCsReq",
-      "payload_base64": "",
-      "mode": "readonly"
-    },
-    {
-      "request_id": 7116,
-      "response_id": 7101,
-      "name": "GetEvolveBuildQueryInfoCsReq",
-      "payload_base64": "QgA=",
-      "mode": "readonly"
-    },
-    {
-      "request_id": 9116,
-      "response_id": 9114,
-      "name": "GetActivityHotDataCsReq",
-      "payload_base64": "",
-      "mode": "readonly"
-    },
-    {
-      "request_id": 4783,
-      "response_id": 4754,
-      "name": "GetAlleyInfoCsReq",
-      "payload_base64": "IgBaAGoA",
-      "mode": "readonly"
-    },
-    {
-      "request_id": 4833,
-      "response_id": 4810,
-      "name": "GetAetherDivideChallengeInfoCsReq",
-      "payload_base64": "",
-      "mode": "readonly"
-    },
-    {
-      "request_id": 7216,
-      "response_id": 7201,
-      "name": "ClockParkGetInfoCsReq",
-      "payload_base64": "",
-      "mode": "readonly"
-    },
-    {
-      "request_id": 7591,
-      "response_id": 7578,
-      "name": "MusicRhythmDataCsReq",
-      "payload_base64": "",
-      "mode": "readonly"
-    },
-    {
-      "request_id": 4119,
-      "response_id": 4175,
-      "name": "GetGunPlayDataCsReq",
-      "payload_base64": "",
-      "mode": "readonly"
-    },
-    {
-      "request_id": 7556,
-      "response_id": 7554,
-      "name": "GetTrackPhotoActivityDataCsReq",
-      "payload_base64": "",
-      "mode": "readonly"
-    },
-    {
-      "request_id": 7451,
-      "response_id": 7461,
-      "name": "GetSwordTrainingDataCsReq",
-      "payload_base64": "",
-      "mode": "readonly"
-    },
-    {
-      "request_id": 7266,
-      "response_id": 7251,
-      "name": "GetFightFestDataCsReq",
-      "payload_base64": "",
-      "mode": "readonly"
-    },
-    {
-      "request_id": 4137,
-      "response_id": 4163,
-      "name": "GetSwitchMascotDataCsReq",
-      "payload_base64": "",
-      "mode": "readonly"
-    },
-    {
-      "request_id": 4179,
-      "response_id": 4121,
-      "name": "DifficultyAdjustmentGetDataCsReq",
-      "payload_base64": "",
-      "mode": "readonly"
-    },
-    {
-      "request_id": 9226,
-      "response_id": 9211,
-      "name": "ChimeraDuelGetDataCsReq",
-      "payload_base64": "SgBiAjIA",
-      "mode": "readonly"
-    },
-    {
-      "request_id": 9586,
-      "response_id": 9571,
-      "name": "ChenLingGetDataCsReq",
-      "payload_base64": "IgdqAHIA2j0AWgA=",
-      "mode": "readonly"
-    },
-    {
-      "request_id": 8276,
-      "response_id": 8289,
-      "name": "MarbleGetDataCsReq",
-      "payload_base64": "",
-      "mode": "readonly"
-    },
-    {
-      "request_id": 2261,
-      "response_id": 2262,
-      "name": "GetFiveDimGameDataCsReq",
-      "payload_base64": "",
-      "mode": "readonly"
-    },
-    {
-      "request_id": 8374,
-      "response_id": 8375,
-      "name": "GetRechargeBenefitInfoCsReq",
-      "payload_base64": "",
-      "mode": "readonly"
-    },
-    {
-      "request_id": 9264,
-      "response_id": 9287,
-      "name": "GetDiceCombatSystemDataCsReq",
-      "payload_base64": "",
-      "mode": "readonly"
-    },
-    {
-      "request_id": 9016,
-      "response_id": 9001,
-      "name": "GetHipplenDataCsReq",
-      "payload_base64": "",
-      "mode": "readonly"
-    },
-    {
-      "request_id": 6586,
-      "response_id": 6587,
-      "name": "GetLocalLegendDataCsReq",
-      "payload_base64": "",
-      "mode": "readonly"
-    },
-    {
-      "request_id": 9556,
-      "response_id": 9569,
-      "name": "GetActiveActivityDataCsReq",
-      "payload_base64": "",
-      "mode": "readonly"
-    },
-    {
-      "request_id": 9768,
-      "response_id": 9701,
-      "name": "SocialPlayGetDataCsReq",
-      "payload_base64": "GggaACIAWgB6AFoCUgA=",
-      "mode": "readonly"
-    },
-    {
-      "request_id": 9748,
-      "response_id": 9685,
-      "name": "SocialPlayGetOnlineRoomDataCsReq",
-      "payload_base64": "",
-      "mode": "readonly"
-    },
-    {
-      "request_id": 9341,
-      "response_id": 9328,
-      "name": "GetExpeditionBattleDataCsReq",
-      "payload_base64": "",
-      "mode": "readonly"
-    },
-    {
-      "request_id": 6783,
-      "response_id": 6754,
-      "name": "SpaceZooDataCsReq",
-      "payload_base64": "",
-      "mode": "readonly"
-    },
-    {
-      "request_id": 2688,
-      "response_id": 2700,
-      "name": "GetMaterialSubmitActivityDataCsReq",
-      "payload_base64": "",
-      "mode": "readonly"
-    },
-    {
-      "request_id": 2516,
-      "response_id": 2501,
-      "name": "GetExpeditionDataCsReq",
-      "payload_base64": "",
-      "mode": "readonly"
-    },
-    {
-      "request_id": 6483,
-      "response_id": 6454,
-      "name": "TravelBrochureGetDataCsReq",
-      "payload_base64": "",
-      "mode": "readonly"
-    },
-    {
-      "request_id": 6946,
-      "response_id": 6959,
-      "name": "RaidCollectionDataCsReq",
-      "payload_base64": "",
-      "mode": "readonly"
-    },
-    {
-      "request_id": 2236,
-      "response_id": 2230,
-      "name": "GetRaidInfoCsReq",
-      "payload_base64": "",
-      "mode": "readonly"
-    },
-    {
-      "request_id": 2683,
-      "response_id": 2654,
-      "name": "GetLoginActivityCsReq",
-      "payload_base64": "",
-      "mode": "readonly"
-    },
-    {
-      "request_id": 2680,
-      "response_id": 2667,
-      "name": "GetTrialActivityDataCsReq",
-      "payload_base64": "",
-      "mode": "readonly"
-    },
-    {
-      "request_id": 4383,
-      "response_id": 4354,
-      "name": "GetMuseumInfoCsReq",
-      "payload_base64": "",
-      "mode": "readonly"
-    },
-    {
-      "request_id": 6966,
-      "response_id": 6979,
-      "name": "GetTelevisionActivityDataCsReq",
-      "payload_base64": "",
-      "mode": "readonly"
-    },
-    {
-      "request_id": 3707,
-      "response_id": 3791,
-      "name": "GetTrainVisitorRegisterCsReq",
-      "payload_base64": "",
-      "mode": "readonly"
-    },
-    {
-      "request_id": 4283,
-      "response_id": 4254,
-      "name": "GetBoxingClubInfoCsReq",
-      "payload_base64": "",
-      "mode": "readonly"
-    },
-    {
-      "request_id": 3969,
-      "response_id": 3904,
-      "name": "GetLoginChatInfoCsReq",
-      "payload_base64": "",
-      "mode": "readonly"
-    },
-    {
-      "request_id": 3907,
-      "response_id": 3991,
-      "name": "GetChatFriendHistoryCsReq",
-      "payload_base64": "",
-      "mode": "readonly"
-    },
-    {
-      "request_id": 7155,
-      "response_id": 7151,
-      "name": "GetFeverTimeActivityDataCsReq",
-      "payload_base64": "",
-      "mode": "readonly"
-    },
-    {
-      "request_id": 8956,
-      "response_id": 8969,
-      "name": "GetRelicBoxDataCsReq",
-      "payload_base64": "",
-      "mode": "readonly"
-    },
-    {
-      "request_id": 7566,
-      "response_id": 7564,
-      "name": "GetSummonActivityDataCsReq",
-      "payload_base64": "",
-      "mode": "readonly"
-    },
-    {
-      "request_id": 8146,
-      "response_id": 8159,
-      "name": "TarotBookGetDataCsReq",
-      "payload_base64": "",
-      "mode": "readonly"
-    },
-    {
-      "request_id": 9193,
-      "response_id": 9156,
-      "name": "LimaoNewsGetDataCsReq",
-      "payload_base64": "",
-      "mode": "readonly"
-    },
-    {
-      "request_id": 9986,
-      "response_id": 9999,
-      "name": "B51RacingGetDataCsReq",
-      "payload_base64": "",
-      "mode": "readonly"
-    },
-    {
-      "request_id": 8998,
-      "response_id": 8982,
-      "name": "GetChallengeTierceDataCsReq",
-      "payload_base64": "",
-      "mode": "readonly"
-    },
-    {
-      "request_id": 9971,
-      "response_id": 9958,
-      "name": "TeamTowersGetDataCsReq",
-      "payload_base64": "",
-      "mode": "readonly"
-    },
-    {
-      "request_id": 10266,
-      "response_id": 10279,
-      "name": "VoracityInvasionGetDataCsReq",
-      "payload_base64": "",
-      "mode": "readonly"
-    },
-    {
-      "request_id": 10666,
-      "response_id": 10679,
-      "name": "JHMLDIGIOKD",
-      "payload_base64": "",
-      "mode": "readonly"
-    },
-    {
-      "request_id": 10051,
-      "response_id": 10038,
-      "name": "BlindBoxGetDataCsReq",
-      "payload_base64": "",
-      "mode": "readonly"
-    },
-    {
-      "request_id": 10186,
-      "response_id": 10199,
-      "name": "PetMarbleGetDataCsReq",
-      "payload_base64": "IgA=",
-      "mode": "readonly"
-    },
-    {
-      "request_id": 1213,
-      "response_id": 1237,
-      "name": "UpdateTrackMainMissionCsReq",
-      "payload_base64": "",
-      "mode": "tracking"
-    }
-  ],
-  "ignored_notifications": [
-    7176,
-    2265,
-    9092,
-    9059,
-    10286,
-    10604,
-    10646
-  ],
-  "catalog_sha256": "e7d012b8d30475bccf46558e33033f9d2aff0b285c984102a76d4c32e4f3ffb4",
-  "tracking_policy": "Current session UI pointer only; no persisted mission progress or rewards. Exact native1213/1237 tags checked against v4752-partial-17."
+﻿{
+    "game_version":  "OSBETAWin4.8.51",
+    "queries":  [
+                    {
+                        "request_id":  45,
+                        "response_id":  11,
+                        "name":  "GetLevelRewardTakenListCsReq",
+                        "payload_base64":  "",
+                        "mode":  "readonly"
+                    },
+                    {
+                        "request_id":  594,
+                        "response_id":  572,
+                        "name":  "GetMarkItemListCsReq",
+                        "payload_base64":  "",
+                        "mode":  "readonly"
+                    },
+                    {
+                        "request_id":  4503,
+                        "response_id":  4542,
+                        "name":  "PlayerReturnInfoQueryCsReq",
+                        "payload_base64":  "",
+                        "mode":  "readonly"
+                    },
+                    {
+                        "request_id":  2994,
+                        "response_id":  2972,
+                        "name":  "GetCurAssistCsReq",
+                        "payload_base64":  "",
+                        "mode":  "readonly"
+                    },
+                    {
+                        "request_id":  6108,
+                        "response_id":  6101,
+                        "name":  "GetAllServerPrefsDataCsReq",
+                        "payload_base64":  "",
+                        "mode":  "readonly"
+                    },
+                    {
+                        "request_id":  5633,
+                        "response_id":  5629,
+                        "name":  "GetRogueHandbookDataCsReq",
+                        "payload_base64":  "",
+                        "mode":  "readonly"
+                    },
+                    {
+                        "request_id":  3416,
+                        "response_id":  3488,
+                        "name":  "DailyFirstMeetPamCsReq",
+                        "payload_base64":  "",
+                        "mode":  "readonly"
+                    },
+                    {
+                        "request_id":  5708,
+                        "response_id":  5701,
+                        "name":  "GetBattleCollegeDataCsReq",
+                        "payload_base64":  "",
+                        "mode":  "readonly"
+                    },
+                    {
+                        "request_id":  2716,
+                        "response_id":  2788,
+                        "name":  "GetNpcStatusCsReq",
+                        "payload_base64":  "",
+                        "mode":  "readonly"
+                    },
+                    {
+                        "request_id":  2712,
+                        "response_id":  2774,
+                        "name":  "GetMissionMessageCsReq",
+                        "payload_base64":  "",
+                        "mode":  "readonly"
+                    },
+                    {
+                        "request_id":  38,
+                        "response_id":  50,
+                        "name":  "GetSecretKeyInfoCsReq",
+                        "payload_base64":  "",
+                        "mode":  "readonly"
+                    },
+                    {
+                        "request_id":  6308,
+                        "response_id":  6301,
+                        "name":  "GetHeartDialInfoCsReq",
+                        "payload_base64":  "",
+                        "mode":  "readonly"
+                    },
+                    {
+                        "request_id":  44,
+                        "response_id":  93,
+                        "name":  "GetVideoVersionKeyCsReq",
+                        "payload_base64":  "",
+                        "mode":  "readonly"
+                    },
+                    {
+                        "request_id":  8119,
+                        "response_id":  8114,
+                        "name":  "SwitchHandDataCsReq",
+                        "payload_base64":  "",
+                        "mode":  "readonly"
+                    },
+                    {
+                        "request_id":  160,
+                        "response_id":  104,
+                        "name":  "GetCurBattleInfoCsReq",
+                        "payload_base64":  "",
+                        "mode":  "readonly"
+                    },
+                    {
+                        "request_id":  5808,
+                        "response_id":  5801,
+                        "name":  "HeliobusActivityDataCsReq",
+                        "payload_base64":  "",
+                        "mode":  "readonly"
+                    },
+                    {
+                        "request_id":  4849,
+                        "response_id":  4803,
+                        "name":  "GetAetherDivideInfoCsReq",
+                        "payload_base64":  "",
+                        "mode":  "readonly"
+                    },
+                    {
+                        "request_id":  8949,
+                        "response_id":  8903,
+                        "name":  "GetCurChallengePeakCsReq",
+                        "payload_base64":  "",
+                        "mode":  "readonly"
+                    },
+                    {
+                        "request_id":  8543,
+                        "response_id":  8704,
+                        "name":  "GridFightGetDataCsReq",
+                        "payload_base64":  "",
+                        "mode":  "readonly"
+                    },
+                    {
+                        "request_id":  4117,
+                        "response_id":  4122,
+                        "name":  "CycleScoreRewardGetDataCsReq",
+                        "payload_base64":  "",
+                        "mode":  "readonly"
+                    },
+                    {
+                        "request_id":  9524,
+                        "response_id":  9549,
+                        "name":  "GetAiPamChatInfoCsReq",
+                        "payload_base64":  "",
+                        "mode":  "readonly"
+                    },
+                    {
+                        "request_id":  9788,
+                        "response_id":  9820,
+                        "name":  "PixAirGetDataCsReq",
+                        "payload_base64":  "",
+                        "mode":  "readonly"
+                    },
+                    {
+                        "request_id":  8978,
+                        "response_id":  8991,
+                        "name":  "GetChallengeTierceControllerCsReq",
+                        "payload_base64":  "",
+                        "mode":  "readonly"
+                    },
+                    {
+                        "request_id":  10019,
+                        "response_id":  10014,
+                        "name":  "MechCraftGetDataCsReq",
+                        "payload_base64":  "",
+                        "mode":  "readonly"
+                    },
+                    {
+                        "request_id":  9900,
+                        "response_id":  9878,
+                        "name":  "FateRinGetDataCsReq",
+                        "payload_base64":  "",
+                        "mode":  "readonly"
+                    },
+                    {
+                        "request_id":  9499,
+                        "response_id":  9494,
+                        "name":  "ChooseDeliveryGetDataCsReq",
+                        "payload_base64":  "",
+                        "mode":  "readonly"
+                    },
+                    {
+                        "request_id":  1042,
+                        "response_id":  1012,
+                        "name":  "GetMatchPlayDataCsReq",
+                        "payload_base64":  "",
+                        "mode":  "readonly"
+                    },
+                    {
+                        "request_id":  946,
+                        "response_id":  995,
+                        "name":  "GetQuestRecordCsReq",
+                        "payload_base64":  "",
+                        "mode":  "readonly"
+                    },
+                    {
+                        "request_id":  4123,
+                        "response_id":  4107,
+                        "name":  "GetPlayerForbidCsReq",
+                        "payload_base64":  "",
+                        "mode":  "readonly"
+                    },
+                    {
+                        "request_id":  3608,
+                        "response_id":  3601,
+                        "name":  "GetFightActivityDataCsReq",
+                        "payload_base64":  "",
+                        "mode":  "readonly"
+                    },
+                    {
+                        "request_id":  7165,
+                        "response_id":  7170,
+                        "name":  "GetStarFightDataCsReq",
+                        "payload_base64":  "",
+                        "mode":  "readonly"
+                    },
+                    {
+                        "request_id":  4608,
+                        "response_id":  4601,
+                        "name":  "GetMultipleDropInfoCsReq",
+                        "payload_base64":  "",
+                        "mode":  "readonly"
+                    },
+                    {
+                        "request_id":  4688,
+                        "response_id":  4660,
+                        "name":  "GetPlayerReturnMultiDropInfoCsReq",
+                        "payload_base64":  "",
+                        "mode":  "readonly"
+                    },
+                    {
+                        "request_id":  4116,
+                        "response_id":  4188,
+                        "name":  "GetShareDataCsReq",
+                        "payload_base64":  "",
+                        "mode":  "readonly"
+                    },
+                    {
+                        "request_id":  7118,
+                        "response_id":  7150,
+                        "name":  "GetEvolveBuildQueryInfoCsReq",
+                        "payload_base64":  "",
+                        "mode":  "readonly"
+                    },
+                    {
+                        "request_id":  9115,
+                        "response_id":  9120,
+                        "name":  "GetActivityHotDataCsReq",
+                        "payload_base64":  "",
+                        "mode":  "readonly"
+                    },
+                    {
+                        "request_id":  4708,
+                        "response_id":  4701,
+                        "name":  "GetAlleyInfoCsReq",
+                        "payload_base64":  "",
+                        "mode":  "readonly"
+                    },
+                    {
+                        "request_id":  4829,
+                        "response_id":  4813,
+                        "name":  "GetAetherDivideChallengeInfoCsReq",
+                        "payload_base64":  "",
+                        "mode":  "readonly"
+                    },
+                    {
+                        "request_id":  7218,
+                        "response_id":  7250,
+                        "name":  "ClockParkGetInfoCsReq",
+                        "payload_base64":  "",
+                        "mode":  "readonly"
+                    },
+                    {
+                        "request_id":  7599,
+                        "response_id":  7600,
+                        "name":  "MusicRhythmDataCsReq",
+                        "payload_base64":  "",
+                        "mode":  "readonly"
+                    },
+                    {
+                        "request_id":  4106,
+                        "response_id":  4157,
+                        "name":  "GetGunPlayDataCsReq",
+                        "payload_base64":  "",
+                        "mode":  "readonly"
+                    },
+                    {
+                        "request_id":  7555,
+                        "response_id":  7560,
+                        "name":  "GetTrackPhotoActivityDataCsReq",
+                        "payload_base64":  "",
+                        "mode":  "readonly"
+                    },
+                    {
+                        "request_id":  7500,
+                        "response_id":  7459,
+                        "name":  "GetSwordTrainingDataCsReq",
+                        "payload_base64":  "",
+                        "mode":  "readonly"
+                    },
+                    {
+                        "request_id":  7268,
+                        "response_id":  7300,
+                        "name":  "GetFightFestDataCsReq",
+                        "payload_base64":  "",
+                        "mode":  "readonly"
+                    },
+                    {
+                        "request_id":  4129,
+                        "response_id":  4165,
+                        "name":  "GetSwitchMascotDataCsReq",
+                        "payload_base64":  "",
+                        "mode":  "readonly"
+                    },
+                    {
+                        "request_id":  4125,
+                        "response_id":  4151,
+                        "name":  "DifficultyAdjustmentGetDataCsReq",
+                        "payload_base64":  "",
+                        "mode":  "readonly"
+                    },
+                    {
+                        "request_id":  9228,
+                        "response_id":  9260,
+                        "name":  "ChimeraDuelGetDataCsReq",
+                        "payload_base64":  "",
+                        "mode":  "readonly"
+                    },
+                    {
+                        "request_id":  9588,
+                        "response_id":  9620,
+                        "name":  "ChenLingGetDataCsReq",
+                        "payload_base64":  "",
+                        "mode":  "readonly"
+                    },
+                    {
+                        "request_id":  8289,
+                        "response_id":  8284,
+                        "name":  "MarbleGetDataCsReq",
+                        "payload_base64":  "",
+                        "mode":  "readonly"
+                    },
+                    {
+                        "request_id":  2275,
+                        "response_id":  2256,
+                        "name":  "GetFiveDimGameDataCsReq",
+                        "payload_base64":  "",
+                        "mode":  "readonly"
+                    },
+                    {
+                        "request_id":  8380,
+                        "response_id":  8368,
+                        "name":  "GetRechargeBenefitInfoCsReq",
+                        "payload_base64":  "",
+                        "mode":  "readonly"
+                    },
+                    {
+                        "request_id":  9300,
+                        "response_id":  9278,
+                        "name":  "GetDiceCombatSystemDataCsReq",
+                        "payload_base64":  "",
+                        "mode":  "readonly"
+                    },
+                    {
+                        "request_id":  9018,
+                        "response_id":  9050,
+                        "name":  "GetHipplenDataCsReq",
+                        "payload_base64":  "",
+                        "mode":  "readonly"
+                    },
+                    {
+                        "request_id":  6600,
+                        "response_id":  6581,
+                        "name":  "GetLocalLegendDataCsReq",
+                        "payload_base64":  "",
+                        "mode":  "readonly"
+                    },
+                    {
+                        "request_id":  9569,
+                        "response_id":  9564,
+                        "name":  "GetActiveActivityDataCsReq",
+                        "payload_base64":  "",
+                        "mode":  "readonly"
+                    },
+                    {
+                        "request_id":  9685,
+                        "response_id":  9687,
+                        "name":  "SocialPlayGetDataCsReq",
+                        "payload_base64":  "",
+                        "mode":  "readonly"
+                    },
+                    {
+                        "request_id":  9746,
+                        "response_id":  9716,
+                        "name":  "SocialPlayGetOnlineRoomDataCsReq",
+                        "payload_base64":  "",
+                        "mode":  "readonly"
+                    },
+                    {
+                        "request_id":  9349,
+                        "response_id":  9350,
+                        "name":  "GetExpeditionBattleDataCsReq",
+                        "payload_base64":  "",
+                        "mode":  "readonly"
+                    },
+                    {
+                        "request_id":  6708,
+                        "response_id":  6701,
+                        "name":  "SpaceZooDataCsReq",
+                        "payload_base64":  "",
+                        "mode":  "readonly"
+                    },
+                    {
+                        "request_id":  2700,
+                        "response_id":  2621,
+                        "name":  "GetMaterialSubmitActivityDataCsReq",
+                        "payload_base64":  "",
+                        "mode":  "readonly"
+                    },
+                    {
+                        "request_id":  2518,
+                        "response_id":  2550,
+                        "name":  "GetExpeditionDataCsReq",
+                        "payload_base64":  "",
+                        "mode":  "readonly"
+                    },
+                    {
+                        "request_id":  6408,
+                        "response_id":  6401,
+                        "name":  "TravelBrochureGetDataCsReq",
+                        "payload_base64":  "",
+                        "mode":  "readonly"
+                    },
+                    {
+                        "request_id":  6959,
+                        "response_id":  6954,
+                        "name":  "RaidCollectionDataCsReq",
+                        "payload_base64":  "",
+                        "mode":  "readonly"
+                    },
+                    {
+                        "request_id":  2249,
+                        "response_id":  2203,
+                        "name":  "GetRaidInfoCsReq",
+                        "payload_base64":  "",
+                        "mode":  "readonly"
+                    },
+                    {
+                        "request_id":  2608,
+                        "response_id":  2601,
+                        "name":  "GetLoginActivityCsReq",
+                        "payload_base64":  "",
+                        "mode":  "readonly"
+                    },
+                    {
+                        "request_id":  2623,
+                        "response_id":  2607,
+                        "name":  "GetTrialActivityDataCsReq",
+                        "payload_base64":  "",
+                        "mode":  "readonly"
+                    },
+                    {
+                        "request_id":  4308,
+                        "response_id":  4301,
+                        "name":  "GetMuseumInfoCsReq",
+                        "payload_base64":  "",
+                        "mode":  "readonly"
+                    },
+                    {
+                        "request_id":  6979,
+                        "response_id":  6974,
+                        "name":  "GetTelevisionActivityDataCsReq",
+                        "payload_base64":  "",
+                        "mode":  "readonly"
+                    },
+                    {
+                        "request_id":  3746,
+                        "response_id":  3795,
+                        "name":  "GetTrainVisitorRegisterCsReq",
+                        "payload_base64":  "",
+                        "mode":  "readonly"
+                    },
+                    {
+                        "request_id":  4208,
+                        "response_id":  4201,
+                        "name":  "GetBoxingClubInfoCsReq",
+                        "payload_base64":  "",
+                        "mode":  "readonly"
+                    },
+                    {
+                        "request_id":  3954,
+                        "response_id":  3975,
+                        "name":  "GetLoginChatInfoCsReq",
+                        "payload_base64":  "",
+                        "mode":  "readonly"
+                    },
+                    {
+                        "request_id":  3946,
+                        "response_id":  3995,
+                        "name":  "GetChatFriendHistoryCsReq",
+                        "payload_base64":  "",
+                        "mode":  "readonly"
+                    },
+                    {
+                        "request_id":  7158,
+                        "response_id":  7154,
+                        "name":  "GetFeverTimeActivityDataCsReq",
+                        "payload_base64":  "",
+                        "mode":  "readonly"
+                    },
+                    {
+                        "request_id":  8969,
+                        "response_id":  8964,
+                        "name":  "GetRelicBoxDataCsReq",
+                        "payload_base64":  "",
+                        "mode":  "readonly"
+                    },
+                    {
+                        "request_id":  7565,
+                        "response_id":  7570,
+                        "name":  "GetSummonActivityDataCsReq",
+                        "payload_base64":  "",
+                        "mode":  "readonly"
+                    },
+                    {
+                        "request_id":  8159,
+                        "response_id":  8154,
+                        "name":  "TarotBookGetDataCsReq",
+                        "payload_base64":  "",
+                        "mode":  "readonly"
+                    },
+                    {
+                        "request_id":  9179,
+                        "response_id":  9170,
+                        "name":  "LimaoNewsGetDataCsReq",
+                        "payload_base64":  "",
+                        "mode":  "readonly"
+                    },
+                    {
+                        "request_id":  9999,
+                        "response_id":  9994,
+                        "name":  "B51RacingGetDataCsReq",
+                        "payload_base64":  "",
+                        "mode":  "readonly"
+                    },
+                    {
+                        "request_id":  8986,
+                        "response_id":  8979,
+                        "name":  "GetChallengeTierceDataCsReq",
+                        "payload_base64":  "",
+                        "mode":  "readonly"
+                    },
+                    {
+                        "request_id":  9979,
+                        "response_id":  9980,
+                        "name":  "TeamTowersGetDataCsReq",
+                        "payload_base64":  "",
+                        "mode":  "readonly"
+                    },
+                    {
+                        "request_id":  10279,
+                        "response_id":  10274,
+                        "name":  "VoracityInvasionGetDataCsReq",
+                        "payload_base64":  "",
+                        "mode":  "readonly"
+                    },
+                    {
+                        "request_id":  10679,
+                        "response_id":  10674,
+                        "name":  "JHMLDIGIOKD",
+                        "payload_base64":  "",
+                        "mode":  "readonly"
+                    },
+                    {
+                        "request_id":  10059,
+                        "response_id":  10060,
+                        "name":  "BlindBoxGetDataCsReq",
+                        "payload_base64":  "",
+                        "mode":  "readonly"
+                    },
+                    {
+                        "request_id":  10199,
+                        "response_id":  10194,
+                        "name":  "PetMarbleGetDataCsReq",
+                        "payload_base64":  "",
+                        "mode":  "readonly"
+                    },
+                    {
+                        "request_id":  6999,
+                        "response_id":  6994,
+                        "name":  "GetDrinkMakerDataCsReq",
+                        "payload_base64":  "",
+                        "mode":  "readonly"
+                    },
+                    {
+                        "request_id":  8179,
+                        "response_id":  8174,
+                        "name":  "ChimeraGetDataCsReq",
+                        "payload_base64":  "",
+                        "mode":  "readonly"
+                    },
+                    {
+                        "request_id":  1233,
+                        "response_id":  1229,
+                        "name":  "UpdateTrackMainMissionCsReq",
+                        "payload_base64":  "",
+                        "mode":  "tracking"
+                    }
+                ],
+    "ignored_notifications":  [
+                                  1474,
+                                  7175,
+                                  2271,
+                                  9086,
+                                  9069,
+                                  10299,
+                                  10640,
+                                  10659,
+                                  9091,
+                                  10872,
+                                  11019
+                              ],
+    "catalog_sha256":  "e7d012b8d30475bccf46558e33033f9d2aff0b285c984102a76d4c32e4f3ffb4",
+    "tracking_policy":  "Current session UI pointer only; no persisted mission progress or rewards. Exact native1213/1237 tags checked against v4752-partial-17."
 }

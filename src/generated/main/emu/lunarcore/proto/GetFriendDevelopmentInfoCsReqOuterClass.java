@@ -19,7 +19,7 @@ public final class GetFriendDevelopmentInfoCsReqOuterClass {
     private static final long serialVersionUID = 0L;
 
     /**
-     * <code>optional uint32 uid = 14;</code>
+     * <code>optional uint32 uid = 9;</code>
      */
     private int uid;
 
@@ -34,7 +34,7 @@ public final class GetFriendDevelopmentInfoCsReqOuterClass {
     }
 
     /**
-     * <code>optional uint32 uid = 14;</code>
+     * <code>optional uint32 uid = 9;</code>
      * @return whether the uid field is set
      */
     public boolean hasUid() {
@@ -42,7 +42,7 @@ public final class GetFriendDevelopmentInfoCsReqOuterClass {
     }
 
     /**
-     * <code>optional uint32 uid = 14;</code>
+     * <code>optional uint32 uid = 9;</code>
      * @return this
      */
     public GetFriendDevelopmentInfoCsReq clearUid() {
@@ -52,7 +52,7 @@ public final class GetFriendDevelopmentInfoCsReqOuterClass {
     }
 
     /**
-     * <code>optional uint32 uid = 14;</code>
+     * <code>optional uint32 uid = 9;</code>
      * @return the uid
      */
     public int getUid() {
@@ -60,7 +60,7 @@ public final class GetFriendDevelopmentInfoCsReqOuterClass {
     }
 
     /**
-     * <code>optional uint32 uid = 14;</code>
+     * <code>optional uint32 uid = 9;</code>
      * @param value the uid to set
      * @return this
      */
@@ -129,7 +129,7 @@ public final class GetFriendDevelopmentInfoCsReqOuterClass {
     @Override
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeRawByte((byte) 112);
+        output.writeRawByte((byte) 72);
         output.writeUInt32NoTag(uid);
       }
     }
@@ -150,7 +150,7 @@ public final class GetFriendDevelopmentInfoCsReqOuterClass {
       int tag = input.readTag();
       while (true) {
         switch (tag) {
-          case 112: {
+          case 72: {
             // uid
             uid = input.readUInt32();
             bitField0_ |= 0x00000001;

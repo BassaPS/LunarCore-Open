@@ -87,6 +87,8 @@ public final class ChallengePeakGameData {
         HashSet<Integer> used = new HashSet<>();
         for (var challenge : GameData.getChallengeExcelMap()) addFloor(used, challenge.getMapEntranceID());
         for (Arena arena : result.values()) addFloor(used, arena.entranceId());
+        // Reserve ChallengeHoriz arena floor (30150001) so Peak never steals it.
+        used.add(30150001);
         List<Group> missing = groups().stream().filter(group -> !result.containsKey(group.BossLevelID))
                 .sorted(Comparator.comparingInt((Group group) -> group.ID).reversed()).toList();
         if (missing.isEmpty()) return;

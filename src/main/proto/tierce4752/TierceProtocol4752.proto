@@ -5,19 +5,19 @@ option java_package = "emu.lunarcore.proto.tierce4752";
 option java_outer_classname = "TierceProtocol4752";
 
 message AHCLMAGAHPN {
-  MotionInfo motion = 1;
-  uint32 entity_id = 7;
+  MotionInfo motion = 6;
+  uint32 entity_id = 10;
 }
 
 message APKENKIDMGC {
-  uint32 PBJPEOEDEDF = 2;
-  repeated DAAKGEDPPJJ GMGPFAIONNG = 13;
+  uint32 PBJPEOEDEDF = 5;
+  repeated DAAKGEDPPJJ GMGPFAIONNG = 4;
 }
 
 message AvatarIdentifier {
-  AvatarType avatar_type = 7;
-  uint32 assist_uid = 10;
-  uint32 id = 13;
+  AvatarType avatar_type = 11;
+  uint32 assist_uid = 7;
+  uint32 id = 12;
 }
 
 enum AvatarType {
@@ -34,19 +34,19 @@ enum AvatarType {
 }
 
 message BGFLAKMOIGC {
-  bool JJMKAHIBDBH = 12;
-  bool AMICPGOIHLL = 13;
+  bool JJMKAHIBDBH = 7;
+  bool AMICPGOIHLL = 10;
 }
 
 message BHPBJOMBCAD {
-  bool NOALGKCLDHF = 4;
-  repeated NEJPAGJBMDA IJKIBLJEGGE = 5;
-  uint32 group_id = 9;
+  bool NOALGKCLDHF = 11;
+  repeated NEJPAGJBMDA IJKIBLJEGGE = 6;
+  uint32 group_id = 13;
 }
 
 message BLPHONLBNBO {
-  uint32 group_id = 8;
-  uint32 instance_id = 14;
+  uint32 group_id = 5;
+  uint32 instance_id = 7;
 }
 
 enum BattleEndStatus {
@@ -63,14 +63,14 @@ message BattleTarget {
 }
 
 message BuffInfo {
-  uint32 base_avatar_id = 1;
-  uint32 buff_summon_entity_id = 6;
+  uint32 base_avatar_id = 14;
+  uint32 buff_summon_entity_id = 4;
   uint32 level = 8;
-  map<string, float> dynamic_values = 9;
-  float life_time = 11;
-  uint64 add_time_ms = 13;
-  uint32 count = 14;
-  uint32 buff_id = 15;
+  map<string, float> dynamic_values = 5;
+  float life_time = 12;
+  uint64 add_time_ms = 1;
+  uint32 count = 6;
+  uint32 buff_id = 7;
 }
 
 enum CBPDACMBHGL {
@@ -110,145 +110,145 @@ message ChallengeBossRelicInfo {
 }
 
 message ChallengeTierceChallengeInfo {
-  repeated LineupInfo lineup_list = 3;
-  ChallengeTiercePendingStageSettle IIHFEDLHOPI = 4;
-  uint32 challenge_id = 5;
+  repeated LineupInfo lineup_list = 9;
+  ChallengeTiercePendingStageSettle IIHFEDLHOPI = 14;
+  uint32 challenge_id = 4;
   uint32 stage_index = 7;
-  bool is_single_stage = 13;
+  bool is_single_stage = 3;
 }
 
 message ChallengeTierceData {
-  repeated ChallengeTierceStageInfo stage_info_list = 4;
-  ChallengeTierceRecord record = 5;
-  bool is_passed = 6;
-  uint32 challenge_id = 9;
-  repeated ChallengeTierceStageData result_list = 13;
-  repeated uint32 finished_target_list = 14;
+  repeated ChallengeTierceStageInfo stage_info_list = 12;
+  ChallengeTierceRecord record = 13;
+  bool is_passed = 7;
+  uint32 challenge_id = 15;
+  repeated ChallengeTierceStageData result_list = 14;
+  repeated uint32 finished_target_list = 10;
 }
 
 message ChallengeTierceMedal {
-  uint32 group_id = 11;
+  uint32 group_id = 13;
 }
 
 message ChallengeTiercePendingStageSettle {
-  uint32 MMCPICGKOGD = 5;
-  uint32 OPNPMBJDKNB = 11;
-  uint32 NEDGGMGMLGO = 14;
-  uint32 EKKLCBKNAED = 785;
-  uint32 DPDNPCBNENI = 1114;
-  uint32 BIEPFFBBJHG = 1289;
+  uint32 MMCPICGKOGD = 2;
+  uint32 OPNPMBJDKNB = 7;
+  uint32 NEDGGMGMLGO = 11;
+  uint32 EKKLCBKNAED = 1105;
+  uint32 DPDNPCBNENI = 1880;
+  uint32 BIEPFFBBJHG = 209;
 }
 
 message ChallengeTierceRecord {
-  uint32 total_score = 9;
-  uint32 used_cycle_count = 11;
+  uint32 total_score = 6;
+  uint32 used_cycle_count = 13;
 }
 
 message ChallengeTierceRecordInfo {
-  repeated uint32 finished_target_list = 1;
-  bool is_passed = 2;
-  repeated ChallengeTierceStageRecord result_list = 9;
-  uint32 challenge_id = 14;
+  repeated uint32 finished_target_list = 9;
+  bool is_passed = 12;
+  repeated ChallengeTierceStageRecord result_list = 5;
+  uint32 challenge_id = 11;
 }
 
 message ChallengeTierceReward {
-  ItemList reward = 4;
-  uint32 HEJANCCDGAP = 10;
+  ItemList reward = 2;
+  uint32 HEJANCCDGAP = 5;
 }
 
 message ChallengeTierceStageClear {
-  uint32 challenge_id = 4;
-  repeated uint32 LICPEKHDJGK = 11;
+  uint32 challenge_id = 9;
+  repeated uint32 LICPEKHDJGK = 13;
 }
 
 message ChallengeTierceStageData {
-  uint32 IBECKONIICF = 3;
-  repeated BattleTarget battle_target_list = 6;
+  uint32 IBECKONIICF = 12;
+  repeated BattleTarget battle_target_list = 4;
   uint32 stage_index = 8;
-  uint32 INLLMKEDGLC = 9;
-  GLLFJFJBIBC lineup = 10;
-  BattleEndStatus end_status = 13;
-  uint32 score_id = 15;
+  uint32 INLLMKEDGLC = 14;
+  GLLFJFJBIBC lineup = 9;
+  BattleEndStatus end_status = 15;
+  uint32 score_id = 11;
 }
 
 message ChallengeTierceStageInfo {
   uint32 buff_id = 3;
-  repeated uint32 peak_avatar_id_list = 4;
-  uint32 stage_index = 5;
-  repeated AvatarIdentifier lineup = 9;
+  repeated uint32 peak_avatar_id_list = 7;
+  uint32 stage_index = 8;
+  repeated AvatarIdentifier lineup = 6;
 }
 
 message ChallengeTierceStageLineupInfo {
-  uint32 buff_id = 3;
-  repeated AvatarIdentifier lineup = 9;
+  uint32 buff_id = 11;
+  repeated AvatarIdentifier lineup = 4;
 }
 
 message ChallengeTierceStageRecord {
-  uint32 INLLMKEDGLC = 7;
-  uint32 IBECKONIICF = 9;
-  uint32 stage_index = 11;
-  uint32 score_id = 13;
+  uint32 INLLMKEDGLC = 9;
+  uint32 IBECKONIICF = 15;
+  uint32 stage_index = 1;
+  uint32 score_id = 6;
 }
 
 message ChallengeTierceSyncAllStage {
-  repeated ChallengeTierceStageData GBMBAHHDONN = 2;
-  repeated ChallengeTierceReward DJOBNPIAEJP = 3;
-  uint32 challenge_id = 6;
-  ChallengeTierceRecord EGEHLOPFELK = 8;
-  repeated uint32 finished_target_list = 959;
-  bool is_passed = 1073;
+  repeated ChallengeTierceStageData GBMBAHHDONN = 11;
+  repeated ChallengeTierceReward DJOBNPIAEJP = 2;
+  uint32 challenge_id = 7;
+  ChallengeTierceRecord EGEHLOPFELK = 3;
+  repeated uint32 finished_target_list = 428;
+  bool is_passed = 869;
 }
 
 message ChallengeTierceSyncNotify {
   oneof MMCGBGDJIPN {
     ChallengeTiercePendingStageSettle IIHFEDLHOPI = 3;
-    ChallengeTierceSyncAllStage DFNNKENBOEN = 4;
-    ChallengeTierceSyncSingleStage IANBCDJPDJF = 10;
-    ChallengeTierceStageClear IBFHHKHNEFL = 12;
-    ChallengeTierceMedal medal = 15;
+    ChallengeTierceSyncAllStage DFNNKENBOEN = 13;
+    ChallengeTierceSyncSingleStage IANBCDJPDJF = 12;
+    ChallengeTierceStageClear IBFHHKHNEFL = 10;
+    ChallengeTierceMedal medal = 5;
   }
 }
 
 message ChallengeTierceSyncSingleStage {
-  ChallengeTierceStageData stage_data = 7;
-  bool is_passed = 748;
-  repeated uint32 finished_target_list = 1403;
+  ChallengeTierceStageData stage_data = 11;
+  bool is_passed = 44;
+  repeated uint32 finished_target_list = 456;
 }
 
 message ChargerInfo {
-  uint32 group_id = 3;
-  uint32 instance_id = 13;
+  uint32 group_id = 11;
+  uint32 instance_id = 15;
 }
 
 message ConfirmChallengeTierceStageSettleCsReq {
-  bool IOBCIMIPEOM = 4;
+  bool IOBCIMIPEOM = 5;
 }
 
 message ConfirmChallengeTierceStageSettleScRsp {
-  uint32 retcode = 14;
+  uint32 retcode = 11;
 }
 
 message CustomSaveData {
   string save_data = 5;
-  uint32 group_id = 15;
+  uint32 group_id = 2;
 }
 
 message DAAKGEDPPJJ {
-  bool is_valid = 5;
-  uint32 func_id = 14;
+  bool is_valid = 7;
+  uint32 func_id = 2;
 }
 
 message DGHPIDMDOJM {
-  BLPHONLBNBO OEIBHLMDJKA = 5;
-  uint32 GABODFDMPMM = 6;
-  AHCLMAGAHPN PPJFMBIGIGB = 12;
-  string uuid = 15;
+  BLPHONLBNBO OEIBHLMDJKA = 15;
+  uint32 GABODFDMPMM = 11;
+  AHCLMAGAHPN PPJFMBIGIGB = 7;
+  string uuid = 5;
 }
 
 message EBBOJACNHEC {
-  bool OEEDPJHLPHL = 3;
-  uint32 GHEHGIOAGDG = 9;
-  uint32 LHLKJIDFLIN = 12;
+  bool OEEDPJHLPHL = 4;
+  uint32 GHEHGIOAGDG = 11;
+  uint32 LHLKJIDFLIN = 6;
 }
 
 enum ExtraLineupType {
@@ -276,23 +276,23 @@ enum ExtraLineupType {
 }
 
 message FEGKCMBHHJP {
-  uint32 FGFFLBHLKDF = 6;
-  uint32 level = 14;
+  uint32 FGFFLBHLKDF = 12;
+  uint32 level = 3;
 }
 
 message FHEGNOPNICH {
-  RotaterEnergyInfo energy_info = 6;
-  repeated ChargerInfo EGAGKNADAHJ = 7;
-  RotateMapInfo COOOMDKGODF = 9;
+  RotaterEnergyInfo energy_info = 14;
+  repeated ChargerInfo EGAGKNADAHJ = 6;
+  RotateMapInfo COOOMDKGODF = 3;
   bool MJIPOJPBKNB = 11;
-  repeated RotaterData CEDGGDFMILP = 12;
-  uint32 JPPMEKJGJFD = 13;
-  int32 region_id = 14;
+  repeated RotaterData CEDGGDFMILP = 7;
+  uint32 JPPMEKJGJFD = 9;
+  int32 region_id = 5;
 }
 
 message GILBMELHGCB {
-  repeated uint32 JMMBAALIOJL = 1;
-  uint32 stage_id = 15;
+  repeated uint32 JMMBAALIOJL = 10;
+  uint32 stage_id = 14;
 }
 
 message GLLFJFJBIBC {
@@ -303,77 +303,77 @@ message GetChallengeTierceControllerCsReq {
 }
 
 message GetChallengeTierceControllerScRsp {
-  ChallengeTierceRecordInfo OHPGEHKFABM = 2;
-  uint32 retcode = 13;
-  ChallengeTierceChallengeInfo challenge_tierce_info = 15;
+  ChallengeTierceRecordInfo OHPGEHKFABM = 1;
+  uint32 retcode = 8;
+  ChallengeTierceChallengeInfo challenge_tierce_info = 4;
 }
 
 message GetChallengeTierceDataCsReq {
 }
 
 message GetChallengeTierceDataScRsp {
-  repeated ChallengeTierceData challenge_info_list = 7;
-  uint32 retcode = 14;
+  repeated ChallengeTierceData challenge_info_list = 6;
+  uint32 retcode = 4;
 }
 
 message HGNBPANECAL {
-  repeated BuffInfo buff_list = 5;
-  uint32 entity_id = 14;
+  repeated BuffInfo buff_list = 3;
+  uint32 entity_id = 7;
 }
 
 message HIEKLHPINHL {
-  uint32 max_count = 5;
-  uint32 OFBPKCNCGFG = 13;
+  uint32 max_count = 2;
+  uint32 OFBPKCNCGFG = 15;
 }
 
 message HJDCJNOFBHH {
-  uint32 LJCEOGPOGBE = 7;
+  uint32 LJCEOGPOGBE = 12;
 }
 
 message HKOEAOPNEAC {
-  uint32 GPNJGMEPMMD = 1;
-  bool CEIIGJEOIAD = 2;
-  uint32 KMNDBEPFMGN = 6;
-  ItemCostData CANJGJIDKHK = 10;
-  uint32 DGGCFDKJDPO = 12;
-  uint32 JAEDKHMMPIH = 13;
-  repeated BHPBJOMBCAD AJKOKAJABFG = 15;
+  uint32 GPNJGMEPMMD = 12;
+  bool CEIIGJEOIAD = 9;
+  uint32 KMNDBEPFMGN = 13;
+  ItemCostData CANJGJIDKHK = 7;
+  uint32 DGGCFDKJDPO = 5;
+  uint32 JAEDKHMMPIH = 3;
+  repeated BHPBJOMBCAD AJKOKAJABFG = 1;
 }
 
 message HLFAKEOBFAB {
-  uint32 HJMACPMOINC = 2;
-  uint32 PBMAHOJBAGG = 8;
-  uint32 AFEMBLFCCCH = 12;
+  uint32 HJMACPMOINC = 5;
+  uint32 PBMAHOJBAGG = 11;
+  uint32 AFEMBLFCCCH = 1;
 }
 
 message Item {
-  uint32 unique_id = 4;
-  uint32 num = 5;
-  uint32 promotion = 10;
-  uint32 rank = 11;
-  uint32 main_affix_id = 13;
-  uint32 level = 14;
-  uint32 item_id = 15;
+  uint32 unique_id = 11;
+  uint32 num = 7;
+  uint32 promotion = 9;
+  uint32 rank = 13;
+  uint32 main_affix_id = 1;
+  uint32 level = 3;
+  uint32 item_id = 6;
   oneof extra_info {
-    LHCBKDNHGCG blind_box_pet_extra_info = 1715;
+    LHCBKDNHGCG blind_box_pet_extra_info = 104;
   }
 }
 
 message ItemCost {
   oneof item {
-    uint32 relic_unique_id = 2;
-    uint32 equipment_unique_id = 3;
-    uint64 blind_box_pet_uid = 7;
-    PileItem pile_item = 12;
+    uint32 relic_unique_id = 7;
+    uint32 equipment_unique_id = 15;
+    uint64 blind_box_pet_uid = 11;
+    PileItem pile_item = 6;
   }
 }
 
 message ItemCostData {
-  repeated ItemCost item_list = 4;
+  repeated ItemCost item_list = 13;
 }
 
 message ItemList {
-  repeated Item ItemList_ = 10;
+  repeated Item ItemList_ = 8;
 }
 
 enum JNBOIFCNBCH {
@@ -389,56 +389,56 @@ message LeaveChallengeTierceCsReq {
 }
 
 message LeaveChallengeTierceScRsp {
-  uint32 retcode = 4;
+  uint32 retcode = 11;
 }
 
 message LineupAvatar {
-  uint32 satiety = 5;
-  SpBarInfo sp_bar = 7;
-  uint32 hp = 8;
-  uint32 id = 9;
-  AvatarType avatar_type = 12;
-  uint32 slot = 14;
+  uint32 satiety = 14;
+  SpBarInfo sp_bar = 10;
+  uint32 hp = 15;
+  uint32 id = 3;
+  AvatarType avatar_type = 8;
+  uint32 slot = 1;
 }
 
 message LineupInfo {
-  bool _is_favourite = 1;
-  uint32 max_mp = 2;
-  uint32 index = 3;
-  repeated LineupAvatar avatar_list = 4;
+  bool _is_favourite = 2;
+  uint32 max_mp = 6;
+  uint32 index = 9;
+  repeated LineupAvatar avatar_list = 11;
   uint32 leader_slot = 5;
-  string name = 6;
-  uint32 game_story_line_id = 7;
-  ExtraLineupType extra_lineup_type = 8;
-  bool _is_virtual = 9;
-  uint32 mp = 10;
-  repeated uint32 locked_avatar_i_ds = 11;
-  uint32 plane_id = 12;
-  repeated uint32 available_trial_avatar_i_ds = 13;
-  repeated uint32 story_line_avatar_id_list = 14;
-  bool ABHONGJHICF = 15;
+  string name = 4;
+  uint32 game_story_line_id = 14;
+  ExtraLineupType extra_lineup_type = 1;
+  bool _is_virtual = 15;
+  uint32 mp = 12;
+  repeated uint32 locked_avatar_i_ds = 8;
+  uint32 plane_id = 13;
+  repeated uint32 available_trial_avatar_i_ds = 10;
+  repeated uint32 story_line_avatar_id_list = 7;
+  bool ABHONGJHICF = 3;
 }
 
 message MHGAOLCDONK {
-  uint32 OPEEIFGGMIA = 11;
-  uint32 NLMMKAEJEKH = 15;
+  uint32 OPEEIFGGMIA = 14;
+  uint32 NLMMKAEJEKH = 8;
 }
 
 message MainMissionCustomValue {
-  uint32 main_mission_id = 2;
-  ONHKODAFEMH custom_value_list = 6;
+  uint32 main_mission_id = 6;
+  ONHKODAFEMH custom_value_list = 14;
 }
 
 message Mission {
-  uint32 progress = 5;
-  MissionStatus status = 7;
+  uint32 progress = 7;
+  MissionStatus status = 12;
   uint32 id = 15;
 }
 
 message MissionCustomValue {
-  uint32 index = 2;
-  uint32 custom_value = 10;
-  string BGDFHBAANLB = 12;
+  uint32 index = 6;
+  uint32 custom_value = 12;
+  string BGDFHBAANLB = 1;
 }
 
 enum MissionStatus {
@@ -449,43 +449,43 @@ enum MissionStatus {
 }
 
 message MissionStatusBySceneInfo {
-  repeated uint32 finished_main_mission_id_list = 2;
-  repeated MainMissionCustomValue JLMGBADJBKN = 4;
-  repeated uint32 disabled_main_mission_id_list = 7;
-  repeated Mission sub_mission_status_list = 8;
-  repeated uint32 unfinished_main_mission_id_list = 14;
+  repeated uint32 finished_main_mission_id_list = 13;
+  repeated MainMissionCustomValue JLMGBADJBKN = 5;
+  repeated uint32 disabled_main_mission_id_list = 10;
+  repeated Mission sub_mission_status_list = 14;
+  repeated uint32 unfinished_main_mission_id_list = 6;
 }
 
 message MotionInfo {
-  Vector pos = 4;
+  Vector pos = 7;
   Vector rot = 10;
 }
 
 message NBDKNCJGOMN {
-  HKOEAOPNEAC KOBBMDFPNKA = 1;
-  uint32 FOKPPMBIDID = 13;
+  HKOEAOPNEAC KOBBMDFPNKA = 5;
+  uint32 FOKPPMBIDID = 9;
 }
 
 message NEJPAGJBMDA {
-  bool OGNBANANFCC = 4;
-  uint32 FGFFLBHLKDF = 5;
+  bool OGNBANANFCC = 14;
+  uint32 FGFFLBHLKDF = 8;
   oneof MOKOADHEBBA {
-    HJDCJNOFBHH AOLFPJFJPEO = 14;
-    FEGKCMBHHJP NGALCDKBGBK = 15;
+    HJDCJNOFBHH AOLFPJFJPEO = 13;
+    FEGKCMBHHJP NGALCDKBGBK = 4;
   }
 }
 
 message NpcExtraInfo {
   oneof KKNBOACNCON {
-    MHGAOLCDONK DKPFHLBFFHI = 1;
-    PAGOHCJGOLC MBLFFIKGMOP = 7;
+    MHGAOLCDONK DKPFHLBFFHI = 15;
+    PAGOHCJGOLC MBLFFIKGMOP = 4;
     NpcRogueGameInfo rogue_game_info = 11;
   }
 }
 
 message NpcMonsterExtraInfo {
   oneof KKNBOACNCON {
-    NpcMonsterRogueInfo rogue_game_info = 8;
+    NpcMonsterRogueInfo rogue_game_info = 6;
   }
 }
 
@@ -509,54 +509,54 @@ message NpcRogueGameInfo {
 }
 
 message ONHKODAFEMH {
-  repeated MissionCustomValue custom_value_list = 2;
+  repeated MissionCustomValue custom_value_list = 1;
 }
 
 message ONNEJIPGHCK {
-  uint32 chest_id = 11;
+  uint32 chest_id = 2;
 }
 
 message PAGOHCJGOLC {
-  uint32 DOOACEHOPEE = 6;
-  bool is_meet = 10;
-  uint32 PPFJGJNCOKI = 11;
+  uint32 DOOACEHOPEE = 8;
+  bool is_meet = 15;
+  uint32 PPFJGJNCOKI = 2;
 }
 
 message PGLLFCMEFKG {
-  uint32 LHLKJIDFLIN = 2;
-  bool OEEDPJHLPHL = 11;
-  uint32 GHEHGIOAGDG = 13;
+  uint32 LHLKJIDFLIN = 12;
+  bool OEEDPJHLPHL = 6;
+  uint32 GHEHGIOAGDG = 9;
 }
 
 message PileItem {
-  uint32 item_num = 1;
-  uint32 item_id = 4;
+  uint32 item_num = 6;
+  uint32 item_id = 8;
 }
 
 message PropExtraInfo {
-  PropTimelineInfo timeline_info = 5;
+  PropTimelineInfo timeline_info = 4;
   oneof KKNBOACNCON {
-    BGFLAKMOIGC OGLJIOJBIEN = 1;
-    ONNEJIPGHCK MFCPLGHHPNP = 4;
-    PGLLFCMEFKG IDMAELPELLA = 7;
-    HLFAKEOBFAB AEFMMOHKCHJ = 9;
-    NBDKNCJGOMN OEMHOKEMBKM = 10;
-    PropRogueInfo rogue_game_info = 13;
-    APKENKIDMGC ACJPMKHJLDB = 14;
-    EBBOJACNHEC ADNHHAELLNC = 15;
+    BGFLAKMOIGC OGLJIOJBIEN = 14;
+    ONNEJIPGHCK MFCPLGHHPNP = 2;
+    PGLLFCMEFKG IDMAELPELLA = 11;
+    HLFAKEOBFAB AEFMMOHKCHJ = 10;
+    NBDKNCJGOMN OEMHOKEMBKM = 5;
+    PropRogueInfo rogue_game_info = 7;
+    APKENKIDMGC ACJPMKHJLDB = 13;
+    EBBOJACNHEC ADNHHAELLNC = 6;
   }
 }
 
 message PropRogueInfo {
-  uint32 GECOCMLBBPE = 4;
-  uint32 KKMEFDEFLBI = 9;
-  uint32 room_id = 12;
-  uint32 MAJKFIMPOOF = 15;
+  uint32 GECOCMLBBPE = 12;
+  uint32 KKMEFDEFLBI = 14;
+  uint32 room_id = 1;
+  uint32 MAJKFIMPOOF = 4;
 }
 
 message PropTimelineInfo {
-  bool timeline_bool_value = 13;
-  bytes timeline_byte_value = 15;
+  bool timeline_bool_value = 3;
+  bytes timeline_byte_value = 10;
 }
 
 message RelicAffix {
@@ -570,93 +570,93 @@ message RestartChallengeTierceCsReq {
 
 message RestartChallengeTierceScRsp {
   uint32 retcode = 7;
-  SceneInfo GFACJIPNIAN = 12;
+  SceneInfo GFACJIPNIAN = 8;
 }
 
 message RotateMapInfo {
-  Vector ELFDIEFKCMH = 8;
-  Vector4 MIACNFDGKCE = 9;
+  Vector ELFDIEFKCMH = 12;
+  Vector4 MIACNFDGKCE = 10;
 }
 
 message RotaterData {
-  uint32 instance_id = 2;
-  uint32 group_id = 4;
-  float position = 8;
+  uint32 instance_id = 9;
+  uint32 group_id = 2;
+  float position = 7;
 }
 
 message RotaterEnergyInfo {
-  uint32 cur_num = 1;
+  uint32 cur_num = 7;
   uint32 max_num = 2;
 }
 
 message SceneActorInfo {
-  uint32 base_avatar_id = 3;
-  uint32 map_layer = 4;
-  uint32 uid = 8;
-  AvatarType avatar_type = 10;
+  uint32 base_avatar_id = 2;
+  uint32 map_layer = 11;
+  uint32 uid = 1;
+  AvatarType avatar_type = 8;
 }
 
 message SceneEntityGroupInfo {
-  uint32 group_id = 1;
-  uint32 state = 6;
+  uint32 group_id = 6;
+  uint32 state = 5;
   map<string, int32> BANBECDCDHG = 11;
-  repeated SceneEntityInfo entity_list = 13;
+  repeated SceneEntityInfo entity_list = 9;
 }
 
 message SceneEntityInfo {
-  uint32 entity_id = 1;
-  uint32 group_id = 5;
-  MotionInfo motion = 13;
-  uint32 inst_id = 14;
+  uint32 entity_id = 9;
+  uint32 group_id = 2;
+  MotionInfo motion = 8;
+  uint32 inst_id = 11;
   oneof entity {
-    SceneActorInfo actor = 2;
-    SceneNpcInfo npc = 3;
-    ScenePropInfo prop = 4;
-    SceneSummonUnitInfo summon_unit = 9;
-    SceneNpcMonsterInfo npc_monster = 11;
+    SceneActorInfo actor = 7;
+    SceneNpcInfo npc = 6;
+    ScenePropInfo prop = 5;
+    SceneSummonUnitInfo summon_unit = 10;
+    SceneNpcMonsterInfo npc_monster = 13;
   }
 }
 
 message SceneFiveDimGameData {
-  repeated uint32 HLLLIKPGOFG = 4;
-  FHEGNOPNICH BGEMGEBEHKO = 5;
-  DGHPIDMDOJM JHBAAHGLFCB = 10;
-  uint32 max_jump_energy = 14;
+  repeated uint32 HLLLIKPGOFG = 13;
+  FHEGNOPNICH BGEMGEBEHKO = 9;
+  DGHPIDMDOJM JHBAAHGLFCB = 1;
+  uint32 max_jump_energy = 10;
 }
 
 message SceneIdentifier {
-  uint32 floor_id = 6;
-  uint32 game_story_line_id = 10;
+  uint32 floor_id = 14;
+  uint32 game_story_line_id = 1;
   uint32 content_id = 11;
   oneof AOKGBOOKMFP {
-    TeleportInfo teleport_info = 1029;
+    TeleportInfo teleport_info = 428;
   }
 }
 
 message SceneInfo {
-  uint32 world_id = 1;
-  repeated HGNBPANECAL CPIKFGPCOCE = 2;
-  uint32 entry_id = 3;
-  repeated CustomSaveData custom_data_list = 4;
-  uint32 plane_id = 6;
-  uint32 leader_entity_id = 7;
-  uint32 floor_id = 8;
-  repeated uint32 opened_chests_list = 10;
-  uint32 client_pos_version = 11;
-  uint32 game_mode_type = 12;
-  map<uint32, HIEKLHPINHL> BIKBFGPFAAC = 13;
-  repeated BuffInfo scene_buff_info_list = 14;
-  repeated SceneEntityInfo entity_list = 15;
-  SceneFiveDimGameData five_dim_game_data = 187;
-  uint32 content_id = 466;
-  uint32 game_story_line_id = 714;
-  repeated SceneEntityGroupInfo entity_group_list = 914;
-  repeated uint32 lighten_section_list = 930;
-  uint64 interact_id = 1196;
-  SceneIdentifier scene_identifier = 1481;
-  MissionStatusBySceneInfo scene_mission_info = 1607;
-  map<string, int32> floor_saved_data = 1616;
-  uint32 dimension_id = 1764;
+  uint32 world_id = 10;
+  repeated HGNBPANECAL CPIKFGPCOCE = 11;
+  uint32 entry_id = 13;
+  repeated CustomSaveData custom_data_list = 5;
+  uint32 plane_id = 2;
+  uint32 leader_entity_id = 12;
+  uint32 floor_id = 3;
+  repeated uint32 opened_chests_list = 14;
+  uint32 client_pos_version = 15;
+  uint32 game_mode_type = 6;
+  map<uint32, HIEKLHPINHL> BIKBFGPFAAC = 7;
+  repeated BuffInfo scene_buff_info_list = 4;
+  repeated SceneEntityInfo entity_list = 8;
+  SceneFiveDimGameData five_dim_game_data = 86;
+  uint32 content_id = 1107;
+  uint32 game_story_line_id = 225;
+  repeated SceneEntityGroupInfo entity_group_list = 1852;
+  repeated uint32 lighten_section_list = 1939;
+  uint64 interact_id = 1878;
+  SceneIdentifier scene_identifier = 1550;
+  MissionStatusBySceneInfo scene_mission_info = 2037;
+  map<string, int32> floor_saved_data = 531;
+  uint32 dimension_id = 200;
 }
 
 message SceneNpcInfo {
@@ -665,40 +665,40 @@ message SceneNpcInfo {
 }
 
 message SceneNpcMonsterInfo {
-  bool NHKJKNJAGMF = 1;
-  uint32 monster_id = 4;
-  NpcMonsterExtraInfo extra_info = 7;
-  uint32 world_level = 8;
-  bool NMPEOMMHMPP = 10;
+  bool NHKJKNJAGMF = 3;
+  uint32 monster_id = 7;
+  NpcMonsterExtraInfo extra_info = 2;
+  uint32 world_level = 13;
+  bool NMPEOMMHMPP = 1;
   uint32 event_id = 12;
   GILBMELHGCB BMIJGBFJMCF = 15;
 }
 
 message ScenePropInfo {
-  uint32 prop_state = 4;
-  uint64 create_time_ms = 5;
-  uint32 prop_id = 7;
-  repeated string trigger_name_list = 10;
-  PropExtraInfo extra_info = 11;
-  uint32 life_time_ms = 12;
+  uint32 prop_state = 13;
+  uint64 create_time_ms = 3;
+  uint32 prop_id = 11;
+  repeated string trigger_name_list = 4;
+  PropExtraInfo extra_info = 1;
+  uint32 life_time_ms = 5;
 }
 
 message SceneSummonUnitInfo {
-  int32 life_time_ms = 2;
-  uint32 summon_unit_id = 7;
-  uint64 create_time_ms = 10;
-  uint32 attach_entity_id = 11;
-  uint32 caster_entity_id = 12;
-  repeated string trigger_name_list = 13;
+  int32 life_time_ms = 7;
+  uint32 summon_unit_id = 8;
+  uint64 create_time_ms = 4;
+  uint32 attach_entity_id = 2;
+  uint32 caster_entity_id = 15;
+  repeated string trigger_name_list = 14;
 }
 
 message SetChallengeTierceLineupCsReq {
-  uint32 challenge_id = 5;
-  repeated ChallengeTierceStageLineupInfo stage_info_list = 12;
+  uint32 challenge_id = 15;
+  repeated ChallengeTierceStageLineupInfo stage_info_list = 4;
 }
 
 message SetChallengeTierceLineupScRsp {
-  uint32 retcode = 12;
+  uint32 retcode = 5;
 }
 
 message SpBarInfo {
@@ -707,15 +707,15 @@ message SpBarInfo {
 }
 
 message StartChallengeTierceCsReq {
-  uint32 stage_index = 6;
-  repeated ChallengeTierceStageLineupInfo stage_info_list = 11;
-  bool is_single_stage = 13;
-  uint32 challenge_id = 14;
+  uint32 stage_index = 4;
+  repeated ChallengeTierceStageLineupInfo stage_info_list = 13;
+  bool is_single_stage = 10;
+  uint32 challenge_id = 12;
 }
 
 message StartChallengeTierceScRsp {
-  uint32 retcode = 5;
-  SceneInfo scene = 6;
+  uint32 retcode = 8;
+  SceneInfo scene = 5;
   ChallengeTierceChallengeInfo challenge_tierce_info = 7;
 }
 
@@ -723,15 +723,15 @@ message StartNextChallengeTierceCsReq {
 }
 
 message StartNextChallengeTierceScRsp {
-  uint32 retcode = 4;
-  SceneInfo scene = 8;
-  ChallengeTierceChallengeInfo challenge_tierce_info = 9;
+  uint32 retcode = 8;
+  SceneInfo scene = 6;
+  ChallengeTierceChallengeInfo challenge_tierce_info = 11;
 }
 
 message TeleportInfo {
-  CBPDACMBHGL LHLKJIDFLIN = 7;
-  uint32 reason = 8;
-  uint32 teleport_id = 9;
+  CBPDACMBHGL LHLKJIDFLIN = 10;
+  uint32 reason = 15;
+  uint32 teleport_id = 13;
 }
 
 message Vector {
@@ -741,8 +741,8 @@ message Vector {
 }
 
 message Vector4 {
-  float y = 2;
-  float z = 6;
-  float w = 13;
-  float x = 15;
+  float y = 12;
+  float z = 10;
+  float w = 11;
+  float x = 6;
 }

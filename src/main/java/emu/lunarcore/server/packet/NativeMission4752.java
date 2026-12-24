@@ -18,32 +18,17 @@ public final class NativeMission4752 {
 
     public record FinishTalkRequest(int subMissionId, String talkStr, List<byte[]> rawCustomValues) {}
 
-    /** GetMissionDataScRsp: 7=retcode, 9=repeated Mission(5=progress,7=status,15=id), 11=packed finished_main, 13=track_mission_id, 15=repeated MainMission(10=id,15=status). */
+    /** 4.8.51 GetMissionDataScRsp (1201): 3=track_mission_id, 6=repeated MainMission(2=status,8=id), 8=retcode, 14=repeated Mission(7=progress,12=status,15=id), 15=packed finished_main. */
     public static byte[] encodeMissionData(MissionManager manager) {
         var progress = manager.getProgress();
         var bytes = new ByteArrayOutputStream();
         var out = ProtoSink.newInstance(bytes);
         try {
-            // Active / finished sub missions (field 9)
-            var allSubs = new TreeSet<Integer>(progress.subMissionProgress.keySet());
-            allSubs.addAll(progress.finishedSubMissionIds);
-            for (int subId : allSubs) {
-                boolean done = progress.finishedSubMissionIds.contains(subId);
-                int prog = progress.subMissionProgress.getOrDefault(subId, done ? 1 : 0);
-                int status = done ? MissionStatus.MISSION_FINISH_VALUE : MissionStatus.MISSION_DOING_VALUE;
-                byte[] entry = encodeSubMission(subId, status, prog);
-                writeLengthDelimited(out, 9, entry);
-            }
-            // Finished main mission IDs (field 11, packed)
-            var finishedMains = new ArrayList<>(progress.finishedMainMissionIds);
-            Collections.sort(finishedMains);
-            writePackedUInt32(out, 11, finishedMains);
-
             if (progress.trackMissionId > 0) {
-                out.writeUInt32(13, progress.trackMissionId);
+                out.writeUInt32(3, progress.trackMissionId);
             }
 
-            // Main mission records (field 15)
+            // Main mission records (4.8.51 field 6)
             var allMains = new TreeSet<Integer>(progress.acceptedMainMissionIds);
             allMains.addAll(progress.finishedMainMissionIds);
             for (int mainId : allMains) {
@@ -51,15 +36,31 @@ public final class NativeMission4752 {
                         ? MissionStatus.MISSION_FINISH_VALUE
                         : MissionStatus.MISSION_DOING_VALUE;
                 byte[] entry = encodeMainMission(mainId, status);
-                writeLengthDelimited(out, 15, entry);
+                writeLengthDelimited(out, 6, entry);
             }
+
+            // Active / finished sub missions (4.8.51 field 14)
+            var allSubs = new TreeSet<Integer>(progress.subMissionProgress.keySet());
+            allSubs.addAll(progress.finishedSubMissionIds);
+            for (int subId : allSubs) {
+                boolean done = progress.finishedSubMissionIds.contains(subId);
+                int prog = progress.subMissionProgress.getOrDefault(subId, done ? 1 : 0);
+                int status = done ? MissionStatus.MISSION_FINISH_VALUE : MissionStatus.MISSION_DOING_VALUE;
+                byte[] entry = encodeSubMission(subId, status, prog);
+                writeLengthDelimited(out, 14, entry);
+            }
+
+            // Finished main mission IDs (4.8.51 field 15, packed)
+            var finishedMains = new ArrayList<>(progress.finishedMainMissionIds);
+            Collections.sort(finishedMains);
+            writePackedUInt32(out, 15, finishedMains);
         } catch (IOException e) {
             throw new IllegalStateException("Could not encode native GetMissionDataScRsp", e);
         }
         return bytes.toByteArray();
     }
 
-    /** AcceptMainMissionCsReq: 11=main_mission_id. */
+    /** 4.8.51 AcceptMainMissionCsReq: 6=main_mission_id. */
     public static int decodeAcceptMainMissionCsReq(byte[] data) {
         if (data == null || data.length == 0) return 0;
         var source = ProtoSource.newInstance(data);
@@ -67,7 +68,7 @@ public final class NativeMission4752 {
         try {
             int tag;
             while ((tag = source.readTag()) != 0) {
-                if (tag == (11 << 3)) {
+                if (tag == (6 << 3)) {
                     mainMissionId = source.readUInt32();
                 } else {
                     source.skipField(tag);
@@ -79,13 +80,13 @@ public final class NativeMission4752 {
         return mainMissionId;
     }
 
-    /** AcceptMainMissionScRsp: 9=main_mission_id, 14=retcode. */
+    /** 4.8.51 AcceptMainMissionScRsp: 6=retcode, 15=main_mission_id. */
     public static byte[] encodeAcceptMainMissionScRsp(int mainMissionId, int retcode) {
         var bytes = new ByteArrayOutputStream();
         var out = ProtoSink.newInstance(bytes);
         try {
-            if (mainMissionId > 0) out.writeUInt32(9, mainMissionId);
-            if (retcode != 0) out.writeUInt32(14, retcode);
+            if (retcode != 0) out.writeUInt32(6, retcode);
+            if (mainMissionId > 0) out.writeUInt32(15, mainMissionId);
         } catch (IOException e) {
             throw new IllegalStateException("Could not encode AcceptMainMissionScRsp", e);
         }
@@ -123,31 +124,31 @@ public final class NativeMission4752 {
         return new FinishTalkRequest(subId, talkStr, customValues);
     }
 
-    /** FinishTalkMissionScRsp: 5=talk_str, 8=repeated MissionCustomValue, 13=retcode, 14=sub_mission_id. */
+    /** 4.8.51 FinishTalkMissionScRsp: 2=repeated MissionCustomValue, 5=retcode, 13=talk_str, 15=sub_mission_id. */
     public static byte[] encodeFinishTalkMissionScRsp(FinishTalkRequest req, int retcode) {
         var bytes = new ByteArrayOutputStream();
         var out = ProtoSink.newInstance(bytes);
         try {
-            if (req.talkStr() != null && !req.talkStr().isEmpty()) out.writeString(5, req.talkStr());
             for (byte[] raw : req.rawCustomValues()) {
-                writeLengthDelimited(out, 8, raw);
+                writeLengthDelimited(out, 2, raw);
             }
-            if (retcode != 0) out.writeUInt32(13, retcode);
-            if (req.subMissionId() > 0) out.writeUInt32(14, req.subMissionId());
+            if (retcode != 0) out.writeUInt32(5, retcode);
+            if (req.talkStr() != null && !req.talkStr().isEmpty()) out.writeString(13, req.talkStr());
+            if (req.subMissionId() > 0) out.writeUInt32(15, req.subMissionId());
         } catch (IOException e) {
             throw new IllegalStateException("Could not encode FinishTalkMissionScRsp", e);
         }
         return bytes.toByteArray();
     }
 
-    /** GetStoryLineInfoScRsp: 2=trial_avatar_id_list, 3=unfinished_story_line_id_list, 9=cur_story_line_id, 13=retcode. */
+    /** 4.8.51 GetStoryLineInfoScRsp: 3=unfinished_story_line_id_list, 7=trial_avatar_id_list, 9=retcode, 11=cur_story_line_id. */
     public static byte[] encodeStoryLineInfoScRsp(MissionManager manager) {
         MissionProgress progress = manager.getProgress();
         var bytes = new ByteArrayOutputStream();
         var out = ProtoSink.newInstance(bytes);
         try {
             writePackedUInt32(out, 3, manager.getUnfinishedStoryLineIds());
-            if (progress.curStoryLineId > 0) out.writeUInt32(9, progress.curStoryLineId);
+            if (progress.curStoryLineId > 0) out.writeUInt32(11, progress.curStoryLineId);
         } catch (IOException e) {
             throw new IllegalStateException("Could not encode GetStoryLineInfoScRsp", e);
         }
@@ -155,19 +156,21 @@ public final class NativeMission4752 {
     }
 
     private static byte[] encodeSubMission(int id, int status, int progress) throws IOException {
+        // 4.8.51 Mission: 7=progress, 12=status, 15=id
         var bytes = new ByteArrayOutputStream();
         var out = ProtoSink.newInstance(bytes);
-        if (progress > 0) out.writeUInt32(5, progress);
-        if (status != 0) out.writeEnum(7, status);
+        if (progress > 0) out.writeUInt32(7, progress);
+        if (status != 0) out.writeEnum(12, status);
         if (id > 0) out.writeUInt32(15, id);
         return bytes.toByteArray();
     }
 
     private static byte[] encodeMainMission(int id, int status) throws IOException {
+        // 4.8.51 MainMission (KLFNCLPCJGO): 2=status, 8=id
         var bytes = new ByteArrayOutputStream();
         var out = ProtoSink.newInstance(bytes);
-        if (id > 0) out.writeUInt32(10, id);
-        if (status != 0) out.writeEnum(15, status);
+        if (status != 0) out.writeEnum(2, status);
+        if (id > 0) out.writeUInt32(8, id);
         return bytes.toByteArray();
     }
 

@@ -6,7 +6,7 @@ option java_outer_classname = "ActivateFarmElementScRspOuterClass";
 option java_multiple_files = false;
 
 message ActivateFarmElementScRsp {
-  optional uint32 world_level = 3;
-  optional uint32 retcode = 4;
-  optional uint32 entity_id = 8;
+  optional uint32 world_level = 14;
+  optional uint32 retcode = 12;
+  optional uint32 entity_id = 10;
 }

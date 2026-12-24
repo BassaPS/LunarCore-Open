@@ -21,37 +21,37 @@ public final class GetAvatarDataScRspOuterClass {
     private static final long serialVersionUID = 0L;
 
     /**
-     * <code>optional uint32 retcode = 5;</code>
+     * <code>optional uint32 retcode = 2;</code>
      */
     private int retcode;
 
     /**
-     * <code>optional bool is_get_all = 7;</code>
+     * <code>optional bool is_get_all = 12;</code>
      */
     private boolean isGetAll;
 
     /**
-     * <code>optional .PlayerOutfitInfo player_outfit_data = 4;</code>
+     * <code>optional .PlayerOutfitInfo player_outfit_data = 8;</code>
      */
     private final PlayerOutfitInfoOuterClass.PlayerOutfitInfo playerOutfitData = PlayerOutfitInfoOuterClass.PlayerOutfitInfo.newInstance();
 
     /**
-     * <code>repeated uint32 basic_type_id_list = 2 [packed = true];</code>
-     */
-    private final RepeatedInt basicTypeIdList = RepeatedInt.newEmptyInstance();
-
-    /**
-     * <code>repeated uint32 owned_skin_list = 6 [packed = true];</code>
+     * <code>repeated uint32 owned_skin_list = 11 [packed = true];</code>
      */
     private final RepeatedInt ownedSkinList = RepeatedInt.newEmptyInstance();
 
     /**
-     * <code>repeated .Avatar avatar_list = 14;</code>
+     * <code>repeated uint32 basic_type_id_list = 15 [packed = true];</code>
+     */
+    private final RepeatedInt basicTypeIdList = RepeatedInt.newEmptyInstance();
+
+    /**
+     * <code>repeated .Avatar avatar_list = 5;</code>
      */
     private final RepeatedMessage<AvatarOuterClass.Avatar> avatarList = RepeatedMessage.newEmptyInstance(AvatarOuterClass.Avatar.getFactory());
 
     /**
-     * <code>repeated .AvatarPathInfo avatar_path_info_list = 15;</code>
+     * <code>repeated .AvatarPathInfo avatar_path_info_list = 6;</code>
      */
     private final RepeatedMessage<AvatarPathInfoOuterClass.AvatarPathInfo> avatarPathInfoList = RepeatedMessage.newEmptyInstance(AvatarPathInfoOuterClass.AvatarPathInfo.getFactory());
 
@@ -66,7 +66,7 @@ public final class GetAvatarDataScRspOuterClass {
     }
 
     /**
-     * <code>optional uint32 retcode = 5;</code>
+     * <code>optional uint32 retcode = 2;</code>
      * @return whether the retcode field is set
      */
     public boolean hasRetcode() {
@@ -74,7 +74,7 @@ public final class GetAvatarDataScRspOuterClass {
     }
 
     /**
-     * <code>optional uint32 retcode = 5;</code>
+     * <code>optional uint32 retcode = 2;</code>
      * @return this
      */
     public GetAvatarDataScRsp clearRetcode() {
@@ -84,7 +84,7 @@ public final class GetAvatarDataScRspOuterClass {
     }
 
     /**
-     * <code>optional uint32 retcode = 5;</code>
+     * <code>optional uint32 retcode = 2;</code>
      * @return the retcode
      */
     public int getRetcode() {
@@ -92,7 +92,7 @@ public final class GetAvatarDataScRspOuterClass {
     }
 
     /**
-     * <code>optional uint32 retcode = 5;</code>
+     * <code>optional uint32 retcode = 2;</code>
      * @param value the retcode to set
      * @return this
      */
@@ -103,7 +103,7 @@ public final class GetAvatarDataScRspOuterClass {
     }
 
     /**
-     * <code>optional bool is_get_all = 7;</code>
+     * <code>optional bool is_get_all = 12;</code>
      * @return whether the isGetAll field is set
      */
     public boolean hasIsGetAll() {
@@ -111,7 +111,7 @@ public final class GetAvatarDataScRspOuterClass {
     }
 
     /**
-     * <code>optional bool is_get_all = 7;</code>
+     * <code>optional bool is_get_all = 12;</code>
      * @return this
      */
     public GetAvatarDataScRsp clearIsGetAll() {
@@ -121,7 +121,7 @@ public final class GetAvatarDataScRspOuterClass {
     }
 
     /**
-     * <code>optional bool is_get_all = 7;</code>
+     * <code>optional bool is_get_all = 12;</code>
      * @return the isGetAll
      */
     public boolean getIsGetAll() {
@@ -129,7 +129,7 @@ public final class GetAvatarDataScRspOuterClass {
     }
 
     /**
-     * <code>optional bool is_get_all = 7;</code>
+     * <code>optional bool is_get_all = 12;</code>
      * @param value the isGetAll to set
      * @return this
      */
@@ -140,7 +140,7 @@ public final class GetAvatarDataScRspOuterClass {
     }
 
     /**
-     * <code>optional .PlayerOutfitInfo player_outfit_data = 4;</code>
+     * <code>optional .PlayerOutfitInfo player_outfit_data = 8;</code>
      * @return whether the playerOutfitData field is set
      */
     public boolean hasPlayerOutfitData() {
@@ -148,7 +148,7 @@ public final class GetAvatarDataScRspOuterClass {
     }
 
     /**
-     * <code>optional .PlayerOutfitInfo player_outfit_data = 4;</code>
+     * <code>optional .PlayerOutfitInfo player_outfit_data = 8;</code>
      * @return this
      */
     public GetAvatarDataScRsp clearPlayerOutfitData() {
@@ -158,7 +158,7 @@ public final class GetAvatarDataScRspOuterClass {
     }
 
     /**
-     * <code>optional .PlayerOutfitInfo player_outfit_data = 4;</code>
+     * <code>optional .PlayerOutfitInfo player_outfit_data = 8;</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -172,7 +172,7 @@ public final class GetAvatarDataScRspOuterClass {
     }
 
     /**
-     * <code>optional .PlayerOutfitInfo player_outfit_data = 4;</code>
+     * <code>optional .PlayerOutfitInfo player_outfit_data = 8;</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -186,7 +186,7 @@ public final class GetAvatarDataScRspOuterClass {
     }
 
     /**
-     * <code>optional .PlayerOutfitInfo player_outfit_data = 4;</code>
+     * <code>optional .PlayerOutfitInfo player_outfit_data = 8;</code>
      * @param value the playerOutfitData to set
      * @return this
      */
@@ -198,93 +198,25 @@ public final class GetAvatarDataScRspOuterClass {
     }
 
     /**
-     * <code>repeated uint32 basic_type_id_list = 2 [packed = true];</code>
-     * @return whether the basicTypeIdList field is set
+     * <code>repeated uint32 owned_skin_list = 11 [packed = true];</code>
+     * @return whether the ownedSkinList field is set
      */
-    public boolean hasBasicTypeIdList() {
+    public boolean hasOwnedSkinList() {
       return (bitField0_ & 0x00000008) != 0;
     }
 
     /**
-     * <code>repeated uint32 basic_type_id_list = 2 [packed = true];</code>
-     * @return this
-     */
-    public GetAvatarDataScRsp clearBasicTypeIdList() {
-      bitField0_ &= ~0x00000008;
-      basicTypeIdList.clear();
-      return this;
-    }
-
-    /**
-     * <code>repeated uint32 basic_type_id_list = 2 [packed = true];</code>
-     *
-     * This method returns the internal storage object without modifying any has state.
-     * The returned object should not be modified and be treated as read-only.
-     *
-     * Use {@link #getMutableBasicTypeIdList()} if you want to modify it.
-     *
-     * @return internal storage object for reading
-     */
-    public RepeatedInt getBasicTypeIdList() {
-      return basicTypeIdList;
-    }
-
-    /**
-     * <code>repeated uint32 basic_type_id_list = 2 [packed = true];</code>
-     *
-     * This method returns the internal storage object and sets the corresponding
-     * has state. The returned object will become part of this message and its
-     * contents may be modified as long as the has state is not cleared.
-     *
-     * @return internal storage object for modifications
-     */
-    public RepeatedInt getMutableBasicTypeIdList() {
-      bitField0_ |= 0x00000008;
-      return basicTypeIdList;
-    }
-
-    /**
-     * <code>repeated uint32 basic_type_id_list = 2 [packed = true];</code>
-     * @param value the basicTypeIdList to add
-     * @return this
-     */
-    public GetAvatarDataScRsp addBasicTypeIdList(final int value) {
-      bitField0_ |= 0x00000008;
-      basicTypeIdList.add(value);
-      return this;
-    }
-
-    /**
-     * <code>repeated uint32 basic_type_id_list = 2 [packed = true];</code>
-     * @param values the basicTypeIdList to add
-     * @return this
-     */
-    public GetAvatarDataScRsp addAllBasicTypeIdList(final int... values) {
-      bitField0_ |= 0x00000008;
-      basicTypeIdList.addAll(values);
-      return this;
-    }
-
-    /**
-     * <code>repeated uint32 owned_skin_list = 6 [packed = true];</code>
-     * @return whether the ownedSkinList field is set
-     */
-    public boolean hasOwnedSkinList() {
-      return (bitField0_ & 0x00000010) != 0;
-    }
-
-    /**
-     * <code>repeated uint32 owned_skin_list = 6 [packed = true];</code>
+     * <code>repeated uint32 owned_skin_list = 11 [packed = true];</code>
      * @return this
      */
     public GetAvatarDataScRsp clearOwnedSkinList() {
-      bitField0_ &= ~0x00000010;
+      bitField0_ &= ~0x00000008;
       ownedSkinList.clear();
       return this;
     }
 
     /**
-     * <code>repeated uint32 owned_skin_list = 6 [packed = true];</code>
+     * <code>repeated uint32 owned_skin_list = 11 [packed = true];</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -298,7 +230,7 @@ public final class GetAvatarDataScRspOuterClass {
     }
 
     /**
-     * <code>repeated uint32 owned_skin_list = 6 [packed = true];</code>
+     * <code>repeated uint32 owned_skin_list = 11 [packed = true];</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -307,34 +239,102 @@ public final class GetAvatarDataScRspOuterClass {
      * @return internal storage object for modifications
      */
     public RepeatedInt getMutableOwnedSkinList() {
-      bitField0_ |= 0x00000010;
+      bitField0_ |= 0x00000008;
       return ownedSkinList;
     }
 
     /**
-     * <code>repeated uint32 owned_skin_list = 6 [packed = true];</code>
+     * <code>repeated uint32 owned_skin_list = 11 [packed = true];</code>
      * @param value the ownedSkinList to add
      * @return this
      */
     public GetAvatarDataScRsp addOwnedSkinList(final int value) {
-      bitField0_ |= 0x00000010;
+      bitField0_ |= 0x00000008;
       ownedSkinList.add(value);
       return this;
     }
 
     /**
-     * <code>repeated uint32 owned_skin_list = 6 [packed = true];</code>
+     * <code>repeated uint32 owned_skin_list = 11 [packed = true];</code>
      * @param values the ownedSkinList to add
      * @return this
      */
     public GetAvatarDataScRsp addAllOwnedSkinList(final int... values) {
-      bitField0_ |= 0x00000010;
+      bitField0_ |= 0x00000008;
       ownedSkinList.addAll(values);
       return this;
     }
 
     /**
-     * <code>repeated .Avatar avatar_list = 14;</code>
+     * <code>repeated uint32 basic_type_id_list = 15 [packed = true];</code>
+     * @return whether the basicTypeIdList field is set
+     */
+    public boolean hasBasicTypeIdList() {
+      return (bitField0_ & 0x00000010) != 0;
+    }
+
+    /**
+     * <code>repeated uint32 basic_type_id_list = 15 [packed = true];</code>
+     * @return this
+     */
+    public GetAvatarDataScRsp clearBasicTypeIdList() {
+      bitField0_ &= ~0x00000010;
+      basicTypeIdList.clear();
+      return this;
+    }
+
+    /**
+     * <code>repeated uint32 basic_type_id_list = 15 [packed = true];</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableBasicTypeIdList()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedInt getBasicTypeIdList() {
+      return basicTypeIdList;
+    }
+
+    /**
+     * <code>repeated uint32 basic_type_id_list = 15 [packed = true];</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedInt getMutableBasicTypeIdList() {
+      bitField0_ |= 0x00000010;
+      return basicTypeIdList;
+    }
+
+    /**
+     * <code>repeated uint32 basic_type_id_list = 15 [packed = true];</code>
+     * @param value the basicTypeIdList to add
+     * @return this
+     */
+    public GetAvatarDataScRsp addBasicTypeIdList(final int value) {
+      bitField0_ |= 0x00000010;
+      basicTypeIdList.add(value);
+      return this;
+    }
+
+    /**
+     * <code>repeated uint32 basic_type_id_list = 15 [packed = true];</code>
+     * @param values the basicTypeIdList to add
+     * @return this
+     */
+    public GetAvatarDataScRsp addAllBasicTypeIdList(final int... values) {
+      bitField0_ |= 0x00000010;
+      basicTypeIdList.addAll(values);
+      return this;
+    }
+
+    /**
+     * <code>repeated .Avatar avatar_list = 5;</code>
      * @return whether the avatarList field is set
      */
     public boolean hasAvatarList() {
@@ -342,7 +342,7 @@ public final class GetAvatarDataScRspOuterClass {
     }
 
     /**
-     * <code>repeated .Avatar avatar_list = 14;</code>
+     * <code>repeated .Avatar avatar_list = 5;</code>
      * @return this
      */
     public GetAvatarDataScRsp clearAvatarList() {
@@ -352,7 +352,7 @@ public final class GetAvatarDataScRspOuterClass {
     }
 
     /**
-     * <code>repeated .Avatar avatar_list = 14;</code>
+     * <code>repeated .Avatar avatar_list = 5;</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -366,7 +366,7 @@ public final class GetAvatarDataScRspOuterClass {
     }
 
     /**
-     * <code>repeated .Avatar avatar_list = 14;</code>
+     * <code>repeated .Avatar avatar_list = 5;</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -380,7 +380,7 @@ public final class GetAvatarDataScRspOuterClass {
     }
 
     /**
-     * <code>repeated .Avatar avatar_list = 14;</code>
+     * <code>repeated .Avatar avatar_list = 5;</code>
      * @param value the avatarList to add
      * @return this
      */
@@ -391,7 +391,7 @@ public final class GetAvatarDataScRspOuterClass {
     }
 
     /**
-     * <code>repeated .Avatar avatar_list = 14;</code>
+     * <code>repeated .Avatar avatar_list = 5;</code>
      * @param values the avatarList to add
      * @return this
      */
@@ -402,7 +402,7 @@ public final class GetAvatarDataScRspOuterClass {
     }
 
     /**
-     * <code>repeated .AvatarPathInfo avatar_path_info_list = 15;</code>
+     * <code>repeated .AvatarPathInfo avatar_path_info_list = 6;</code>
      * @return whether the avatarPathInfoList field is set
      */
     public boolean hasAvatarPathInfoList() {
@@ -410,7 +410,7 @@ public final class GetAvatarDataScRspOuterClass {
     }
 
     /**
-     * <code>repeated .AvatarPathInfo avatar_path_info_list = 15;</code>
+     * <code>repeated .AvatarPathInfo avatar_path_info_list = 6;</code>
      * @return this
      */
     public GetAvatarDataScRsp clearAvatarPathInfoList() {
@@ -420,7 +420,7 @@ public final class GetAvatarDataScRspOuterClass {
     }
 
     /**
-     * <code>repeated .AvatarPathInfo avatar_path_info_list = 15;</code>
+     * <code>repeated .AvatarPathInfo avatar_path_info_list = 6;</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -434,7 +434,7 @@ public final class GetAvatarDataScRspOuterClass {
     }
 
     /**
-     * <code>repeated .AvatarPathInfo avatar_path_info_list = 15;</code>
+     * <code>repeated .AvatarPathInfo avatar_path_info_list = 6;</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -448,7 +448,7 @@ public final class GetAvatarDataScRspOuterClass {
     }
 
     /**
-     * <code>repeated .AvatarPathInfo avatar_path_info_list = 15;</code>
+     * <code>repeated .AvatarPathInfo avatar_path_info_list = 6;</code>
      * @param value the avatarPathInfoList to add
      * @return this
      */
@@ -460,7 +460,7 @@ public final class GetAvatarDataScRspOuterClass {
     }
 
     /**
-     * <code>repeated .AvatarPathInfo avatar_path_info_list = 15;</code>
+     * <code>repeated .AvatarPathInfo avatar_path_info_list = 6;</code>
      * @param values the avatarPathInfoList to add
      * @return this
      */
@@ -479,8 +479,8 @@ public final class GetAvatarDataScRspOuterClass {
         retcode = other.retcode;
         isGetAll = other.isGetAll;
         playerOutfitData.copyFrom(other.playerOutfitData);
-        basicTypeIdList.copyFrom(other.basicTypeIdList);
         ownedSkinList.copyFrom(other.ownedSkinList);
+        basicTypeIdList.copyFrom(other.basicTypeIdList);
         avatarList.copyFrom(other.avatarList);
         avatarPathInfoList.copyFrom(other.avatarPathInfoList);
       }
@@ -502,11 +502,11 @@ public final class GetAvatarDataScRspOuterClass {
       if (other.hasPlayerOutfitData()) {
         getMutablePlayerOutfitData().mergeFrom(other.playerOutfitData);
       }
-      if (other.hasBasicTypeIdList()) {
-        getMutableBasicTypeIdList().addAll(other.basicTypeIdList);
-      }
       if (other.hasOwnedSkinList()) {
         getMutableOwnedSkinList().addAll(other.ownedSkinList);
+      }
+      if (other.hasBasicTypeIdList()) {
+        getMutableBasicTypeIdList().addAll(other.basicTypeIdList);
       }
       if (other.hasAvatarList()) {
         getMutableAvatarList().addAll(other.avatarList);
@@ -527,8 +527,8 @@ public final class GetAvatarDataScRspOuterClass {
       retcode = 0;
       isGetAll = false;
       playerOutfitData.clear();
-      basicTypeIdList.clear();
       ownedSkinList.clear();
+      basicTypeIdList.clear();
       avatarList.clear();
       avatarPathInfoList.clear();
       return this;
@@ -542,8 +542,8 @@ public final class GetAvatarDataScRspOuterClass {
       cachedSize = -1;
       bitField0_ = 0;
       playerOutfitData.clearQuick();
-      basicTypeIdList.clear();
       ownedSkinList.clear();
+      basicTypeIdList.clear();
       avatarList.clearQuick();
       avatarPathInfoList.clearQuick();
       return this;
@@ -562,8 +562,8 @@ public final class GetAvatarDataScRspOuterClass {
         && (!hasRetcode() || retcode == other.retcode)
         && (!hasIsGetAll() || isGetAll == other.isGetAll)
         && (!hasPlayerOutfitData() || playerOutfitData.equals(other.playerOutfitData))
-        && (!hasBasicTypeIdList() || basicTypeIdList.equals(other.basicTypeIdList))
         && (!hasOwnedSkinList() || ownedSkinList.equals(other.ownedSkinList))
+        && (!hasBasicTypeIdList() || basicTypeIdList.equals(other.basicTypeIdList))
         && (!hasAvatarList() || avatarList.equals(other.avatarList))
         && (!hasAvatarPathInfoList() || avatarPathInfoList.equals(other.avatarPathInfoList));
     }
@@ -571,34 +571,34 @@ public final class GetAvatarDataScRspOuterClass {
     @Override
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeRawByte((byte) 40);
+        output.writeRawByte((byte) 16);
         output.writeUInt32NoTag(retcode);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        output.writeRawByte((byte) 56);
+        output.writeRawByte((byte) 96);
         output.writeBoolNoTag(isGetAll);
       }
       if ((bitField0_ & 0x00000004) != 0) {
-        output.writeRawByte((byte) 34);
+        output.writeRawByte((byte) 66);
         output.writeMessageNoTag(playerOutfitData);
       }
       if ((bitField0_ & 0x00000008) != 0) {
-        output.writeRawByte((byte) 18);
-        output.writePackedUInt32NoTag(basicTypeIdList);
+        output.writeRawByte((byte) 90);
+        output.writePackedUInt32NoTag(ownedSkinList);
       }
       if ((bitField0_ & 0x00000010) != 0) {
-        output.writeRawByte((byte) 50);
-        output.writePackedUInt32NoTag(ownedSkinList);
+        output.writeRawByte((byte) 122);
+        output.writePackedUInt32NoTag(basicTypeIdList);
       }
       if ((bitField0_ & 0x00000020) != 0) {
         for (int i = 0; i < avatarList.length(); i++) {
-          output.writeRawByte((byte) 114);
+          output.writeRawByte((byte) 42);
           output.writeMessageNoTag(avatarList.get(i));
         }
       }
       if ((bitField0_ & 0x00000040) != 0) {
         for (int i = 0; i < avatarPathInfoList.length(); i++) {
-          output.writeRawByte((byte) 122);
+          output.writeRawByte((byte) 50);
           output.writeMessageNoTag(avatarPathInfoList.get(i));
         }
       }
@@ -617,11 +617,11 @@ public final class GetAvatarDataScRspOuterClass {
         size += 1 + ProtoSink.computeMessageSizeNoTag(playerOutfitData);
       }
       if ((bitField0_ & 0x00000008) != 0) {
-        final int dataSize = ProtoSink.computeRepeatedUInt32SizeNoTag(basicTypeIdList);
+        final int dataSize = ProtoSink.computeRepeatedUInt32SizeNoTag(ownedSkinList);
         size += 1 + ProtoSink.computeDelimitedSize(dataSize);
       }
       if ((bitField0_ & 0x00000010) != 0) {
-        final int dataSize = ProtoSink.computeRepeatedUInt32SizeNoTag(ownedSkinList);
+        final int dataSize = ProtoSink.computeRepeatedUInt32SizeNoTag(basicTypeIdList);
         size += 1 + ProtoSink.computeDelimitedSize(dataSize);
       }
       if ((bitField0_ & 0x00000020) != 0) {
@@ -640,60 +640,60 @@ public final class GetAvatarDataScRspOuterClass {
       int tag = input.readTag();
       while (true) {
         switch (tag) {
-          case 40: {
+          case 16: {
             // retcode
             retcode = input.readUInt32();
             bitField0_ |= 0x00000001;
             tag = input.readTag();
-            if (tag != 56) {
+            if (tag != 96) {
               break;
             }
           }
-          case 56: {
+          case 96: {
             // isGetAll
             isGetAll = input.readBool();
             bitField0_ |= 0x00000002;
             tag = input.readTag();
-            if (tag != 34) {
+            if (tag != 66) {
               break;
             }
           }
-          case 34: {
+          case 66: {
             // playerOutfitData
             input.readMessage(playerOutfitData);
             bitField0_ |= 0x00000004;
             tag = input.readTag();
-            if (tag != 18) {
+            if (tag != 90) {
               break;
             }
           }
-          case 18: {
-            // basicTypeIdList [packed=true]
-            input.readPackedUInt32(basicTypeIdList, tag);
-            bitField0_ |= 0x00000008;
-            tag = input.readTag();
-            if (tag != 50) {
-              break;
-            }
-          }
-          case 50: {
+          case 90: {
             // ownedSkinList [packed=true]
             input.readPackedUInt32(ownedSkinList, tag);
-            bitField0_ |= 0x00000010;
+            bitField0_ |= 0x00000008;
             tag = input.readTag();
-            if (tag != 114) {
-              break;
-            }
-          }
-          case 114: {
-            // avatarList
-            tag = input.readRepeatedMessage(avatarList, tag);
-            bitField0_ |= 0x00000020;
             if (tag != 122) {
               break;
             }
           }
           case 122: {
+            // basicTypeIdList [packed=true]
+            input.readPackedUInt32(basicTypeIdList, tag);
+            bitField0_ |= 0x00000010;
+            tag = input.readTag();
+            if (tag != 42) {
+              break;
+            }
+          }
+          case 42: {
+            // avatarList
+            tag = input.readRepeatedMessage(avatarList, tag);
+            bitField0_ |= 0x00000020;
+            if (tag != 50) {
+              break;
+            }
+          }
+          case 50: {
             // avatarPathInfoList
             tag = input.readRepeatedMessage(avatarPathInfoList, tag);
             bitField0_ |= 0x00000040;
@@ -711,15 +711,15 @@ public final class GetAvatarDataScRspOuterClass {
             tag = input.readTag();
             break;
           }
-          case 16: {
-            // basicTypeIdList [packed=false]
-            tag = input.readRepeatedUInt32(basicTypeIdList, tag);
+          case 88: {
+            // ownedSkinList [packed=false]
+            tag = input.readRepeatedUInt32(ownedSkinList, tag);
             bitField0_ |= 0x00000008;
             break;
           }
-          case 48: {
-            // ownedSkinList [packed=false]
-            tag = input.readRepeatedUInt32(ownedSkinList, tag);
+          case 120: {
+            // basicTypeIdList [packed=false]
+            tag = input.readRepeatedUInt32(basicTypeIdList, tag);
             bitField0_ |= 0x00000010;
             break;
           }
@@ -740,10 +740,10 @@ public final class GetAvatarDataScRspOuterClass {
         output.writeMessage(FieldNames.playerOutfitData, playerOutfitData);
       }
       if ((bitField0_ & 0x00000008) != 0) {
-        output.writeRepeatedUInt32(FieldNames.basicTypeIdList, basicTypeIdList);
+        output.writeRepeatedUInt32(FieldNames.ownedSkinList, ownedSkinList);
       }
       if ((bitField0_ & 0x00000010) != 0) {
-        output.writeRepeatedUInt32(FieldNames.ownedSkinList, ownedSkinList);
+        output.writeRepeatedUInt32(FieldNames.basicTypeIdList, basicTypeIdList);
       }
       if ((bitField0_ & 0x00000020) != 0) {
         output.writeRepeatedMessage(FieldNames.avatarList, avatarList);
@@ -796,11 +796,11 @@ public final class GetAvatarDataScRspOuterClass {
             }
             break;
           }
-          case -332160255:
-          case 99090862: {
-            if (input.isAtField(FieldNames.basicTypeIdList)) {
+          case -939989632:
+          case -1012790010: {
+            if (input.isAtField(FieldNames.ownedSkinList)) {
               if (!input.trySkipNullValue()) {
-                input.readRepeatedUInt32(basicTypeIdList);
+                input.readRepeatedUInt32(ownedSkinList);
                 bitField0_ |= 0x00000008;
               }
             } else {
@@ -808,11 +808,11 @@ public final class GetAvatarDataScRspOuterClass {
             }
             break;
           }
-          case -939989632:
-          case -1012790010: {
-            if (input.isAtField(FieldNames.ownedSkinList)) {
+          case -332160255:
+          case 99090862: {
+            if (input.isAtField(FieldNames.basicTypeIdList)) {
               if (!input.trySkipNullValue()) {
-                input.readRepeatedUInt32(ownedSkinList);
+                input.readRepeatedUInt32(basicTypeIdList);
                 bitField0_ |= 0x00000010;
               }
             } else {
@@ -903,9 +903,9 @@ public final class GetAvatarDataScRspOuterClass {
 
       static final FieldName playerOutfitData = FieldName.forField("playerOutfitData", "player_outfit_data");
 
-      static final FieldName basicTypeIdList = FieldName.forField("basicTypeIdList", "basic_type_id_list");
-
       static final FieldName ownedSkinList = FieldName.forField("ownedSkinList", "owned_skin_list");
+
+      static final FieldName basicTypeIdList = FieldName.forField("basicTypeIdList", "basic_type_id_list");
 
       static final FieldName avatarList = FieldName.forField("avatarList", "avatar_list");
 

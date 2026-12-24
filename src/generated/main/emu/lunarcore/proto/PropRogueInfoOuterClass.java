@@ -19,19 +19,19 @@ public final class PropRogueInfoOuterClass {
     private static final long serialVersionUID = 0L;
 
     /**
-     * <code>optional uint32 remaining_count = 4;</code>
-     */
-    private int remainingCount;
-
-    /**
-     * <code>optional uint32 room_id = 12;</code>
+     * <code>optional uint32 room_id = 1;</code>
      */
     private int roomId;
 
     /**
-     * <code>optional uint32 site_id = 15;</code>
+     * <code>optional uint32 site_id = 4;</code>
      */
     private int siteId;
+
+    /**
+     * <code>optional uint32 remaining_count = 12;</code>
+     */
+    private int remainingCount;
 
     private PropRogueInfo() {
     }
@@ -44,62 +44,25 @@ public final class PropRogueInfoOuterClass {
     }
 
     /**
-     * <code>optional uint32 remaining_count = 4;</code>
-     * @return whether the remainingCount field is set
+     * <code>optional uint32 room_id = 1;</code>
+     * @return whether the roomId field is set
      */
-    public boolean hasRemainingCount() {
+    public boolean hasRoomId() {
       return (bitField0_ & 0x00000001) != 0;
     }
 
     /**
-     * <code>optional uint32 remaining_count = 4;</code>
-     * @return this
-     */
-    public PropRogueInfo clearRemainingCount() {
-      bitField0_ &= ~0x00000001;
-      remainingCount = 0;
-      return this;
-    }
-
-    /**
-     * <code>optional uint32 remaining_count = 4;</code>
-     * @return the remainingCount
-     */
-    public int getRemainingCount() {
-      return remainingCount;
-    }
-
-    /**
-     * <code>optional uint32 remaining_count = 4;</code>
-     * @param value the remainingCount to set
-     * @return this
-     */
-    public PropRogueInfo setRemainingCount(final int value) {
-      bitField0_ |= 0x00000001;
-      remainingCount = value;
-      return this;
-    }
-
-    /**
-     * <code>optional uint32 room_id = 12;</code>
-     * @return whether the roomId field is set
-     */
-    public boolean hasRoomId() {
-      return (bitField0_ & 0x00000002) != 0;
-    }
-
-    /**
-     * <code>optional uint32 room_id = 12;</code>
+     * <code>optional uint32 room_id = 1;</code>
      * @return this
      */
     public PropRogueInfo clearRoomId() {
-      bitField0_ &= ~0x00000002;
+      bitField0_ &= ~0x00000001;
       roomId = 0;
       return this;
     }
 
     /**
-     * <code>optional uint32 room_id = 12;</code>
+     * <code>optional uint32 room_id = 1;</code>
      * @return the roomId
      */
     public int getRoomId() {
@@ -107,36 +70,36 @@ public final class PropRogueInfoOuterClass {
     }
 
     /**
-     * <code>optional uint32 room_id = 12;</code>
+     * <code>optional uint32 room_id = 1;</code>
      * @param value the roomId to set
      * @return this
      */
     public PropRogueInfo setRoomId(final int value) {
-      bitField0_ |= 0x00000002;
+      bitField0_ |= 0x00000001;
       roomId = value;
       return this;
     }
 
     /**
-     * <code>optional uint32 site_id = 15;</code>
+     * <code>optional uint32 site_id = 4;</code>
      * @return whether the siteId field is set
      */
     public boolean hasSiteId() {
-      return (bitField0_ & 0x00000004) != 0;
+      return (bitField0_ & 0x00000002) != 0;
     }
 
     /**
-     * <code>optional uint32 site_id = 15;</code>
+     * <code>optional uint32 site_id = 4;</code>
      * @return this
      */
     public PropRogueInfo clearSiteId() {
-      bitField0_ &= ~0x00000004;
+      bitField0_ &= ~0x00000002;
       siteId = 0;
       return this;
     }
 
     /**
-     * <code>optional uint32 site_id = 15;</code>
+     * <code>optional uint32 site_id = 4;</code>
      * @return the siteId
      */
     public int getSiteId() {
@@ -144,13 +107,50 @@ public final class PropRogueInfoOuterClass {
     }
 
     /**
-     * <code>optional uint32 site_id = 15;</code>
+     * <code>optional uint32 site_id = 4;</code>
      * @param value the siteId to set
      * @return this
      */
     public PropRogueInfo setSiteId(final int value) {
-      bitField0_ |= 0x00000004;
+      bitField0_ |= 0x00000002;
       siteId = value;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 remaining_count = 12;</code>
+     * @return whether the remainingCount field is set
+     */
+    public boolean hasRemainingCount() {
+      return (bitField0_ & 0x00000004) != 0;
+    }
+
+    /**
+     * <code>optional uint32 remaining_count = 12;</code>
+     * @return this
+     */
+    public PropRogueInfo clearRemainingCount() {
+      bitField0_ &= ~0x00000004;
+      remainingCount = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 remaining_count = 12;</code>
+     * @return the remainingCount
+     */
+    public int getRemainingCount() {
+      return remainingCount;
+    }
+
+    /**
+     * <code>optional uint32 remaining_count = 12;</code>
+     * @param value the remainingCount to set
+     * @return this
+     */
+    public PropRogueInfo setRemainingCount(final int value) {
+      bitField0_ |= 0x00000004;
+      remainingCount = value;
       return this;
     }
 
@@ -159,9 +159,9 @@ public final class PropRogueInfoOuterClass {
       cachedSize = other.cachedSize;
       if ((bitField0_ | other.bitField0_) != 0) {
         bitField0_ = other.bitField0_;
-        remainingCount = other.remainingCount;
         roomId = other.roomId;
         siteId = other.siteId;
+        remainingCount = other.remainingCount;
       }
       return this;
     }
@@ -172,14 +172,14 @@ public final class PropRogueInfoOuterClass {
         return this;
       }
       cachedSize = -1;
-      if (other.hasRemainingCount()) {
-        setRemainingCount(other.remainingCount);
-      }
       if (other.hasRoomId()) {
         setRoomId(other.roomId);
       }
       if (other.hasSiteId()) {
         setSiteId(other.siteId);
+      }
+      if (other.hasRemainingCount()) {
+        setRemainingCount(other.remainingCount);
       }
       return this;
     }
@@ -191,9 +191,9 @@ public final class PropRogueInfoOuterClass {
       }
       cachedSize = -1;
       bitField0_ = 0;
-      remainingCount = 0;
       roomId = 0;
       siteId = 0;
+      remainingCount = 0;
       return this;
     }
 
@@ -217,24 +217,24 @@ public final class PropRogueInfoOuterClass {
       }
       PropRogueInfo other = (PropRogueInfo) o;
       return bitField0_ == other.bitField0_
-        && (!hasRemainingCount() || remainingCount == other.remainingCount)
         && (!hasRoomId() || roomId == other.roomId)
-        && (!hasSiteId() || siteId == other.siteId);
+        && (!hasSiteId() || siteId == other.siteId)
+        && (!hasRemainingCount() || remainingCount == other.remainingCount);
     }
 
     @Override
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeRawByte((byte) 32);
-        output.writeUInt32NoTag(remainingCount);
-      }
-      if ((bitField0_ & 0x00000002) != 0) {
-        output.writeRawByte((byte) 96);
+        output.writeRawByte((byte) 8);
         output.writeUInt32NoTag(roomId);
       }
-      if ((bitField0_ & 0x00000004) != 0) {
-        output.writeRawByte((byte) 120);
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeRawByte((byte) 32);
         output.writeUInt32NoTag(siteId);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        output.writeRawByte((byte) 96);
+        output.writeUInt32NoTag(remainingCount);
       }
     }
 
@@ -242,13 +242,13 @@ public final class PropRogueInfoOuterClass {
     protected int computeSerializedSize() {
       int size = 0;
       if ((bitField0_ & 0x00000001) != 0) {
-        size += 1 + ProtoSink.computeUInt32SizeNoTag(remainingCount);
-      }
-      if ((bitField0_ & 0x00000002) != 0) {
         size += 1 + ProtoSink.computeUInt32SizeNoTag(roomId);
       }
-      if ((bitField0_ & 0x00000004) != 0) {
+      if ((bitField0_ & 0x00000002) != 0) {
         size += 1 + ProtoSink.computeUInt32SizeNoTag(siteId);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(remainingCount);
       }
       return size;
     }
@@ -260,27 +260,27 @@ public final class PropRogueInfoOuterClass {
       int tag = input.readTag();
       while (true) {
         switch (tag) {
-          case 32: {
-            // remainingCount
-            remainingCount = input.readUInt32();
+          case 8: {
+            // roomId
+            roomId = input.readUInt32();
             bitField0_ |= 0x00000001;
+            tag = input.readTag();
+            if (tag != 32) {
+              break;
+            }
+          }
+          case 32: {
+            // siteId
+            siteId = input.readUInt32();
+            bitField0_ |= 0x00000002;
             tag = input.readTag();
             if (tag != 96) {
               break;
             }
           }
           case 96: {
-            // roomId
-            roomId = input.readUInt32();
-            bitField0_ |= 0x00000002;
-            tag = input.readTag();
-            if (tag != 120) {
-              break;
-            }
-          }
-          case 120: {
-            // siteId
-            siteId = input.readUInt32();
+            // remainingCount
+            remainingCount = input.readUInt32();
             bitField0_ |= 0x00000004;
             tag = input.readTag();
             if (tag != 0) {
@@ -305,13 +305,13 @@ public final class PropRogueInfoOuterClass {
     public void writeTo(final JsonSink output) throws IOException {
       output.beginObject();
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeUInt32(FieldNames.remainingCount, remainingCount);
-      }
-      if ((bitField0_ & 0x00000002) != 0) {
         output.writeUInt32(FieldNames.roomId, roomId);
       }
-      if ((bitField0_ & 0x00000004) != 0) {
+      if ((bitField0_ & 0x00000002) != 0) {
         output.writeUInt32(FieldNames.siteId, siteId);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        output.writeUInt32(FieldNames.remainingCount, remainingCount);
       }
       output.endObject();
     }
@@ -323,24 +323,12 @@ public final class PropRogueInfoOuterClass {
       }
       while (!input.isAtEnd()) {
         switch (input.readFieldHash()) {
-          case 1362623673:
-          case 82022790: {
-            if (input.isAtField(FieldNames.remainingCount)) {
-              if (!input.trySkipNullValue()) {
-                remainingCount = input.readUInt32();
-                bitField0_ |= 0x00000001;
-              }
-            } else {
-              input.skipUnknownField();
-            }
-            break;
-          }
           case -925319338:
           case 1379892991: {
             if (input.isAtField(FieldNames.roomId)) {
               if (!input.trySkipNullValue()) {
                 roomId = input.readUInt32();
-                bitField0_ |= 0x00000002;
+                bitField0_ |= 0x00000001;
               }
             } else {
               input.skipUnknownField();
@@ -352,6 +340,18 @@ public final class PropRogueInfoOuterClass {
             if (input.isAtField(FieldNames.siteId)) {
               if (!input.trySkipNullValue()) {
                 siteId = input.readUInt32();
+                bitField0_ |= 0x00000002;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case 1362623673:
+          case 82022790: {
+            if (input.isAtField(FieldNames.remainingCount)) {
+              if (!input.trySkipNullValue()) {
+                remainingCount = input.readUInt32();
                 bitField0_ |= 0x00000004;
               }
             } else {
@@ -411,11 +411,11 @@ public final class PropRogueInfoOuterClass {
      * Contains name constants used for serializing JSON
      */
     static class FieldNames {
-      static final FieldName remainingCount = FieldName.forField("remainingCount", "remaining_count");
-
       static final FieldName roomId = FieldName.forField("roomId", "room_id");
 
       static final FieldName siteId = FieldName.forField("siteId", "site_id");
+
+      static final FieldName remainingCount = FieldName.forField("remainingCount", "remaining_count");
     }
   }
 }

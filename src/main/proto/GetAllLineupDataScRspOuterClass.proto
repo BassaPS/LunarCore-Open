@@ -9,6 +9,6 @@ import "LineupInfoOuterClass.proto";
 
 message GetAllLineupDataScRsp {
   optional uint32 cur_index = 5;
-  optional uint32 retcode = 7;
-  repeated .LineupInfo lineup_list = 12;
+  optional uint32 retcode = 13;
+  repeated .LineupInfo lineup_list = 1;
 }

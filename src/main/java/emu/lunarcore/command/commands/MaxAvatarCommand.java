@@ -52,13 +52,26 @@ public class MaxAvatarCommand implements CommandHandler {
             av.setLevel(80);
             av.setPromotion(av.getExcel() != null ? av.getExcel().getMaxPromotion() : 6);
             av.setRank(av.getExcel() != null ? av.getExcel().getMaxRank() : 6);
-            for (int anchorId : av.getSkillTree().keySet()) {
-                var st = GameData.getAvatarSkilltree(av.getAvatarId(), av.getEnhanceId(), anchorId, 1);
+            int excelId = av.getExcelId();
+            for (int anchorId = 1; anchorId <= 24; anchorId++) {
+                var st = GameData.getAvatarSkilltree(excelId, av.getEnhanceId(), anchorId, 1);
                 if (st != null) {
                     av.getSkillTree().put(anchorId, st.getMaxLevel());
                 }
             }
             av.save();
+        }
+        if (mode.equals("all")) {
+            for (var mp : target.getAvatars().getMultiPaths().values()) {
+                mp.getData().setRank(mp.getExcel() != null ? mp.getExcel().getMaxRank() : 6);
+                for (int anchorId = 1; anchorId <= 24; anchorId++) {
+                    var st = GameData.getAvatarSkilltree(mp.getExcelId(), mp.getEnhanceId(), anchorId, 1);
+                    if (st != null) {
+                        mp.getSkillTree().put(anchorId, st.getMaxLevel());
+                    }
+                }
+                mp.save();
+            }
         }
         target.sendPacket(new PacketPlayerSyncScNotify(list));
 

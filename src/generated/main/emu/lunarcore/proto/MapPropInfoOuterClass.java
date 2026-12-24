@@ -19,22 +19,22 @@ public final class MapPropInfoOuterClass {
     private static final long serialVersionUID = 0L;
 
     /**
-     * <code>optional uint32 config_id = 3;</code>
-     */
-    private int configId;
-
-    /**
-     * <code>optional uint32 state = 12;</code>
-     */
-    private int state;
-
-    /**
-     * <code>optional uint32 group_id = 15;</code>
+     * <code>optional uint32 group_id = 1;</code>
      */
     private int groupId;
 
     /**
-     * <code>optional .PropExtraInfo extra_info = 2;</code>
+     * <code>optional uint32 state = 4;</code>
+     */
+    private int state;
+
+    /**
+     * <code>optional uint32 config_id = 14;</code>
+     */
+    private int configId;
+
+    /**
+     * <code>optional .PropExtraInfo extra_info = 7;</code>
      */
     private final PropExtraInfoOuterClass.PropExtraInfo extraInfo = PropExtraInfoOuterClass.PropExtraInfo.newInstance();
 
@@ -49,44 +49,44 @@ public final class MapPropInfoOuterClass {
     }
 
     /**
-     * <code>optional uint32 config_id = 3;</code>
-     * @return whether the configId field is set
+     * <code>optional uint32 group_id = 1;</code>
+     * @return whether the groupId field is set
      */
-    public boolean hasConfigId() {
+    public boolean hasGroupId() {
       return (bitField0_ & 0x00000001) != 0;
     }
 
     /**
-     * <code>optional uint32 config_id = 3;</code>
+     * <code>optional uint32 group_id = 1;</code>
      * @return this
      */
-    public MapPropInfo clearConfigId() {
+    public MapPropInfo clearGroupId() {
       bitField0_ &= ~0x00000001;
-      configId = 0;
+      groupId = 0;
       return this;
     }
 
     /**
-     * <code>optional uint32 config_id = 3;</code>
-     * @return the configId
+     * <code>optional uint32 group_id = 1;</code>
+     * @return the groupId
      */
-    public int getConfigId() {
-      return configId;
+    public int getGroupId() {
+      return groupId;
     }
 
     /**
-     * <code>optional uint32 config_id = 3;</code>
-     * @param value the configId to set
+     * <code>optional uint32 group_id = 1;</code>
+     * @param value the groupId to set
      * @return this
      */
-    public MapPropInfo setConfigId(final int value) {
+    public MapPropInfo setGroupId(final int value) {
       bitField0_ |= 0x00000001;
-      configId = value;
+      groupId = value;
       return this;
     }
 
     /**
-     * <code>optional uint32 state = 12;</code>
+     * <code>optional uint32 state = 4;</code>
      * @return whether the state field is set
      */
     public boolean hasState() {
@@ -94,7 +94,7 @@ public final class MapPropInfoOuterClass {
     }
 
     /**
-     * <code>optional uint32 state = 12;</code>
+     * <code>optional uint32 state = 4;</code>
      * @return this
      */
     public MapPropInfo clearState() {
@@ -104,7 +104,7 @@ public final class MapPropInfoOuterClass {
     }
 
     /**
-     * <code>optional uint32 state = 12;</code>
+     * <code>optional uint32 state = 4;</code>
      * @return the state
      */
     public int getState() {
@@ -112,7 +112,7 @@ public final class MapPropInfoOuterClass {
     }
 
     /**
-     * <code>optional uint32 state = 12;</code>
+     * <code>optional uint32 state = 4;</code>
      * @param value the state to set
      * @return this
      */
@@ -123,44 +123,44 @@ public final class MapPropInfoOuterClass {
     }
 
     /**
-     * <code>optional uint32 group_id = 15;</code>
-     * @return whether the groupId field is set
+     * <code>optional uint32 config_id = 14;</code>
+     * @return whether the configId field is set
      */
-    public boolean hasGroupId() {
+    public boolean hasConfigId() {
       return (bitField0_ & 0x00000004) != 0;
     }
 
     /**
-     * <code>optional uint32 group_id = 15;</code>
+     * <code>optional uint32 config_id = 14;</code>
      * @return this
      */
-    public MapPropInfo clearGroupId() {
+    public MapPropInfo clearConfigId() {
       bitField0_ &= ~0x00000004;
-      groupId = 0;
+      configId = 0;
       return this;
     }
 
     /**
-     * <code>optional uint32 group_id = 15;</code>
-     * @return the groupId
+     * <code>optional uint32 config_id = 14;</code>
+     * @return the configId
      */
-    public int getGroupId() {
-      return groupId;
+    public int getConfigId() {
+      return configId;
     }
 
     /**
-     * <code>optional uint32 group_id = 15;</code>
-     * @param value the groupId to set
+     * <code>optional uint32 config_id = 14;</code>
+     * @param value the configId to set
      * @return this
      */
-    public MapPropInfo setGroupId(final int value) {
+    public MapPropInfo setConfigId(final int value) {
       bitField0_ |= 0x00000004;
-      groupId = value;
+      configId = value;
       return this;
     }
 
     /**
-     * <code>optional .PropExtraInfo extra_info = 2;</code>
+     * <code>optional .PropExtraInfo extra_info = 7;</code>
      * @return whether the extraInfo field is set
      */
     public boolean hasExtraInfo() {
@@ -168,7 +168,7 @@ public final class MapPropInfoOuterClass {
     }
 
     /**
-     * <code>optional .PropExtraInfo extra_info = 2;</code>
+     * <code>optional .PropExtraInfo extra_info = 7;</code>
      * @return this
      */
     public MapPropInfo clearExtraInfo() {
@@ -178,7 +178,7 @@ public final class MapPropInfoOuterClass {
     }
 
     /**
-     * <code>optional .PropExtraInfo extra_info = 2;</code>
+     * <code>optional .PropExtraInfo extra_info = 7;</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -192,7 +192,7 @@ public final class MapPropInfoOuterClass {
     }
 
     /**
-     * <code>optional .PropExtraInfo extra_info = 2;</code>
+     * <code>optional .PropExtraInfo extra_info = 7;</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -206,7 +206,7 @@ public final class MapPropInfoOuterClass {
     }
 
     /**
-     * <code>optional .PropExtraInfo extra_info = 2;</code>
+     * <code>optional .PropExtraInfo extra_info = 7;</code>
      * @param value the extraInfo to set
      * @return this
      */
@@ -221,9 +221,9 @@ public final class MapPropInfoOuterClass {
       cachedSize = other.cachedSize;
       if ((bitField0_ | other.bitField0_) != 0) {
         bitField0_ = other.bitField0_;
-        configId = other.configId;
-        state = other.state;
         groupId = other.groupId;
+        state = other.state;
+        configId = other.configId;
         extraInfo.copyFrom(other.extraInfo);
       }
       return this;
@@ -235,14 +235,14 @@ public final class MapPropInfoOuterClass {
         return this;
       }
       cachedSize = -1;
-      if (other.hasConfigId()) {
-        setConfigId(other.configId);
+      if (other.hasGroupId()) {
+        setGroupId(other.groupId);
       }
       if (other.hasState()) {
         setState(other.state);
       }
-      if (other.hasGroupId()) {
-        setGroupId(other.groupId);
+      if (other.hasConfigId()) {
+        setConfigId(other.configId);
       }
       if (other.hasExtraInfo()) {
         getMutableExtraInfo().mergeFrom(other.extraInfo);
@@ -257,9 +257,9 @@ public final class MapPropInfoOuterClass {
       }
       cachedSize = -1;
       bitField0_ = 0;
-      configId = 0;
-      state = 0;
       groupId = 0;
+      state = 0;
+      configId = 0;
       extraInfo.clear();
       return this;
     }
@@ -285,28 +285,28 @@ public final class MapPropInfoOuterClass {
       }
       MapPropInfo other = (MapPropInfo) o;
       return bitField0_ == other.bitField0_
-        && (!hasConfigId() || configId == other.configId)
-        && (!hasState() || state == other.state)
         && (!hasGroupId() || groupId == other.groupId)
+        && (!hasState() || state == other.state)
+        && (!hasConfigId() || configId == other.configId)
         && (!hasExtraInfo() || extraInfo.equals(other.extraInfo));
     }
 
     @Override
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeRawByte((byte) 24);
-        output.writeUInt32NoTag(configId);
+        output.writeRawByte((byte) 8);
+        output.writeUInt32NoTag(groupId);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        output.writeRawByte((byte) 96);
+        output.writeRawByte((byte) 32);
         output.writeUInt32NoTag(state);
       }
       if ((bitField0_ & 0x00000004) != 0) {
-        output.writeRawByte((byte) 120);
-        output.writeUInt32NoTag(groupId);
+        output.writeRawByte((byte) 112);
+        output.writeUInt32NoTag(configId);
       }
       if ((bitField0_ & 0x00000008) != 0) {
-        output.writeRawByte((byte) 18);
+        output.writeRawByte((byte) 58);
         output.writeMessageNoTag(extraInfo);
       }
     }
@@ -315,13 +315,13 @@ public final class MapPropInfoOuterClass {
     protected int computeSerializedSize() {
       int size = 0;
       if ((bitField0_ & 0x00000001) != 0) {
-        size += 1 + ProtoSink.computeUInt32SizeNoTag(configId);
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(groupId);
       }
       if ((bitField0_ & 0x00000002) != 0) {
         size += 1 + ProtoSink.computeUInt32SizeNoTag(state);
       }
       if ((bitField0_ & 0x00000004) != 0) {
-        size += 1 + ProtoSink.computeUInt32SizeNoTag(groupId);
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(configId);
       }
       if ((bitField0_ & 0x00000008) != 0) {
         size += 1 + ProtoSink.computeMessageSizeNoTag(extraInfo);
@@ -336,34 +336,34 @@ public final class MapPropInfoOuterClass {
       int tag = input.readTag();
       while (true) {
         switch (tag) {
-          case 24: {
-            // configId
-            configId = input.readUInt32();
+          case 8: {
+            // groupId
+            groupId = input.readUInt32();
             bitField0_ |= 0x00000001;
             tag = input.readTag();
-            if (tag != 96) {
+            if (tag != 32) {
               break;
             }
           }
-          case 96: {
+          case 32: {
             // state
             state = input.readUInt32();
             bitField0_ |= 0x00000002;
             tag = input.readTag();
-            if (tag != 120) {
+            if (tag != 112) {
               break;
             }
           }
-          case 120: {
-            // groupId
-            groupId = input.readUInt32();
+          case 112: {
+            // configId
+            configId = input.readUInt32();
             bitField0_ |= 0x00000004;
             tag = input.readTag();
-            if (tag != 18) {
+            if (tag != 58) {
               break;
             }
           }
-          case 18: {
+          case 58: {
             // extraInfo
             input.readMessage(extraInfo);
             bitField0_ |= 0x00000008;
@@ -390,13 +390,13 @@ public final class MapPropInfoOuterClass {
     public void writeTo(final JsonSink output) throws IOException {
       output.beginObject();
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeUInt32(FieldNames.configId, configId);
+        output.writeUInt32(FieldNames.groupId, groupId);
       }
       if ((bitField0_ & 0x00000002) != 0) {
         output.writeUInt32(FieldNames.state, state);
       }
       if ((bitField0_ & 0x00000004) != 0) {
-        output.writeUInt32(FieldNames.groupId, groupId);
+        output.writeUInt32(FieldNames.configId, configId);
       }
       if ((bitField0_ & 0x00000008) != 0) {
         output.writeMessage(FieldNames.extraInfo, extraInfo);
@@ -411,11 +411,11 @@ public final class MapPropInfoOuterClass {
       }
       while (!input.isAtEnd()) {
         switch (input.readFieldHash()) {
-          case -580140035:
-          case -804450504: {
-            if (input.isAtField(FieldNames.configId)) {
+          case 293428218:
+          case 506361563: {
+            if (input.isAtField(FieldNames.groupId)) {
               if (!input.trySkipNullValue()) {
-                configId = input.readUInt32();
+                groupId = input.readUInt32();
                 bitField0_ |= 0x00000001;
               }
             } else {
@@ -434,11 +434,11 @@ public final class MapPropInfoOuterClass {
             }
             break;
           }
-          case 293428218:
-          case 506361563: {
-            if (input.isAtField(FieldNames.groupId)) {
+          case -580140035:
+          case -804450504: {
+            if (input.isAtField(FieldNames.configId)) {
               if (!input.trySkipNullValue()) {
-                groupId = input.readUInt32();
+                configId = input.readUInt32();
                 bitField0_ |= 0x00000004;
               }
             } else {
@@ -510,11 +510,11 @@ public final class MapPropInfoOuterClass {
      * Contains name constants used for serializing JSON
      */
     static class FieldNames {
-      static final FieldName configId = FieldName.forField("configId", "config_id");
+      static final FieldName groupId = FieldName.forField("groupId", "group_id");
 
       static final FieldName state = FieldName.forField("state");
 
-      static final FieldName groupId = FieldName.forField("groupId", "group_id");
+      static final FieldName configId = FieldName.forField("configId", "config_id");
 
       static final FieldName extraInfo = FieldName.forField("extraInfo", "extra_info");
     }

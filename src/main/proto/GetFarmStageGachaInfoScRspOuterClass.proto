@@ -8,6 +8,6 @@ option java_multiple_files = false;
 import "FarmStageGachaInfoOuterClass.proto";
 
 message GetFarmStageGachaInfoScRsp {
-  repeated .FarmStageGachaInfo farm_stage_gacha_info_list = 5;
-  optional uint32 retcode = 10;
+  repeated .FarmStageGachaInfo farm_stage_gacha_info_list = 7;
+  optional uint32 retcode = 1;
 }

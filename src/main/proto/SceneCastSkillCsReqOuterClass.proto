@@ -9,10 +9,10 @@ import "AssistMonsterWaveOuterClass.proto";
 import "MotionInfoOuterClass.proto";
 
 message SceneCastSkillCsReq {
-  repeated .AssistMonsterWave assist_monster_wave_list = 2;
-  optional uint32 caster_id = 3;
-  optional uint32 skill_index = 6;
-  repeated uint32 hit_target_entity_id_list = 7 [packed = true];
-  optional .MotionInfo target_motion = 8;
-  optional uint32 attacked_group_id = 11;
+  repeated .AssistMonsterWave assist_monster_wave_list = 11;
+  optional uint32 caster_id = 6;
+  optional uint32 skill_index = 3;
+  repeated uint32 hit_target_entity_id_list = 10 [packed = true];
+  optional .MotionInfo target_motion = 4;
+  optional uint32 attacked_group_id = 13;
 }

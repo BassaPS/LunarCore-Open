@@ -20,12 +20,12 @@ public final class PlayerGetTokenCsReqOuterClass {
     private static final long serialVersionUID = 0L;
 
     /**
-     * <code>optional string account_uid = 5;</code>
+     * <code>optional string account_uid = 4;</code>
      */
     private final Utf8String accountUid = Utf8String.newEmptyInstance();
 
     /**
-     * <code>optional string token = 12;</code>
+     * <code>optional string token = 6;</code>
      */
     private final Utf8String token = Utf8String.newEmptyInstance();
 
@@ -40,7 +40,7 @@ public final class PlayerGetTokenCsReqOuterClass {
     }
 
     /**
-     * <code>optional string account_uid = 5;</code>
+     * <code>optional string account_uid = 4;</code>
      * @return whether the accountUid field is set
      */
     public boolean hasAccountUid() {
@@ -48,7 +48,7 @@ public final class PlayerGetTokenCsReqOuterClass {
     }
 
     /**
-     * <code>optional string account_uid = 5;</code>
+     * <code>optional string account_uid = 4;</code>
      * @return this
      */
     public PlayerGetTokenCsReq clearAccountUid() {
@@ -58,7 +58,7 @@ public final class PlayerGetTokenCsReqOuterClass {
     }
 
     /**
-     * <code>optional string account_uid = 5;</code>
+     * <code>optional string account_uid = 4;</code>
      * @return the accountUid
      */
     public String getAccountUid() {
@@ -66,7 +66,7 @@ public final class PlayerGetTokenCsReqOuterClass {
     }
 
     /**
-     * <code>optional string account_uid = 5;</code>
+     * <code>optional string account_uid = 4;</code>
      * @return internal {@code Utf8String} representation of accountUid for reading
      */
     public Utf8String getAccountUidBytes() {
@@ -74,7 +74,7 @@ public final class PlayerGetTokenCsReqOuterClass {
     }
 
     /**
-     * <code>optional string account_uid = 5;</code>
+     * <code>optional string account_uid = 4;</code>
      * @return internal {@code Utf8String} representation of accountUid for modifications
      */
     public Utf8String getMutableAccountUidBytes() {
@@ -83,7 +83,7 @@ public final class PlayerGetTokenCsReqOuterClass {
     }
 
     /**
-     * <code>optional string account_uid = 5;</code>
+     * <code>optional string account_uid = 4;</code>
      * @param value the accountUid to set
      * @return this
      */
@@ -94,7 +94,7 @@ public final class PlayerGetTokenCsReqOuterClass {
     }
 
     /**
-     * <code>optional string account_uid = 5;</code>
+     * <code>optional string account_uid = 4;</code>
      * @param value the accountUid to set
      * @return this
      */
@@ -105,7 +105,7 @@ public final class PlayerGetTokenCsReqOuterClass {
     }
 
     /**
-     * <code>optional string token = 12;</code>
+     * <code>optional string token = 6;</code>
      * @return whether the token field is set
      */
     public boolean hasToken() {
@@ -113,7 +113,7 @@ public final class PlayerGetTokenCsReqOuterClass {
     }
 
     /**
-     * <code>optional string token = 12;</code>
+     * <code>optional string token = 6;</code>
      * @return this
      */
     public PlayerGetTokenCsReq clearToken() {
@@ -123,7 +123,7 @@ public final class PlayerGetTokenCsReqOuterClass {
     }
 
     /**
-     * <code>optional string token = 12;</code>
+     * <code>optional string token = 6;</code>
      * @return the token
      */
     public String getToken() {
@@ -131,7 +131,7 @@ public final class PlayerGetTokenCsReqOuterClass {
     }
 
     /**
-     * <code>optional string token = 12;</code>
+     * <code>optional string token = 6;</code>
      * @return internal {@code Utf8String} representation of token for reading
      */
     public Utf8String getTokenBytes() {
@@ -139,7 +139,7 @@ public final class PlayerGetTokenCsReqOuterClass {
     }
 
     /**
-     * <code>optional string token = 12;</code>
+     * <code>optional string token = 6;</code>
      * @return internal {@code Utf8String} representation of token for modifications
      */
     public Utf8String getMutableTokenBytes() {
@@ -148,7 +148,7 @@ public final class PlayerGetTokenCsReqOuterClass {
     }
 
     /**
-     * <code>optional string token = 12;</code>
+     * <code>optional string token = 6;</code>
      * @param value the token to set
      * @return this
      */
@@ -159,7 +159,7 @@ public final class PlayerGetTokenCsReqOuterClass {
     }
 
     /**
-     * <code>optional string token = 12;</code>
+     * <code>optional string token = 6;</code>
      * @param value the token to set
      * @return this
      */
@@ -236,11 +236,11 @@ public final class PlayerGetTokenCsReqOuterClass {
     @Override
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeRawByte((byte) 42);
+        output.writeRawByte((byte) 34);
         output.writeStringNoTag(accountUid);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        output.writeRawByte((byte) 98);
+        output.writeRawByte((byte) 50);
         output.writeStringNoTag(token);
       }
     }
@@ -264,16 +264,16 @@ public final class PlayerGetTokenCsReqOuterClass {
       int tag = input.readTag();
       while (true) {
         switch (tag) {
-          case 42: {
+          case 34: {
             // accountUid
             input.readString(accountUid);
             bitField0_ |= 0x00000001;
             tag = input.readTag();
-            if (tag != 98) {
+            if (tag != 50) {
               break;
             }
           }
-          case 98: {
+          case 50: {
             // token
             input.readString(token);
             bitField0_ |= 0x00000002;

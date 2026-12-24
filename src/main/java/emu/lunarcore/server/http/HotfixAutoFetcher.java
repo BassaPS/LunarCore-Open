@@ -177,7 +177,7 @@ public final class HotfixAutoFetcher {
                 if (gwRaw == null) {
                     continue;
                 }
-                HotfixEntry entry = parseGatewayHotfix(gwRaw);
+                HotfixEntry entry = parseGatewayHotfix(gwRaw, version);
                 if (entry != null && entry.hasAnyUrl()) {
                     return entry;
                 }
@@ -286,9 +286,21 @@ public final class HotfixAutoFetcher {
     }
 
     public static HotfixEntry parseGatewayHotfix(byte[] protoBytes) {
+        return parseGatewayHotfix(protoBytes, null);
+    }
+
+    public static HotfixEntry parseGatewayHotfix(byte[] protoBytes, String version) {
         if (protoBytes == null || protoBytes.length == 0) {
             return null;
         }
+        boolean v48 = GateServer4752.isVersion48(version);
+        int fRetcode = v48 ? 7 : GATE_RETCODE;
+        int fExRes = v48 ? 10 : GATE_EX_RESOURCE_URL;
+        int fLua = v48 ? 8 : GATE_LUA_URL;
+        int fAsb = v48 ? 1 : GATE_ASSET_BUNDLE_URL;
+        int fBaseAsb = v48 ? 705 : GATE_BASE_ASSET_BUNDLE_URL;
+        int fIfix = v48 ? 1641 : GATE_IFIX_URL;
+
         HotfixEntry entry = new HotfixEntry();
         long retcode = 0;
         int[] pos = new int[]{0};
@@ -297,30 +309,26 @@ public final class HotfixAutoFetcher {
             if (tag < 0) break;
             int field = (int) (tag >>> 3);
             int wire = (int) (tag & 7);
-            if (field == GATE_RETCODE && wire == 0) {
+            if (field == fRetcode && wire == 0) {
                 long v = readVarint(protoBytes, pos);
                 if (v < 0) break;
                 retcode = v;
-            } else if (wire == 2 && (field == GATE_EX_RESOURCE_URL
-                    || field == GATE_LUA_URL
-                    || field == GATE_ASSET_BUNDLE_URL
-                    || field == GATE_BASE_ASSET_BUNDLE_URL
-                    || field == GATE_IFIX_URL)) {
+            } else if (wire == 2 && (field == fExRes
+                    || field == fLua
+                    || field == fAsb
+                    || field == fBaseAsb
+                    || field == fIfix)) {
                 byte[] val = readBytes(protoBytes, pos);
                 if (val == null) break;
                 String url = new String(val, StandardCharsets.UTF_8).trim();
                 if (!isAllowedHotfixCdnUrl(url)) {
                     continue;
                 }
-                switch (field) {
-                    case GATE_EX_RESOURCE_URL -> entry.exResourceUrl = url;
-                    case GATE_LUA_URL -> entry.luaUrl = url;
-                    case GATE_ASSET_BUNDLE_URL -> entry.assetBundleUrl = url;
-                    case GATE_BASE_ASSET_BUNDLE_URL -> entry.baseAssetBundleUrl = url;
-                    case GATE_IFIX_URL -> entry.ifixUrl = url;
-                    default -> {
-                    }
-                }
+                if (field == fExRes) entry.exResourceUrl = url;
+                else if (field == fLua) entry.luaUrl = url;
+                else if (field == fAsb) entry.assetBundleUrl = url;
+                else if (field == fBaseAsb) entry.baseAssetBundleUrl = url;
+                else if (field == fIfix) entry.ifixUrl = url;
             } else if (!skipField(protoBytes, pos, wire)) {
                 break;
             }

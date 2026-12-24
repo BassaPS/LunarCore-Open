@@ -283,6 +283,58 @@
           "maze_group_id": 8
         }
       }
+    },
+    {
+      "group_id": 12,
+      "npc_monster_id_default": 5035010,
+      "stages": {
+        "1201": {
+          "npc_monster_id": 3024020,
+          "map_entrance_id": 3014801,
+          "maze_group_id": 19
+        },
+        "1202": {
+          "npc_monster_id": 2023030,
+          "map_entrance_id": 3014801,
+          "maze_group_id": 19
+        },
+        "1203": {
+          "npc_monster_id": 5024010,
+          "map_entrance_id": 3014801,
+          "maze_group_id": 19
+        },
+        "1204": {
+          "npc_monster_id": 5035010,
+          "map_entrance_id": 3014801,
+          "maze_group_id": 20
+        }
+      }
+    },
+    {
+      "group_id": 13,
+      "npc_monster_id_default": 8034020,
+      "stages": {
+        "1301": {
+          "npc_monster_id": 6014010,
+          "map_entrance_id": 3014802,
+          "maze_group_id": 5
+        },
+        "1302": {
+          "npc_monster_id": 5034010,
+          "map_entrance_id": 3014802,
+          "maze_group_id": 5
+        },
+        "1303": {
+          "npc_monster_id": 5014030,
+          "map_entrance_id": 3014802,
+          "maze_group_id": 5
+        },
+        "1304": {
+          "npc_monster_id": 8034020,
+          "map_entrance_id": 3014802,
+          "maze_group_id": 6
+        }
+      }
     }
   ]
 }

@@ -70,14 +70,16 @@ public final class NativeCycleScore4752 {
     }
     public static byte[] current() {
         var rules = Configuration.RULES;
-        return rules == null ? new byte[] {40, 1} : response(rules.at(System.currentTimeMillis() / 1000));
+        // 4.8.51 CycleScoreRewardGetDataScRsp (4122): calendar=5, retcode=9 (tag = (9<<3)=72)
+        return rules == null ? new byte[] {72, 1} : response(rules.at(System.currentTimeMillis() / 1000));
     }
     public static byte[] response(Period period) {
+        // 4.8.51 CycleScoreRewardGetDataScRsp (4122): 5=GAAMBBFPCHB(1=end_time, 6=start_time), 9=retcode
         var body = new ByteArrayOutputStream();
         try {
             var calendar = new ByteArrayOutputStream(); var child = ProtoSink.newInstance(calendar);
-            child.writeInt64(4, period.end()); child.writeInt64(12, period.begin());
-            var output = ProtoSink.newInstance(body); output.writeUInt32NoTag(98);
+            child.writeInt64(1, period.end()); child.writeInt64(6, period.begin());
+            var output = ProtoSink.newInstance(body); output.writeUInt32NoTag((5 << 3) | 2);
             output.writeUInt32NoTag(calendar.size()); output.writeRawBytes(calendar.toByteArray());
             return body.toByteArray();
         } catch (IOException impossible) { throw new IllegalStateException("Could not encode current CycleScore calendar", impossible); }

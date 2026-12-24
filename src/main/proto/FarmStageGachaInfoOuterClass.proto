@@ -6,7 +6,7 @@ option java_outer_classname = "FarmStageGachaInfoOuterClass";
 option java_multiple_files = false;
 
 message FarmStageGachaInfo {
-  optional uint32 gacha_id = 2;
-  optional int64 end_time = 6;
-  optional int64 begin_time = 13;
+  optional uint32 gacha_id = 14;
+  optional int64 end_time = 2;
+  optional int64 begin_time = 9;
 }

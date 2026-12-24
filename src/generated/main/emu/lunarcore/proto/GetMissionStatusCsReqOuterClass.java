@@ -20,14 +20,14 @@ public final class GetMissionStatusCsReqOuterClass {
     private static final long serialVersionUID = 0L;
 
     /**
-     * <code>repeated uint32 main_mission_id_list = 1 [packed = true];</code>
-     */
-    private final RepeatedInt mainMissionIdList = RepeatedInt.newEmptyInstance();
-
-    /**
-     * <code>repeated uint32 sub_mission_id_list = 13 [packed = true];</code>
+     * <code>repeated uint32 sub_mission_id_list = 3 [packed = true];</code>
      */
     private final RepeatedInt subMissionIdList = RepeatedInt.newEmptyInstance();
+
+    /**
+     * <code>repeated uint32 main_mission_id_list = 8 [packed = true];</code>
+     */
+    private final RepeatedInt mainMissionIdList = RepeatedInt.newEmptyInstance();
 
     private GetMissionStatusCsReq() {
     }
@@ -40,93 +40,25 @@ public final class GetMissionStatusCsReqOuterClass {
     }
 
     /**
-     * <code>repeated uint32 main_mission_id_list = 1 [packed = true];</code>
-     * @return whether the mainMissionIdList field is set
+     * <code>repeated uint32 sub_mission_id_list = 3 [packed = true];</code>
+     * @return whether the subMissionIdList field is set
      */
-    public boolean hasMainMissionIdList() {
+    public boolean hasSubMissionIdList() {
       return (bitField0_ & 0x00000001) != 0;
     }
 
     /**
-     * <code>repeated uint32 main_mission_id_list = 1 [packed = true];</code>
-     * @return this
-     */
-    public GetMissionStatusCsReq clearMainMissionIdList() {
-      bitField0_ &= ~0x00000001;
-      mainMissionIdList.clear();
-      return this;
-    }
-
-    /**
-     * <code>repeated uint32 main_mission_id_list = 1 [packed = true];</code>
-     *
-     * This method returns the internal storage object without modifying any has state.
-     * The returned object should not be modified and be treated as read-only.
-     *
-     * Use {@link #getMutableMainMissionIdList()} if you want to modify it.
-     *
-     * @return internal storage object for reading
-     */
-    public RepeatedInt getMainMissionIdList() {
-      return mainMissionIdList;
-    }
-
-    /**
-     * <code>repeated uint32 main_mission_id_list = 1 [packed = true];</code>
-     *
-     * This method returns the internal storage object and sets the corresponding
-     * has state. The returned object will become part of this message and its
-     * contents may be modified as long as the has state is not cleared.
-     *
-     * @return internal storage object for modifications
-     */
-    public RepeatedInt getMutableMainMissionIdList() {
-      bitField0_ |= 0x00000001;
-      return mainMissionIdList;
-    }
-
-    /**
-     * <code>repeated uint32 main_mission_id_list = 1 [packed = true];</code>
-     * @param value the mainMissionIdList to add
-     * @return this
-     */
-    public GetMissionStatusCsReq addMainMissionIdList(final int value) {
-      bitField0_ |= 0x00000001;
-      mainMissionIdList.add(value);
-      return this;
-    }
-
-    /**
-     * <code>repeated uint32 main_mission_id_list = 1 [packed = true];</code>
-     * @param values the mainMissionIdList to add
-     * @return this
-     */
-    public GetMissionStatusCsReq addAllMainMissionIdList(final int... values) {
-      bitField0_ |= 0x00000001;
-      mainMissionIdList.addAll(values);
-      return this;
-    }
-
-    /**
-     * <code>repeated uint32 sub_mission_id_list = 13 [packed = true];</code>
-     * @return whether the subMissionIdList field is set
-     */
-    public boolean hasSubMissionIdList() {
-      return (bitField0_ & 0x00000002) != 0;
-    }
-
-    /**
-     * <code>repeated uint32 sub_mission_id_list = 13 [packed = true];</code>
+     * <code>repeated uint32 sub_mission_id_list = 3 [packed = true];</code>
      * @return this
      */
     public GetMissionStatusCsReq clearSubMissionIdList() {
-      bitField0_ &= ~0x00000002;
+      bitField0_ &= ~0x00000001;
       subMissionIdList.clear();
       return this;
     }
 
     /**
-     * <code>repeated uint32 sub_mission_id_list = 13 [packed = true];</code>
+     * <code>repeated uint32 sub_mission_id_list = 3 [packed = true];</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -140,7 +72,7 @@ public final class GetMissionStatusCsReqOuterClass {
     }
 
     /**
-     * <code>repeated uint32 sub_mission_id_list = 13 [packed = true];</code>
+     * <code>repeated uint32 sub_mission_id_list = 3 [packed = true];</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -149,29 +81,97 @@ public final class GetMissionStatusCsReqOuterClass {
      * @return internal storage object for modifications
      */
     public RepeatedInt getMutableSubMissionIdList() {
-      bitField0_ |= 0x00000002;
+      bitField0_ |= 0x00000001;
       return subMissionIdList;
     }
 
     /**
-     * <code>repeated uint32 sub_mission_id_list = 13 [packed = true];</code>
+     * <code>repeated uint32 sub_mission_id_list = 3 [packed = true];</code>
      * @param value the subMissionIdList to add
      * @return this
      */
     public GetMissionStatusCsReq addSubMissionIdList(final int value) {
-      bitField0_ |= 0x00000002;
+      bitField0_ |= 0x00000001;
       subMissionIdList.add(value);
       return this;
     }
 
     /**
-     * <code>repeated uint32 sub_mission_id_list = 13 [packed = true];</code>
+     * <code>repeated uint32 sub_mission_id_list = 3 [packed = true];</code>
      * @param values the subMissionIdList to add
      * @return this
      */
     public GetMissionStatusCsReq addAllSubMissionIdList(final int... values) {
-      bitField0_ |= 0x00000002;
+      bitField0_ |= 0x00000001;
       subMissionIdList.addAll(values);
+      return this;
+    }
+
+    /**
+     * <code>repeated uint32 main_mission_id_list = 8 [packed = true];</code>
+     * @return whether the mainMissionIdList field is set
+     */
+    public boolean hasMainMissionIdList() {
+      return (bitField0_ & 0x00000002) != 0;
+    }
+
+    /**
+     * <code>repeated uint32 main_mission_id_list = 8 [packed = true];</code>
+     * @return this
+     */
+    public GetMissionStatusCsReq clearMainMissionIdList() {
+      bitField0_ &= ~0x00000002;
+      mainMissionIdList.clear();
+      return this;
+    }
+
+    /**
+     * <code>repeated uint32 main_mission_id_list = 8 [packed = true];</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableMainMissionIdList()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedInt getMainMissionIdList() {
+      return mainMissionIdList;
+    }
+
+    /**
+     * <code>repeated uint32 main_mission_id_list = 8 [packed = true];</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedInt getMutableMainMissionIdList() {
+      bitField0_ |= 0x00000002;
+      return mainMissionIdList;
+    }
+
+    /**
+     * <code>repeated uint32 main_mission_id_list = 8 [packed = true];</code>
+     * @param value the mainMissionIdList to add
+     * @return this
+     */
+    public GetMissionStatusCsReq addMainMissionIdList(final int value) {
+      bitField0_ |= 0x00000002;
+      mainMissionIdList.add(value);
+      return this;
+    }
+
+    /**
+     * <code>repeated uint32 main_mission_id_list = 8 [packed = true];</code>
+     * @param values the mainMissionIdList to add
+     * @return this
+     */
+    public GetMissionStatusCsReq addAllMainMissionIdList(final int... values) {
+      bitField0_ |= 0x00000002;
+      mainMissionIdList.addAll(values);
       return this;
     }
 
@@ -180,8 +180,8 @@ public final class GetMissionStatusCsReqOuterClass {
       cachedSize = other.cachedSize;
       if ((bitField0_ | other.bitField0_) != 0) {
         bitField0_ = other.bitField0_;
-        mainMissionIdList.copyFrom(other.mainMissionIdList);
         subMissionIdList.copyFrom(other.subMissionIdList);
+        mainMissionIdList.copyFrom(other.mainMissionIdList);
       }
       return this;
     }
@@ -192,11 +192,11 @@ public final class GetMissionStatusCsReqOuterClass {
         return this;
       }
       cachedSize = -1;
-      if (other.hasMainMissionIdList()) {
-        getMutableMainMissionIdList().addAll(other.mainMissionIdList);
-      }
       if (other.hasSubMissionIdList()) {
         getMutableSubMissionIdList().addAll(other.subMissionIdList);
+      }
+      if (other.hasMainMissionIdList()) {
+        getMutableMainMissionIdList().addAll(other.mainMissionIdList);
       }
       return this;
     }
@@ -208,8 +208,8 @@ public final class GetMissionStatusCsReqOuterClass {
       }
       cachedSize = -1;
       bitField0_ = 0;
-      mainMissionIdList.clear();
       subMissionIdList.clear();
+      mainMissionIdList.clear();
       return this;
     }
 
@@ -220,8 +220,8 @@ public final class GetMissionStatusCsReqOuterClass {
       }
       cachedSize = -1;
       bitField0_ = 0;
-      mainMissionIdList.clear();
       subMissionIdList.clear();
+      mainMissionIdList.clear();
       return this;
     }
 
@@ -235,19 +235,19 @@ public final class GetMissionStatusCsReqOuterClass {
       }
       GetMissionStatusCsReq other = (GetMissionStatusCsReq) o;
       return bitField0_ == other.bitField0_
-        && (!hasMainMissionIdList() || mainMissionIdList.equals(other.mainMissionIdList))
-        && (!hasSubMissionIdList() || subMissionIdList.equals(other.subMissionIdList));
+        && (!hasSubMissionIdList() || subMissionIdList.equals(other.subMissionIdList))
+        && (!hasMainMissionIdList() || mainMissionIdList.equals(other.mainMissionIdList));
     }
 
     @Override
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeRawByte((byte) 10);
-        output.writePackedUInt32NoTag(mainMissionIdList);
+        output.writeRawByte((byte) 26);
+        output.writePackedUInt32NoTag(subMissionIdList);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        output.writeRawByte((byte) 106);
-        output.writePackedUInt32NoTag(subMissionIdList);
+        output.writeRawByte((byte) 66);
+        output.writePackedUInt32NoTag(mainMissionIdList);
       }
     }
 
@@ -255,11 +255,11 @@ public final class GetMissionStatusCsReqOuterClass {
     protected int computeSerializedSize() {
       int size = 0;
       if ((bitField0_ & 0x00000001) != 0) {
-        final int dataSize = ProtoSink.computeRepeatedUInt32SizeNoTag(mainMissionIdList);
+        final int dataSize = ProtoSink.computeRepeatedUInt32SizeNoTag(subMissionIdList);
         size += 1 + ProtoSink.computeDelimitedSize(dataSize);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        final int dataSize = ProtoSink.computeRepeatedUInt32SizeNoTag(subMissionIdList);
+        final int dataSize = ProtoSink.computeRepeatedUInt32SizeNoTag(mainMissionIdList);
         size += 1 + ProtoSink.computeDelimitedSize(dataSize);
       }
       return size;
@@ -272,18 +272,18 @@ public final class GetMissionStatusCsReqOuterClass {
       int tag = input.readTag();
       while (true) {
         switch (tag) {
-          case 10: {
-            // mainMissionIdList [packed=true]
-            input.readPackedUInt32(mainMissionIdList, tag);
+          case 26: {
+            // subMissionIdList [packed=true]
+            input.readPackedUInt32(subMissionIdList, tag);
             bitField0_ |= 0x00000001;
             tag = input.readTag();
-            if (tag != 106) {
+            if (tag != 66) {
               break;
             }
           }
-          case 106: {
-            // subMissionIdList [packed=true]
-            input.readPackedUInt32(subMissionIdList, tag);
+          case 66: {
+            // mainMissionIdList [packed=true]
+            input.readPackedUInt32(mainMissionIdList, tag);
             bitField0_ |= 0x00000002;
             tag = input.readTag();
             if (tag != 0) {
@@ -300,15 +300,15 @@ public final class GetMissionStatusCsReqOuterClass {
             tag = input.readTag();
             break;
           }
-          case 8: {
-            // mainMissionIdList [packed=false]
-            tag = input.readRepeatedUInt32(mainMissionIdList, tag);
+          case 24: {
+            // subMissionIdList [packed=false]
+            tag = input.readRepeatedUInt32(subMissionIdList, tag);
             bitField0_ |= 0x00000001;
             break;
           }
-          case 104: {
-            // subMissionIdList [packed=false]
-            tag = input.readRepeatedUInt32(subMissionIdList, tag);
+          case 64: {
+            // mainMissionIdList [packed=false]
+            tag = input.readRepeatedUInt32(mainMissionIdList, tag);
             bitField0_ |= 0x00000002;
             break;
           }
@@ -320,10 +320,10 @@ public final class GetMissionStatusCsReqOuterClass {
     public void writeTo(final JsonSink output) throws IOException {
       output.beginObject();
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeRepeatedUInt32(FieldNames.mainMissionIdList, mainMissionIdList);
+        output.writeRepeatedUInt32(FieldNames.subMissionIdList, subMissionIdList);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        output.writeRepeatedUInt32(FieldNames.subMissionIdList, subMissionIdList);
+        output.writeRepeatedUInt32(FieldNames.mainMissionIdList, mainMissionIdList);
       }
       output.endObject();
     }
@@ -335,11 +335,11 @@ public final class GetMissionStatusCsReqOuterClass {
       }
       while (!input.isAtEnd()) {
         switch (input.readFieldHash()) {
-          case 1438400460:
-          case -1382679799: {
-            if (input.isAtField(FieldNames.mainMissionIdList)) {
+          case 2039339685:
+          case -225917552: {
+            if (input.isAtField(FieldNames.subMissionIdList)) {
               if (!input.trySkipNullValue()) {
-                input.readRepeatedUInt32(mainMissionIdList);
+                input.readRepeatedUInt32(subMissionIdList);
                 bitField0_ |= 0x00000001;
               }
             } else {
@@ -347,11 +347,11 @@ public final class GetMissionStatusCsReqOuterClass {
             }
             break;
           }
-          case 2039339685:
-          case -225917552: {
-            if (input.isAtField(FieldNames.subMissionIdList)) {
+          case 1438400460:
+          case -1382679799: {
+            if (input.isAtField(FieldNames.mainMissionIdList)) {
               if (!input.trySkipNullValue()) {
-                input.readRepeatedUInt32(subMissionIdList);
+                input.readRepeatedUInt32(mainMissionIdList);
                 bitField0_ |= 0x00000002;
               }
             } else {
@@ -412,9 +412,9 @@ public final class GetMissionStatusCsReqOuterClass {
      * Contains name constants used for serializing JSON
      */
     static class FieldNames {
-      static final FieldName mainMissionIdList = FieldName.forField("mainMissionIdList", "main_mission_id_list");
-
       static final FieldName subMissionIdList = FieldName.forField("subMissionIdList", "sub_mission_id_list");
+
+      static final FieldName mainMissionIdList = FieldName.forField("mainMissionIdList", "main_mission_id_list");
     }
   }
 }

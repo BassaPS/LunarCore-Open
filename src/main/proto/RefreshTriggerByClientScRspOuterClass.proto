@@ -6,8 +6,8 @@ option java_outer_classname = "RefreshTriggerByClientScRspOuterClass";
 option java_multiple_files = false;
 
 message RefreshTriggerByClientScRsp {
-  optional uint32 retcode = 3;
-  optional string trigger_name = 5;
-  optional bool refresh_trigger = 7;
-  optional uint32 trigger_entity_id = 10;
+  optional uint32 retcode = 7;
+  optional string trigger_name = 11;
+  optional bool refresh_trigger = 9;
+  optional uint32 trigger_entity_id = 4;
 }

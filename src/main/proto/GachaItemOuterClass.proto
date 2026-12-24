@@ -9,8 +9,8 @@ import "ItemListOuterClass.proto";
 import "ItemOuterClass.proto";
 
 message GachaItem {
-  optional .ItemList token_item = 8;
-  optional .ItemList transfer_item_list = 9;
-  optional bool is_new = 10;
-  optional .Item gacha_item = 12;
+  optional .ItemList token_item = 3;
+  optional .ItemList transfer_item_list = 6;
+  optional .Item gacha_item = 10;
+  optional bool is_new = 12;
 }

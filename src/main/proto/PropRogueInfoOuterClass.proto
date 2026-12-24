@@ -2,7 +2,7 @@ syntax = "proto2";
 option java_package = "emu.lunarcore.proto";
 option java_outer_classname = "PropRogueInfoOuterClass";
 message PropRogueInfo {
- optional uint32 remaining_count = 4;
- optional uint32 room_id = 12;
- optional uint32 site_id = 15;
+ optional uint32 remaining_count = 12;
+ optional uint32 room_id = 1;
+ optional uint32 site_id = 4;
 }

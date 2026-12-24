@@ -6,5 +6,5 @@ option java_outer_classname = "NewMailScNotifyOuterClass";
 option java_multiple_files = false;
 
 message NewMailScNotify {
-  repeated uint32 mail_id_list = 12 [packed = true];
+  repeated uint32 mail_id_list = 1 [packed = true];
 }

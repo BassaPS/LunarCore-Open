@@ -78,7 +78,7 @@ public final class NativeActivitySchedule4752 {
                     }
                 }
             }
-            if (data.hasRetcode()) output.writeUInt32(14, data.getRetcode());
+            if (data.hasRetcode()) output.writeUInt32(15, data.getRetcode());
         } catch (IOException failure) {
             throw new IllegalStateException("Could not encode native activity schedule", failure);
         }
@@ -113,14 +113,15 @@ public final class NativeActivitySchedule4752 {
 
     private static void schedule(ProtoSink output, int module, int panel, long begin, long end)
             throws IOException {
+        // 4.8.51 GetActivityScheduleConfigScRsp (2604): list=13, retcode=15; GDPFJPANHJC: end=1, begin=5, panel=7, module=8
         var bytes = new ByteArrayOutputStream();
         var child = ProtoSink.newInstance(bytes);
-        child.writeUInt32(6, module);
-        child.writeInt64(11, end);
-        child.writeInt64(13, begin);
-        child.writeUInt32(14, panel);
+        child.writeInt64(1, end);
+        child.writeInt64(5, begin);
+        child.writeUInt32(7, panel);
+        child.writeUInt32(8, module);
         byte[] payload = bytes.toByteArray();
-        output.writeUInt32NoTag((15 << 3) | 2);
+        output.writeUInt32NoTag((13 << 3) | 2);
         output.writeUInt32NoTag(payload.length);
         output.writeRawBytes(payload);
     }

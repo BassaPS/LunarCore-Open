@@ -8,8 +8,8 @@ option java_multiple_files = false;
 import "MotionInfoOuterClass.proto";
 
 message RefreshTriggerByClientCsReq {
-  optional string trigger_name = 3;
+  optional string trigger_name = 4;
   optional .MotionInfo trigger_motion = 5;
-  repeated uint32 trigger_target_id_list = 6 [packed = true];
-  optional uint32 trigger_entity_id = 9;
+  repeated uint32 trigger_target_id_list = 7 [packed = true];
+  optional uint32 trigger_entity_id = 1;
 }

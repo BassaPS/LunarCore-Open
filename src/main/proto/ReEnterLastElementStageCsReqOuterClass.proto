@@ -6,5 +6,5 @@ option java_outer_classname = "ReEnterLastElementStageCsReqOuterClass";
 option java_multiple_files = false;
 
 message ReEnterLastElementStageCsReq {
-  optional uint32 stage_id = 2;
+  optional uint32 stage_id = 5;
 }

@@ -6,12 +6,12 @@ option java_outer_classname = "AvatarOuterClass";
 option java_multiple_files = false;
 
 message Avatar {
-  optional uint32 exp = 1;
-  repeated uint32 taken_rewards = 2 [packed = true];
-  optional uint32 changed_avatar_type = 3;
-  optional uint32 promotion = 6;
-  optional uint32 base_avatar_id = 8;
-  optional uint64 first_met_timestamp = 10;
-  optional uint32 level = 14;
-  optional bool is_marked = 15;
+  optional uint32 exp = 8;
+  repeated uint32 taken_rewards = 13 [packed = true];
+  optional uint32 changed_avatar_type = 10;
+  optional uint32 promotion = 1;
+  optional uint32 base_avatar_id = 6;
+  optional uint64 first_met_timestamp = 14;
+  optional uint32 level = 4;
+  optional bool is_marked = 11;
 }

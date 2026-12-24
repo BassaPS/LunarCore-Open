@@ -8,6 +8,6 @@ option java_multiple_files = false;
 import "ItemCostListOuterClass.proto";
 
 message RankUpEquipmentCsReq {
-  optional uint32 equipment_unique_id = 3;
-  optional .ItemCostList item_cost_list = 14;
+  optional uint32 equipment_unique_id = 13;
+  optional .ItemCostList item_cost_list = 15;
 }

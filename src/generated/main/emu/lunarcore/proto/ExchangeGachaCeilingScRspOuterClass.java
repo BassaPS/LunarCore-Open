@@ -19,29 +19,29 @@ public final class ExchangeGachaCeilingScRspOuterClass {
     private static final long serialVersionUID = 0L;
 
     /**
-     * <code>optional uint32 gacha_type = 6;</code>
+     * <code>optional uint32 gacha_type = 5;</code>
      */
     private int gachaType;
 
     /**
-     * <code>optional uint32 avatar_id = 8;</code>
+     * <code>optional uint32 avatar_id = 11;</code>
      */
     private int avatarId;
 
     /**
-     * <code>optional uint32 retcode = 14;</code>
+     * <code>optional uint32 retcode = 13;</code>
      */
     private int retcode;
 
     /**
-     * <code>optional .GachaCeiling gacha_ceiling = 2;</code>
-     */
-    private final GachaCeilingOuterClass.GachaCeiling gachaCeiling = GachaCeilingOuterClass.GachaCeiling.newInstance();
-
-    /**
-     * <code>optional .ItemList transfer_item_list = 3;</code>
+     * <code>optional .ItemList transfer_item_list = 4;</code>
      */
     private final ItemListOuterClass.ItemList transferItemList = ItemListOuterClass.ItemList.newInstance();
+
+    /**
+     * <code>optional .GachaCeiling gacha_ceiling = 9;</code>
+     */
+    private final GachaCeilingOuterClass.GachaCeiling gachaCeiling = GachaCeilingOuterClass.GachaCeiling.newInstance();
 
     private ExchangeGachaCeilingScRsp() {
     }
@@ -54,7 +54,7 @@ public final class ExchangeGachaCeilingScRspOuterClass {
     }
 
     /**
-     * <code>optional uint32 gacha_type = 6;</code>
+     * <code>optional uint32 gacha_type = 5;</code>
      * @return whether the gachaType field is set
      */
     public boolean hasGachaType() {
@@ -62,7 +62,7 @@ public final class ExchangeGachaCeilingScRspOuterClass {
     }
 
     /**
-     * <code>optional uint32 gacha_type = 6;</code>
+     * <code>optional uint32 gacha_type = 5;</code>
      * @return this
      */
     public ExchangeGachaCeilingScRsp clearGachaType() {
@@ -72,7 +72,7 @@ public final class ExchangeGachaCeilingScRspOuterClass {
     }
 
     /**
-     * <code>optional uint32 gacha_type = 6;</code>
+     * <code>optional uint32 gacha_type = 5;</code>
      * @return the gachaType
      */
     public int getGachaType() {
@@ -80,7 +80,7 @@ public final class ExchangeGachaCeilingScRspOuterClass {
     }
 
     /**
-     * <code>optional uint32 gacha_type = 6;</code>
+     * <code>optional uint32 gacha_type = 5;</code>
      * @param value the gachaType to set
      * @return this
      */
@@ -91,7 +91,7 @@ public final class ExchangeGachaCeilingScRspOuterClass {
     }
 
     /**
-     * <code>optional uint32 avatar_id = 8;</code>
+     * <code>optional uint32 avatar_id = 11;</code>
      * @return whether the avatarId field is set
      */
     public boolean hasAvatarId() {
@@ -99,7 +99,7 @@ public final class ExchangeGachaCeilingScRspOuterClass {
     }
 
     /**
-     * <code>optional uint32 avatar_id = 8;</code>
+     * <code>optional uint32 avatar_id = 11;</code>
      * @return this
      */
     public ExchangeGachaCeilingScRsp clearAvatarId() {
@@ -109,7 +109,7 @@ public final class ExchangeGachaCeilingScRspOuterClass {
     }
 
     /**
-     * <code>optional uint32 avatar_id = 8;</code>
+     * <code>optional uint32 avatar_id = 11;</code>
      * @return the avatarId
      */
     public int getAvatarId() {
@@ -117,7 +117,7 @@ public final class ExchangeGachaCeilingScRspOuterClass {
     }
 
     /**
-     * <code>optional uint32 avatar_id = 8;</code>
+     * <code>optional uint32 avatar_id = 11;</code>
      * @param value the avatarId to set
      * @return this
      */
@@ -128,7 +128,7 @@ public final class ExchangeGachaCeilingScRspOuterClass {
     }
 
     /**
-     * <code>optional uint32 retcode = 14;</code>
+     * <code>optional uint32 retcode = 13;</code>
      * @return whether the retcode field is set
      */
     public boolean hasRetcode() {
@@ -136,7 +136,7 @@ public final class ExchangeGachaCeilingScRspOuterClass {
     }
 
     /**
-     * <code>optional uint32 retcode = 14;</code>
+     * <code>optional uint32 retcode = 13;</code>
      * @return this
      */
     public ExchangeGachaCeilingScRsp clearRetcode() {
@@ -146,7 +146,7 @@ public final class ExchangeGachaCeilingScRspOuterClass {
     }
 
     /**
-     * <code>optional uint32 retcode = 14;</code>
+     * <code>optional uint32 retcode = 13;</code>
      * @return the retcode
      */
     public int getRetcode() {
@@ -154,7 +154,7 @@ public final class ExchangeGachaCeilingScRspOuterClass {
     }
 
     /**
-     * <code>optional uint32 retcode = 14;</code>
+     * <code>optional uint32 retcode = 13;</code>
      * @param value the retcode to set
      * @return this
      */
@@ -165,83 +165,25 @@ public final class ExchangeGachaCeilingScRspOuterClass {
     }
 
     /**
-     * <code>optional .GachaCeiling gacha_ceiling = 2;</code>
-     * @return whether the gachaCeiling field is set
+     * <code>optional .ItemList transfer_item_list = 4;</code>
+     * @return whether the transferItemList field is set
      */
-    public boolean hasGachaCeiling() {
+    public boolean hasTransferItemList() {
       return (bitField0_ & 0x00000008) != 0;
     }
 
     /**
-     * <code>optional .GachaCeiling gacha_ceiling = 2;</code>
-     * @return this
-     */
-    public ExchangeGachaCeilingScRsp clearGachaCeiling() {
-      bitField0_ &= ~0x00000008;
-      gachaCeiling.clear();
-      return this;
-    }
-
-    /**
-     * <code>optional .GachaCeiling gacha_ceiling = 2;</code>
-     *
-     * This method returns the internal storage object without modifying any has state.
-     * The returned object should not be modified and be treated as read-only.
-     *
-     * Use {@link #getMutableGachaCeiling()} if you want to modify it.
-     *
-     * @return internal storage object for reading
-     */
-    public GachaCeilingOuterClass.GachaCeiling getGachaCeiling() {
-      return gachaCeiling;
-    }
-
-    /**
-     * <code>optional .GachaCeiling gacha_ceiling = 2;</code>
-     *
-     * This method returns the internal storage object and sets the corresponding
-     * has state. The returned object will become part of this message and its
-     * contents may be modified as long as the has state is not cleared.
-     *
-     * @return internal storage object for modifications
-     */
-    public GachaCeilingOuterClass.GachaCeiling getMutableGachaCeiling() {
-      bitField0_ |= 0x00000008;
-      return gachaCeiling;
-    }
-
-    /**
-     * <code>optional .GachaCeiling gacha_ceiling = 2;</code>
-     * @param value the gachaCeiling to set
-     * @return this
-     */
-    public ExchangeGachaCeilingScRsp setGachaCeiling(
-        final GachaCeilingOuterClass.GachaCeiling value) {
-      bitField0_ |= 0x00000008;
-      gachaCeiling.copyFrom(value);
-      return this;
-    }
-
-    /**
-     * <code>optional .ItemList transfer_item_list = 3;</code>
-     * @return whether the transferItemList field is set
-     */
-    public boolean hasTransferItemList() {
-      return (bitField0_ & 0x00000010) != 0;
-    }
-
-    /**
-     * <code>optional .ItemList transfer_item_list = 3;</code>
+     * <code>optional .ItemList transfer_item_list = 4;</code>
      * @return this
      */
     public ExchangeGachaCeilingScRsp clearTransferItemList() {
-      bitField0_ &= ~0x00000010;
+      bitField0_ &= ~0x00000008;
       transferItemList.clear();
       return this;
     }
 
     /**
-     * <code>optional .ItemList transfer_item_list = 3;</code>
+     * <code>optional .ItemList transfer_item_list = 4;</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -255,7 +197,7 @@ public final class ExchangeGachaCeilingScRspOuterClass {
     }
 
     /**
-     * <code>optional .ItemList transfer_item_list = 3;</code>
+     * <code>optional .ItemList transfer_item_list = 4;</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -264,18 +206,76 @@ public final class ExchangeGachaCeilingScRspOuterClass {
      * @return internal storage object for modifications
      */
     public ItemListOuterClass.ItemList getMutableTransferItemList() {
-      bitField0_ |= 0x00000010;
+      bitField0_ |= 0x00000008;
       return transferItemList;
     }
 
     /**
-     * <code>optional .ItemList transfer_item_list = 3;</code>
+     * <code>optional .ItemList transfer_item_list = 4;</code>
      * @param value the transferItemList to set
      * @return this
      */
     public ExchangeGachaCeilingScRsp setTransferItemList(final ItemListOuterClass.ItemList value) {
-      bitField0_ |= 0x00000010;
+      bitField0_ |= 0x00000008;
       transferItemList.copyFrom(value);
+      return this;
+    }
+
+    /**
+     * <code>optional .GachaCeiling gacha_ceiling = 9;</code>
+     * @return whether the gachaCeiling field is set
+     */
+    public boolean hasGachaCeiling() {
+      return (bitField0_ & 0x00000010) != 0;
+    }
+
+    /**
+     * <code>optional .GachaCeiling gacha_ceiling = 9;</code>
+     * @return this
+     */
+    public ExchangeGachaCeilingScRsp clearGachaCeiling() {
+      bitField0_ &= ~0x00000010;
+      gachaCeiling.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional .GachaCeiling gacha_ceiling = 9;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableGachaCeiling()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public GachaCeilingOuterClass.GachaCeiling getGachaCeiling() {
+      return gachaCeiling;
+    }
+
+    /**
+     * <code>optional .GachaCeiling gacha_ceiling = 9;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public GachaCeilingOuterClass.GachaCeiling getMutableGachaCeiling() {
+      bitField0_ |= 0x00000010;
+      return gachaCeiling;
+    }
+
+    /**
+     * <code>optional .GachaCeiling gacha_ceiling = 9;</code>
+     * @param value the gachaCeiling to set
+     * @return this
+     */
+    public ExchangeGachaCeilingScRsp setGachaCeiling(
+        final GachaCeilingOuterClass.GachaCeiling value) {
+      bitField0_ |= 0x00000010;
+      gachaCeiling.copyFrom(value);
       return this;
     }
 
@@ -287,8 +287,8 @@ public final class ExchangeGachaCeilingScRspOuterClass {
         gachaType = other.gachaType;
         avatarId = other.avatarId;
         retcode = other.retcode;
-        gachaCeiling.copyFrom(other.gachaCeiling);
         transferItemList.copyFrom(other.transferItemList);
+        gachaCeiling.copyFrom(other.gachaCeiling);
       }
       return this;
     }
@@ -308,11 +308,11 @@ public final class ExchangeGachaCeilingScRspOuterClass {
       if (other.hasRetcode()) {
         setRetcode(other.retcode);
       }
-      if (other.hasGachaCeiling()) {
-        getMutableGachaCeiling().mergeFrom(other.gachaCeiling);
-      }
       if (other.hasTransferItemList()) {
         getMutableTransferItemList().mergeFrom(other.transferItemList);
+      }
+      if (other.hasGachaCeiling()) {
+        getMutableGachaCeiling().mergeFrom(other.gachaCeiling);
       }
       return this;
     }
@@ -327,8 +327,8 @@ public final class ExchangeGachaCeilingScRspOuterClass {
       gachaType = 0;
       avatarId = 0;
       retcode = 0;
-      gachaCeiling.clear();
       transferItemList.clear();
+      gachaCeiling.clear();
       return this;
     }
 
@@ -339,8 +339,8 @@ public final class ExchangeGachaCeilingScRspOuterClass {
       }
       cachedSize = -1;
       bitField0_ = 0;
-      gachaCeiling.clearQuick();
       transferItemList.clearQuick();
+      gachaCeiling.clearQuick();
       return this;
     }
 
@@ -357,31 +357,31 @@ public final class ExchangeGachaCeilingScRspOuterClass {
         && (!hasGachaType() || gachaType == other.gachaType)
         && (!hasAvatarId() || avatarId == other.avatarId)
         && (!hasRetcode() || retcode == other.retcode)
-        && (!hasGachaCeiling() || gachaCeiling.equals(other.gachaCeiling))
-        && (!hasTransferItemList() || transferItemList.equals(other.transferItemList));
+        && (!hasTransferItemList() || transferItemList.equals(other.transferItemList))
+        && (!hasGachaCeiling() || gachaCeiling.equals(other.gachaCeiling));
     }
 
     @Override
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeRawByte((byte) 48);
+        output.writeRawByte((byte) 40);
         output.writeUInt32NoTag(gachaType);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        output.writeRawByte((byte) 64);
+        output.writeRawByte((byte) 88);
         output.writeUInt32NoTag(avatarId);
       }
       if ((bitField0_ & 0x00000004) != 0) {
-        output.writeRawByte((byte) 112);
+        output.writeRawByte((byte) 104);
         output.writeUInt32NoTag(retcode);
       }
       if ((bitField0_ & 0x00000008) != 0) {
-        output.writeRawByte((byte) 18);
-        output.writeMessageNoTag(gachaCeiling);
+        output.writeRawByte((byte) 34);
+        output.writeMessageNoTag(transferItemList);
       }
       if ((bitField0_ & 0x00000010) != 0) {
-        output.writeRawByte((byte) 26);
-        output.writeMessageNoTag(transferItemList);
+        output.writeRawByte((byte) 74);
+        output.writeMessageNoTag(gachaCeiling);
       }
     }
 
@@ -398,10 +398,10 @@ public final class ExchangeGachaCeilingScRspOuterClass {
         size += 1 + ProtoSink.computeUInt32SizeNoTag(retcode);
       }
       if ((bitField0_ & 0x00000008) != 0) {
-        size += 1 + ProtoSink.computeMessageSizeNoTag(gachaCeiling);
+        size += 1 + ProtoSink.computeMessageSizeNoTag(transferItemList);
       }
       if ((bitField0_ & 0x00000010) != 0) {
-        size += 1 + ProtoSink.computeMessageSizeNoTag(transferItemList);
+        size += 1 + ProtoSink.computeMessageSizeNoTag(gachaCeiling);
       }
       return size;
     }
@@ -413,45 +413,45 @@ public final class ExchangeGachaCeilingScRspOuterClass {
       int tag = input.readTag();
       while (true) {
         switch (tag) {
-          case 48: {
+          case 40: {
             // gachaType
             gachaType = input.readUInt32();
             bitField0_ |= 0x00000001;
             tag = input.readTag();
-            if (tag != 64) {
+            if (tag != 88) {
               break;
             }
           }
-          case 64: {
+          case 88: {
             // avatarId
             avatarId = input.readUInt32();
             bitField0_ |= 0x00000002;
             tag = input.readTag();
-            if (tag != 112) {
+            if (tag != 104) {
               break;
             }
           }
-          case 112: {
+          case 104: {
             // retcode
             retcode = input.readUInt32();
             bitField0_ |= 0x00000004;
             tag = input.readTag();
-            if (tag != 18) {
+            if (tag != 34) {
               break;
             }
           }
-          case 18: {
-            // gachaCeiling
-            input.readMessage(gachaCeiling);
-            bitField0_ |= 0x00000008;
-            tag = input.readTag();
-            if (tag != 26) {
-              break;
-            }
-          }
-          case 26: {
+          case 34: {
             // transferItemList
             input.readMessage(transferItemList);
+            bitField0_ |= 0x00000008;
+            tag = input.readTag();
+            if (tag != 74) {
+              break;
+            }
+          }
+          case 74: {
+            // gachaCeiling
+            input.readMessage(gachaCeiling);
             bitField0_ |= 0x00000010;
             tag = input.readTag();
             if (tag != 0) {
@@ -485,10 +485,10 @@ public final class ExchangeGachaCeilingScRspOuterClass {
         output.writeUInt32(FieldNames.retcode, retcode);
       }
       if ((bitField0_ & 0x00000008) != 0) {
-        output.writeMessage(FieldNames.gachaCeiling, gachaCeiling);
+        output.writeMessage(FieldNames.transferItemList, transferItemList);
       }
       if ((bitField0_ & 0x00000010) != 0) {
-        output.writeMessage(FieldNames.transferItemList, transferItemList);
+        output.writeMessage(FieldNames.gachaCeiling, gachaCeiling);
       }
       output.endObject();
     }
@@ -535,11 +535,11 @@ public final class ExchangeGachaCeilingScRspOuterClass {
             }
             break;
           }
-          case 507275483:
-          case -1792489728: {
-            if (input.isAtField(FieldNames.gachaCeiling)) {
+          case -997597348:
+          case 263056118: {
+            if (input.isAtField(FieldNames.transferItemList)) {
               if (!input.trySkipNullValue()) {
-                input.readMessage(gachaCeiling);
+                input.readMessage(transferItemList);
                 bitField0_ |= 0x00000008;
               }
             } else {
@@ -547,11 +547,11 @@ public final class ExchangeGachaCeilingScRspOuterClass {
             }
             break;
           }
-          case -997597348:
-          case 263056118: {
-            if (input.isAtField(FieldNames.transferItemList)) {
+          case 507275483:
+          case -1792489728: {
+            if (input.isAtField(FieldNames.gachaCeiling)) {
               if (!input.trySkipNullValue()) {
-                input.readMessage(transferItemList);
+                input.readMessage(gachaCeiling);
                 bitField0_ |= 0x00000010;
               }
             } else {
@@ -618,9 +618,9 @@ public final class ExchangeGachaCeilingScRspOuterClass {
 
       static final FieldName retcode = FieldName.forField("retcode");
 
-      static final FieldName gachaCeiling = FieldName.forField("gachaCeiling", "gacha_ceiling");
-
       static final FieldName transferItemList = FieldName.forField("transferItemList", "transfer_item_list");
+
+      static final FieldName gachaCeiling = FieldName.forField("gachaCeiling", "gacha_ceiling");
     }
   }
 }

@@ -19,12 +19,12 @@ public final class PropExtraInfoOuterClass {
     private static final long serialVersionUID = 0L;
 
     /**
-     * <code>optional .PropTimelineInfo prop_timeline_info = 5;</code>
+     * <code>optional .PropTimelineInfo prop_timeline_info = 4;</code>
      */
     private final PropTimelineInfoOuterClass.PropTimelineInfo propTimelineInfo = PropTimelineInfoOuterClass.PropTimelineInfo.newInstance();
 
     /**
-     * <code>optional .PropRogueInfo rogue_game_info = 13;</code>
+     * <code>optional .PropRogueInfo rogue_game_info = 7;</code>
      */
     private final PropRogueInfoOuterClass.PropRogueInfo rogueGameInfo = PropRogueInfoOuterClass.PropRogueInfo.newInstance();
 
@@ -39,7 +39,7 @@ public final class PropExtraInfoOuterClass {
     }
 
     /**
-     * <code>optional .PropTimelineInfo prop_timeline_info = 5;</code>
+     * <code>optional .PropTimelineInfo prop_timeline_info = 4;</code>
      * @return whether the propTimelineInfo field is set
      */
     public boolean hasPropTimelineInfo() {
@@ -47,7 +47,7 @@ public final class PropExtraInfoOuterClass {
     }
 
     /**
-     * <code>optional .PropTimelineInfo prop_timeline_info = 5;</code>
+     * <code>optional .PropTimelineInfo prop_timeline_info = 4;</code>
      * @return this
      */
     public PropExtraInfo clearPropTimelineInfo() {
@@ -57,7 +57,7 @@ public final class PropExtraInfoOuterClass {
     }
 
     /**
-     * <code>optional .PropTimelineInfo prop_timeline_info = 5;</code>
+     * <code>optional .PropTimelineInfo prop_timeline_info = 4;</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -71,7 +71,7 @@ public final class PropExtraInfoOuterClass {
     }
 
     /**
-     * <code>optional .PropTimelineInfo prop_timeline_info = 5;</code>
+     * <code>optional .PropTimelineInfo prop_timeline_info = 4;</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -85,7 +85,7 @@ public final class PropExtraInfoOuterClass {
     }
 
     /**
-     * <code>optional .PropTimelineInfo prop_timeline_info = 5;</code>
+     * <code>optional .PropTimelineInfo prop_timeline_info = 4;</code>
      * @param value the propTimelineInfo to set
      * @return this
      */
@@ -97,7 +97,7 @@ public final class PropExtraInfoOuterClass {
     }
 
     /**
-     * <code>optional .PropRogueInfo rogue_game_info = 13;</code>
+     * <code>optional .PropRogueInfo rogue_game_info = 7;</code>
      * @return whether the rogueGameInfo field is set
      */
     public boolean hasRogueGameInfo() {
@@ -105,7 +105,7 @@ public final class PropExtraInfoOuterClass {
     }
 
     /**
-     * <code>optional .PropRogueInfo rogue_game_info = 13;</code>
+     * <code>optional .PropRogueInfo rogue_game_info = 7;</code>
      * @return this
      */
     public PropExtraInfo clearRogueGameInfo() {
@@ -115,7 +115,7 @@ public final class PropExtraInfoOuterClass {
     }
 
     /**
-     * <code>optional .PropRogueInfo rogue_game_info = 13;</code>
+     * <code>optional .PropRogueInfo rogue_game_info = 7;</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -129,7 +129,7 @@ public final class PropExtraInfoOuterClass {
     }
 
     /**
-     * <code>optional .PropRogueInfo rogue_game_info = 13;</code>
+     * <code>optional .PropRogueInfo rogue_game_info = 7;</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -143,7 +143,7 @@ public final class PropExtraInfoOuterClass {
     }
 
     /**
-     * <code>optional .PropRogueInfo rogue_game_info = 13;</code>
+     * <code>optional .PropRogueInfo rogue_game_info = 7;</code>
      * @param value the rogueGameInfo to set
      * @return this
      */
@@ -220,11 +220,11 @@ public final class PropExtraInfoOuterClass {
     @Override
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeRawByte((byte) 42);
+        output.writeRawByte((byte) 34);
         output.writeMessageNoTag(propTimelineInfo);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        output.writeRawByte((byte) 106);
+        output.writeRawByte((byte) 58);
         output.writeMessageNoTag(rogueGameInfo);
       }
     }
@@ -248,16 +248,16 @@ public final class PropExtraInfoOuterClass {
       int tag = input.readTag();
       while (true) {
         switch (tag) {
-          case 42: {
+          case 34: {
             // propTimelineInfo
             input.readMessage(propTimelineInfo);
             bitField0_ |= 0x00000001;
             tag = input.readTag();
-            if (tag != 106) {
+            if (tag != 58) {
               break;
             }
           }
-          case 106: {
+          case 58: {
             // rogueGameInfo
             input.readMessage(rogueGameInfo);
             bitField0_ |= 0x00000002;

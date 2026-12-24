@@ -6,5 +6,5 @@ option java_outer_classname = "SelectChatBubbleCsReqOuterClass";
 option java_multiple_files = false;
 
 message SelectChatBubbleCsReq {
-  optional uint32 bubble_id = 2;
+  optional uint32 bubble_id = 5;
 }

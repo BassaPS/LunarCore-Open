@@ -9,6 +9,6 @@ import "PropTimelineInfoOuterClass.proto";
 import "PropRogueInfoOuterClass.proto";
 
 message PropExtraInfo {
-  optional .PropTimelineInfo prop_timeline_info = 5;
-  optional .PropRogueInfo rogue_game_info = 13;
+  optional .PropTimelineInfo prop_timeline_info = 4;
+  optional .PropRogueInfo rogue_game_info = 7;
 }

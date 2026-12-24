@@ -6,10 +6,10 @@ import emu.lunarcore.game.rogue.RogueImmersionService;
 import emu.lunarcore.server.game.GameSession;
 import emu.lunarcore.server.packet.*;
 
-@Opcodes(1884)
+@Opcodes(CmdId.ExchangeRogueRewardKeyCsReq)
 public final class HandlerExchangeRogueRewardKeyCsReq extends PacketHandler {
     @Override public void handle(GameSession session, byte[] body) {
-        var response = new BasePacket(1818);
+        var response = new BasePacket(CmdId.ExchangeRogueRewardKeyScRsp);
         try {
             response.setData(RogueImmersionService.exchange(session.getPlayer(), NativeRogueImmersion4752.exchangeRequest(body), session.getRequestPacketId(), session.getRequestIdentity()));
         } catch (java.io.IOException error) {

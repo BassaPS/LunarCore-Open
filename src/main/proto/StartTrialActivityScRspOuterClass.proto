@@ -6,6 +6,6 @@ option java_outer_classname = "StartTrialActivityScRspOuterClass";
 option java_multiple_files = false;
 
 message StartTrialActivityScRsp {
-  optional uint32 retcode = 6;
+  optional uint32 retcode = 15;
   optional uint32 stage_id = 14;
 }

@@ -6,6 +6,6 @@ option java_outer_classname = "ExchangeGachaCeilingCsReqOuterClass";
 option java_multiple_files = false;
 
 message ExchangeGachaCeilingCsReq {
-  optional uint32 avatar_id = 6;
-  optional uint32 gacha_type = 10;
+  optional uint32 avatar_id = 15;
+  optional uint32 gacha_type = 8;
 }

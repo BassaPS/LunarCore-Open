@@ -20,42 +20,42 @@ public final class AvatarOuterClass {
     private static final long serialVersionUID = 0L;
 
     /**
-     * <code>optional uint64 first_met_timestamp = 10;</code>
+     * <code>optional uint64 first_met_timestamp = 14;</code>
      */
     private long firstMetTimestamp;
 
     /**
-     * <code>optional uint32 exp = 1;</code>
-     */
-    private int exp;
-
-    /**
-     * <code>optional uint32 changed_avatar_type = 3;</code>
-     */
-    private int changedAvatarType;
-
-    /**
-     * <code>optional uint32 promotion = 6;</code>
+     * <code>optional uint32 promotion = 1;</code>
      */
     private int promotion;
 
     /**
-     * <code>optional uint32 base_avatar_id = 8;</code>
-     */
-    private int baseAvatarId;
-
-    /**
-     * <code>optional uint32 level = 14;</code>
+     * <code>optional uint32 level = 4;</code>
      */
     private int level;
 
     /**
-     * <code>optional bool is_marked = 15;</code>
+     * <code>optional uint32 base_avatar_id = 6;</code>
+     */
+    private int baseAvatarId;
+
+    /**
+     * <code>optional uint32 exp = 8;</code>
+     */
+    private int exp;
+
+    /**
+     * <code>optional uint32 changed_avatar_type = 10;</code>
+     */
+    private int changedAvatarType;
+
+    /**
+     * <code>optional bool is_marked = 11;</code>
      */
     private boolean isMarked;
 
     /**
-     * <code>repeated uint32 taken_rewards = 2 [packed = true];</code>
+     * <code>repeated uint32 taken_rewards = 13 [packed = true];</code>
      */
     private final RepeatedInt takenRewards = RepeatedInt.newEmptyInstance();
 
@@ -70,7 +70,7 @@ public final class AvatarOuterClass {
     }
 
     /**
-     * <code>optional uint64 first_met_timestamp = 10;</code>
+     * <code>optional uint64 first_met_timestamp = 14;</code>
      * @return whether the firstMetTimestamp field is set
      */
     public boolean hasFirstMetTimestamp() {
@@ -78,7 +78,7 @@ public final class AvatarOuterClass {
     }
 
     /**
-     * <code>optional uint64 first_met_timestamp = 10;</code>
+     * <code>optional uint64 first_met_timestamp = 14;</code>
      * @return this
      */
     public Avatar clearFirstMetTimestamp() {
@@ -88,7 +88,7 @@ public final class AvatarOuterClass {
     }
 
     /**
-     * <code>optional uint64 first_met_timestamp = 10;</code>
+     * <code>optional uint64 first_met_timestamp = 14;</code>
      * @return the firstMetTimestamp
      */
     public long getFirstMetTimestamp() {
@@ -96,7 +96,7 @@ public final class AvatarOuterClass {
     }
 
     /**
-     * <code>optional uint64 first_met_timestamp = 10;</code>
+     * <code>optional uint64 first_met_timestamp = 14;</code>
      * @param value the firstMetTimestamp to set
      * @return this
      */
@@ -107,99 +107,25 @@ public final class AvatarOuterClass {
     }
 
     /**
-     * <code>optional uint32 exp = 1;</code>
-     * @return whether the exp field is set
+     * <code>optional uint32 promotion = 1;</code>
+     * @return whether the promotion field is set
      */
-    public boolean hasExp() {
+    public boolean hasPromotion() {
       return (bitField0_ & 0x00000002) != 0;
     }
 
     /**
-     * <code>optional uint32 exp = 1;</code>
-     * @return this
-     */
-    public Avatar clearExp() {
-      bitField0_ &= ~0x00000002;
-      exp = 0;
-      return this;
-    }
-
-    /**
-     * <code>optional uint32 exp = 1;</code>
-     * @return the exp
-     */
-    public int getExp() {
-      return exp;
-    }
-
-    /**
-     * <code>optional uint32 exp = 1;</code>
-     * @param value the exp to set
-     * @return this
-     */
-    public Avatar setExp(final int value) {
-      bitField0_ |= 0x00000002;
-      exp = value;
-      return this;
-    }
-
-    /**
-     * <code>optional uint32 changed_avatar_type = 3;</code>
-     * @return whether the changedAvatarType field is set
-     */
-    public boolean hasChangedAvatarType() {
-      return (bitField0_ & 0x00000004) != 0;
-    }
-
-    /**
-     * <code>optional uint32 changed_avatar_type = 3;</code>
-     * @return this
-     */
-    public Avatar clearChangedAvatarType() {
-      bitField0_ &= ~0x00000004;
-      changedAvatarType = 0;
-      return this;
-    }
-
-    /**
-     * <code>optional uint32 changed_avatar_type = 3;</code>
-     * @return the changedAvatarType
-     */
-    public int getChangedAvatarType() {
-      return changedAvatarType;
-    }
-
-    /**
-     * <code>optional uint32 changed_avatar_type = 3;</code>
-     * @param value the changedAvatarType to set
-     * @return this
-     */
-    public Avatar setChangedAvatarType(final int value) {
-      bitField0_ |= 0x00000004;
-      changedAvatarType = value;
-      return this;
-    }
-
-    /**
-     * <code>optional uint32 promotion = 6;</code>
-     * @return whether the promotion field is set
-     */
-    public boolean hasPromotion() {
-      return (bitField0_ & 0x00000008) != 0;
-    }
-
-    /**
-     * <code>optional uint32 promotion = 6;</code>
+     * <code>optional uint32 promotion = 1;</code>
      * @return this
      */
     public Avatar clearPromotion() {
-      bitField0_ &= ~0x00000008;
+      bitField0_ &= ~0x00000002;
       promotion = 0;
       return this;
     }
 
     /**
-     * <code>optional uint32 promotion = 6;</code>
+     * <code>optional uint32 promotion = 1;</code>
      * @return the promotion
      */
     public int getPromotion() {
@@ -207,73 +133,36 @@ public final class AvatarOuterClass {
     }
 
     /**
-     * <code>optional uint32 promotion = 6;</code>
+     * <code>optional uint32 promotion = 1;</code>
      * @param value the promotion to set
      * @return this
      */
     public Avatar setPromotion(final int value) {
-      bitField0_ |= 0x00000008;
+      bitField0_ |= 0x00000002;
       promotion = value;
       return this;
     }
 
     /**
-     * <code>optional uint32 base_avatar_id = 8;</code>
-     * @return whether the baseAvatarId field is set
-     */
-    public boolean hasBaseAvatarId() {
-      return (bitField0_ & 0x00000010) != 0;
-    }
-
-    /**
-     * <code>optional uint32 base_avatar_id = 8;</code>
-     * @return this
-     */
-    public Avatar clearBaseAvatarId() {
-      bitField0_ &= ~0x00000010;
-      baseAvatarId = 0;
-      return this;
-    }
-
-    /**
-     * <code>optional uint32 base_avatar_id = 8;</code>
-     * @return the baseAvatarId
-     */
-    public int getBaseAvatarId() {
-      return baseAvatarId;
-    }
-
-    /**
-     * <code>optional uint32 base_avatar_id = 8;</code>
-     * @param value the baseAvatarId to set
-     * @return this
-     */
-    public Avatar setBaseAvatarId(final int value) {
-      bitField0_ |= 0x00000010;
-      baseAvatarId = value;
-      return this;
-    }
-
-    /**
-     * <code>optional uint32 level = 14;</code>
+     * <code>optional uint32 level = 4;</code>
      * @return whether the level field is set
      */
     public boolean hasLevel() {
-      return (bitField0_ & 0x00000020) != 0;
+      return (bitField0_ & 0x00000004) != 0;
     }
 
     /**
-     * <code>optional uint32 level = 14;</code>
+     * <code>optional uint32 level = 4;</code>
      * @return this
      */
     public Avatar clearLevel() {
-      bitField0_ &= ~0x00000020;
+      bitField0_ &= ~0x00000004;
       level = 0;
       return this;
     }
 
     /**
-     * <code>optional uint32 level = 14;</code>
+     * <code>optional uint32 level = 4;</code>
      * @return the level
      */
     public int getLevel() {
@@ -281,18 +170,129 @@ public final class AvatarOuterClass {
     }
 
     /**
-     * <code>optional uint32 level = 14;</code>
+     * <code>optional uint32 level = 4;</code>
      * @param value the level to set
      * @return this
      */
     public Avatar setLevel(final int value) {
-      bitField0_ |= 0x00000020;
+      bitField0_ |= 0x00000004;
       level = value;
       return this;
     }
 
     /**
-     * <code>optional bool is_marked = 15;</code>
+     * <code>optional uint32 base_avatar_id = 6;</code>
+     * @return whether the baseAvatarId field is set
+     */
+    public boolean hasBaseAvatarId() {
+      return (bitField0_ & 0x00000008) != 0;
+    }
+
+    /**
+     * <code>optional uint32 base_avatar_id = 6;</code>
+     * @return this
+     */
+    public Avatar clearBaseAvatarId() {
+      bitField0_ &= ~0x00000008;
+      baseAvatarId = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 base_avatar_id = 6;</code>
+     * @return the baseAvatarId
+     */
+    public int getBaseAvatarId() {
+      return baseAvatarId;
+    }
+
+    /**
+     * <code>optional uint32 base_avatar_id = 6;</code>
+     * @param value the baseAvatarId to set
+     * @return this
+     */
+    public Avatar setBaseAvatarId(final int value) {
+      bitField0_ |= 0x00000008;
+      baseAvatarId = value;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 exp = 8;</code>
+     * @return whether the exp field is set
+     */
+    public boolean hasExp() {
+      return (bitField0_ & 0x00000010) != 0;
+    }
+
+    /**
+     * <code>optional uint32 exp = 8;</code>
+     * @return this
+     */
+    public Avatar clearExp() {
+      bitField0_ &= ~0x00000010;
+      exp = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 exp = 8;</code>
+     * @return the exp
+     */
+    public int getExp() {
+      return exp;
+    }
+
+    /**
+     * <code>optional uint32 exp = 8;</code>
+     * @param value the exp to set
+     * @return this
+     */
+    public Avatar setExp(final int value) {
+      bitField0_ |= 0x00000010;
+      exp = value;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 changed_avatar_type = 10;</code>
+     * @return whether the changedAvatarType field is set
+     */
+    public boolean hasChangedAvatarType() {
+      return (bitField0_ & 0x00000020) != 0;
+    }
+
+    /**
+     * <code>optional uint32 changed_avatar_type = 10;</code>
+     * @return this
+     */
+    public Avatar clearChangedAvatarType() {
+      bitField0_ &= ~0x00000020;
+      changedAvatarType = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 changed_avatar_type = 10;</code>
+     * @return the changedAvatarType
+     */
+    public int getChangedAvatarType() {
+      return changedAvatarType;
+    }
+
+    /**
+     * <code>optional uint32 changed_avatar_type = 10;</code>
+     * @param value the changedAvatarType to set
+     * @return this
+     */
+    public Avatar setChangedAvatarType(final int value) {
+      bitField0_ |= 0x00000020;
+      changedAvatarType = value;
+      return this;
+    }
+
+    /**
+     * <code>optional bool is_marked = 11;</code>
      * @return whether the isMarked field is set
      */
     public boolean hasIsMarked() {
@@ -300,7 +300,7 @@ public final class AvatarOuterClass {
     }
 
     /**
-     * <code>optional bool is_marked = 15;</code>
+     * <code>optional bool is_marked = 11;</code>
      * @return this
      */
     public Avatar clearIsMarked() {
@@ -310,7 +310,7 @@ public final class AvatarOuterClass {
     }
 
     /**
-     * <code>optional bool is_marked = 15;</code>
+     * <code>optional bool is_marked = 11;</code>
      * @return the isMarked
      */
     public boolean getIsMarked() {
@@ -318,7 +318,7 @@ public final class AvatarOuterClass {
     }
 
     /**
-     * <code>optional bool is_marked = 15;</code>
+     * <code>optional bool is_marked = 11;</code>
      * @param value the isMarked to set
      * @return this
      */
@@ -329,7 +329,7 @@ public final class AvatarOuterClass {
     }
 
     /**
-     * <code>repeated uint32 taken_rewards = 2 [packed = true];</code>
+     * <code>repeated uint32 taken_rewards = 13 [packed = true];</code>
      * @return whether the takenRewards field is set
      */
     public boolean hasTakenRewards() {
@@ -337,7 +337,7 @@ public final class AvatarOuterClass {
     }
 
     /**
-     * <code>repeated uint32 taken_rewards = 2 [packed = true];</code>
+     * <code>repeated uint32 taken_rewards = 13 [packed = true];</code>
      * @return this
      */
     public Avatar clearTakenRewards() {
@@ -347,7 +347,7 @@ public final class AvatarOuterClass {
     }
 
     /**
-     * <code>repeated uint32 taken_rewards = 2 [packed = true];</code>
+     * <code>repeated uint32 taken_rewards = 13 [packed = true];</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -361,7 +361,7 @@ public final class AvatarOuterClass {
     }
 
     /**
-     * <code>repeated uint32 taken_rewards = 2 [packed = true];</code>
+     * <code>repeated uint32 taken_rewards = 13 [packed = true];</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -375,7 +375,7 @@ public final class AvatarOuterClass {
     }
 
     /**
-     * <code>repeated uint32 taken_rewards = 2 [packed = true];</code>
+     * <code>repeated uint32 taken_rewards = 13 [packed = true];</code>
      * @param value the takenRewards to add
      * @return this
      */
@@ -386,7 +386,7 @@ public final class AvatarOuterClass {
     }
 
     /**
-     * <code>repeated uint32 taken_rewards = 2 [packed = true];</code>
+     * <code>repeated uint32 taken_rewards = 13 [packed = true];</code>
      * @param values the takenRewards to add
      * @return this
      */
@@ -402,11 +402,11 @@ public final class AvatarOuterClass {
       if ((bitField0_ | other.bitField0_) != 0) {
         bitField0_ = other.bitField0_;
         firstMetTimestamp = other.firstMetTimestamp;
+        promotion = other.promotion;
+        level = other.level;
+        baseAvatarId = other.baseAvatarId;
         exp = other.exp;
         changedAvatarType = other.changedAvatarType;
-        promotion = other.promotion;
-        baseAvatarId = other.baseAvatarId;
-        level = other.level;
         isMarked = other.isMarked;
         takenRewards.copyFrom(other.takenRewards);
       }
@@ -422,20 +422,20 @@ public final class AvatarOuterClass {
       if (other.hasFirstMetTimestamp()) {
         setFirstMetTimestamp(other.firstMetTimestamp);
       }
+      if (other.hasPromotion()) {
+        setPromotion(other.promotion);
+      }
+      if (other.hasLevel()) {
+        setLevel(other.level);
+      }
+      if (other.hasBaseAvatarId()) {
+        setBaseAvatarId(other.baseAvatarId);
+      }
       if (other.hasExp()) {
         setExp(other.exp);
       }
       if (other.hasChangedAvatarType()) {
         setChangedAvatarType(other.changedAvatarType);
-      }
-      if (other.hasPromotion()) {
-        setPromotion(other.promotion);
-      }
-      if (other.hasBaseAvatarId()) {
-        setBaseAvatarId(other.baseAvatarId);
-      }
-      if (other.hasLevel()) {
-        setLevel(other.level);
       }
       if (other.hasIsMarked()) {
         setIsMarked(other.isMarked);
@@ -454,11 +454,11 @@ public final class AvatarOuterClass {
       cachedSize = -1;
       bitField0_ = 0;
       firstMetTimestamp = 0L;
+      promotion = 0;
+      level = 0;
+      baseAvatarId = 0;
       exp = 0;
       changedAvatarType = 0;
-      promotion = 0;
-      baseAvatarId = 0;
-      level = 0;
       isMarked = false;
       takenRewards.clear();
       return this;
@@ -486,11 +486,11 @@ public final class AvatarOuterClass {
       Avatar other = (Avatar) o;
       return bitField0_ == other.bitField0_
         && (!hasFirstMetTimestamp() || firstMetTimestamp == other.firstMetTimestamp)
+        && (!hasPromotion() || promotion == other.promotion)
+        && (!hasLevel() || level == other.level)
+        && (!hasBaseAvatarId() || baseAvatarId == other.baseAvatarId)
         && (!hasExp() || exp == other.exp)
         && (!hasChangedAvatarType() || changedAvatarType == other.changedAvatarType)
-        && (!hasPromotion() || promotion == other.promotion)
-        && (!hasBaseAvatarId() || baseAvatarId == other.baseAvatarId)
-        && (!hasLevel() || level == other.level)
         && (!hasIsMarked() || isMarked == other.isMarked)
         && (!hasTakenRewards() || takenRewards.equals(other.takenRewards));
     }
@@ -498,35 +498,35 @@ public final class AvatarOuterClass {
     @Override
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeRawByte((byte) 80);
+        output.writeRawByte((byte) 112);
         output.writeUInt64NoTag(firstMetTimestamp);
       }
       if ((bitField0_ & 0x00000002) != 0) {
         output.writeRawByte((byte) 8);
-        output.writeUInt32NoTag(exp);
+        output.writeUInt32NoTag(promotion);
       }
       if ((bitField0_ & 0x00000004) != 0) {
-        output.writeRawByte((byte) 24);
-        output.writeUInt32NoTag(changedAvatarType);
+        output.writeRawByte((byte) 32);
+        output.writeUInt32NoTag(level);
       }
       if ((bitField0_ & 0x00000008) != 0) {
         output.writeRawByte((byte) 48);
-        output.writeUInt32NoTag(promotion);
+        output.writeUInt32NoTag(baseAvatarId);
       }
       if ((bitField0_ & 0x00000010) != 0) {
         output.writeRawByte((byte) 64);
-        output.writeUInt32NoTag(baseAvatarId);
+        output.writeUInt32NoTag(exp);
       }
       if ((bitField0_ & 0x00000020) != 0) {
-        output.writeRawByte((byte) 112);
-        output.writeUInt32NoTag(level);
+        output.writeRawByte((byte) 80);
+        output.writeUInt32NoTag(changedAvatarType);
       }
       if ((bitField0_ & 0x00000040) != 0) {
-        output.writeRawByte((byte) 120);
+        output.writeRawByte((byte) 88);
         output.writeBoolNoTag(isMarked);
       }
       if ((bitField0_ & 0x00000080) != 0) {
-        output.writeRawByte((byte) 18);
+        output.writeRawByte((byte) 106);
         output.writePackedUInt32NoTag(takenRewards);
       }
     }
@@ -538,19 +538,19 @@ public final class AvatarOuterClass {
         size += 1 + ProtoSink.computeUInt64SizeNoTag(firstMetTimestamp);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        size += 1 + ProtoSink.computeUInt32SizeNoTag(exp);
-      }
-      if ((bitField0_ & 0x00000004) != 0) {
-        size += 1 + ProtoSink.computeUInt32SizeNoTag(changedAvatarType);
-      }
-      if ((bitField0_ & 0x00000008) != 0) {
         size += 1 + ProtoSink.computeUInt32SizeNoTag(promotion);
       }
-      if ((bitField0_ & 0x00000010) != 0) {
+      if ((bitField0_ & 0x00000004) != 0) {
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(level);
+      }
+      if ((bitField0_ & 0x00000008) != 0) {
         size += 1 + ProtoSink.computeUInt32SizeNoTag(baseAvatarId);
       }
+      if ((bitField0_ & 0x00000010) != 0) {
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(exp);
+      }
       if ((bitField0_ & 0x00000020) != 0) {
-        size += 1 + ProtoSink.computeUInt32SizeNoTag(level);
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(changedAvatarType);
       }
       if ((bitField0_ & 0x00000040) != 0) {
         size += 2;
@@ -569,7 +569,7 @@ public final class AvatarOuterClass {
       int tag = input.readTag();
       while (true) {
         switch (tag) {
-          case 80: {
+          case 112: {
             // firstMetTimestamp
             firstMetTimestamp = input.readUInt64();
             bitField0_ |= 0x00000001;
@@ -579,17 +579,17 @@ public final class AvatarOuterClass {
             }
           }
           case 8: {
-            // exp
-            exp = input.readUInt32();
+            // promotion
+            promotion = input.readUInt32();
             bitField0_ |= 0x00000002;
             tag = input.readTag();
-            if (tag != 24) {
+            if (tag != 32) {
               break;
             }
           }
-          case 24: {
-            // changedAvatarType
-            changedAvatarType = input.readUInt32();
+          case 32: {
+            // level
+            level = input.readUInt32();
             bitField0_ |= 0x00000004;
             tag = input.readTag();
             if (tag != 48) {
@@ -597,8 +597,8 @@ public final class AvatarOuterClass {
             }
           }
           case 48: {
-            // promotion
-            promotion = input.readUInt32();
+            // baseAvatarId
+            baseAvatarId = input.readUInt32();
             bitField0_ |= 0x00000008;
             tag = input.readTag();
             if (tag != 64) {
@@ -606,33 +606,33 @@ public final class AvatarOuterClass {
             }
           }
           case 64: {
-            // baseAvatarId
-            baseAvatarId = input.readUInt32();
+            // exp
+            exp = input.readUInt32();
             bitField0_ |= 0x00000010;
             tag = input.readTag();
-            if (tag != 112) {
+            if (tag != 80) {
               break;
             }
           }
-          case 112: {
-            // level
-            level = input.readUInt32();
+          case 80: {
+            // changedAvatarType
+            changedAvatarType = input.readUInt32();
             bitField0_ |= 0x00000020;
             tag = input.readTag();
-            if (tag != 120) {
+            if (tag != 88) {
               break;
             }
           }
-          case 120: {
+          case 88: {
             // isMarked
             isMarked = input.readBool();
             bitField0_ |= 0x00000040;
             tag = input.readTag();
-            if (tag != 18) {
+            if (tag != 106) {
               break;
             }
           }
-          case 18: {
+          case 106: {
             // takenRewards [packed=true]
             input.readPackedUInt32(takenRewards, tag);
             bitField0_ |= 0x00000080;
@@ -651,7 +651,7 @@ public final class AvatarOuterClass {
             tag = input.readTag();
             break;
           }
-          case 16: {
+          case 104: {
             // takenRewards [packed=false]
             tag = input.readRepeatedUInt32(takenRewards, tag);
             bitField0_ |= 0x00000080;
@@ -668,19 +668,19 @@ public final class AvatarOuterClass {
         output.writeUInt64(FieldNames.firstMetTimestamp, firstMetTimestamp);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        output.writeUInt32(FieldNames.exp, exp);
-      }
-      if ((bitField0_ & 0x00000004) != 0) {
-        output.writeUInt32(FieldNames.changedAvatarType, changedAvatarType);
-      }
-      if ((bitField0_ & 0x00000008) != 0) {
         output.writeUInt32(FieldNames.promotion, promotion);
       }
-      if ((bitField0_ & 0x00000010) != 0) {
+      if ((bitField0_ & 0x00000004) != 0) {
+        output.writeUInt32(FieldNames.level, level);
+      }
+      if ((bitField0_ & 0x00000008) != 0) {
         output.writeUInt32(FieldNames.baseAvatarId, baseAvatarId);
       }
+      if ((bitField0_ & 0x00000010) != 0) {
+        output.writeUInt32(FieldNames.exp, exp);
+      }
       if ((bitField0_ & 0x00000020) != 0) {
-        output.writeUInt32(FieldNames.level, level);
+        output.writeUInt32(FieldNames.changedAvatarType, changedAvatarType);
       }
       if ((bitField0_ & 0x00000040) != 0) {
         output.writeBool(FieldNames.isMarked, isMarked);
@@ -710,10 +710,10 @@ public final class AvatarOuterClass {
             }
             break;
           }
-          case 100893: {
-            if (input.isAtField(FieldNames.exp)) {
+          case -799212381: {
+            if (input.isAtField(FieldNames.promotion)) {
               if (!input.trySkipNullValue()) {
-                exp = input.readUInt32();
+                promotion = input.readUInt32();
                 bitField0_ |= 0x00000002;
               }
             } else {
@@ -721,23 +721,11 @@ public final class AvatarOuterClass {
             }
             break;
           }
-          case 1985011207:
-          case 1120127317: {
-            if (input.isAtField(FieldNames.changedAvatarType)) {
+          case 102865796: {
+            if (input.isAtField(FieldNames.level)) {
               if (!input.trySkipNullValue()) {
-                changedAvatarType = input.readUInt32();
+                level = input.readUInt32();
                 bitField0_ |= 0x00000004;
-              }
-            } else {
-              input.skipUnknownField();
-            }
-            break;
-          }
-          case -799212381: {
-            if (input.isAtField(FieldNames.promotion)) {
-              if (!input.trySkipNullValue()) {
-                promotion = input.readUInt32();
-                bitField0_ |= 0x00000008;
               }
             } else {
               input.skipUnknownField();
@@ -749,6 +737,17 @@ public final class AvatarOuterClass {
             if (input.isAtField(FieldNames.baseAvatarId)) {
               if (!input.trySkipNullValue()) {
                 baseAvatarId = input.readUInt32();
+                bitField0_ |= 0x00000008;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case 100893: {
+            if (input.isAtField(FieldNames.exp)) {
+              if (!input.trySkipNullValue()) {
+                exp = input.readUInt32();
                 bitField0_ |= 0x00000010;
               }
             } else {
@@ -756,10 +755,11 @@ public final class AvatarOuterClass {
             }
             break;
           }
-          case 102865796: {
-            if (input.isAtField(FieldNames.level)) {
+          case 1985011207:
+          case 1120127317: {
+            if (input.isAtField(FieldNames.changedAvatarType)) {
               if (!input.trySkipNullValue()) {
-                level = input.readUInt32();
+                changedAvatarType = input.readUInt32();
                 bitField0_ |= 0x00000020;
               }
             } else {
@@ -845,15 +845,15 @@ public final class AvatarOuterClass {
     static class FieldNames {
       static final FieldName firstMetTimestamp = FieldName.forField("firstMetTimestamp", "first_met_timestamp");
 
-      static final FieldName exp = FieldName.forField("exp");
-
-      static final FieldName changedAvatarType = FieldName.forField("changedAvatarType", "changed_avatar_type");
-
       static final FieldName promotion = FieldName.forField("promotion");
+
+      static final FieldName level = FieldName.forField("level");
 
       static final FieldName baseAvatarId = FieldName.forField("baseAvatarId", "base_avatar_id");
 
-      static final FieldName level = FieldName.forField("level");
+      static final FieldName exp = FieldName.forField("exp");
+
+      static final FieldName changedAvatarType = FieldName.forField("changedAvatarType", "changed_avatar_type");
 
       static final FieldName isMarked = FieldName.forField("isMarked", "is_marked");
 

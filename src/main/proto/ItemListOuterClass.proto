@@ -8,5 +8,5 @@ option java_multiple_files = false;
 import "ItemOuterClass.proto";
 
 message ItemList {
-  repeated .Item item_list = 10;
+  repeated .Item item_list = 8;
 }

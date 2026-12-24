@@ -8,7 +8,7 @@ option java_multiple_files = false;
 import "ItemCostOuterClass.proto";
 
 message UnlockSkilltreeCsReq {
-  optional uint32 point_id = 11;
-  optional uint32 level = 13;
-  repeated .ItemCost item_list = 15;
+  optional uint32 point_id = 2;
+  optional uint32 level = 7;
+  repeated .ItemCost item_list = 14;
 }

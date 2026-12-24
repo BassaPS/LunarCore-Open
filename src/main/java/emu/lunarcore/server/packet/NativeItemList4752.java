@@ -7,7 +7,7 @@ import java.util.Collection;
 import emu.lunarcore.game.inventory.GameItem;
 import us.hebi.quickbuf.ProtoSink;
 
-/** Native 4.7.52 ItemList/Item binary encoder (ItemList.item_list=10; Item: unique_id=4, num=5, promotion=10, rank=11, main_affix_id=13, level=14, item_id=15). */
+/** Native 4.8.51 ItemList/Item binary encoder (ItemList.item_list=8; Item: main_affix_id=1, level=3, item_id=6, num=7, promotion=9, unique_id=11, rank=13). */
 public final class NativeItemList4752 {
     private NativeItemList4752() {}
 
@@ -19,12 +19,12 @@ public final class NativeItemList4752 {
             for (GameItem item : items) {
                 if (item == null || item.getItemId() <= 0 || item.getCount() <= 0) continue;
                 byte[] entry = encodeItem(item);
-                output.writeUInt32NoTag((10 << 3) | 2);
+                output.writeUInt32NoTag((8 << 3) | 2);
                 output.writeUInt32NoTag(entry.length);
                 output.writeRawBytes(entry);
             }
         } catch (IOException e) {
-            throw new IllegalStateException("Could not encode native 4.7.52 ItemList", e);
+            throw new IllegalStateException("Could not encode native 4.8.51 ItemList", e);
         }
         return bytes.toByteArray();
     }
@@ -40,13 +40,13 @@ public final class NativeItemList4752 {
     private static byte[] encodeItem(GameItem item) throws IOException {
         var bytes = new ByteArrayOutputStream();
         var out = ProtoSink.newInstance(bytes);
-        if (item.getInternalUid() > 0) out.writeUInt32(4, item.getInternalUid());
-        if (item.getCount() > 0) out.writeUInt32(5, item.getCount());
-        if (item.getPromotion() > 0) out.writeUInt32(10, item.getPromotion());
-        if (item.getRank() > 0) out.writeUInt32(11, item.getRank());
-        if (item.getMainAffix() > 0) out.writeUInt32(13, item.getMainAffix());
-        if (item.getLevel() > 0) out.writeUInt32(14, item.getLevel());
-        out.writeUInt32(15, item.getItemId());
+        if (item.getMainAffix() > 0) out.writeUInt32(1, item.getMainAffix());
+        if (item.getLevel() > 0) out.writeUInt32(3, item.getLevel());
+        out.writeUInt32(6, item.getItemId());
+        if (item.getCount() > 0) out.writeUInt32(7, item.getCount());
+        if (item.getPromotion() > 0) out.writeUInt32(9, item.getPromotion());
+        if (item.getInternalUid() > 0) out.writeUInt32(11, item.getInternalUid());
+        if (item.getRank() > 0) out.writeUInt32(13, item.getRank());
         return bytes.toByteArray();
     }
 }

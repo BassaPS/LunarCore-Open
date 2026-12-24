@@ -6,7 +6,7 @@ option java_outer_classname = "RefreshTriggerByClientScNotifyOuterClass";
 option java_multiple_files = false;
 
 message RefreshTriggerByClientScNotify {
-  optional string trigger_name = 2;
-  repeated uint32 trigger_target_id_list = 8 [packed = true];
-  optional uint32 trigger_entity_id = 13;
+  optional string trigger_name = 6;
+  repeated uint32 trigger_target_id_list = 10 [packed = true];
+  optional uint32 trigger_entity_id = 9;
 }

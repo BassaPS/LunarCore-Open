@@ -13,17 +13,17 @@ import us.hebi.quickbuf.ProtoSink;
  * and this encoder does not introduce privacy settings or player state changes.
  */
 public final class NativeBasicInfo4752 {
-    private static final int CUR_DAY = 1;
+    private static final int PLAYER_SETTING_INFO = 1;
     private static final int GAMEPLAY_BIRTHDAY = 2;
-    private static final int NEXT_RECOVER_TIME = 6;
-    private static final int GENDER = 8;
+    private static final int CUR_DAY = 3;
+    private static final int GENDER = 6;
     private static final int WEEK_COCOON_FINISHED_COUNT = 10;
-    private static final int PLAYER_SETTING_INFO = 14;
-    private static final int IS_GENDER_SET = 15;
+    private static final int NEXT_RECOVER_TIME = 11;
+    private static final int IS_GENDER_SET = 12;
 
-    private static final int EMPTY_SETTINGS_CHILD_13 = 13;
-    private static final int EMPTY_SETTINGS_CHILD_1144 = 1144;
-    private static final int EMPTY_SETTINGS_CHILD_1405 = 1405;
+    private static final int EMPTY_SETTINGS_CHILD_13 = 15;
+    private static final int EMPTY_SETTINGS_CHILD_1144 = 87;
+    private static final int EMPTY_SETTINGS_CHILD_1405 = 1301;
     private static final byte[] EMPTY_SETTINGS = createEmptySettings();
 
     private NativeBasicInfo4752() {

@@ -19,17 +19,17 @@ public final class StaminaInfoScNotifyOuterClass {
     private static final long serialVersionUID = 0L;
 
     /**
-     * <code>optional int64 next_recover_time = 15;</code>
+     * <code>optional int64 next_recover_time = 7;</code>
      */
     private long nextRecoverTime;
 
     /**
-     * <code>optional uint32 stamina = 10;</code>
+     * <code>optional uint32 stamina = 2;</code>
      */
     private int stamina;
 
     /**
-     * <code>optional uint32 reserve_stamina = 11;</code>
+     * <code>optional uint32 reserve_stamina = 6;</code>
      */
     private int reserveStamina;
 
@@ -44,7 +44,7 @@ public final class StaminaInfoScNotifyOuterClass {
     }
 
     /**
-     * <code>optional int64 next_recover_time = 15;</code>
+     * <code>optional int64 next_recover_time = 7;</code>
      * @return whether the nextRecoverTime field is set
      */
     public boolean hasNextRecoverTime() {
@@ -52,7 +52,7 @@ public final class StaminaInfoScNotifyOuterClass {
     }
 
     /**
-     * <code>optional int64 next_recover_time = 15;</code>
+     * <code>optional int64 next_recover_time = 7;</code>
      * @return this
      */
     public StaminaInfoScNotify clearNextRecoverTime() {
@@ -62,7 +62,7 @@ public final class StaminaInfoScNotifyOuterClass {
     }
 
     /**
-     * <code>optional int64 next_recover_time = 15;</code>
+     * <code>optional int64 next_recover_time = 7;</code>
      * @return the nextRecoverTime
      */
     public long getNextRecoverTime() {
@@ -70,7 +70,7 @@ public final class StaminaInfoScNotifyOuterClass {
     }
 
     /**
-     * <code>optional int64 next_recover_time = 15;</code>
+     * <code>optional int64 next_recover_time = 7;</code>
      * @param value the nextRecoverTime to set
      * @return this
      */
@@ -81,7 +81,7 @@ public final class StaminaInfoScNotifyOuterClass {
     }
 
     /**
-     * <code>optional uint32 stamina = 10;</code>
+     * <code>optional uint32 stamina = 2;</code>
      * @return whether the stamina field is set
      */
     public boolean hasStamina() {
@@ -89,7 +89,7 @@ public final class StaminaInfoScNotifyOuterClass {
     }
 
     /**
-     * <code>optional uint32 stamina = 10;</code>
+     * <code>optional uint32 stamina = 2;</code>
      * @return this
      */
     public StaminaInfoScNotify clearStamina() {
@@ -99,7 +99,7 @@ public final class StaminaInfoScNotifyOuterClass {
     }
 
     /**
-     * <code>optional uint32 stamina = 10;</code>
+     * <code>optional uint32 stamina = 2;</code>
      * @return the stamina
      */
     public int getStamina() {
@@ -107,7 +107,7 @@ public final class StaminaInfoScNotifyOuterClass {
     }
 
     /**
-     * <code>optional uint32 stamina = 10;</code>
+     * <code>optional uint32 stamina = 2;</code>
      * @param value the stamina to set
      * @return this
      */
@@ -118,7 +118,7 @@ public final class StaminaInfoScNotifyOuterClass {
     }
 
     /**
-     * <code>optional uint32 reserve_stamina = 11;</code>
+     * <code>optional uint32 reserve_stamina = 6;</code>
      * @return whether the reserveStamina field is set
      */
     public boolean hasReserveStamina() {
@@ -126,7 +126,7 @@ public final class StaminaInfoScNotifyOuterClass {
     }
 
     /**
-     * <code>optional uint32 reserve_stamina = 11;</code>
+     * <code>optional uint32 reserve_stamina = 6;</code>
      * @return this
      */
     public StaminaInfoScNotify clearReserveStamina() {
@@ -136,7 +136,7 @@ public final class StaminaInfoScNotifyOuterClass {
     }
 
     /**
-     * <code>optional uint32 reserve_stamina = 11;</code>
+     * <code>optional uint32 reserve_stamina = 6;</code>
      * @return the reserveStamina
      */
     public int getReserveStamina() {
@@ -144,7 +144,7 @@ public final class StaminaInfoScNotifyOuterClass {
     }
 
     /**
-     * <code>optional uint32 reserve_stamina = 11;</code>
+     * <code>optional uint32 reserve_stamina = 6;</code>
      * @param value the reserveStamina to set
      * @return this
      */
@@ -225,15 +225,15 @@ public final class StaminaInfoScNotifyOuterClass {
     @Override
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeRawByte((byte) 120);
+        output.writeRawByte((byte) 56);
         output.writeInt64NoTag(nextRecoverTime);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        output.writeRawByte((byte) 80);
+        output.writeRawByte((byte) 16);
         output.writeUInt32NoTag(stamina);
       }
       if ((bitField0_ & 0x00000004) != 0) {
-        output.writeRawByte((byte) 88);
+        output.writeRawByte((byte) 48);
         output.writeUInt32NoTag(reserveStamina);
       }
     }
@@ -260,25 +260,25 @@ public final class StaminaInfoScNotifyOuterClass {
       int tag = input.readTag();
       while (true) {
         switch (tag) {
-          case 120: {
+          case 56: {
             // nextRecoverTime
             nextRecoverTime = input.readInt64();
             bitField0_ |= 0x00000001;
             tag = input.readTag();
-            if (tag != 80) {
+            if (tag != 16) {
               break;
             }
           }
-          case 80: {
+          case 16: {
             // stamina
             stamina = input.readUInt32();
             bitField0_ |= 0x00000002;
             tag = input.readTag();
-            if (tag != 88) {
+            if (tag != 48) {
               break;
             }
           }
-          case 88: {
+          case 48: {
             // reserveStamina
             reserveStamina = input.readUInt32();
             bitField0_ |= 0x00000004;

@@ -20,7 +20,7 @@ import emu.lunarcore.server.packet.send.PacketClientDownloadDataScNotify;
  * toggle (/hideui + F10 hotkey).
  */
 public final class ClientLuaService {
-    public static final String CLIENT_VERSION_LABEL = "OSBETAWin4.7.54";
+    public static final String CLIENT_VERSION_LABEL = "OSBETAWin4.8.51";
     private static final Set<GameSession> SCENE_READY_SENT =
             Collections.synchronizedSet(Collections.newSetFromMap(new WeakHashMap<>()));
     private static final ScheduledExecutorService LOGIN_DISPATCH_EXECUTOR =

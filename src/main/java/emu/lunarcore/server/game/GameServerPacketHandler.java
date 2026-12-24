@@ -78,8 +78,8 @@ public class GameServerPacketHandler {
                 
                 // Handle packet
                 handler.handle(session, data);
-            } catch (Exception ex) {
-                ex.printStackTrace();
+            } catch (Throwable ex) {
+                LunarCore.getLogger().error("Error handling packet cmd={} ({})", cmdId, CmdIdUtils.getCmdIdName(cmdId), ex);
             }
         }
 

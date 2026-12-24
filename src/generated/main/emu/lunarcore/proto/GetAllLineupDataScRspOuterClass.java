@@ -25,12 +25,12 @@ public final class GetAllLineupDataScRspOuterClass {
     private int curIndex;
 
     /**
-     * <code>optional uint32 retcode = 7;</code>
+     * <code>optional uint32 retcode = 13;</code>
      */
     private int retcode;
 
     /**
-     * <code>repeated .LineupInfo lineup_list = 12;</code>
+     * <code>repeated .LineupInfo lineup_list = 1;</code>
      */
     private final RepeatedMessage<LineupInfoOuterClass.LineupInfo> lineupList = RepeatedMessage.newEmptyInstance(LineupInfoOuterClass.LineupInfo.getFactory());
 
@@ -82,7 +82,7 @@ public final class GetAllLineupDataScRspOuterClass {
     }
 
     /**
-     * <code>optional uint32 retcode = 7;</code>
+     * <code>optional uint32 retcode = 13;</code>
      * @return whether the retcode field is set
      */
     public boolean hasRetcode() {
@@ -90,7 +90,7 @@ public final class GetAllLineupDataScRspOuterClass {
     }
 
     /**
-     * <code>optional uint32 retcode = 7;</code>
+     * <code>optional uint32 retcode = 13;</code>
      * @return this
      */
     public GetAllLineupDataScRsp clearRetcode() {
@@ -100,7 +100,7 @@ public final class GetAllLineupDataScRspOuterClass {
     }
 
     /**
-     * <code>optional uint32 retcode = 7;</code>
+     * <code>optional uint32 retcode = 13;</code>
      * @return the retcode
      */
     public int getRetcode() {
@@ -108,7 +108,7 @@ public final class GetAllLineupDataScRspOuterClass {
     }
 
     /**
-     * <code>optional uint32 retcode = 7;</code>
+     * <code>optional uint32 retcode = 13;</code>
      * @param value the retcode to set
      * @return this
      */
@@ -119,7 +119,7 @@ public final class GetAllLineupDataScRspOuterClass {
     }
 
     /**
-     * <code>repeated .LineupInfo lineup_list = 12;</code>
+     * <code>repeated .LineupInfo lineup_list = 1;</code>
      * @return whether the lineupList field is set
      */
     public boolean hasLineupList() {
@@ -127,7 +127,7 @@ public final class GetAllLineupDataScRspOuterClass {
     }
 
     /**
-     * <code>repeated .LineupInfo lineup_list = 12;</code>
+     * <code>repeated .LineupInfo lineup_list = 1;</code>
      * @return this
      */
     public GetAllLineupDataScRsp clearLineupList() {
@@ -137,7 +137,7 @@ public final class GetAllLineupDataScRspOuterClass {
     }
 
     /**
-     * <code>repeated .LineupInfo lineup_list = 12;</code>
+     * <code>repeated .LineupInfo lineup_list = 1;</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -151,7 +151,7 @@ public final class GetAllLineupDataScRspOuterClass {
     }
 
     /**
-     * <code>repeated .LineupInfo lineup_list = 12;</code>
+     * <code>repeated .LineupInfo lineup_list = 1;</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -165,7 +165,7 @@ public final class GetAllLineupDataScRspOuterClass {
     }
 
     /**
-     * <code>repeated .LineupInfo lineup_list = 12;</code>
+     * <code>repeated .LineupInfo lineup_list = 1;</code>
      * @param value the lineupList to add
      * @return this
      */
@@ -176,7 +176,7 @@ public final class GetAllLineupDataScRspOuterClass {
     }
 
     /**
-     * <code>repeated .LineupInfo lineup_list = 12;</code>
+     * <code>repeated .LineupInfo lineup_list = 1;</code>
      * @param values the lineupList to add
      * @return this
      */
@@ -262,12 +262,12 @@ public final class GetAllLineupDataScRspOuterClass {
         output.writeUInt32NoTag(curIndex);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        output.writeRawByte((byte) 56);
+        output.writeRawByte((byte) 104);
         output.writeUInt32NoTag(retcode);
       }
       if ((bitField0_ & 0x00000004) != 0) {
         for (int i = 0; i < lineupList.length(); i++) {
-          output.writeRawByte((byte) 98);
+          output.writeRawByte((byte) 10);
           output.writeMessageNoTag(lineupList.get(i));
         }
       }
@@ -300,20 +300,20 @@ public final class GetAllLineupDataScRspOuterClass {
             curIndex = input.readUInt32();
             bitField0_ |= 0x00000001;
             tag = input.readTag();
-            if (tag != 56) {
+            if (tag != 104) {
               break;
             }
           }
-          case 56: {
+          case 104: {
             // retcode
             retcode = input.readUInt32();
             bitField0_ |= 0x00000002;
             tag = input.readTag();
-            if (tag != 98) {
+            if (tag != 10) {
               break;
             }
           }
-          case 98: {
+          case 10: {
             // lineupList
             tag = input.readRepeatedMessage(lineupList, tag);
             bitField0_ |= 0x00000004;

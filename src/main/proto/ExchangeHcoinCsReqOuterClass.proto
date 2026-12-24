@@ -6,5 +6,5 @@ option java_outer_classname = "ExchangeHcoinCsReqOuterClass";
 option java_multiple_files = false;
 
 message ExchangeHcoinCsReq {
-  optional uint32 num = 12;
+  optional uint32 num = 8;
 }

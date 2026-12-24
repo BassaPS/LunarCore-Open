@@ -8,6 +8,6 @@ option java_multiple_files = false;
 import "ItemListOuterClass.proto";
 
 message SellItemScRsp {
-  optional uint32 retcode = 2;
-  optional .ItemList return_item_list = 5;
+  optional uint32 retcode = 7;
+  optional .ItemList return_item_list = 13;
 }

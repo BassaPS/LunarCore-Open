@@ -8,6 +8,6 @@ option java_multiple_files = false;
 import "PileItemOuterClass.proto";
 
 message AvatarExpUpScRsp {
-  repeated .PileItem return_item_list = 8;
-  optional uint32 retcode = 12;
+  repeated .PileItem return_item_list = 2;
+  optional uint32 retcode = 9;
 }

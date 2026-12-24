@@ -8,6 +8,6 @@ option java_multiple_files = false;
 import "ContentPackageStatusOuterClass.proto";
 
 message ContentPackageInfo {
-  optional uint32 content_id = 2;
-  optional .ContentPackageStatus status = 14;
+  optional uint32 content_id = 5;
+  optional .ContentPackageStatus status = 6;
 }

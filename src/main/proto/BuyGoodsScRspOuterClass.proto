@@ -8,9 +8,9 @@ option java_multiple_files = false;
 import "ItemListOuterClass.proto";
 
 message BuyGoodsScRsp {
-  optional uint32 goods_buy_times = 3;
-  optional uint32 retcode = 4;
-  optional uint32 shop_id = 6;
-  optional uint32 goods_id = 8;
-  optional .ItemList return_item_list = 15;
+  optional uint32 goods_buy_times = 12;
+  optional uint32 retcode = 6;
+  optional uint32 shop_id = 14;
+  optional uint32 goods_id = 5;
+  optional .ItemList return_item_list = 3;
 }

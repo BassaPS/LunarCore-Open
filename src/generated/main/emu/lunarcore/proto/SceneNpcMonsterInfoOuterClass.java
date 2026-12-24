@@ -19,14 +19,9 @@ public final class SceneNpcMonsterInfoOuterClass {
     private static final long serialVersionUID = 0L;
 
     /**
-     * <code>optional uint32 monster_id = 4;</code>
+     * <code>optional uint32 monster_id = 7;</code>
      */
     private int monsterId;
-
-    /**
-     * <code>optional uint32 world_level = 8;</code>
-     */
-    private int worldLevel;
 
     /**
      * <code>optional uint32 event_id = 12;</code>
@@ -34,7 +29,12 @@ public final class SceneNpcMonsterInfoOuterClass {
     private int eventId;
 
     /**
-     * <code>optional .NpcMonsterExtraInfo extra_info = 7;</code>
+     * <code>optional uint32 world_level = 13;</code>
+     */
+    private int worldLevel;
+
+    /**
+     * <code>optional .NpcMonsterExtraInfo extra_info = 2;</code>
      */
     private final NpcMonsterExtraInfoOuterClass.NpcMonsterExtraInfo extraInfo = NpcMonsterExtraInfoOuterClass.NpcMonsterExtraInfo.newInstance();
 
@@ -49,7 +49,7 @@ public final class SceneNpcMonsterInfoOuterClass {
     }
 
     /**
-     * <code>optional uint32 monster_id = 4;</code>
+     * <code>optional uint32 monster_id = 7;</code>
      * @return whether the monsterId field is set
      */
     public boolean hasMonsterId() {
@@ -57,7 +57,7 @@ public final class SceneNpcMonsterInfoOuterClass {
     }
 
     /**
-     * <code>optional uint32 monster_id = 4;</code>
+     * <code>optional uint32 monster_id = 7;</code>
      * @return this
      */
     public SceneNpcMonsterInfo clearMonsterId() {
@@ -67,7 +67,7 @@ public final class SceneNpcMonsterInfoOuterClass {
     }
 
     /**
-     * <code>optional uint32 monster_id = 4;</code>
+     * <code>optional uint32 monster_id = 7;</code>
      * @return the monsterId
      */
     public int getMonsterId() {
@@ -75,7 +75,7 @@ public final class SceneNpcMonsterInfoOuterClass {
     }
 
     /**
-     * <code>optional uint32 monster_id = 4;</code>
+     * <code>optional uint32 monster_id = 7;</code>
      * @param value the monsterId to set
      * @return this
      */
@@ -86,48 +86,11 @@ public final class SceneNpcMonsterInfoOuterClass {
     }
 
     /**
-     * <code>optional uint32 world_level = 8;</code>
-     * @return whether the worldLevel field is set
-     */
-    public boolean hasWorldLevel() {
-      return (bitField0_ & 0x00000002) != 0;
-    }
-
-    /**
-     * <code>optional uint32 world_level = 8;</code>
-     * @return this
-     */
-    public SceneNpcMonsterInfo clearWorldLevel() {
-      bitField0_ &= ~0x00000002;
-      worldLevel = 0;
-      return this;
-    }
-
-    /**
-     * <code>optional uint32 world_level = 8;</code>
-     * @return the worldLevel
-     */
-    public int getWorldLevel() {
-      return worldLevel;
-    }
-
-    /**
-     * <code>optional uint32 world_level = 8;</code>
-     * @param value the worldLevel to set
-     * @return this
-     */
-    public SceneNpcMonsterInfo setWorldLevel(final int value) {
-      bitField0_ |= 0x00000002;
-      worldLevel = value;
-      return this;
-    }
-
-    /**
      * <code>optional uint32 event_id = 12;</code>
      * @return whether the eventId field is set
      */
     public boolean hasEventId() {
-      return (bitField0_ & 0x00000004) != 0;
+      return (bitField0_ & 0x00000002) != 0;
     }
 
     /**
@@ -135,7 +98,7 @@ public final class SceneNpcMonsterInfoOuterClass {
      * @return this
      */
     public SceneNpcMonsterInfo clearEventId() {
-      bitField0_ &= ~0x00000004;
+      bitField0_ &= ~0x00000002;
       eventId = 0;
       return this;
     }
@@ -154,13 +117,50 @@ public final class SceneNpcMonsterInfoOuterClass {
      * @return this
      */
     public SceneNpcMonsterInfo setEventId(final int value) {
-      bitField0_ |= 0x00000004;
+      bitField0_ |= 0x00000002;
       eventId = value;
       return this;
     }
 
     /**
-     * <code>optional .NpcMonsterExtraInfo extra_info = 7;</code>
+     * <code>optional uint32 world_level = 13;</code>
+     * @return whether the worldLevel field is set
+     */
+    public boolean hasWorldLevel() {
+      return (bitField0_ & 0x00000004) != 0;
+    }
+
+    /**
+     * <code>optional uint32 world_level = 13;</code>
+     * @return this
+     */
+    public SceneNpcMonsterInfo clearWorldLevel() {
+      bitField0_ &= ~0x00000004;
+      worldLevel = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 world_level = 13;</code>
+     * @return the worldLevel
+     */
+    public int getWorldLevel() {
+      return worldLevel;
+    }
+
+    /**
+     * <code>optional uint32 world_level = 13;</code>
+     * @param value the worldLevel to set
+     * @return this
+     */
+    public SceneNpcMonsterInfo setWorldLevel(final int value) {
+      bitField0_ |= 0x00000004;
+      worldLevel = value;
+      return this;
+    }
+
+    /**
+     * <code>optional .NpcMonsterExtraInfo extra_info = 2;</code>
      * @return whether the extraInfo field is set
      */
     public boolean hasExtraInfo() {
@@ -168,7 +168,7 @@ public final class SceneNpcMonsterInfoOuterClass {
     }
 
     /**
-     * <code>optional .NpcMonsterExtraInfo extra_info = 7;</code>
+     * <code>optional .NpcMonsterExtraInfo extra_info = 2;</code>
      * @return this
      */
     public SceneNpcMonsterInfo clearExtraInfo() {
@@ -178,7 +178,7 @@ public final class SceneNpcMonsterInfoOuterClass {
     }
 
     /**
-     * <code>optional .NpcMonsterExtraInfo extra_info = 7;</code>
+     * <code>optional .NpcMonsterExtraInfo extra_info = 2;</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -192,7 +192,7 @@ public final class SceneNpcMonsterInfoOuterClass {
     }
 
     /**
-     * <code>optional .NpcMonsterExtraInfo extra_info = 7;</code>
+     * <code>optional .NpcMonsterExtraInfo extra_info = 2;</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -206,7 +206,7 @@ public final class SceneNpcMonsterInfoOuterClass {
     }
 
     /**
-     * <code>optional .NpcMonsterExtraInfo extra_info = 7;</code>
+     * <code>optional .NpcMonsterExtraInfo extra_info = 2;</code>
      * @param value the extraInfo to set
      * @return this
      */
@@ -223,8 +223,8 @@ public final class SceneNpcMonsterInfoOuterClass {
       if ((bitField0_ | other.bitField0_) != 0) {
         bitField0_ = other.bitField0_;
         monsterId = other.monsterId;
-        worldLevel = other.worldLevel;
         eventId = other.eventId;
+        worldLevel = other.worldLevel;
         extraInfo.copyFrom(other.extraInfo);
       }
       return this;
@@ -239,11 +239,11 @@ public final class SceneNpcMonsterInfoOuterClass {
       if (other.hasMonsterId()) {
         setMonsterId(other.monsterId);
       }
-      if (other.hasWorldLevel()) {
-        setWorldLevel(other.worldLevel);
-      }
       if (other.hasEventId()) {
         setEventId(other.eventId);
+      }
+      if (other.hasWorldLevel()) {
+        setWorldLevel(other.worldLevel);
       }
       if (other.hasExtraInfo()) {
         getMutableExtraInfo().mergeFrom(other.extraInfo);
@@ -259,8 +259,8 @@ public final class SceneNpcMonsterInfoOuterClass {
       cachedSize = -1;
       bitField0_ = 0;
       monsterId = 0;
-      worldLevel = 0;
       eventId = 0;
+      worldLevel = 0;
       extraInfo.clear();
       return this;
     }
@@ -287,27 +287,27 @@ public final class SceneNpcMonsterInfoOuterClass {
       SceneNpcMonsterInfo other = (SceneNpcMonsterInfo) o;
       return bitField0_ == other.bitField0_
         && (!hasMonsterId() || monsterId == other.monsterId)
-        && (!hasWorldLevel() || worldLevel == other.worldLevel)
         && (!hasEventId() || eventId == other.eventId)
+        && (!hasWorldLevel() || worldLevel == other.worldLevel)
         && (!hasExtraInfo() || extraInfo.equals(other.extraInfo));
     }
 
     @Override
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeRawByte((byte) 32);
+        output.writeRawByte((byte) 56);
         output.writeUInt32NoTag(monsterId);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        output.writeRawByte((byte) 64);
-        output.writeUInt32NoTag(worldLevel);
-      }
-      if ((bitField0_ & 0x00000004) != 0) {
         output.writeRawByte((byte) 96);
         output.writeUInt32NoTag(eventId);
       }
+      if ((bitField0_ & 0x00000004) != 0) {
+        output.writeRawByte((byte) 104);
+        output.writeUInt32NoTag(worldLevel);
+      }
       if ((bitField0_ & 0x00000008) != 0) {
-        output.writeRawByte((byte) 58);
+        output.writeRawByte((byte) 18);
         output.writeMessageNoTag(extraInfo);
       }
     }
@@ -319,10 +319,10 @@ public final class SceneNpcMonsterInfoOuterClass {
         size += 1 + ProtoSink.computeUInt32SizeNoTag(monsterId);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        size += 1 + ProtoSink.computeUInt32SizeNoTag(worldLevel);
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(eventId);
       }
       if ((bitField0_ & 0x00000004) != 0) {
-        size += 1 + ProtoSink.computeUInt32SizeNoTag(eventId);
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(worldLevel);
       }
       if ((bitField0_ & 0x00000008) != 0) {
         size += 1 + ProtoSink.computeMessageSizeNoTag(extraInfo);
@@ -337,19 +337,10 @@ public final class SceneNpcMonsterInfoOuterClass {
       int tag = input.readTag();
       while (true) {
         switch (tag) {
-          case 32: {
+          case 56: {
             // monsterId
             monsterId = input.readUInt32();
             bitField0_ |= 0x00000001;
-            tag = input.readTag();
-            if (tag != 64) {
-              break;
-            }
-          }
-          case 64: {
-            // worldLevel
-            worldLevel = input.readUInt32();
-            bitField0_ |= 0x00000002;
             tag = input.readTag();
             if (tag != 96) {
               break;
@@ -358,13 +349,22 @@ public final class SceneNpcMonsterInfoOuterClass {
           case 96: {
             // eventId
             eventId = input.readUInt32();
-            bitField0_ |= 0x00000004;
+            bitField0_ |= 0x00000002;
             tag = input.readTag();
-            if (tag != 58) {
+            if (tag != 104) {
               break;
             }
           }
-          case 58: {
+          case 104: {
+            // worldLevel
+            worldLevel = input.readUInt32();
+            bitField0_ |= 0x00000004;
+            tag = input.readTag();
+            if (tag != 18) {
+              break;
+            }
+          }
+          case 18: {
             // extraInfo
             input.readMessage(extraInfo);
             bitField0_ |= 0x00000008;
@@ -394,10 +394,10 @@ public final class SceneNpcMonsterInfoOuterClass {
         output.writeUInt32(FieldNames.monsterId, monsterId);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        output.writeUInt32(FieldNames.worldLevel, worldLevel);
+        output.writeUInt32(FieldNames.eventId, eventId);
       }
       if ((bitField0_ & 0x00000004) != 0) {
-        output.writeUInt32(FieldNames.eventId, eventId);
+        output.writeUInt32(FieldNames.worldLevel, worldLevel);
       }
       if ((bitField0_ & 0x00000008) != 0) {
         output.writeMessage(FieldNames.extraInfo, extraInfo);
@@ -424,11 +424,11 @@ public final class SceneNpcMonsterInfoOuterClass {
             }
             break;
           }
-          case 440007442:
-          case 1305257111: {
-            if (input.isAtField(FieldNames.worldLevel)) {
+          case -1376502443:
+          case 278118624: {
+            if (input.isAtField(FieldNames.eventId)) {
               if (!input.trySkipNullValue()) {
-                worldLevel = input.readUInt32();
+                eventId = input.readUInt32();
                 bitField0_ |= 0x00000002;
               }
             } else {
@@ -436,11 +436,11 @@ public final class SceneNpcMonsterInfoOuterClass {
             }
             break;
           }
-          case -1376502443:
-          case 278118624: {
-            if (input.isAtField(FieldNames.eventId)) {
+          case 440007442:
+          case 1305257111: {
+            if (input.isAtField(FieldNames.worldLevel)) {
               if (!input.trySkipNullValue()) {
-                eventId = input.readUInt32();
+                worldLevel = input.readUInt32();
                 bitField0_ |= 0x00000004;
               }
             } else {
@@ -515,9 +515,9 @@ public final class SceneNpcMonsterInfoOuterClass {
     static class FieldNames {
       static final FieldName monsterId = FieldName.forField("monsterId", "monster_id");
 
-      static final FieldName worldLevel = FieldName.forField("worldLevel", "world_level");
-
       static final FieldName eventId = FieldName.forField("eventId", "event_id");
+
+      static final FieldName worldLevel = FieldName.forField("worldLevel", "world_level");
 
       static final FieldName extraInfo = FieldName.forField("extraInfo", "extra_info");
     }

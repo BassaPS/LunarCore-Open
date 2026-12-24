@@ -6,7 +6,7 @@ option java_outer_classname = "InteractPropScRspOuterClass";
 option java_multiple_files = false;
 
 message InteractPropScRsp {
-  optional uint32 prop_state = 1;
-  optional uint32 prop_entity_id = 6;
-  optional uint32 retcode = 13;
+  optional uint32 prop_state = 3;
+  optional uint32 prop_entity_id = 8;
+  optional uint32 retcode = 2;
 }

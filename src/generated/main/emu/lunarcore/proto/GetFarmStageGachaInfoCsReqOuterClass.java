@@ -20,7 +20,7 @@ public final class GetFarmStageGachaInfoCsReqOuterClass {
     private static final long serialVersionUID = 0L;
 
     /**
-     * <code>repeated uint32 farm_stage_gacha_id_list = 10 [packed = true];</code>
+     * <code>repeated uint32 farm_stage_gacha_id_list = 6 [packed = true];</code>
      */
     private final RepeatedInt farmStageGachaIdList = RepeatedInt.newEmptyInstance();
 
@@ -35,7 +35,7 @@ public final class GetFarmStageGachaInfoCsReqOuterClass {
     }
 
     /**
-     * <code>repeated uint32 farm_stage_gacha_id_list = 10 [packed = true];</code>
+     * <code>repeated uint32 farm_stage_gacha_id_list = 6 [packed = true];</code>
      * @return whether the farmStageGachaIdList field is set
      */
     public boolean hasFarmStageGachaIdList() {
@@ -43,7 +43,7 @@ public final class GetFarmStageGachaInfoCsReqOuterClass {
     }
 
     /**
-     * <code>repeated uint32 farm_stage_gacha_id_list = 10 [packed = true];</code>
+     * <code>repeated uint32 farm_stage_gacha_id_list = 6 [packed = true];</code>
      * @return this
      */
     public GetFarmStageGachaInfoCsReq clearFarmStageGachaIdList() {
@@ -53,7 +53,7 @@ public final class GetFarmStageGachaInfoCsReqOuterClass {
     }
 
     /**
-     * <code>repeated uint32 farm_stage_gacha_id_list = 10 [packed = true];</code>
+     * <code>repeated uint32 farm_stage_gacha_id_list = 6 [packed = true];</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -67,7 +67,7 @@ public final class GetFarmStageGachaInfoCsReqOuterClass {
     }
 
     /**
-     * <code>repeated uint32 farm_stage_gacha_id_list = 10 [packed = true];</code>
+     * <code>repeated uint32 farm_stage_gacha_id_list = 6 [packed = true];</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -81,7 +81,7 @@ public final class GetFarmStageGachaInfoCsReqOuterClass {
     }
 
     /**
-     * <code>repeated uint32 farm_stage_gacha_id_list = 10 [packed = true];</code>
+     * <code>repeated uint32 farm_stage_gacha_id_list = 6 [packed = true];</code>
      * @param value the farmStageGachaIdList to add
      * @return this
      */
@@ -92,7 +92,7 @@ public final class GetFarmStageGachaInfoCsReqOuterClass {
     }
 
     /**
-     * <code>repeated uint32 farm_stage_gacha_id_list = 10 [packed = true];</code>
+     * <code>repeated uint32 farm_stage_gacha_id_list = 6 [packed = true];</code>
      * @param values the farmStageGachaIdList to add
      * @return this
      */
@@ -162,7 +162,7 @@ public final class GetFarmStageGachaInfoCsReqOuterClass {
     @Override
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeRawByte((byte) 82);
+        output.writeRawByte((byte) 50);
         output.writePackedUInt32NoTag(farmStageGachaIdList);
       }
     }
@@ -184,7 +184,7 @@ public final class GetFarmStageGachaInfoCsReqOuterClass {
       int tag = input.readTag();
       while (true) {
         switch (tag) {
-          case 82: {
+          case 50: {
             // farmStageGachaIdList [packed=true]
             input.readPackedUInt32(farmStageGachaIdList, tag);
             bitField0_ |= 0x00000001;
@@ -203,7 +203,7 @@ public final class GetFarmStageGachaInfoCsReqOuterClass {
             tag = input.readTag();
             break;
           }
-          case 80: {
+          case 48: {
             // farmStageGachaIdList [packed=false]
             tag = input.readRepeatedUInt32(farmStageGachaIdList, tag);
             bitField0_ |= 0x00000001;

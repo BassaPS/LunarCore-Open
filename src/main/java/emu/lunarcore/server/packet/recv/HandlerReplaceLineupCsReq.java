@@ -36,7 +36,7 @@ public class HandlerReplaceLineupCsReq extends PacketHandler {
         }
         boolean accepted = valid && player.getLineupManager().replaceLineup(req.index(), req.extraType(), lineupList, leader);
         var response = new BasePacket(CmdId.ReplaceLineupScRsp);
-        response.setData(NativeLineup4752.result(5, accepted));
+        response.setData(NativeLineup4752.result(3, accepted));
         session.send(response);
     }
 

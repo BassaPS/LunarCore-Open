@@ -9,8 +9,8 @@ import "SceneMonsterOuterClass.proto";
 import "SceneMonsterWaveParamOuterClass.proto";
 
 message SceneMonsterWave {
-  optional uint32 stage_id = 1;
-  optional uint32 wave_id = 7;
+  optional uint32 stage_id = 11;
+  optional uint32 wave_id = 15;
   optional .SceneMonsterWaveParam wave_param = 13;
-  repeated .SceneMonster monster_list = 15;
+  repeated .SceneMonster monster_list = 5;
 }

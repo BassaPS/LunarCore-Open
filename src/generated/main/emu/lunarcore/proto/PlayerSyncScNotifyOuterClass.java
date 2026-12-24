@@ -21,52 +21,52 @@ public final class PlayerSyncScNotifyOuterClass {
     private static final long serialVersionUID = 0L;
 
     /**
-     * <code>optional .MissionSync mission_sync = 6;</code>
+     * <code>optional .MissionSync mission_sync = 4;</code>
      */
     private final MissionSyncOuterClass.MissionSync missionSync = MissionSyncOuterClass.MissionSync.newInstance();
 
     /**
-     * <code>optional .AvatarSync avatar_sync = 7;</code>
+     * <code>optional .AvatarSync avatar_sync = 13;</code>
      */
     private final AvatarSyncOuterClass.AvatarSync avatarSync = AvatarSyncOuterClass.AvatarSync.newInstance();
 
     /**
-     * <code>optional .PlayerBasicInfo basic_info = 9;</code>
+     * <code>optional .PlayerBasicInfo basic_info = 15;</code>
      */
     private final PlayerBasicInfoOuterClass.PlayerBasicInfo basicInfo = PlayerBasicInfoOuterClass.PlayerBasicInfo.newInstance();
 
     /**
-     * <code>optional .PlayerOutfitInfo player_outfit_data = 1330;</code>
-     */
-    private final PlayerOutfitInfoOuterClass.PlayerOutfitInfo playerOutfitData = PlayerOutfitInfoOuterClass.PlayerOutfitInfo.newInstance();
-
-    /**
-     * <code>optional .BoardDataSync board_data_sync = 1880;</code>
+     * <code>optional .BoardDataSync board_data_sync = 158;</code>
      */
     private final BoardDataSyncOuterClass.BoardDataSync boardDataSync = BoardDataSyncOuterClass.BoardDataSync.newInstance();
 
     /**
-     * <code>repeated uint32 del_equipment_list = 8 [packed = true];</code>
+     * <code>optional .PlayerOutfitInfo player_outfit_data = 1538;</code>
      */
-    private final RepeatedInt delEquipmentList = RepeatedInt.newEmptyInstance();
+    private final PlayerOutfitInfoOuterClass.PlayerOutfitInfo playerOutfitData = PlayerOutfitInfoOuterClass.PlayerOutfitInfo.newInstance();
 
     /**
-     * <code>repeated uint32 del_relic_list = 15 [packed = true];</code>
+     * <code>repeated uint32 del_relic_list = 10 [packed = true];</code>
      */
     private final RepeatedInt delRelicList = RepeatedInt.newEmptyInstance();
 
     /**
-     * <code>repeated .Relic relic_list = 2;</code>
+     * <code>repeated uint32 del_equipment_list = 12 [packed = true];</code>
+     */
+    private final RepeatedInt delEquipmentList = RepeatedInt.newEmptyInstance();
+
+    /**
+     * <code>repeated .Relic relic_list = 3;</code>
      */
     private final RepeatedMessage<RelicOuterClass.Relic> relicList = RepeatedMessage.newEmptyInstance(RelicOuterClass.Relic.getFactory());
 
     /**
-     * <code>repeated .Equipment equipment_list = 12;</code>
+     * <code>repeated .Equipment equipment_list = 5;</code>
      */
     private final RepeatedMessage<EquipmentOuterClass.Equipment> equipmentList = RepeatedMessage.newEmptyInstance(EquipmentOuterClass.Equipment.getFactory());
 
     /**
-     * <code>repeated .Material material_list = 13;</code>
+     * <code>repeated .Material material_list = 11;</code>
      */
     private final RepeatedMessage<MaterialOuterClass.Material> materialList = RepeatedMessage.newEmptyInstance(MaterialOuterClass.Material.getFactory());
 
@@ -81,7 +81,7 @@ public final class PlayerSyncScNotifyOuterClass {
     }
 
     /**
-     * <code>optional .MissionSync mission_sync = 6;</code>
+     * <code>optional .MissionSync mission_sync = 4;</code>
      * @return whether the missionSync field is set
      */
     public boolean hasMissionSync() {
@@ -89,7 +89,7 @@ public final class PlayerSyncScNotifyOuterClass {
     }
 
     /**
-     * <code>optional .MissionSync mission_sync = 6;</code>
+     * <code>optional .MissionSync mission_sync = 4;</code>
      * @return this
      */
     public PlayerSyncScNotify clearMissionSync() {
@@ -99,7 +99,7 @@ public final class PlayerSyncScNotifyOuterClass {
     }
 
     /**
-     * <code>optional .MissionSync mission_sync = 6;</code>
+     * <code>optional .MissionSync mission_sync = 4;</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -113,7 +113,7 @@ public final class PlayerSyncScNotifyOuterClass {
     }
 
     /**
-     * <code>optional .MissionSync mission_sync = 6;</code>
+     * <code>optional .MissionSync mission_sync = 4;</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -127,7 +127,7 @@ public final class PlayerSyncScNotifyOuterClass {
     }
 
     /**
-     * <code>optional .MissionSync mission_sync = 6;</code>
+     * <code>optional .MissionSync mission_sync = 4;</code>
      * @param value the missionSync to set
      * @return this
      */
@@ -138,7 +138,7 @@ public final class PlayerSyncScNotifyOuterClass {
     }
 
     /**
-     * <code>optional .AvatarSync avatar_sync = 7;</code>
+     * <code>optional .AvatarSync avatar_sync = 13;</code>
      * @return whether the avatarSync field is set
      */
     public boolean hasAvatarSync() {
@@ -146,7 +146,7 @@ public final class PlayerSyncScNotifyOuterClass {
     }
 
     /**
-     * <code>optional .AvatarSync avatar_sync = 7;</code>
+     * <code>optional .AvatarSync avatar_sync = 13;</code>
      * @return this
      */
     public PlayerSyncScNotify clearAvatarSync() {
@@ -156,7 +156,7 @@ public final class PlayerSyncScNotifyOuterClass {
     }
 
     /**
-     * <code>optional .AvatarSync avatar_sync = 7;</code>
+     * <code>optional .AvatarSync avatar_sync = 13;</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -170,7 +170,7 @@ public final class PlayerSyncScNotifyOuterClass {
     }
 
     /**
-     * <code>optional .AvatarSync avatar_sync = 7;</code>
+     * <code>optional .AvatarSync avatar_sync = 13;</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -184,7 +184,7 @@ public final class PlayerSyncScNotifyOuterClass {
     }
 
     /**
-     * <code>optional .AvatarSync avatar_sync = 7;</code>
+     * <code>optional .AvatarSync avatar_sync = 13;</code>
      * @param value the avatarSync to set
      * @return this
      */
@@ -195,7 +195,7 @@ public final class PlayerSyncScNotifyOuterClass {
     }
 
     /**
-     * <code>optional .PlayerBasicInfo basic_info = 9;</code>
+     * <code>optional .PlayerBasicInfo basic_info = 15;</code>
      * @return whether the basicInfo field is set
      */
     public boolean hasBasicInfo() {
@@ -203,7 +203,7 @@ public final class PlayerSyncScNotifyOuterClass {
     }
 
     /**
-     * <code>optional .PlayerBasicInfo basic_info = 9;</code>
+     * <code>optional .PlayerBasicInfo basic_info = 15;</code>
      * @return this
      */
     public PlayerSyncScNotify clearBasicInfo() {
@@ -213,7 +213,7 @@ public final class PlayerSyncScNotifyOuterClass {
     }
 
     /**
-     * <code>optional .PlayerBasicInfo basic_info = 9;</code>
+     * <code>optional .PlayerBasicInfo basic_info = 15;</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -227,7 +227,7 @@ public final class PlayerSyncScNotifyOuterClass {
     }
 
     /**
-     * <code>optional .PlayerBasicInfo basic_info = 9;</code>
+     * <code>optional .PlayerBasicInfo basic_info = 15;</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -241,7 +241,7 @@ public final class PlayerSyncScNotifyOuterClass {
     }
 
     /**
-     * <code>optional .PlayerBasicInfo basic_info = 9;</code>
+     * <code>optional .PlayerBasicInfo basic_info = 15;</code>
      * @param value the basicInfo to set
      * @return this
      */
@@ -252,83 +252,25 @@ public final class PlayerSyncScNotifyOuterClass {
     }
 
     /**
-     * <code>optional .PlayerOutfitInfo player_outfit_data = 1330;</code>
-     * @return whether the playerOutfitData field is set
+     * <code>optional .BoardDataSync board_data_sync = 158;</code>
+     * @return whether the boardDataSync field is set
      */
-    public boolean hasPlayerOutfitData() {
+    public boolean hasBoardDataSync() {
       return (bitField0_ & 0x00000008) != 0;
     }
 
     /**
-     * <code>optional .PlayerOutfitInfo player_outfit_data = 1330;</code>
-     * @return this
-     */
-    public PlayerSyncScNotify clearPlayerOutfitData() {
-      bitField0_ &= ~0x00000008;
-      playerOutfitData.clear();
-      return this;
-    }
-
-    /**
-     * <code>optional .PlayerOutfitInfo player_outfit_data = 1330;</code>
-     *
-     * This method returns the internal storage object without modifying any has state.
-     * The returned object should not be modified and be treated as read-only.
-     *
-     * Use {@link #getMutablePlayerOutfitData()} if you want to modify it.
-     *
-     * @return internal storage object for reading
-     */
-    public PlayerOutfitInfoOuterClass.PlayerOutfitInfo getPlayerOutfitData() {
-      return playerOutfitData;
-    }
-
-    /**
-     * <code>optional .PlayerOutfitInfo player_outfit_data = 1330;</code>
-     *
-     * This method returns the internal storage object and sets the corresponding
-     * has state. The returned object will become part of this message and its
-     * contents may be modified as long as the has state is not cleared.
-     *
-     * @return internal storage object for modifications
-     */
-    public PlayerOutfitInfoOuterClass.PlayerOutfitInfo getMutablePlayerOutfitData() {
-      bitField0_ |= 0x00000008;
-      return playerOutfitData;
-    }
-
-    /**
-     * <code>optional .PlayerOutfitInfo player_outfit_data = 1330;</code>
-     * @param value the playerOutfitData to set
-     * @return this
-     */
-    public PlayerSyncScNotify setPlayerOutfitData(
-        final PlayerOutfitInfoOuterClass.PlayerOutfitInfo value) {
-      bitField0_ |= 0x00000008;
-      playerOutfitData.copyFrom(value);
-      return this;
-    }
-
-    /**
-     * <code>optional .BoardDataSync board_data_sync = 1880;</code>
-     * @return whether the boardDataSync field is set
-     */
-    public boolean hasBoardDataSync() {
-      return (bitField0_ & 0x00000010) != 0;
-    }
-
-    /**
-     * <code>optional .BoardDataSync board_data_sync = 1880;</code>
+     * <code>optional .BoardDataSync board_data_sync = 158;</code>
      * @return this
      */
     public PlayerSyncScNotify clearBoardDataSync() {
-      bitField0_ &= ~0x00000010;
+      bitField0_ &= ~0x00000008;
       boardDataSync.clear();
       return this;
     }
 
     /**
-     * <code>optional .BoardDataSync board_data_sync = 1880;</code>
+     * <code>optional .BoardDataSync board_data_sync = 158;</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -342,7 +284,7 @@ public final class PlayerSyncScNotifyOuterClass {
     }
 
     /**
-     * <code>optional .BoardDataSync board_data_sync = 1880;</code>
+     * <code>optional .BoardDataSync board_data_sync = 158;</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -351,55 +293,55 @@ public final class PlayerSyncScNotifyOuterClass {
      * @return internal storage object for modifications
      */
     public BoardDataSyncOuterClass.BoardDataSync getMutableBoardDataSync() {
-      bitField0_ |= 0x00000010;
+      bitField0_ |= 0x00000008;
       return boardDataSync;
     }
 
     /**
-     * <code>optional .BoardDataSync board_data_sync = 1880;</code>
+     * <code>optional .BoardDataSync board_data_sync = 158;</code>
      * @param value the boardDataSync to set
      * @return this
      */
     public PlayerSyncScNotify setBoardDataSync(final BoardDataSyncOuterClass.BoardDataSync value) {
-      bitField0_ |= 0x00000010;
+      bitField0_ |= 0x00000008;
       boardDataSync.copyFrom(value);
       return this;
     }
 
     /**
-     * <code>repeated uint32 del_equipment_list = 8 [packed = true];</code>
-     * @return whether the delEquipmentList field is set
+     * <code>optional .PlayerOutfitInfo player_outfit_data = 1538;</code>
+     * @return whether the playerOutfitData field is set
      */
-    public boolean hasDelEquipmentList() {
-      return (bitField0_ & 0x00000020) != 0;
+    public boolean hasPlayerOutfitData() {
+      return (bitField0_ & 0x00000010) != 0;
     }
 
     /**
-     * <code>repeated uint32 del_equipment_list = 8 [packed = true];</code>
+     * <code>optional .PlayerOutfitInfo player_outfit_data = 1538;</code>
      * @return this
      */
-    public PlayerSyncScNotify clearDelEquipmentList() {
-      bitField0_ &= ~0x00000020;
-      delEquipmentList.clear();
+    public PlayerSyncScNotify clearPlayerOutfitData() {
+      bitField0_ &= ~0x00000010;
+      playerOutfitData.clear();
       return this;
     }
 
     /**
-     * <code>repeated uint32 del_equipment_list = 8 [packed = true];</code>
+     * <code>optional .PlayerOutfitInfo player_outfit_data = 1538;</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
      *
-     * Use {@link #getMutableDelEquipmentList()} if you want to modify it.
+     * Use {@link #getMutablePlayerOutfitData()} if you want to modify it.
      *
      * @return internal storage object for reading
      */
-    public RepeatedInt getDelEquipmentList() {
-      return delEquipmentList;
+    public PlayerOutfitInfoOuterClass.PlayerOutfitInfo getPlayerOutfitData() {
+      return playerOutfitData;
     }
 
     /**
-     * <code>repeated uint32 del_equipment_list = 8 [packed = true];</code>
+     * <code>optional .PlayerOutfitInfo player_outfit_data = 1538;</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -407,53 +349,43 @@ public final class PlayerSyncScNotifyOuterClass {
      *
      * @return internal storage object for modifications
      */
-    public RepeatedInt getMutableDelEquipmentList() {
-      bitField0_ |= 0x00000020;
-      return delEquipmentList;
+    public PlayerOutfitInfoOuterClass.PlayerOutfitInfo getMutablePlayerOutfitData() {
+      bitField0_ |= 0x00000010;
+      return playerOutfitData;
     }
 
     /**
-     * <code>repeated uint32 del_equipment_list = 8 [packed = true];</code>
-     * @param value the delEquipmentList to add
+     * <code>optional .PlayerOutfitInfo player_outfit_data = 1538;</code>
+     * @param value the playerOutfitData to set
      * @return this
      */
-    public PlayerSyncScNotify addDelEquipmentList(final int value) {
-      bitField0_ |= 0x00000020;
-      delEquipmentList.add(value);
+    public PlayerSyncScNotify setPlayerOutfitData(
+        final PlayerOutfitInfoOuterClass.PlayerOutfitInfo value) {
+      bitField0_ |= 0x00000010;
+      playerOutfitData.copyFrom(value);
       return this;
     }
 
     /**
-     * <code>repeated uint32 del_equipment_list = 8 [packed = true];</code>
-     * @param values the delEquipmentList to add
-     * @return this
-     */
-    public PlayerSyncScNotify addAllDelEquipmentList(final int... values) {
-      bitField0_ |= 0x00000020;
-      delEquipmentList.addAll(values);
-      return this;
-    }
-
-    /**
-     * <code>repeated uint32 del_relic_list = 15 [packed = true];</code>
+     * <code>repeated uint32 del_relic_list = 10 [packed = true];</code>
      * @return whether the delRelicList field is set
      */
     public boolean hasDelRelicList() {
-      return (bitField0_ & 0x00000040) != 0;
+      return (bitField0_ & 0x00000020) != 0;
     }
 
     /**
-     * <code>repeated uint32 del_relic_list = 15 [packed = true];</code>
+     * <code>repeated uint32 del_relic_list = 10 [packed = true];</code>
      * @return this
      */
     public PlayerSyncScNotify clearDelRelicList() {
-      bitField0_ &= ~0x00000040;
+      bitField0_ &= ~0x00000020;
       delRelicList.clear();
       return this;
     }
 
     /**
-     * <code>repeated uint32 del_relic_list = 15 [packed = true];</code>
+     * <code>repeated uint32 del_relic_list = 10 [packed = true];</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -467,7 +399,7 @@ public final class PlayerSyncScNotifyOuterClass {
     }
 
     /**
-     * <code>repeated uint32 del_relic_list = 15 [packed = true];</code>
+     * <code>repeated uint32 del_relic_list = 10 [packed = true];</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -476,34 +408,102 @@ public final class PlayerSyncScNotifyOuterClass {
      * @return internal storage object for modifications
      */
     public RepeatedInt getMutableDelRelicList() {
-      bitField0_ |= 0x00000040;
+      bitField0_ |= 0x00000020;
       return delRelicList;
     }
 
     /**
-     * <code>repeated uint32 del_relic_list = 15 [packed = true];</code>
+     * <code>repeated uint32 del_relic_list = 10 [packed = true];</code>
      * @param value the delRelicList to add
      * @return this
      */
     public PlayerSyncScNotify addDelRelicList(final int value) {
-      bitField0_ |= 0x00000040;
+      bitField0_ |= 0x00000020;
       delRelicList.add(value);
       return this;
     }
 
     /**
-     * <code>repeated uint32 del_relic_list = 15 [packed = true];</code>
+     * <code>repeated uint32 del_relic_list = 10 [packed = true];</code>
      * @param values the delRelicList to add
      * @return this
      */
     public PlayerSyncScNotify addAllDelRelicList(final int... values) {
-      bitField0_ |= 0x00000040;
+      bitField0_ |= 0x00000020;
       delRelicList.addAll(values);
       return this;
     }
 
     /**
-     * <code>repeated .Relic relic_list = 2;</code>
+     * <code>repeated uint32 del_equipment_list = 12 [packed = true];</code>
+     * @return whether the delEquipmentList field is set
+     */
+    public boolean hasDelEquipmentList() {
+      return (bitField0_ & 0x00000040) != 0;
+    }
+
+    /**
+     * <code>repeated uint32 del_equipment_list = 12 [packed = true];</code>
+     * @return this
+     */
+    public PlayerSyncScNotify clearDelEquipmentList() {
+      bitField0_ &= ~0x00000040;
+      delEquipmentList.clear();
+      return this;
+    }
+
+    /**
+     * <code>repeated uint32 del_equipment_list = 12 [packed = true];</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableDelEquipmentList()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedInt getDelEquipmentList() {
+      return delEquipmentList;
+    }
+
+    /**
+     * <code>repeated uint32 del_equipment_list = 12 [packed = true];</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedInt getMutableDelEquipmentList() {
+      bitField0_ |= 0x00000040;
+      return delEquipmentList;
+    }
+
+    /**
+     * <code>repeated uint32 del_equipment_list = 12 [packed = true];</code>
+     * @param value the delEquipmentList to add
+     * @return this
+     */
+    public PlayerSyncScNotify addDelEquipmentList(final int value) {
+      bitField0_ |= 0x00000040;
+      delEquipmentList.add(value);
+      return this;
+    }
+
+    /**
+     * <code>repeated uint32 del_equipment_list = 12 [packed = true];</code>
+     * @param values the delEquipmentList to add
+     * @return this
+     */
+    public PlayerSyncScNotify addAllDelEquipmentList(final int... values) {
+      bitField0_ |= 0x00000040;
+      delEquipmentList.addAll(values);
+      return this;
+    }
+
+    /**
+     * <code>repeated .Relic relic_list = 3;</code>
      * @return whether the relicList field is set
      */
     public boolean hasRelicList() {
@@ -511,7 +511,7 @@ public final class PlayerSyncScNotifyOuterClass {
     }
 
     /**
-     * <code>repeated .Relic relic_list = 2;</code>
+     * <code>repeated .Relic relic_list = 3;</code>
      * @return this
      */
     public PlayerSyncScNotify clearRelicList() {
@@ -521,7 +521,7 @@ public final class PlayerSyncScNotifyOuterClass {
     }
 
     /**
-     * <code>repeated .Relic relic_list = 2;</code>
+     * <code>repeated .Relic relic_list = 3;</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -535,7 +535,7 @@ public final class PlayerSyncScNotifyOuterClass {
     }
 
     /**
-     * <code>repeated .Relic relic_list = 2;</code>
+     * <code>repeated .Relic relic_list = 3;</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -549,7 +549,7 @@ public final class PlayerSyncScNotifyOuterClass {
     }
 
     /**
-     * <code>repeated .Relic relic_list = 2;</code>
+     * <code>repeated .Relic relic_list = 3;</code>
      * @param value the relicList to add
      * @return this
      */
@@ -560,7 +560,7 @@ public final class PlayerSyncScNotifyOuterClass {
     }
 
     /**
-     * <code>repeated .Relic relic_list = 2;</code>
+     * <code>repeated .Relic relic_list = 3;</code>
      * @param values the relicList to add
      * @return this
      */
@@ -571,7 +571,7 @@ public final class PlayerSyncScNotifyOuterClass {
     }
 
     /**
-     * <code>repeated .Equipment equipment_list = 12;</code>
+     * <code>repeated .Equipment equipment_list = 5;</code>
      * @return whether the equipmentList field is set
      */
     public boolean hasEquipmentList() {
@@ -579,7 +579,7 @@ public final class PlayerSyncScNotifyOuterClass {
     }
 
     /**
-     * <code>repeated .Equipment equipment_list = 12;</code>
+     * <code>repeated .Equipment equipment_list = 5;</code>
      * @return this
      */
     public PlayerSyncScNotify clearEquipmentList() {
@@ -589,7 +589,7 @@ public final class PlayerSyncScNotifyOuterClass {
     }
 
     /**
-     * <code>repeated .Equipment equipment_list = 12;</code>
+     * <code>repeated .Equipment equipment_list = 5;</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -603,7 +603,7 @@ public final class PlayerSyncScNotifyOuterClass {
     }
 
     /**
-     * <code>repeated .Equipment equipment_list = 12;</code>
+     * <code>repeated .Equipment equipment_list = 5;</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -617,7 +617,7 @@ public final class PlayerSyncScNotifyOuterClass {
     }
 
     /**
-     * <code>repeated .Equipment equipment_list = 12;</code>
+     * <code>repeated .Equipment equipment_list = 5;</code>
      * @param value the equipmentList to add
      * @return this
      */
@@ -628,7 +628,7 @@ public final class PlayerSyncScNotifyOuterClass {
     }
 
     /**
-     * <code>repeated .Equipment equipment_list = 12;</code>
+     * <code>repeated .Equipment equipment_list = 5;</code>
      * @param values the equipmentList to add
      * @return this
      */
@@ -639,7 +639,7 @@ public final class PlayerSyncScNotifyOuterClass {
     }
 
     /**
-     * <code>repeated .Material material_list = 13;</code>
+     * <code>repeated .Material material_list = 11;</code>
      * @return whether the materialList field is set
      */
     public boolean hasMaterialList() {
@@ -647,7 +647,7 @@ public final class PlayerSyncScNotifyOuterClass {
     }
 
     /**
-     * <code>repeated .Material material_list = 13;</code>
+     * <code>repeated .Material material_list = 11;</code>
      * @return this
      */
     public PlayerSyncScNotify clearMaterialList() {
@@ -657,7 +657,7 @@ public final class PlayerSyncScNotifyOuterClass {
     }
 
     /**
-     * <code>repeated .Material material_list = 13;</code>
+     * <code>repeated .Material material_list = 11;</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -671,7 +671,7 @@ public final class PlayerSyncScNotifyOuterClass {
     }
 
     /**
-     * <code>repeated .Material material_list = 13;</code>
+     * <code>repeated .Material material_list = 11;</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -685,7 +685,7 @@ public final class PlayerSyncScNotifyOuterClass {
     }
 
     /**
-     * <code>repeated .Material material_list = 13;</code>
+     * <code>repeated .Material material_list = 11;</code>
      * @param value the materialList to add
      * @return this
      */
@@ -696,7 +696,7 @@ public final class PlayerSyncScNotifyOuterClass {
     }
 
     /**
-     * <code>repeated .Material material_list = 13;</code>
+     * <code>repeated .Material material_list = 11;</code>
      * @param values the materialList to add
      * @return this
      */
@@ -714,10 +714,10 @@ public final class PlayerSyncScNotifyOuterClass {
         missionSync.copyFrom(other.missionSync);
         avatarSync.copyFrom(other.avatarSync);
         basicInfo.copyFrom(other.basicInfo);
-        playerOutfitData.copyFrom(other.playerOutfitData);
         boardDataSync.copyFrom(other.boardDataSync);
-        delEquipmentList.copyFrom(other.delEquipmentList);
+        playerOutfitData.copyFrom(other.playerOutfitData);
         delRelicList.copyFrom(other.delRelicList);
+        delEquipmentList.copyFrom(other.delEquipmentList);
         relicList.copyFrom(other.relicList);
         equipmentList.copyFrom(other.equipmentList);
         materialList.copyFrom(other.materialList);
@@ -740,17 +740,17 @@ public final class PlayerSyncScNotifyOuterClass {
       if (other.hasBasicInfo()) {
         getMutableBasicInfo().mergeFrom(other.basicInfo);
       }
-      if (other.hasPlayerOutfitData()) {
-        getMutablePlayerOutfitData().mergeFrom(other.playerOutfitData);
-      }
       if (other.hasBoardDataSync()) {
         getMutableBoardDataSync().mergeFrom(other.boardDataSync);
       }
-      if (other.hasDelEquipmentList()) {
-        getMutableDelEquipmentList().addAll(other.delEquipmentList);
+      if (other.hasPlayerOutfitData()) {
+        getMutablePlayerOutfitData().mergeFrom(other.playerOutfitData);
       }
       if (other.hasDelRelicList()) {
         getMutableDelRelicList().addAll(other.delRelicList);
+      }
+      if (other.hasDelEquipmentList()) {
+        getMutableDelEquipmentList().addAll(other.delEquipmentList);
       }
       if (other.hasRelicList()) {
         getMutableRelicList().addAll(other.relicList);
@@ -774,10 +774,10 @@ public final class PlayerSyncScNotifyOuterClass {
       missionSync.clear();
       avatarSync.clear();
       basicInfo.clear();
-      playerOutfitData.clear();
       boardDataSync.clear();
-      delEquipmentList.clear();
+      playerOutfitData.clear();
       delRelicList.clear();
+      delEquipmentList.clear();
       relicList.clear();
       equipmentList.clear();
       materialList.clear();
@@ -794,10 +794,10 @@ public final class PlayerSyncScNotifyOuterClass {
       missionSync.clearQuick();
       avatarSync.clearQuick();
       basicInfo.clearQuick();
-      playerOutfitData.clearQuick();
       boardDataSync.clearQuick();
-      delEquipmentList.clear();
+      playerOutfitData.clearQuick();
       delRelicList.clear();
+      delEquipmentList.clear();
       relicList.clearQuick();
       equipmentList.clearQuick();
       materialList.clearQuick();
@@ -817,10 +817,10 @@ public final class PlayerSyncScNotifyOuterClass {
         && (!hasMissionSync() || missionSync.equals(other.missionSync))
         && (!hasAvatarSync() || avatarSync.equals(other.avatarSync))
         && (!hasBasicInfo() || basicInfo.equals(other.basicInfo))
-        && (!hasPlayerOutfitData() || playerOutfitData.equals(other.playerOutfitData))
         && (!hasBoardDataSync() || boardDataSync.equals(other.boardDataSync))
-        && (!hasDelEquipmentList() || delEquipmentList.equals(other.delEquipmentList))
+        && (!hasPlayerOutfitData() || playerOutfitData.equals(other.playerOutfitData))
         && (!hasDelRelicList() || delRelicList.equals(other.delRelicList))
+        && (!hasDelEquipmentList() || delEquipmentList.equals(other.delEquipmentList))
         && (!hasRelicList() || relicList.equals(other.relicList))
         && (!hasEquipmentList() || equipmentList.equals(other.equipmentList))
         && (!hasMaterialList() || materialList.equals(other.materialList));
@@ -829,48 +829,48 @@ public final class PlayerSyncScNotifyOuterClass {
     @Override
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeRawByte((byte) 50);
+        output.writeRawByte((byte) 34);
         output.writeMessageNoTag(missionSync);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        output.writeRawByte((byte) 58);
+        output.writeRawByte((byte) 106);
         output.writeMessageNoTag(avatarSync);
       }
       if ((bitField0_ & 0x00000004) != 0) {
-        output.writeRawByte((byte) 74);
+        output.writeRawByte((byte) 122);
         output.writeMessageNoTag(basicInfo);
       }
       if ((bitField0_ & 0x00000008) != 0) {
-        output.writeRawLittleEndian16((short) 21394);
-        output.writeMessageNoTag(playerOutfitData);
-      }
-      if ((bitField0_ & 0x00000010) != 0) {
-        output.writeRawLittleEndian16((short) 30146);
+        output.writeRawLittleEndian16((short) 2546);
         output.writeMessageNoTag(boardDataSync);
       }
+      if ((bitField0_ & 0x00000010) != 0) {
+        output.writeRawLittleEndian16((short) 24722);
+        output.writeMessageNoTag(playerOutfitData);
+      }
       if ((bitField0_ & 0x00000020) != 0) {
-        output.writeRawByte((byte) 66);
-        output.writePackedUInt32NoTag(delEquipmentList);
+        output.writeRawByte((byte) 82);
+        output.writePackedUInt32NoTag(delRelicList);
       }
       if ((bitField0_ & 0x00000040) != 0) {
-        output.writeRawByte((byte) 122);
-        output.writePackedUInt32NoTag(delRelicList);
+        output.writeRawByte((byte) 98);
+        output.writePackedUInt32NoTag(delEquipmentList);
       }
       if ((bitField0_ & 0x00000080) != 0) {
         for (int i = 0; i < relicList.length(); i++) {
-          output.writeRawByte((byte) 18);
+          output.writeRawByte((byte) 26);
           output.writeMessageNoTag(relicList.get(i));
         }
       }
       if ((bitField0_ & 0x00000100) != 0) {
         for (int i = 0; i < equipmentList.length(); i++) {
-          output.writeRawByte((byte) 98);
+          output.writeRawByte((byte) 42);
           output.writeMessageNoTag(equipmentList.get(i));
         }
       }
       if ((bitField0_ & 0x00000200) != 0) {
         for (int i = 0; i < materialList.length(); i++) {
-          output.writeRawByte((byte) 106);
+          output.writeRawByte((byte) 90);
           output.writeMessageNoTag(materialList.get(i));
         }
       }
@@ -889,17 +889,17 @@ public final class PlayerSyncScNotifyOuterClass {
         size += 1 + ProtoSink.computeMessageSizeNoTag(basicInfo);
       }
       if ((bitField0_ & 0x00000008) != 0) {
-        size += 2 + ProtoSink.computeMessageSizeNoTag(playerOutfitData);
-      }
-      if ((bitField0_ & 0x00000010) != 0) {
         size += 2 + ProtoSink.computeMessageSizeNoTag(boardDataSync);
       }
+      if ((bitField0_ & 0x00000010) != 0) {
+        size += 2 + ProtoSink.computeMessageSizeNoTag(playerOutfitData);
+      }
       if ((bitField0_ & 0x00000020) != 0) {
-        final int dataSize = ProtoSink.computeRepeatedUInt32SizeNoTag(delEquipmentList);
+        final int dataSize = ProtoSink.computeRepeatedUInt32SizeNoTag(delRelicList);
         size += 1 + ProtoSink.computeDelimitedSize(dataSize);
       }
       if ((bitField0_ & 0x00000040) != 0) {
-        final int dataSize = ProtoSink.computeRepeatedUInt32SizeNoTag(delRelicList);
+        final int dataSize = ProtoSink.computeRepeatedUInt32SizeNoTag(delEquipmentList);
         size += 1 + ProtoSink.computeDelimitedSize(dataSize);
       }
       if ((bitField0_ & 0x00000080) != 0) {
@@ -921,86 +921,86 @@ public final class PlayerSyncScNotifyOuterClass {
       int tag = input.readTag();
       while (true) {
         switch (tag) {
-          case 50: {
+          case 34: {
             // missionSync
             input.readMessage(missionSync);
             bitField0_ |= 0x00000001;
             tag = input.readTag();
-            if (tag != 58) {
+            if (tag != 106) {
               break;
             }
           }
-          case 58: {
+          case 106: {
             // avatarSync
             input.readMessage(avatarSync);
             bitField0_ |= 0x00000002;
-            tag = input.readTag();
-            if (tag != 74) {
-              break;
-            }
-          }
-          case 74: {
-            // basicInfo
-            input.readMessage(basicInfo);
-            bitField0_ |= 0x00000004;
-            tag = input.readTag();
-            if (tag != 10642) {
-              break;
-            }
-          }
-          case 10642: {
-            // playerOutfitData
-            input.readMessage(playerOutfitData);
-            bitField0_ |= 0x00000008;
-            tag = input.readTag();
-            if (tag != 15042) {
-              break;
-            }
-          }
-          case 15042: {
-            // boardDataSync
-            input.readMessage(boardDataSync);
-            bitField0_ |= 0x00000010;
-            tag = input.readTag();
-            if (tag != 66) {
-              break;
-            }
-          }
-          case 66: {
-            // delEquipmentList [packed=true]
-            input.readPackedUInt32(delEquipmentList, tag);
-            bitField0_ |= 0x00000020;
             tag = input.readTag();
             if (tag != 122) {
               break;
             }
           }
           case 122: {
-            // delRelicList [packed=true]
-            input.readPackedUInt32(delRelicList, tag);
-            bitField0_ |= 0x00000040;
+            // basicInfo
+            input.readMessage(basicInfo);
+            bitField0_ |= 0x00000004;
             tag = input.readTag();
-            if (tag != 18) {
+            if (tag != 1266) {
               break;
             }
           }
-          case 18: {
-            // relicList
-            tag = input.readRepeatedMessage(relicList, tag);
-            bitField0_ |= 0x00000080;
+          case 1266: {
+            // boardDataSync
+            input.readMessage(boardDataSync);
+            bitField0_ |= 0x00000008;
+            tag = input.readTag();
+            if (tag != 12306) {
+              break;
+            }
+          }
+          case 12306: {
+            // playerOutfitData
+            input.readMessage(playerOutfitData);
+            bitField0_ |= 0x00000010;
+            tag = input.readTag();
+            if (tag != 82) {
+              break;
+            }
+          }
+          case 82: {
+            // delRelicList [packed=true]
+            input.readPackedUInt32(delRelicList, tag);
+            bitField0_ |= 0x00000020;
+            tag = input.readTag();
             if (tag != 98) {
               break;
             }
           }
           case 98: {
-            // equipmentList
-            tag = input.readRepeatedMessage(equipmentList, tag);
-            bitField0_ |= 0x00000100;
-            if (tag != 106) {
+            // delEquipmentList [packed=true]
+            input.readPackedUInt32(delEquipmentList, tag);
+            bitField0_ |= 0x00000040;
+            tag = input.readTag();
+            if (tag != 26) {
               break;
             }
           }
-          case 106: {
+          case 26: {
+            // relicList
+            tag = input.readRepeatedMessage(relicList, tag);
+            bitField0_ |= 0x00000080;
+            if (tag != 42) {
+              break;
+            }
+          }
+          case 42: {
+            // equipmentList
+            tag = input.readRepeatedMessage(equipmentList, tag);
+            bitField0_ |= 0x00000100;
+            if (tag != 90) {
+              break;
+            }
+          }
+          case 90: {
             // materialList
             tag = input.readRepeatedMessage(materialList, tag);
             bitField0_ |= 0x00000200;
@@ -1018,15 +1018,15 @@ public final class PlayerSyncScNotifyOuterClass {
             tag = input.readTag();
             break;
           }
-          case 64: {
-            // delEquipmentList [packed=false]
-            tag = input.readRepeatedUInt32(delEquipmentList, tag);
+          case 80: {
+            // delRelicList [packed=false]
+            tag = input.readRepeatedUInt32(delRelicList, tag);
             bitField0_ |= 0x00000020;
             break;
           }
-          case 120: {
-            // delRelicList [packed=false]
-            tag = input.readRepeatedUInt32(delRelicList, tag);
+          case 96: {
+            // delEquipmentList [packed=false]
+            tag = input.readRepeatedUInt32(delEquipmentList, tag);
             bitField0_ |= 0x00000040;
             break;
           }
@@ -1047,16 +1047,16 @@ public final class PlayerSyncScNotifyOuterClass {
         output.writeMessage(FieldNames.basicInfo, basicInfo);
       }
       if ((bitField0_ & 0x00000008) != 0) {
-        output.writeMessage(FieldNames.playerOutfitData, playerOutfitData);
-      }
-      if ((bitField0_ & 0x00000010) != 0) {
         output.writeMessage(FieldNames.boardDataSync, boardDataSync);
       }
+      if ((bitField0_ & 0x00000010) != 0) {
+        output.writeMessage(FieldNames.playerOutfitData, playerOutfitData);
+      }
       if ((bitField0_ & 0x00000020) != 0) {
-        output.writeRepeatedUInt32(FieldNames.delEquipmentList, delEquipmentList);
+        output.writeRepeatedUInt32(FieldNames.delRelicList, delRelicList);
       }
       if ((bitField0_ & 0x00000040) != 0) {
-        output.writeRepeatedUInt32(FieldNames.delRelicList, delRelicList);
+        output.writeRepeatedUInt32(FieldNames.delEquipmentList, delEquipmentList);
       }
       if ((bitField0_ & 0x00000080) != 0) {
         output.writeRepeatedMessage(FieldNames.relicList, relicList);
@@ -1113,11 +1113,11 @@ public final class PlayerSyncScNotifyOuterClass {
             }
             break;
           }
-          case 1168879118:
-          case 1803235336: {
-            if (input.isAtField(FieldNames.playerOutfitData)) {
+          case 818128491:
+          case -589815817: {
+            if (input.isAtField(FieldNames.boardDataSync)) {
               if (!input.trySkipNullValue()) {
-                input.readMessage(playerOutfitData);
+                input.readMessage(boardDataSync);
                 bitField0_ |= 0x00000008;
               }
             } else {
@@ -1125,24 +1125,12 @@ public final class PlayerSyncScNotifyOuterClass {
             }
             break;
           }
-          case 818128491:
-          case -589815817: {
-            if (input.isAtField(FieldNames.boardDataSync)) {
+          case 1168879118:
+          case 1803235336: {
+            if (input.isAtField(FieldNames.playerOutfitData)) {
               if (!input.trySkipNullValue()) {
-                input.readMessage(boardDataSync);
+                input.readMessage(playerOutfitData);
                 bitField0_ |= 0x00000010;
-              }
-            } else {
-              input.skipUnknownField();
-            }
-            break;
-          }
-          case -2124519167:
-          case -1682718877: {
-            if (input.isAtField(FieldNames.delEquipmentList)) {
-              if (!input.trySkipNullValue()) {
-                input.readRepeatedUInt32(delEquipmentList);
-                bitField0_ |= 0x00000020;
               }
             } else {
               input.skipUnknownField();
@@ -1154,6 +1142,18 @@ public final class PlayerSyncScNotifyOuterClass {
             if (input.isAtField(FieldNames.delRelicList)) {
               if (!input.trySkipNullValue()) {
                 input.readRepeatedUInt32(delRelicList);
+                bitField0_ |= 0x00000020;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case -2124519167:
+          case -1682718877: {
+            if (input.isAtField(FieldNames.delEquipmentList)) {
+              if (!input.trySkipNullValue()) {
+                input.readRepeatedUInt32(delEquipmentList);
                 bitField0_ |= 0x00000040;
               }
             } else {
@@ -1256,13 +1256,13 @@ public final class PlayerSyncScNotifyOuterClass {
 
       static final FieldName basicInfo = FieldName.forField("basicInfo", "basic_info");
 
-      static final FieldName playerOutfitData = FieldName.forField("playerOutfitData", "player_outfit_data");
-
       static final FieldName boardDataSync = FieldName.forField("boardDataSync", "board_data_sync");
 
-      static final FieldName delEquipmentList = FieldName.forField("delEquipmentList", "del_equipment_list");
+      static final FieldName playerOutfitData = FieldName.forField("playerOutfitData", "player_outfit_data");
 
       static final FieldName delRelicList = FieldName.forField("delRelicList", "del_relic_list");
+
+      static final FieldName delEquipmentList = FieldName.forField("delEquipmentList", "del_equipment_list");
 
       static final FieldName relicList = FieldName.forField("relicList", "relic_list");
 

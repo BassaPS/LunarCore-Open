@@ -8,6 +8,6 @@ option java_multiple_files = false;
 import "PileItemOuterClass.proto";
 
 message ExpUpEquipmentScRsp {
-  repeated .PileItem return_item_list = 7;
-  optional uint32 retcode = 12;
+  repeated .PileItem return_item_list = 1;
+  optional uint32 retcode = 11;
 }

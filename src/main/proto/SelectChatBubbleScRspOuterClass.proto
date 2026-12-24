@@ -6,6 +6,6 @@ option java_outer_classname = "SelectChatBubbleScRspOuterClass";
 option java_multiple_files = false;
 
 message SelectChatBubbleScRsp {
-  optional uint32 cur_chat_bubble = 9;
-  optional uint32 retcode = 10;
+  optional uint32 cur_chat_bubble = 10;
+  optional uint32 retcode = 1;
 }

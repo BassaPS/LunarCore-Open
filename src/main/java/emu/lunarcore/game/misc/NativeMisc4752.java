@@ -18,53 +18,53 @@ import us.hebi.quickbuf.ProtoSource;
  * Every field number verified against primary 4.7.52 protocol.pb & commands.json.
  */
 public final class NativeMisc4752 {
-    public static final int CMD_GET_UPDATED_ARCHIVE_DATA_CS_REQ = 2396;
-    public static final int CMD_GET_UPDATED_ARCHIVE_DATA_SC_RSP = 2342;
-    public static final int CMD_FAVOUR_ARCHIVE_CS_REQ = 8599;
-    public static final int CMD_FAVOUR_ARCHIVE_SC_RSP = 8613;
+    public static final int CMD_GET_UPDATED_ARCHIVE_DATA_CS_REQ = 2316;
+    public static final int CMD_GET_UPDATED_ARCHIVE_DATA_SC_RSP = 2388;
+    public static final int CMD_FAVOUR_ARCHIVE_CS_REQ = 8466;
+    public static final int CMD_FAVOUR_ARCHIVE_SC_RSP = 8658;
 
-    public static final int CMD_GET_EXPEDITION_DATA_CS_REQ = 2516;
-    public static final int CMD_GET_EXPEDITION_DATA_SC_RSP = 2501;
-    public static final int CMD_ACCEPT_MULTIPLE_EXPEDITION_CS_REQ = 2541;
-    public static final int CMD_ACCEPT_MULTIPLE_EXPEDITION_SC_RSP = 2542;
-    public static final int CMD_TAKE_MULTIPLE_EXPEDITION_REWARD_CS_REQ = 2528;
-    public static final int CMD_TAKE_MULTIPLE_EXPEDITION_REWARD_SC_RSP = 2547;
+    public static final int CMD_GET_EXPEDITION_DATA_CS_REQ = 2518;
+    public static final int CMD_GET_EXPEDITION_DATA_SC_RSP = 2550;
+    public static final int CMD_ACCEPT_MULTIPLE_EXPEDITION_CS_REQ = 2520;
+    public static final int CMD_ACCEPT_MULTIPLE_EXPEDITION_SC_RSP = 2536;
+    public static final int CMD_TAKE_MULTIPLE_EXPEDITION_REWARD_CS_REQ = 2511;
+    public static final int CMD_TAKE_MULTIPLE_EXPEDITION_REWARD_SC_RSP = 2535;
 
-    public static final int CMD_GET_NPC_MESSAGE_GROUP_CS_REQ = 2783;
-    public static final int CMD_GET_NPC_MESSAGE_GROUP_SC_RSP = 2754;
-    public static final int CMD_GET_NPC_STATUS_CS_REQ = 2796;
-    public static final int CMD_GET_NPC_STATUS_SC_RSP = 2742;
-    public static final int CMD_GET_MISSION_MESSAGE_CS_REQ = 2708;
-    public static final int CMD_GET_MISSION_MESSAGE_SC_RSP = 2781;
-    public static final int CMD_FINISH_SECTION_ID_CS_REQ = 2707;
-    public static final int CMD_FINISH_SECTION_ID_SC_RSP = 2791;
-    public static final int CMD_FINISH_ITEM_ID_CS_REQ = 2773;
-    public static final int CMD_FINISH_ITEM_ID_SC_RSP = 2733;
-    public static final int CMD_FINISH_PERFORM_SECTION_ID_CS_REQ = 2726;
-    public static final int CMD_FINISH_PERFORM_SECTION_ID_SC_RSP = 2778;
+    public static final int CMD_GET_NPC_MESSAGE_GROUP_CS_REQ = 2708;
+    public static final int CMD_GET_NPC_MESSAGE_GROUP_SC_RSP = 2701;
+    public static final int CMD_GET_NPC_STATUS_CS_REQ = 2716;
+    public static final int CMD_GET_NPC_STATUS_SC_RSP = 2788;
+    public static final int CMD_GET_MISSION_MESSAGE_CS_REQ = 2712;
+    public static final int CMD_GET_MISSION_MESSAGE_SC_RSP = 2774;
+    public static final int CMD_FINISH_SECTION_ID_CS_REQ = 2746;
+    public static final int CMD_FINISH_SECTION_ID_SC_RSP = 2795;
+    public static final int CMD_FINISH_ITEM_ID_CS_REQ = 2760;
+    public static final int CMD_FINISH_ITEM_ID_SC_RSP = 2704;
+    public static final int CMD_FINISH_PERFORM_SECTION_ID_CS_REQ = 2703;
+    public static final int CMD_FINISH_PERFORM_SECTION_ID_SC_RSP = 2742;
 
-    public static final int CMD_SELECT_PHONE_CASE_CS_REQ = 5126;
-    public static final int CMD_SELECT_PHONE_CASE_SC_RSP = 5178;
-    public static final int CMD_DAILY_FIRST_MEET_PAM_CS_REQ = 3496;
-    public static final int CMD_DAILY_FIRST_MEET_PAM_SC_RSP = 3442;
-    public static final int CMD_GET_CUR_ASSIST_CS_REQ = 2959;
-    public static final int CMD_GET_CUR_ASSIST_SC_RSP = 2982;
+    public static final int CMD_SELECT_PHONE_CASE_CS_REQ = 5103;
+    public static final int CMD_SELECT_PHONE_CASE_SC_RSP = 5142;
+    public static final int CMD_DAILY_FIRST_MEET_PAM_CS_REQ = 3416;
+    public static final int CMD_DAILY_FIRST_MEET_PAM_SC_RSP = 3488;
+    public static final int CMD_GET_CUR_ASSIST_CS_REQ = 2994;
+    public static final int CMD_GET_CUR_ASSIST_SC_RSP = 2972;
 
-    public static final int CMD_GET_RELIC_FILTER_PLAN_CS_REQ = 514;
-    public static final int CMD_GET_RELIC_FILTER_PLAN_SC_RSP = 546;
-    public static final int CMD_ADD_RELIC_FILTER_PLAN_CS_REQ = 580;
-    public static final int CMD_ADD_RELIC_FILTER_PLAN_SC_RSP = 567;
-    public static final int CMD_MODIFY_RELIC_FILTER_PLAN_CS_REQ = 532;
-    public static final int CMD_MODIFY_RELIC_FILTER_PLAN_SC_RSP = 595;
-    public static final int CMD_DELETE_RELIC_FILTER_PLAN_CS_REQ = 590;
-    public static final int CMD_DELETE_RELIC_FILTER_PLAN_SC_RSP = 586;
-    public static final int CMD_MARK_RELIC_FILTER_PLAN_CS_REQ = 584;
-    public static final int CMD_MARK_RELIC_FILTER_PLAN_SC_RSP = 518;
+    public static final int CMD_GET_RELIC_FILTER_PLAN_CS_REQ = 587;
+    public static final int CMD_GET_RELIC_FILTER_PLAN_SC_RSP = 541;
+    public static final int CMD_ADD_RELIC_FILTER_PLAN_CS_REQ = 523;
+    public static final int CMD_ADD_RELIC_FILTER_PLAN_SC_RSP = 507;
+    public static final int CMD_MODIFY_RELIC_FILTER_PLAN_CS_REQ = 599;
+    public static final int CMD_MODIFY_RELIC_FILTER_PLAN_SC_RSP = 573;
+    public static final int CMD_DELETE_RELIC_FILTER_PLAN_CS_REQ = 534;
+    public static final int CMD_DELETE_RELIC_FILTER_PLAN_SC_RSP = 540;
+    public static final int CMD_MARK_RELIC_FILTER_PLAN_CS_REQ = 564;
+    public static final int CMD_MARK_RELIC_FILTER_PLAN_SC_RSP = 530;
 
-    public static final int CMD_BATCH_RANK_UP_EQUIPMENT_CS_REQ = 557;
-    public static final int CMD_BATCH_RANK_UP_EQUIPMENT_SC_RSP = 525;
-    public static final int CMD_GET_HEART_DIAL_INFO_CS_REQ = 6383;
-    public static final int CMD_GET_HEART_DIAL_INFO_SC_RSP = 6354;
+    public static final int CMD_BATCH_RANK_UP_EQUIPMENT_CS_REQ = 550;
+    public static final int CMD_BATCH_RANK_UP_EQUIPMENT_SC_RSP = 585;
+    public static final int CMD_GET_HEART_DIAL_INFO_CS_REQ = 6308;
+    public static final int CMD_GET_HEART_DIAL_INFO_SC_RSP = 6301;
 
     private NativeMisc4752() {}
 

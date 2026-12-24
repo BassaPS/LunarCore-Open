@@ -6,8 +6,8 @@ option java_outer_classname = "DailyActivityInfoOuterClass";
 option java_multiple_files = false;
 
 message DailyActivityInfo {
-  optional uint32 daily_active_point = 3;
-  optional uint32 level = 5;
-  optional uint32 world_level = 8;
+  optional uint32 daily_active_point = 7;
+  optional uint32 level = 11;
+  optional uint32 world_level = 4;
   optional bool is_has_taken = 14;
 }

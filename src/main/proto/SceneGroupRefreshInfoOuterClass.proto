@@ -10,9 +10,9 @@ import "SceneEntityRefreshInfoOuterClass.proto";
 import "SceneGroupRefreshTypeOuterClass.proto";
 
 message SceneGroupRefreshInfo {
-  repeated .SceneEntityRefreshInfo refresh_entity = 1;
-  optional .SceneEntityGroupInfo entity_group_info = 6;
-  optional uint32 state = 8;
-  optional .SceneGroupRefreshType group_refresh_type = 9;
-  optional uint32 group_id = 12;
+  repeated .SceneEntityRefreshInfo refresh_entity = 4;
+  optional .SceneEntityGroupInfo entity_group_info = 15;
+  optional uint32 state = 11;
+  optional .SceneGroupRefreshType group_refresh_type = 8;
+  optional uint32 group_id = 6;
 }

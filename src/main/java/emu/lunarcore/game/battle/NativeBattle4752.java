@@ -19,22 +19,22 @@ import us.hebi.quickbuf.ProtoSource;
  * Field numbers verified against primary 4.7.52 protocol.pb & commands.json.
  */
 public final class NativeBattle4752 {
-    public static final int CMD_GET_CUR_BATTLE_INFO_CS_REQ = 173;
-    public static final int CMD_GET_CUR_BATTLE_INFO_SC_RSP = 133;
-    public static final int CMD_QUIT_BATTLE_CS_REQ = 196;
-    public static final int CMD_QUIT_BATTLE_SC_RSP = 142;
-    public static final int CMD_ENTER_STAGE_CS_REQ = 78;
-    public static final int CMD_ENTER_STAGE_SC_RSP = 8;
-    public static final int CMD_SCENE_REVIVE_AFTER_REBATTLE_CS_REQ = 1419;
-    public static final int CMD_SCENE_REVIVE_AFTER_REBATTLE_SC_RSP = 1475;
-    public static final int CMD_COCOON_SWEEP_CS_REQ = 1326;
-    public static final int CMD_COCOON_SWEEP_SC_RSP = 1378;
-    public static final int CMD_FARM_ELEMENT_SWEEP_CS_REQ = 1308;
-    public static final int CMD_FARM_ELEMENT_SWEEP_SC_RSP = 1381;
-    public static final int CMD_GET_BATTLE_COLLEGE_DATA_CS_REQ = 5783;
-    public static final int CMD_GET_BATTLE_COLLEGE_DATA_SC_RSP = 5754;
-    public static final int CMD_START_BATTLE_COLLEGE_CS_REQ = 5742;
-    public static final int CMD_START_BATTLE_COLLEGE_SC_RSP = 5773;
+    public static final int CMD_GET_CUR_BATTLE_INFO_CS_REQ = 160;
+    public static final int CMD_GET_CUR_BATTLE_INFO_SC_RSP = 104;
+    public static final int CMD_QUIT_BATTLE_CS_REQ = 116;
+    public static final int CMD_QUIT_BATTLE_SC_RSP = 188;
+    public static final int CMD_ENTER_STAGE_CS_REQ = 42;
+    public static final int CMD_ENTER_STAGE_SC_RSP = 12;
+    public static final int CMD_SCENE_REVIVE_AFTER_REBATTLE_CS_REQ = 1406;
+    public static final int CMD_SCENE_REVIVE_AFTER_REBATTLE_SC_RSP = 1457;
+    public static final int CMD_COCOON_SWEEP_CS_REQ = 1303;
+    public static final int CMD_COCOON_SWEEP_SC_RSP = 1342;
+    public static final int CMD_FARM_ELEMENT_SWEEP_CS_REQ = 1312;
+    public static final int CMD_FARM_ELEMENT_SWEEP_SC_RSP = 1374;
+    public static final int CMD_GET_BATTLE_COLLEGE_DATA_CS_REQ = 5708;
+    public static final int CMD_GET_BATTLE_COLLEGE_DATA_SC_RSP = 5701;
+    public static final int CMD_START_BATTLE_COLLEGE_CS_REQ = 5788;
+    public static final int CMD_START_BATTLE_COLLEGE_SC_RSP = 5760;
 
     private NativeBattle4752() {}
 

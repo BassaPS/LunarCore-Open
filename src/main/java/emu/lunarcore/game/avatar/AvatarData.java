@@ -59,6 +59,7 @@ public class AvatarData {
     }
     
     private void addDefaultSkills(AvatarExcel excel) {
+        if (excel == null) return;
         for (var skillExcel : excel.getDefaultSkillTrees()) {
             // Check enhance id
             if (skillExcel.getEnhancedID() != this.getEnhanceId()) {
@@ -67,6 +68,21 @@ public class AvatarData {
             
             // Add skill tree
             this.skillTree.put(skillExcel.getAnchorId(), skillExcel.getLevel());
+        }
+    }
+
+    /** Backfills any newly introduced default-unlocked skill tree anchors (e.g. Finality Point24) on existing saves. */
+    public void ensureDefaultSkills(AvatarExcel excel) {
+        if (excel == null) return;
+        if (this.skillTree == null) {
+            this.skillTree = new Int2IntOpenHashMap();
+        }
+        for (var skillExcel : excel.getDefaultSkillTrees()) {
+            if (skillExcel.getEnhancedID() != this.getEnhanceId()) continue;
+            int anchor = skillExcel.getAnchorId();
+            if (anchor > 0 && !this.skillTree.containsKey(anchor)) {
+                this.skillTree.put(anchor, Math.max(1, skillExcel.getLevel()));
+            }
         }
     }
     

@@ -6,5 +6,5 @@ option java_outer_classname = "GetShopListCsReqOuterClass";
 option java_multiple_files = false;
 
 message GetShopListCsReq {
-  optional uint32 shop_type = 3;
+  optional uint32 shop_type = 8;
 }

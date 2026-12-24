@@ -8,10 +8,10 @@ option java_multiple_files = false;
 import "PlayerBasicInfoOuterClass.proto";
 
 message PlayerLoginScRsp {
-  optional int32 cur_timezone = 1;
-  optional uint32 stamina = 6;
-  optional .PlayerBasicInfo basic_info = 9;
+  optional int32 cur_timezone = 6;
+  optional uint32 stamina = 12;
+  optional .PlayerBasicInfo basic_info = 1;
   optional uint64 login_random = 13;
-  optional uint64 server_timestamp_ms = 14;
+  optional uint64 server_timestamp_ms = 2;
   optional uint32 retcode = 15;
 }

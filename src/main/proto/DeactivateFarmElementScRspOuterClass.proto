@@ -6,6 +6,6 @@ option java_outer_classname = "DeactivateFarmElementScRspOuterClass";
 option java_multiple_files = false;
 
 message DeactivateFarmElementScRsp {
-  optional uint32 retcode = 12;
-  optional uint32 entity_id = 14;
+  optional uint32 retcode = 8;
+  optional uint32 entity_id = 4;
 }

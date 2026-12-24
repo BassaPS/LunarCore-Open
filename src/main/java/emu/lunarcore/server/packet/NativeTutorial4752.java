@@ -34,11 +34,11 @@ public final class NativeTutorial4752 {
     }
 
     public static int readUnlockTutorial(byte[] bytes) throws IOException {
-        return readId(bytes, 12);
+        return readId(bytes, 9);
     }
 
     public static int readFinishTutorial(byte[] bytes) throws IOException {
-        return readId(bytes, 4);
+        return readId(bytes, 9);
     }
 
     private static int readId(byte[] bytes, int field) throws IOException {
@@ -56,8 +56,9 @@ public final class NativeTutorial4752 {
         ProtoSource input = ProtoSource.newInstance(bytes);
         int groupId = 0;
         int type = 0;
-        int groupTag = (unlock ? 2 : 7) << 3;
-        int typeTag = (unlock ? 1 : 4) << 3;
+        // 4.8.51: UnlockTutorialGuideCsReq (type=1, group_id=9), FinishTutorialGuideCsReq (group_id=9, type=14)
+        int groupTag = 9 << 3;
+        int typeTag = (unlock ? 1 : 14) << 3;
         while (true) {
             int tag = input.readTag();
             if (tag == 0) return new GuideRequest(groupId, type);
@@ -76,22 +77,22 @@ public final class NativeTutorial4752 {
     }
 
     public static byte[] unlockGuide(int groupId, int type) {
-        return guideResponse(10, groupId, type, 1, false);
+        return guideResponse(13, groupId, type, 1, false);
     }
 
     public static byte[] finishGuide(TutorialGuideExcel excel, int type) {
-        if (excel == null) return new byte[] {104, 1}; // retcode#13 = 1, matching the existing unknown-row policy.
+        if (excel == null) return new byte[] {(8 << 3), 1}; // 4.8.51 FinishTutorialGuideScRsp retcode#8 = 1
         return guideResponse(4, excel.getId(), type, 2, true);
     }
 
     public static byte[] tutorials(Iterable<Tutorial> tutorials) {
         int size = 0;
-        for (Tutorial tutorial : tutorials) size = Math.addExact(size, messageSize(15, tutorialSize(tutorial.getId(), tutorial.getStatusValue())));
+        for (Tutorial tutorial : tutorials) size = Math.addExact(size, messageSize(13, tutorialSize(tutorial.getId(), tutorial.getStatusValue())));
         byte[] bytes = new byte[size];
         ProtoSink output = ProtoSink.newInstance(bytes, 0, size);
         try {
             for (Tutorial tutorial : tutorials) {
-                header(output, 15, tutorialSize(tutorial.getId(), tutorial.getStatusValue()));
+                header(output, 13, tutorialSize(tutorial.getId(), tutorial.getStatusValue()));
                 writeTutorial(output, tutorial.getId(), tutorial.getStatusValue());
             }
         } catch (IOException e) {
@@ -103,12 +104,12 @@ public final class NativeTutorial4752 {
 
     public static byte[] guides(Iterable<TutorialGuide> guides) {
         int size = 0;
-        for (TutorialGuide guide : guides) size = Math.addExact(size, messageSize(2, guideSize(guide.getId(), 0, guide.getStatusValue())));
+        for (TutorialGuide guide : guides) size = Math.addExact(size, messageSize(5, guideSize(guide.getId(), 0, guide.getStatusValue())));
         byte[] bytes = new byte[size];
         ProtoSink output = ProtoSink.newInstance(bytes, 0, size);
         try {
             for (TutorialGuide guide : guides) {
-                header(output, 2, guideSize(guide.getId(), 0, guide.getStatusValue()));
+                header(output, 5, guideSize(guide.getId(), 0, guide.getStatusValue()));
                 writeGuide(output, guide.getId(), 0, guide.getStatusValue());
             }
         } catch (IOException e) {
@@ -120,10 +121,10 @@ public final class NativeTutorial4752 {
 
     private static byte[] tutorialResponse(int id, int status) {
         int body = tutorialSize(id, status);
-        byte[] bytes = new byte[messageSize(13, body)];
+        byte[] bytes = new byte[messageSize(10, body)];
         ProtoSink output = ProtoSink.newInstance(bytes, 0, bytes.length);
         try {
-            header(output, 13, body);
+            header(output, 10, body);
             writeTutorial(output, id, status);
         } catch (IOException e) {
             throw new IllegalStateException("Could not encode native tutorial response", e);
@@ -135,13 +136,13 @@ public final class NativeTutorial4752 {
     private static byte[] guideResponse(int field, int id, int type, int status, boolean reward) {
         int body = guideSize(id, type, status);
         int size = messageSize(field, body);
-        if (reward) size = Math.addExact(size, messageSize(10, 0));
+        if (reward) size = Math.addExact(size, messageSize(9, 0));
         byte[] bytes = new byte[size];
         ProtoSink output = ProtoSink.newInstance(bytes, 0, size);
         try {
             header(output, field, body);
             writeGuide(output, id, type, status);
-            if (reward) header(output, 10, 0); // Preserve LunarCore's existing empty reward; do not grant items.
+            if (reward) header(output, 9, 0); // 4.8.51 FinishTutorialGuideScRsp reward=9
         } catch (IOException e) {
             throw new IllegalStateException("Could not encode native tutorial guide response", e);
         }
@@ -150,23 +151,25 @@ public final class NativeTutorial4752 {
     }
 
     private static int tutorialSize(int id, int status) {
-        return Math.addExact(ProtoSink.computeEnumSize(1, status), ProtoSink.computeUInt32Size(11, id));
+        // 4.8.51 Tutorial: id=2, status=8
+        return Math.addExact(ProtoSink.computeUInt32Size(2, id), ProtoSink.computeEnumSize(8, status));
     }
 
     private static void writeTutorial(ProtoSink output, int id, int status) throws IOException {
-        output.writeEnum(1, status);
-        output.writeUInt32(11, id);
+        output.writeUInt32(2, id);
+        output.writeEnum(8, status);
     }
 
     private static int guideSize(int id, int type, int status) {
-        return Math.addExact(ProtoSink.computeUInt32Size(1, id),
-                Math.addExact(ProtoSink.computeEnumSize(4, type), ProtoSink.computeEnumSize(7, status)));
+        // 4.8.51 TutorialGuide: type=8, id=12, status=14
+        return Math.addExact(ProtoSink.computeEnumSize(8, type),
+                Math.addExact(ProtoSink.computeUInt32Size(12, id), ProtoSink.computeEnumSize(14, status)));
     }
 
     private static void writeGuide(ProtoSink output, int id, int type, int status) throws IOException {
-        output.writeUInt32(1, id);
-        output.writeEnum(4, type);
-        output.writeEnum(7, status);
+        output.writeEnum(8, type);
+        output.writeUInt32(12, id);
+        output.writeEnum(14, status);
     }
 
     private static int messageSize(int field, int size) {

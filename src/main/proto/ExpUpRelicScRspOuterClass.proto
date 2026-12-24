@@ -8,6 +8,6 @@ option java_multiple_files = false;
 import "PileItemOuterClass.proto";
 
 message ExpUpRelicScRsp {
-  optional uint32 retcode = 3;
-  repeated .PileItem return_item_list = 6;
+  optional uint32 retcode = 15;
+  repeated .PileItem return_item_list = 10;
 }

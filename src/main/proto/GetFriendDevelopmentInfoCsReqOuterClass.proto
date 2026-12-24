@@ -6,5 +6,5 @@ option java_outer_classname = "GetFriendDevelopmentInfoCsReqOuterClass";
 option java_multiple_files = false;
 
 message GetFriendDevelopmentInfoCsReq {
-  optional uint32 uid = 14;
+  optional uint32 uid = 9;
 }

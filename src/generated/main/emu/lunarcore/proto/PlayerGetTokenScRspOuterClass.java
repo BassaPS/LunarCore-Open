@@ -19,22 +19,22 @@ public final class PlayerGetTokenScRspOuterClass {
     private static final long serialVersionUID = 0L;
 
     /**
-     * <code>optional uint64 secret_key_seed = 14;</code>
+     * <code>optional uint64 secret_key_seed = 13;</code>
      */
     private long secretKeySeed;
 
     /**
-     * <code>optional uint32 uid = 1;</code>
+     * <code>optional uint32 uid = 8;</code>
      */
     private int uid;
 
     /**
-     * <code>optional uint32 retcode = 5;</code>
+     * <code>optional uint32 retcode = 12;</code>
      */
     private int retcode;
 
     /**
-     * <code>optional .BlackInfo black_info = 8;</code>
+     * <code>optional .BlackInfo black_info = 1;</code>
      */
     private final BlackInfoOuterClass.BlackInfo blackInfo = BlackInfoOuterClass.BlackInfo.newInstance();
 
@@ -49,7 +49,7 @@ public final class PlayerGetTokenScRspOuterClass {
     }
 
     /**
-     * <code>optional uint64 secret_key_seed = 14;</code>
+     * <code>optional uint64 secret_key_seed = 13;</code>
      * @return whether the secretKeySeed field is set
      */
     public boolean hasSecretKeySeed() {
@@ -57,7 +57,7 @@ public final class PlayerGetTokenScRspOuterClass {
     }
 
     /**
-     * <code>optional uint64 secret_key_seed = 14;</code>
+     * <code>optional uint64 secret_key_seed = 13;</code>
      * @return this
      */
     public PlayerGetTokenScRsp clearSecretKeySeed() {
@@ -67,7 +67,7 @@ public final class PlayerGetTokenScRspOuterClass {
     }
 
     /**
-     * <code>optional uint64 secret_key_seed = 14;</code>
+     * <code>optional uint64 secret_key_seed = 13;</code>
      * @return the secretKeySeed
      */
     public long getSecretKeySeed() {
@@ -75,7 +75,7 @@ public final class PlayerGetTokenScRspOuterClass {
     }
 
     /**
-     * <code>optional uint64 secret_key_seed = 14;</code>
+     * <code>optional uint64 secret_key_seed = 13;</code>
      * @param value the secretKeySeed to set
      * @return this
      */
@@ -86,7 +86,7 @@ public final class PlayerGetTokenScRspOuterClass {
     }
 
     /**
-     * <code>optional uint32 uid = 1;</code>
+     * <code>optional uint32 uid = 8;</code>
      * @return whether the uid field is set
      */
     public boolean hasUid() {
@@ -94,7 +94,7 @@ public final class PlayerGetTokenScRspOuterClass {
     }
 
     /**
-     * <code>optional uint32 uid = 1;</code>
+     * <code>optional uint32 uid = 8;</code>
      * @return this
      */
     public PlayerGetTokenScRsp clearUid() {
@@ -104,7 +104,7 @@ public final class PlayerGetTokenScRspOuterClass {
     }
 
     /**
-     * <code>optional uint32 uid = 1;</code>
+     * <code>optional uint32 uid = 8;</code>
      * @return the uid
      */
     public int getUid() {
@@ -112,7 +112,7 @@ public final class PlayerGetTokenScRspOuterClass {
     }
 
     /**
-     * <code>optional uint32 uid = 1;</code>
+     * <code>optional uint32 uid = 8;</code>
      * @param value the uid to set
      * @return this
      */
@@ -123,7 +123,7 @@ public final class PlayerGetTokenScRspOuterClass {
     }
 
     /**
-     * <code>optional uint32 retcode = 5;</code>
+     * <code>optional uint32 retcode = 12;</code>
      * @return whether the retcode field is set
      */
     public boolean hasRetcode() {
@@ -131,7 +131,7 @@ public final class PlayerGetTokenScRspOuterClass {
     }
 
     /**
-     * <code>optional uint32 retcode = 5;</code>
+     * <code>optional uint32 retcode = 12;</code>
      * @return this
      */
     public PlayerGetTokenScRsp clearRetcode() {
@@ -141,7 +141,7 @@ public final class PlayerGetTokenScRspOuterClass {
     }
 
     /**
-     * <code>optional uint32 retcode = 5;</code>
+     * <code>optional uint32 retcode = 12;</code>
      * @return the retcode
      */
     public int getRetcode() {
@@ -149,7 +149,7 @@ public final class PlayerGetTokenScRspOuterClass {
     }
 
     /**
-     * <code>optional uint32 retcode = 5;</code>
+     * <code>optional uint32 retcode = 12;</code>
      * @param value the retcode to set
      * @return this
      */
@@ -160,7 +160,7 @@ public final class PlayerGetTokenScRspOuterClass {
     }
 
     /**
-     * <code>optional .BlackInfo black_info = 8;</code>
+     * <code>optional .BlackInfo black_info = 1;</code>
      * @return whether the blackInfo field is set
      */
     public boolean hasBlackInfo() {
@@ -168,7 +168,7 @@ public final class PlayerGetTokenScRspOuterClass {
     }
 
     /**
-     * <code>optional .BlackInfo black_info = 8;</code>
+     * <code>optional .BlackInfo black_info = 1;</code>
      * @return this
      */
     public PlayerGetTokenScRsp clearBlackInfo() {
@@ -178,7 +178,7 @@ public final class PlayerGetTokenScRspOuterClass {
     }
 
     /**
-     * <code>optional .BlackInfo black_info = 8;</code>
+     * <code>optional .BlackInfo black_info = 1;</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -192,7 +192,7 @@ public final class PlayerGetTokenScRspOuterClass {
     }
 
     /**
-     * <code>optional .BlackInfo black_info = 8;</code>
+     * <code>optional .BlackInfo black_info = 1;</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -206,7 +206,7 @@ public final class PlayerGetTokenScRspOuterClass {
     }
 
     /**
-     * <code>optional .BlackInfo black_info = 8;</code>
+     * <code>optional .BlackInfo black_info = 1;</code>
      * @param value the blackInfo to set
      * @return this
      */
@@ -294,19 +294,19 @@ public final class PlayerGetTokenScRspOuterClass {
     @Override
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeRawByte((byte) 112);
+        output.writeRawByte((byte) 104);
         output.writeUInt64NoTag(secretKeySeed);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        output.writeRawByte((byte) 8);
+        output.writeRawByte((byte) 64);
         output.writeUInt32NoTag(uid);
       }
       if ((bitField0_ & 0x00000004) != 0) {
-        output.writeRawByte((byte) 40);
+        output.writeRawByte((byte) 96);
         output.writeUInt32NoTag(retcode);
       }
       if ((bitField0_ & 0x00000008) != 0) {
-        output.writeRawByte((byte) 66);
+        output.writeRawByte((byte) 10);
         output.writeMessageNoTag(blackInfo);
       }
     }
@@ -336,34 +336,34 @@ public final class PlayerGetTokenScRspOuterClass {
       int tag = input.readTag();
       while (true) {
         switch (tag) {
-          case 112: {
+          case 104: {
             // secretKeySeed
             secretKeySeed = input.readUInt64();
             bitField0_ |= 0x00000001;
             tag = input.readTag();
-            if (tag != 8) {
+            if (tag != 64) {
               break;
             }
           }
-          case 8: {
+          case 64: {
             // uid
             uid = input.readUInt32();
             bitField0_ |= 0x00000002;
             tag = input.readTag();
-            if (tag != 40) {
+            if (tag != 96) {
               break;
             }
           }
-          case 40: {
+          case 96: {
             // retcode
             retcode = input.readUInt32();
             bitField0_ |= 0x00000004;
             tag = input.readTag();
-            if (tag != 66) {
+            if (tag != 10) {
               break;
             }
           }
-          case 66: {
+          case 10: {
             // blackInfo
             input.readMessage(blackInfo);
             bitField0_ |= 0x00000008;

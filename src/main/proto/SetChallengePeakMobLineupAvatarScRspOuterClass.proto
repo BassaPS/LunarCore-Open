@@ -6,5 +6,5 @@ option java_outer_classname = "SetChallengePeakMobLineupAvatarScRspOuterClass";
 option java_multiple_files = false;
 
 message SetChallengePeakMobLineupAvatarScRsp {
-  optional uint32 retcode = 6;
+  optional uint32 retcode = 11;
 }

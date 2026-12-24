@@ -19,17 +19,17 @@ public final class PlayerHeartBeatScRspOuterClass {
     private static final long serialVersionUID = 0L;
 
     /**
-     * <code>optional uint64 server_time_ms = 6;</code>
+     * <code>optional uint64 server_time_ms = 4;</code>
      */
     private long serverTimeMs;
 
     /**
-     * <code>optional uint64 client_time_ms = 9;</code>
+     * <code>optional uint64 client_time_ms = 12;</code>
      */
     private long clientTimeMs;
 
     /**
-     * <code>optional uint32 retcode = 3;</code>
+     * <code>optional uint32 retcode = 15;</code>
      */
     private int retcode;
 
@@ -44,7 +44,7 @@ public final class PlayerHeartBeatScRspOuterClass {
     }
 
     /**
-     * <code>optional uint64 server_time_ms = 6;</code>
+     * <code>optional uint64 server_time_ms = 4;</code>
      * @return whether the serverTimeMs field is set
      */
     public boolean hasServerTimeMs() {
@@ -52,7 +52,7 @@ public final class PlayerHeartBeatScRspOuterClass {
     }
 
     /**
-     * <code>optional uint64 server_time_ms = 6;</code>
+     * <code>optional uint64 server_time_ms = 4;</code>
      * @return this
      */
     public PlayerHeartBeatScRsp clearServerTimeMs() {
@@ -62,7 +62,7 @@ public final class PlayerHeartBeatScRspOuterClass {
     }
 
     /**
-     * <code>optional uint64 server_time_ms = 6;</code>
+     * <code>optional uint64 server_time_ms = 4;</code>
      * @return the serverTimeMs
      */
     public long getServerTimeMs() {
@@ -70,7 +70,7 @@ public final class PlayerHeartBeatScRspOuterClass {
     }
 
     /**
-     * <code>optional uint64 server_time_ms = 6;</code>
+     * <code>optional uint64 server_time_ms = 4;</code>
      * @param value the serverTimeMs to set
      * @return this
      */
@@ -81,7 +81,7 @@ public final class PlayerHeartBeatScRspOuterClass {
     }
 
     /**
-     * <code>optional uint64 client_time_ms = 9;</code>
+     * <code>optional uint64 client_time_ms = 12;</code>
      * @return whether the clientTimeMs field is set
      */
     public boolean hasClientTimeMs() {
@@ -89,7 +89,7 @@ public final class PlayerHeartBeatScRspOuterClass {
     }
 
     /**
-     * <code>optional uint64 client_time_ms = 9;</code>
+     * <code>optional uint64 client_time_ms = 12;</code>
      * @return this
      */
     public PlayerHeartBeatScRsp clearClientTimeMs() {
@@ -99,7 +99,7 @@ public final class PlayerHeartBeatScRspOuterClass {
     }
 
     /**
-     * <code>optional uint64 client_time_ms = 9;</code>
+     * <code>optional uint64 client_time_ms = 12;</code>
      * @return the clientTimeMs
      */
     public long getClientTimeMs() {
@@ -107,7 +107,7 @@ public final class PlayerHeartBeatScRspOuterClass {
     }
 
     /**
-     * <code>optional uint64 client_time_ms = 9;</code>
+     * <code>optional uint64 client_time_ms = 12;</code>
      * @param value the clientTimeMs to set
      * @return this
      */
@@ -118,7 +118,7 @@ public final class PlayerHeartBeatScRspOuterClass {
     }
 
     /**
-     * <code>optional uint32 retcode = 3;</code>
+     * <code>optional uint32 retcode = 15;</code>
      * @return whether the retcode field is set
      */
     public boolean hasRetcode() {
@@ -126,7 +126,7 @@ public final class PlayerHeartBeatScRspOuterClass {
     }
 
     /**
-     * <code>optional uint32 retcode = 3;</code>
+     * <code>optional uint32 retcode = 15;</code>
      * @return this
      */
     public PlayerHeartBeatScRsp clearRetcode() {
@@ -136,7 +136,7 @@ public final class PlayerHeartBeatScRspOuterClass {
     }
 
     /**
-     * <code>optional uint32 retcode = 3;</code>
+     * <code>optional uint32 retcode = 15;</code>
      * @return the retcode
      */
     public int getRetcode() {
@@ -144,7 +144,7 @@ public final class PlayerHeartBeatScRspOuterClass {
     }
 
     /**
-     * <code>optional uint32 retcode = 3;</code>
+     * <code>optional uint32 retcode = 15;</code>
      * @param value the retcode to set
      * @return this
      */
@@ -225,15 +225,15 @@ public final class PlayerHeartBeatScRspOuterClass {
     @Override
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeRawByte((byte) 48);
+        output.writeRawByte((byte) 32);
         output.writeUInt64NoTag(serverTimeMs);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        output.writeRawByte((byte) 72);
+        output.writeRawByte((byte) 96);
         output.writeUInt64NoTag(clientTimeMs);
       }
       if ((bitField0_ & 0x00000004) != 0) {
-        output.writeRawByte((byte) 24);
+        output.writeRawByte((byte) 120);
         output.writeUInt32NoTag(retcode);
       }
     }
@@ -260,25 +260,25 @@ public final class PlayerHeartBeatScRspOuterClass {
       int tag = input.readTag();
       while (true) {
         switch (tag) {
-          case 48: {
+          case 32: {
             // serverTimeMs
             serverTimeMs = input.readUInt64();
             bitField0_ |= 0x00000001;
             tag = input.readTag();
-            if (tag != 72) {
+            if (tag != 96) {
               break;
             }
           }
-          case 72: {
+          case 96: {
             // clientTimeMs
             clientTimeMs = input.readUInt64();
             bitField0_ |= 0x00000002;
             tag = input.readTag();
-            if (tag != 24) {
+            if (tag != 120) {
               break;
             }
           }
-          case 24: {
+          case 120: {
             // retcode
             retcode = input.readUInt32();
             bitField0_ |= 0x00000004;

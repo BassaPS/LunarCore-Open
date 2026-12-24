@@ -19,17 +19,17 @@ public final class MazeChestOuterClass {
     private static final long serialVersionUID = 0L;
 
     /**
-     * <code>optional uint32 unlocked_amount_list = 2;</code>
+     * <code>optional uint32 unlocked_amount_list = 3;</code>
      */
     private int unlockedAmountList;
 
     /**
-     * <code>optional uint32 total_amount_list = 8;</code>
+     * <code>optional uint32 total_amount_list = 10;</code>
      */
     private int totalAmountList;
 
     /**
-     * <code>optional .MapInfoChestType map_info_chest_type = 4;</code>
+     * <code>optional .MapInfoChestType map_info_chest_type = 5;</code>
      */
     private int mapInfoChestType;
 
@@ -44,7 +44,7 @@ public final class MazeChestOuterClass {
     }
 
     /**
-     * <code>optional uint32 unlocked_amount_list = 2;</code>
+     * <code>optional uint32 unlocked_amount_list = 3;</code>
      * @return whether the unlockedAmountList field is set
      */
     public boolean hasUnlockedAmountList() {
@@ -52,7 +52,7 @@ public final class MazeChestOuterClass {
     }
 
     /**
-     * <code>optional uint32 unlocked_amount_list = 2;</code>
+     * <code>optional uint32 unlocked_amount_list = 3;</code>
      * @return this
      */
     public MazeChest clearUnlockedAmountList() {
@@ -62,7 +62,7 @@ public final class MazeChestOuterClass {
     }
 
     /**
-     * <code>optional uint32 unlocked_amount_list = 2;</code>
+     * <code>optional uint32 unlocked_amount_list = 3;</code>
      * @return the unlockedAmountList
      */
     public int getUnlockedAmountList() {
@@ -70,7 +70,7 @@ public final class MazeChestOuterClass {
     }
 
     /**
-     * <code>optional uint32 unlocked_amount_list = 2;</code>
+     * <code>optional uint32 unlocked_amount_list = 3;</code>
      * @param value the unlockedAmountList to set
      * @return this
      */
@@ -81,7 +81,7 @@ public final class MazeChestOuterClass {
     }
 
     /**
-     * <code>optional uint32 total_amount_list = 8;</code>
+     * <code>optional uint32 total_amount_list = 10;</code>
      * @return whether the totalAmountList field is set
      */
     public boolean hasTotalAmountList() {
@@ -89,7 +89,7 @@ public final class MazeChestOuterClass {
     }
 
     /**
-     * <code>optional uint32 total_amount_list = 8;</code>
+     * <code>optional uint32 total_amount_list = 10;</code>
      * @return this
      */
     public MazeChest clearTotalAmountList() {
@@ -99,7 +99,7 @@ public final class MazeChestOuterClass {
     }
 
     /**
-     * <code>optional uint32 total_amount_list = 8;</code>
+     * <code>optional uint32 total_amount_list = 10;</code>
      * @return the totalAmountList
      */
     public int getTotalAmountList() {
@@ -107,7 +107,7 @@ public final class MazeChestOuterClass {
     }
 
     /**
-     * <code>optional uint32 total_amount_list = 8;</code>
+     * <code>optional uint32 total_amount_list = 10;</code>
      * @param value the totalAmountList to set
      * @return this
      */
@@ -118,7 +118,7 @@ public final class MazeChestOuterClass {
     }
 
     /**
-     * <code>optional .MapInfoChestType map_info_chest_type = 4;</code>
+     * <code>optional .MapInfoChestType map_info_chest_type = 5;</code>
      * @return whether the mapInfoChestType field is set
      */
     public boolean hasMapInfoChestType() {
@@ -126,7 +126,7 @@ public final class MazeChestOuterClass {
     }
 
     /**
-     * <code>optional .MapInfoChestType map_info_chest_type = 4;</code>
+     * <code>optional .MapInfoChestType map_info_chest_type = 5;</code>
      * @return this
      */
     public MazeChest clearMapInfoChestType() {
@@ -136,7 +136,7 @@ public final class MazeChestOuterClass {
     }
 
     /**
-     * <code>optional .MapInfoChestType map_info_chest_type = 4;</code>
+     * <code>optional .MapInfoChestType map_info_chest_type = 5;</code>
      * @return the mapInfoChestType
      */
     public MapInfoChestTypeOuterClass.MapInfoChestType getMapInfoChestType() {
@@ -169,7 +169,7 @@ public final class MazeChestOuterClass {
     }
 
     /**
-     * <code>optional .MapInfoChestType map_info_chest_type = 4;</code>
+     * <code>optional .MapInfoChestType map_info_chest_type = 5;</code>
      * @param value the mapInfoChestType to set
      * @return this
      */
@@ -250,15 +250,15 @@ public final class MazeChestOuterClass {
     @Override
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeRawByte((byte) 16);
+        output.writeRawByte((byte) 24);
         output.writeUInt32NoTag(unlockedAmountList);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        output.writeRawByte((byte) 64);
+        output.writeRawByte((byte) 80);
         output.writeUInt32NoTag(totalAmountList);
       }
       if ((bitField0_ & 0x00000004) != 0) {
-        output.writeRawByte((byte) 32);
+        output.writeRawByte((byte) 40);
         output.writeEnumNoTag(mapInfoChestType);
       }
     }
@@ -285,25 +285,25 @@ public final class MazeChestOuterClass {
       int tag = input.readTag();
       while (true) {
         switch (tag) {
-          case 16: {
+          case 24: {
             // unlockedAmountList
             unlockedAmountList = input.readUInt32();
             bitField0_ |= 0x00000001;
             tag = input.readTag();
-            if (tag != 64) {
+            if (tag != 80) {
               break;
             }
           }
-          case 64: {
+          case 80: {
             // totalAmountList
             totalAmountList = input.readUInt32();
             bitField0_ |= 0x00000002;
             tag = input.readTag();
-            if (tag != 32) {
+            if (tag != 40) {
               break;
             }
           }
-          case 32: {
+          case 40: {
             // mapInfoChestType
             final int value = input.readInt32();
             if (MapInfoChestTypeOuterClass.MapInfoChestType.forNumber(value) != null) {

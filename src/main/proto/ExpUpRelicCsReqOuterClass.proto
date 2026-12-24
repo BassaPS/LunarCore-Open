@@ -8,6 +8,6 @@ option java_multiple_files = false;
 import "ItemCostListOuterClass.proto";
 
 message ExpUpRelicCsReq {
-  optional .ItemCostList item_cost_list = 1;
-  optional uint32 relic_unique_id = 9;
+  optional .ItemCostList item_cost_list = 6;
+  optional uint32 relic_unique_id = 8;
 }

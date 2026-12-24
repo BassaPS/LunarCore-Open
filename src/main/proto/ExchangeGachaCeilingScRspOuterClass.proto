@@ -9,9 +9,9 @@ import "GachaCeilingOuterClass.proto";
 import "ItemListOuterClass.proto";
 
 message ExchangeGachaCeilingScRsp {
-  optional .GachaCeiling gacha_ceiling = 2;
-  optional .ItemList transfer_item_list = 3;
-  optional uint32 gacha_type = 6;
-  optional uint32 avatar_id = 8;
-  optional uint32 retcode = 14;
+  optional .GachaCeiling gacha_ceiling = 9;
+  optional .ItemList transfer_item_list = 4;
+  optional uint32 gacha_type = 5;
+  optional uint32 avatar_id = 11;
+  optional uint32 retcode = 13;
 }

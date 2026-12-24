@@ -21,42 +21,42 @@ public final class AvatarPathInfoOuterClass {
     private static final long serialVersionUID = 0L;
 
     /**
-     * <code>optional uint32 avatar_id = 1;</code>
-     */
-    private int avatarId;
-
-    /**
-     * <code>optional uint32 path_equipment_id = 2;</code>
+     * <code>optional uint32 path_equipment_id = 1;</code>
      */
     private int pathEquipmentId;
 
     /**
-     * <code>optional uint32 rank = 8;</code>
+     * <code>optional uint32 rank = 5;</code>
      */
     private int rank;
 
     /**
-     * <code>optional uint32 avatar_skin = 10;</code>
+     * <code>optional uint32 avatar_id = 7;</code>
+     */
+    private int avatarId;
+
+    /**
+     * <code>optional uint32 avatar_skin = 11;</code>
      */
     private int avatarSkin;
 
     /**
-     * <code>optional uint32 enhance_id = 11;</code>
+     * <code>optional uint32 enhance_id = 15;</code>
      */
     private int enhanceId;
 
     /**
-     * <code>repeated uint32 ex_rank_id_list = 5 [packed = true];</code>
+     * <code>repeated uint32 ex_rank_id_list = 3 [packed = true];</code>
      */
     private final RepeatedInt exRankIdList = RepeatedInt.newEmptyInstance();
 
     /**
-     * <code>repeated .AvatarPathSkillTree skilltree_list = 6;</code>
+     * <code>repeated .AvatarPathSkillTree skilltree_list = 2;</code>
      */
     private final RepeatedMessage<AvatarPathSkillTreeOuterClass.AvatarPathSkillTree> skilltreeList = RepeatedMessage.newEmptyInstance(AvatarPathSkillTreeOuterClass.AvatarPathSkillTree.getFactory());
 
     /**
-     * <code>repeated .EquipRelic equip_relic_list = 15;</code>
+     * <code>repeated .EquipRelic equip_relic_list = 13;</code>
      */
     private final RepeatedMessage<EquipRelicOuterClass.EquipRelic> equipRelicList = RepeatedMessage.newEmptyInstance(EquipRelicOuterClass.EquipRelic.getFactory());
 
@@ -71,62 +71,25 @@ public final class AvatarPathInfoOuterClass {
     }
 
     /**
-     * <code>optional uint32 avatar_id = 1;</code>
-     * @return whether the avatarId field is set
+     * <code>optional uint32 path_equipment_id = 1;</code>
+     * @return whether the pathEquipmentId field is set
      */
-    public boolean hasAvatarId() {
+    public boolean hasPathEquipmentId() {
       return (bitField0_ & 0x00000001) != 0;
     }
 
     /**
-     * <code>optional uint32 avatar_id = 1;</code>
-     * @return this
-     */
-    public AvatarPathInfo clearAvatarId() {
-      bitField0_ &= ~0x00000001;
-      avatarId = 0;
-      return this;
-    }
-
-    /**
-     * <code>optional uint32 avatar_id = 1;</code>
-     * @return the avatarId
-     */
-    public int getAvatarId() {
-      return avatarId;
-    }
-
-    /**
-     * <code>optional uint32 avatar_id = 1;</code>
-     * @param value the avatarId to set
-     * @return this
-     */
-    public AvatarPathInfo setAvatarId(final int value) {
-      bitField0_ |= 0x00000001;
-      avatarId = value;
-      return this;
-    }
-
-    /**
-     * <code>optional uint32 path_equipment_id = 2;</code>
-     * @return whether the pathEquipmentId field is set
-     */
-    public boolean hasPathEquipmentId() {
-      return (bitField0_ & 0x00000002) != 0;
-    }
-
-    /**
-     * <code>optional uint32 path_equipment_id = 2;</code>
+     * <code>optional uint32 path_equipment_id = 1;</code>
      * @return this
      */
     public AvatarPathInfo clearPathEquipmentId() {
-      bitField0_ &= ~0x00000002;
+      bitField0_ &= ~0x00000001;
       pathEquipmentId = 0;
       return this;
     }
 
     /**
-     * <code>optional uint32 path_equipment_id = 2;</code>
+     * <code>optional uint32 path_equipment_id = 1;</code>
      * @return the pathEquipmentId
      */
     public int getPathEquipmentId() {
@@ -134,36 +97,36 @@ public final class AvatarPathInfoOuterClass {
     }
 
     /**
-     * <code>optional uint32 path_equipment_id = 2;</code>
+     * <code>optional uint32 path_equipment_id = 1;</code>
      * @param value the pathEquipmentId to set
      * @return this
      */
     public AvatarPathInfo setPathEquipmentId(final int value) {
-      bitField0_ |= 0x00000002;
+      bitField0_ |= 0x00000001;
       pathEquipmentId = value;
       return this;
     }
 
     /**
-     * <code>optional uint32 rank = 8;</code>
+     * <code>optional uint32 rank = 5;</code>
      * @return whether the rank field is set
      */
     public boolean hasRank() {
-      return (bitField0_ & 0x00000004) != 0;
+      return (bitField0_ & 0x00000002) != 0;
     }
 
     /**
-     * <code>optional uint32 rank = 8;</code>
+     * <code>optional uint32 rank = 5;</code>
      * @return this
      */
     public AvatarPathInfo clearRank() {
-      bitField0_ &= ~0x00000004;
+      bitField0_ &= ~0x00000002;
       rank = 0;
       return this;
     }
 
     /**
-     * <code>optional uint32 rank = 8;</code>
+     * <code>optional uint32 rank = 5;</code>
      * @return the rank
      */
     public int getRank() {
@@ -171,18 +134,55 @@ public final class AvatarPathInfoOuterClass {
     }
 
     /**
-     * <code>optional uint32 rank = 8;</code>
+     * <code>optional uint32 rank = 5;</code>
      * @param value the rank to set
      * @return this
      */
     public AvatarPathInfo setRank(final int value) {
-      bitField0_ |= 0x00000004;
+      bitField0_ |= 0x00000002;
       rank = value;
       return this;
     }
 
     /**
-     * <code>optional uint32 avatar_skin = 10;</code>
+     * <code>optional uint32 avatar_id = 7;</code>
+     * @return whether the avatarId field is set
+     */
+    public boolean hasAvatarId() {
+      return (bitField0_ & 0x00000004) != 0;
+    }
+
+    /**
+     * <code>optional uint32 avatar_id = 7;</code>
+     * @return this
+     */
+    public AvatarPathInfo clearAvatarId() {
+      bitField0_ &= ~0x00000004;
+      avatarId = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 avatar_id = 7;</code>
+     * @return the avatarId
+     */
+    public int getAvatarId() {
+      return avatarId;
+    }
+
+    /**
+     * <code>optional uint32 avatar_id = 7;</code>
+     * @param value the avatarId to set
+     * @return this
+     */
+    public AvatarPathInfo setAvatarId(final int value) {
+      bitField0_ |= 0x00000004;
+      avatarId = value;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 avatar_skin = 11;</code>
      * @return whether the avatarSkin field is set
      */
     public boolean hasAvatarSkin() {
@@ -190,7 +190,7 @@ public final class AvatarPathInfoOuterClass {
     }
 
     /**
-     * <code>optional uint32 avatar_skin = 10;</code>
+     * <code>optional uint32 avatar_skin = 11;</code>
      * @return this
      */
     public AvatarPathInfo clearAvatarSkin() {
@@ -200,7 +200,7 @@ public final class AvatarPathInfoOuterClass {
     }
 
     /**
-     * <code>optional uint32 avatar_skin = 10;</code>
+     * <code>optional uint32 avatar_skin = 11;</code>
      * @return the avatarSkin
      */
     public int getAvatarSkin() {
@@ -208,7 +208,7 @@ public final class AvatarPathInfoOuterClass {
     }
 
     /**
-     * <code>optional uint32 avatar_skin = 10;</code>
+     * <code>optional uint32 avatar_skin = 11;</code>
      * @param value the avatarSkin to set
      * @return this
      */
@@ -219,7 +219,7 @@ public final class AvatarPathInfoOuterClass {
     }
 
     /**
-     * <code>optional uint32 enhance_id = 11;</code>
+     * <code>optional uint32 enhance_id = 15;</code>
      * @return whether the enhanceId field is set
      */
     public boolean hasEnhanceId() {
@@ -227,7 +227,7 @@ public final class AvatarPathInfoOuterClass {
     }
 
     /**
-     * <code>optional uint32 enhance_id = 11;</code>
+     * <code>optional uint32 enhance_id = 15;</code>
      * @return this
      */
     public AvatarPathInfo clearEnhanceId() {
@@ -237,7 +237,7 @@ public final class AvatarPathInfoOuterClass {
     }
 
     /**
-     * <code>optional uint32 enhance_id = 11;</code>
+     * <code>optional uint32 enhance_id = 15;</code>
      * @return the enhanceId
      */
     public int getEnhanceId() {
@@ -245,7 +245,7 @@ public final class AvatarPathInfoOuterClass {
     }
 
     /**
-     * <code>optional uint32 enhance_id = 11;</code>
+     * <code>optional uint32 enhance_id = 15;</code>
      * @param value the enhanceId to set
      * @return this
      */
@@ -256,7 +256,7 @@ public final class AvatarPathInfoOuterClass {
     }
 
     /**
-     * <code>repeated uint32 ex_rank_id_list = 5 [packed = true];</code>
+     * <code>repeated uint32 ex_rank_id_list = 3 [packed = true];</code>
      * @return whether the exRankIdList field is set
      */
     public boolean hasExRankIdList() {
@@ -264,7 +264,7 @@ public final class AvatarPathInfoOuterClass {
     }
 
     /**
-     * <code>repeated uint32 ex_rank_id_list = 5 [packed = true];</code>
+     * <code>repeated uint32 ex_rank_id_list = 3 [packed = true];</code>
      * @return this
      */
     public AvatarPathInfo clearExRankIdList() {
@@ -274,7 +274,7 @@ public final class AvatarPathInfoOuterClass {
     }
 
     /**
-     * <code>repeated uint32 ex_rank_id_list = 5 [packed = true];</code>
+     * <code>repeated uint32 ex_rank_id_list = 3 [packed = true];</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -288,7 +288,7 @@ public final class AvatarPathInfoOuterClass {
     }
 
     /**
-     * <code>repeated uint32 ex_rank_id_list = 5 [packed = true];</code>
+     * <code>repeated uint32 ex_rank_id_list = 3 [packed = true];</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -302,7 +302,7 @@ public final class AvatarPathInfoOuterClass {
     }
 
     /**
-     * <code>repeated uint32 ex_rank_id_list = 5 [packed = true];</code>
+     * <code>repeated uint32 ex_rank_id_list = 3 [packed = true];</code>
      * @param value the exRankIdList to add
      * @return this
      */
@@ -313,7 +313,7 @@ public final class AvatarPathInfoOuterClass {
     }
 
     /**
-     * <code>repeated uint32 ex_rank_id_list = 5 [packed = true];</code>
+     * <code>repeated uint32 ex_rank_id_list = 3 [packed = true];</code>
      * @param values the exRankIdList to add
      * @return this
      */
@@ -324,7 +324,7 @@ public final class AvatarPathInfoOuterClass {
     }
 
     /**
-     * <code>repeated .AvatarPathSkillTree skilltree_list = 6;</code>
+     * <code>repeated .AvatarPathSkillTree skilltree_list = 2;</code>
      * @return whether the skilltreeList field is set
      */
     public boolean hasSkilltreeList() {
@@ -332,7 +332,7 @@ public final class AvatarPathInfoOuterClass {
     }
 
     /**
-     * <code>repeated .AvatarPathSkillTree skilltree_list = 6;</code>
+     * <code>repeated .AvatarPathSkillTree skilltree_list = 2;</code>
      * @return this
      */
     public AvatarPathInfo clearSkilltreeList() {
@@ -342,7 +342,7 @@ public final class AvatarPathInfoOuterClass {
     }
 
     /**
-     * <code>repeated .AvatarPathSkillTree skilltree_list = 6;</code>
+     * <code>repeated .AvatarPathSkillTree skilltree_list = 2;</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -356,7 +356,7 @@ public final class AvatarPathInfoOuterClass {
     }
 
     /**
-     * <code>repeated .AvatarPathSkillTree skilltree_list = 6;</code>
+     * <code>repeated .AvatarPathSkillTree skilltree_list = 2;</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -371,7 +371,7 @@ public final class AvatarPathInfoOuterClass {
     }
 
     /**
-     * <code>repeated .AvatarPathSkillTree skilltree_list = 6;</code>
+     * <code>repeated .AvatarPathSkillTree skilltree_list = 2;</code>
      * @param value the skilltreeList to add
      * @return this
      */
@@ -383,7 +383,7 @@ public final class AvatarPathInfoOuterClass {
     }
 
     /**
-     * <code>repeated .AvatarPathSkillTree skilltree_list = 6;</code>
+     * <code>repeated .AvatarPathSkillTree skilltree_list = 2;</code>
      * @param values the skilltreeList to add
      * @return this
      */
@@ -395,7 +395,7 @@ public final class AvatarPathInfoOuterClass {
     }
 
     /**
-     * <code>repeated .EquipRelic equip_relic_list = 15;</code>
+     * <code>repeated .EquipRelic equip_relic_list = 13;</code>
      * @return whether the equipRelicList field is set
      */
     public boolean hasEquipRelicList() {
@@ -403,7 +403,7 @@ public final class AvatarPathInfoOuterClass {
     }
 
     /**
-     * <code>repeated .EquipRelic equip_relic_list = 15;</code>
+     * <code>repeated .EquipRelic equip_relic_list = 13;</code>
      * @return this
      */
     public AvatarPathInfo clearEquipRelicList() {
@@ -413,7 +413,7 @@ public final class AvatarPathInfoOuterClass {
     }
 
     /**
-     * <code>repeated .EquipRelic equip_relic_list = 15;</code>
+     * <code>repeated .EquipRelic equip_relic_list = 13;</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -427,7 +427,7 @@ public final class AvatarPathInfoOuterClass {
     }
 
     /**
-     * <code>repeated .EquipRelic equip_relic_list = 15;</code>
+     * <code>repeated .EquipRelic equip_relic_list = 13;</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -441,7 +441,7 @@ public final class AvatarPathInfoOuterClass {
     }
 
     /**
-     * <code>repeated .EquipRelic equip_relic_list = 15;</code>
+     * <code>repeated .EquipRelic equip_relic_list = 13;</code>
      * @param value the equipRelicList to add
      * @return this
      */
@@ -452,7 +452,7 @@ public final class AvatarPathInfoOuterClass {
     }
 
     /**
-     * <code>repeated .EquipRelic equip_relic_list = 15;</code>
+     * <code>repeated .EquipRelic equip_relic_list = 13;</code>
      * @param values the equipRelicList to add
      * @return this
      */
@@ -467,9 +467,9 @@ public final class AvatarPathInfoOuterClass {
       cachedSize = other.cachedSize;
       if ((bitField0_ | other.bitField0_) != 0) {
         bitField0_ = other.bitField0_;
-        avatarId = other.avatarId;
         pathEquipmentId = other.pathEquipmentId;
         rank = other.rank;
+        avatarId = other.avatarId;
         avatarSkin = other.avatarSkin;
         enhanceId = other.enhanceId;
         exRankIdList.copyFrom(other.exRankIdList);
@@ -485,14 +485,14 @@ public final class AvatarPathInfoOuterClass {
         return this;
       }
       cachedSize = -1;
-      if (other.hasAvatarId()) {
-        setAvatarId(other.avatarId);
-      }
       if (other.hasPathEquipmentId()) {
         setPathEquipmentId(other.pathEquipmentId);
       }
       if (other.hasRank()) {
         setRank(other.rank);
+      }
+      if (other.hasAvatarId()) {
+        setAvatarId(other.avatarId);
       }
       if (other.hasAvatarSkin()) {
         setAvatarSkin(other.avatarSkin);
@@ -519,9 +519,9 @@ public final class AvatarPathInfoOuterClass {
       }
       cachedSize = -1;
       bitField0_ = 0;
-      avatarId = 0;
       pathEquipmentId = 0;
       rank = 0;
+      avatarId = 0;
       avatarSkin = 0;
       enhanceId = 0;
       exRankIdList.clear();
@@ -553,9 +553,9 @@ public final class AvatarPathInfoOuterClass {
       }
       AvatarPathInfo other = (AvatarPathInfo) o;
       return bitField0_ == other.bitField0_
-        && (!hasAvatarId() || avatarId == other.avatarId)
         && (!hasPathEquipmentId() || pathEquipmentId == other.pathEquipmentId)
         && (!hasRank() || rank == other.rank)
+        && (!hasAvatarId() || avatarId == other.avatarId)
         && (!hasAvatarSkin() || avatarSkin == other.avatarSkin)
         && (!hasEnhanceId() || enhanceId == other.enhanceId)
         && (!hasExRankIdList() || exRankIdList.equals(other.exRankIdList))
@@ -567,37 +567,37 @@ public final class AvatarPathInfoOuterClass {
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
         output.writeRawByte((byte) 8);
-        output.writeUInt32NoTag(avatarId);
-      }
-      if ((bitField0_ & 0x00000002) != 0) {
-        output.writeRawByte((byte) 16);
         output.writeUInt32NoTag(pathEquipmentId);
       }
-      if ((bitField0_ & 0x00000004) != 0) {
-        output.writeRawByte((byte) 64);
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeRawByte((byte) 40);
         output.writeUInt32NoTag(rank);
       }
+      if ((bitField0_ & 0x00000004) != 0) {
+        output.writeRawByte((byte) 56);
+        output.writeUInt32NoTag(avatarId);
+      }
       if ((bitField0_ & 0x00000008) != 0) {
-        output.writeRawByte((byte) 80);
+        output.writeRawByte((byte) 88);
         output.writeUInt32NoTag(avatarSkin);
       }
       if ((bitField0_ & 0x00000010) != 0) {
-        output.writeRawByte((byte) 88);
+        output.writeRawByte((byte) 120);
         output.writeUInt32NoTag(enhanceId);
       }
       if ((bitField0_ & 0x00000020) != 0) {
-        output.writeRawByte((byte) 42);
+        output.writeRawByte((byte) 26);
         output.writePackedUInt32NoTag(exRankIdList);
       }
       if ((bitField0_ & 0x00000040) != 0) {
         for (int i = 0; i < skilltreeList.length(); i++) {
-          output.writeRawByte((byte) 50);
+          output.writeRawByte((byte) 18);
           output.writeMessageNoTag(skilltreeList.get(i));
         }
       }
       if ((bitField0_ & 0x00000080) != 0) {
         for (int i = 0; i < equipRelicList.length(); i++) {
-          output.writeRawByte((byte) 122);
+          output.writeRawByte((byte) 106);
           output.writeMessageNoTag(equipRelicList.get(i));
         }
       }
@@ -607,13 +607,13 @@ public final class AvatarPathInfoOuterClass {
     protected int computeSerializedSize() {
       int size = 0;
       if ((bitField0_ & 0x00000001) != 0) {
-        size += 1 + ProtoSink.computeUInt32SizeNoTag(avatarId);
-      }
-      if ((bitField0_ & 0x00000002) != 0) {
         size += 1 + ProtoSink.computeUInt32SizeNoTag(pathEquipmentId);
       }
-      if ((bitField0_ & 0x00000004) != 0) {
+      if ((bitField0_ & 0x00000002) != 0) {
         size += 1 + ProtoSink.computeUInt32SizeNoTag(rank);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(avatarId);
       }
       if ((bitField0_ & 0x00000008) != 0) {
         size += 1 + ProtoSink.computeUInt32SizeNoTag(avatarSkin);
@@ -642,68 +642,68 @@ public final class AvatarPathInfoOuterClass {
       while (true) {
         switch (tag) {
           case 8: {
-            // avatarId
-            avatarId = input.readUInt32();
-            bitField0_ |= 0x00000001;
-            tag = input.readTag();
-            if (tag != 16) {
-              break;
-            }
-          }
-          case 16: {
             // pathEquipmentId
             pathEquipmentId = input.readUInt32();
-            bitField0_ |= 0x00000002;
+            bitField0_ |= 0x00000001;
             tag = input.readTag();
-            if (tag != 64) {
+            if (tag != 40) {
               break;
             }
           }
-          case 64: {
+          case 40: {
             // rank
             rank = input.readUInt32();
-            bitField0_ |= 0x00000004;
+            bitField0_ |= 0x00000002;
             tag = input.readTag();
-            if (tag != 80) {
+            if (tag != 56) {
               break;
             }
           }
-          case 80: {
-            // avatarSkin
-            avatarSkin = input.readUInt32();
-            bitField0_ |= 0x00000008;
+          case 56: {
+            // avatarId
+            avatarId = input.readUInt32();
+            bitField0_ |= 0x00000004;
             tag = input.readTag();
             if (tag != 88) {
               break;
             }
           }
           case 88: {
+            // avatarSkin
+            avatarSkin = input.readUInt32();
+            bitField0_ |= 0x00000008;
+            tag = input.readTag();
+            if (tag != 120) {
+              break;
+            }
+          }
+          case 120: {
             // enhanceId
             enhanceId = input.readUInt32();
             bitField0_ |= 0x00000010;
             tag = input.readTag();
-            if (tag != 42) {
+            if (tag != 26) {
               break;
             }
           }
-          case 42: {
+          case 26: {
             // exRankIdList [packed=true]
             input.readPackedUInt32(exRankIdList, tag);
             bitField0_ |= 0x00000020;
             tag = input.readTag();
-            if (tag != 50) {
+            if (tag != 18) {
               break;
             }
           }
-          case 50: {
+          case 18: {
             // skilltreeList
             tag = input.readRepeatedMessage(skilltreeList, tag);
             bitField0_ |= 0x00000040;
-            if (tag != 122) {
+            if (tag != 106) {
               break;
             }
           }
-          case 122: {
+          case 106: {
             // equipRelicList
             tag = input.readRepeatedMessage(equipRelicList, tag);
             bitField0_ |= 0x00000080;
@@ -721,7 +721,7 @@ public final class AvatarPathInfoOuterClass {
             tag = input.readTag();
             break;
           }
-          case 40: {
+          case 24: {
             // exRankIdList [packed=false]
             tag = input.readRepeatedUInt32(exRankIdList, tag);
             bitField0_ |= 0x00000020;
@@ -735,13 +735,13 @@ public final class AvatarPathInfoOuterClass {
     public void writeTo(final JsonSink output) throws IOException {
       output.beginObject();
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeUInt32(FieldNames.avatarId, avatarId);
-      }
-      if ((bitField0_ & 0x00000002) != 0) {
         output.writeUInt32(FieldNames.pathEquipmentId, pathEquipmentId);
       }
-      if ((bitField0_ & 0x00000004) != 0) {
+      if ((bitField0_ & 0x00000002) != 0) {
         output.writeUInt32(FieldNames.rank, rank);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        output.writeUInt32(FieldNames.avatarId, avatarId);
       }
       if ((bitField0_ & 0x00000008) != 0) {
         output.writeUInt32(FieldNames.avatarSkin, avatarSkin);
@@ -768,24 +768,12 @@ public final class AvatarPathInfoOuterClass {
       }
       while (!input.isAtEnd()) {
         switch (input.readFieldHash()) {
-          case 1787287636:
-          case -428636735: {
-            if (input.isAtField(FieldNames.avatarId)) {
-              if (!input.trySkipNullValue()) {
-                avatarId = input.readUInt32();
-                bitField0_ |= 0x00000001;
-              }
-            } else {
-              input.skipUnknownField();
-            }
-            break;
-          }
           case 1371565540:
           case -1584422074: {
             if (input.isAtField(FieldNames.pathEquipmentId)) {
               if (!input.trySkipNullValue()) {
                 pathEquipmentId = input.readUInt32();
-                bitField0_ |= 0x00000002;
+                bitField0_ |= 0x00000001;
               }
             } else {
               input.skipUnknownField();
@@ -796,6 +784,18 @@ public final class AvatarPathInfoOuterClass {
             if (input.isAtField(FieldNames.rank)) {
               if (!input.trySkipNullValue()) {
                 rank = input.readUInt32();
+                bitField0_ |= 0x00000002;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case 1787287636:
+          case -428636735: {
+            if (input.isAtField(FieldNames.avatarId)) {
+              if (!input.trySkipNullValue()) {
+                avatarId = input.readUInt32();
                 bitField0_ |= 0x00000004;
               }
             } else {
@@ -916,11 +916,11 @@ public final class AvatarPathInfoOuterClass {
      * Contains name constants used for serializing JSON
      */
     static class FieldNames {
-      static final FieldName avatarId = FieldName.forField("avatarId", "avatar_id");
-
       static final FieldName pathEquipmentId = FieldName.forField("pathEquipmentId", "path_equipment_id");
 
       static final FieldName rank = FieldName.forField("rank");
+
+      static final FieldName avatarId = FieldName.forField("avatarId", "avatar_id");
 
       static final FieldName avatarSkin = FieldName.forField("avatarSkin", "avatar_skin");
 

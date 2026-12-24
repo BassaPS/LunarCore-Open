@@ -6,6 +6,6 @@ option java_outer_classname = "RelicReforgeCsReqOuterClass";
 option java_multiple_files = false;
 
 message RelicReforgeCsReq {
-  optional uint32 relic_unique_id = 9;
-  optional uint32 reforge_block_sub_affix_id = 13;
+  optional uint32 relic_unique_id = 2;
+  optional uint32 reforge_block_sub_affix_id = 6;
 }

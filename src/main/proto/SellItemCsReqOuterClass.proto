@@ -8,6 +8,6 @@ option java_multiple_files = false;
 import "ItemCostListOuterClass.proto";
 
 message SellItemCsReq {
-  optional bool to_material = 1;
-  optional .ItemCostList item_cost_list = 2;
+  optional bool to_material = 10;
+  optional .ItemCostList item_cost_list = 7;
 }

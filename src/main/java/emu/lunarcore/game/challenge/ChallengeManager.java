@@ -135,6 +135,12 @@ public class ChallengeManager extends BasePlayerManager {
         }
 
         // Send packet
+        long spawnedMonsters = getPlayer().getScene() == null ? 0
+                : getPlayer().getScene().getEntities().values().stream()
+                        .filter(e -> e instanceof emu.lunarcore.game.scene.entity.EntityMonster).count();
+        LunarCore.getLogger().info("Challenge started challenge={} entry={} plane={} floor={} group1={} monsters={}",
+                challengeId, excel.getMapEntranceID(), getPlayer().getPlaneId(), getPlayer().getFloorId(),
+                excel.getMazeGroupID1(), spawnedMonsters);
         getPlayer().sendPacket(new PacketStartChallengeScRsp(getPlayer(), challengeId, lineup1, lineup2));
     }
     

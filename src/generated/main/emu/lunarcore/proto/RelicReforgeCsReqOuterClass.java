@@ -19,12 +19,12 @@ public final class RelicReforgeCsReqOuterClass {
     private static final long serialVersionUID = 0L;
 
     /**
-     * <code>optional uint32 relic_unique_id = 9;</code>
+     * <code>optional uint32 relic_unique_id = 2;</code>
      */
     private int relicUniqueId;
 
     /**
-     * <code>optional uint32 reforge_block_sub_affix_id = 13;</code>
+     * <code>optional uint32 reforge_block_sub_affix_id = 6;</code>
      */
     private int reforgeBlockSubAffixId;
 
@@ -39,7 +39,7 @@ public final class RelicReforgeCsReqOuterClass {
     }
 
     /**
-     * <code>optional uint32 relic_unique_id = 9;</code>
+     * <code>optional uint32 relic_unique_id = 2;</code>
      * @return whether the relicUniqueId field is set
      */
     public boolean hasRelicUniqueId() {
@@ -47,7 +47,7 @@ public final class RelicReforgeCsReqOuterClass {
     }
 
     /**
-     * <code>optional uint32 relic_unique_id = 9;</code>
+     * <code>optional uint32 relic_unique_id = 2;</code>
      * @return this
      */
     public RelicReforgeCsReq clearRelicUniqueId() {
@@ -57,7 +57,7 @@ public final class RelicReforgeCsReqOuterClass {
     }
 
     /**
-     * <code>optional uint32 relic_unique_id = 9;</code>
+     * <code>optional uint32 relic_unique_id = 2;</code>
      * @return the relicUniqueId
      */
     public int getRelicUniqueId() {
@@ -65,7 +65,7 @@ public final class RelicReforgeCsReqOuterClass {
     }
 
     /**
-     * <code>optional uint32 relic_unique_id = 9;</code>
+     * <code>optional uint32 relic_unique_id = 2;</code>
      * @param value the relicUniqueId to set
      * @return this
      */
@@ -76,7 +76,7 @@ public final class RelicReforgeCsReqOuterClass {
     }
 
     /**
-     * <code>optional uint32 reforge_block_sub_affix_id = 13;</code>
+     * <code>optional uint32 reforge_block_sub_affix_id = 6;</code>
      * @return whether the reforgeBlockSubAffixId field is set
      */
     public boolean hasReforgeBlockSubAffixId() {
@@ -84,7 +84,7 @@ public final class RelicReforgeCsReqOuterClass {
     }
 
     /**
-     * <code>optional uint32 reforge_block_sub_affix_id = 13;</code>
+     * <code>optional uint32 reforge_block_sub_affix_id = 6;</code>
      * @return this
      */
     public RelicReforgeCsReq clearReforgeBlockSubAffixId() {
@@ -94,7 +94,7 @@ public final class RelicReforgeCsReqOuterClass {
     }
 
     /**
-     * <code>optional uint32 reforge_block_sub_affix_id = 13;</code>
+     * <code>optional uint32 reforge_block_sub_affix_id = 6;</code>
      * @return the reforgeBlockSubAffixId
      */
     public int getReforgeBlockSubAffixId() {
@@ -102,7 +102,7 @@ public final class RelicReforgeCsReqOuterClass {
     }
 
     /**
-     * <code>optional uint32 reforge_block_sub_affix_id = 13;</code>
+     * <code>optional uint32 reforge_block_sub_affix_id = 6;</code>
      * @param value the reforgeBlockSubAffixId to set
      * @return this
      */
@@ -177,11 +177,11 @@ public final class RelicReforgeCsReqOuterClass {
     @Override
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeRawByte((byte) 72);
+        output.writeRawByte((byte) 16);
         output.writeUInt32NoTag(relicUniqueId);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        output.writeRawByte((byte) 104);
+        output.writeRawByte((byte) 48);
         output.writeUInt32NoTag(reforgeBlockSubAffixId);
       }
     }
@@ -205,16 +205,16 @@ public final class RelicReforgeCsReqOuterClass {
       int tag = input.readTag();
       while (true) {
         switch (tag) {
-          case 72: {
+          case 16: {
             // relicUniqueId
             relicUniqueId = input.readUInt32();
             bitField0_ |= 0x00000001;
             tag = input.readTag();
-            if (tag != 104) {
+            if (tag != 48) {
               break;
             }
           }
-          case 104: {
+          case 48: {
             // reforgeBlockSubAffixId
             reforgeBlockSubAffixId = input.readUInt32();
             bitField0_ |= 0x00000002;

@@ -19,12 +19,12 @@ public final class ContentPackageGetDataScRspOuterClass {
     private static final long serialVersionUID = 0L;
 
     /**
-     * <code>optional uint32 retcode = 7;</code>
+     * <code>optional uint32 retcode = 10;</code>
      */
     private int retcode;
 
     /**
-     * <code>optional .ContentPackageData data = 10;</code>
+     * <code>optional .ContentPackageData data = 1;</code>
      */
     private final ContentPackageDataOuterClass.ContentPackageData data = ContentPackageDataOuterClass.ContentPackageData.newInstance();
 
@@ -39,7 +39,7 @@ public final class ContentPackageGetDataScRspOuterClass {
     }
 
     /**
-     * <code>optional uint32 retcode = 7;</code>
+     * <code>optional uint32 retcode = 10;</code>
      * @return whether the retcode field is set
      */
     public boolean hasRetcode() {
@@ -47,7 +47,7 @@ public final class ContentPackageGetDataScRspOuterClass {
     }
 
     /**
-     * <code>optional uint32 retcode = 7;</code>
+     * <code>optional uint32 retcode = 10;</code>
      * @return this
      */
     public ContentPackageGetDataScRsp clearRetcode() {
@@ -57,7 +57,7 @@ public final class ContentPackageGetDataScRspOuterClass {
     }
 
     /**
-     * <code>optional uint32 retcode = 7;</code>
+     * <code>optional uint32 retcode = 10;</code>
      * @return the retcode
      */
     public int getRetcode() {
@@ -65,7 +65,7 @@ public final class ContentPackageGetDataScRspOuterClass {
     }
 
     /**
-     * <code>optional uint32 retcode = 7;</code>
+     * <code>optional uint32 retcode = 10;</code>
      * @param value the retcode to set
      * @return this
      */
@@ -76,7 +76,7 @@ public final class ContentPackageGetDataScRspOuterClass {
     }
 
     /**
-     * <code>optional .ContentPackageData data = 10;</code>
+     * <code>optional .ContentPackageData data = 1;</code>
      * @return whether the data field is set
      */
     public boolean hasData() {
@@ -84,7 +84,7 @@ public final class ContentPackageGetDataScRspOuterClass {
     }
 
     /**
-     * <code>optional .ContentPackageData data = 10;</code>
+     * <code>optional .ContentPackageData data = 1;</code>
      * @return this
      */
     public ContentPackageGetDataScRsp clearData() {
@@ -94,7 +94,7 @@ public final class ContentPackageGetDataScRspOuterClass {
     }
 
     /**
-     * <code>optional .ContentPackageData data = 10;</code>
+     * <code>optional .ContentPackageData data = 1;</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -108,7 +108,7 @@ public final class ContentPackageGetDataScRspOuterClass {
     }
 
     /**
-     * <code>optional .ContentPackageData data = 10;</code>
+     * <code>optional .ContentPackageData data = 1;</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -122,7 +122,7 @@ public final class ContentPackageGetDataScRspOuterClass {
     }
 
     /**
-     * <code>optional .ContentPackageData data = 10;</code>
+     * <code>optional .ContentPackageData data = 1;</code>
      * @param value the data to set
      * @return this
      */
@@ -199,11 +199,11 @@ public final class ContentPackageGetDataScRspOuterClass {
     @Override
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeRawByte((byte) 56);
+        output.writeRawByte((byte) 80);
         output.writeUInt32NoTag(retcode);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        output.writeRawByte((byte) 82);
+        output.writeRawByte((byte) 10);
         output.writeMessageNoTag(data);
       }
     }
@@ -227,16 +227,16 @@ public final class ContentPackageGetDataScRspOuterClass {
       int tag = input.readTag();
       while (true) {
         switch (tag) {
-          case 56: {
+          case 80: {
             // retcode
             retcode = input.readUInt32();
             bitField0_ |= 0x00000001;
             tag = input.readTag();
-            if (tag != 82) {
+            if (tag != 10) {
               break;
             }
           }
-          case 82: {
+          case 10: {
             // data
             input.readMessage(data);
             bitField0_ |= 0x00000002;

@@ -9,12 +9,12 @@ import "AvatarPathSkillTreeOuterClass.proto";
 import "EquipRelicOuterClass.proto";
 
 message AvatarPathInfo {
-  optional uint32 avatar_id = 1;
-  optional uint32 path_equipment_id = 2;
-  repeated .AvatarPathSkillTree skilltree_list = 6;
-  optional uint32 rank = 8;
-  optional uint32 avatar_skin = 10;
-  optional uint32 enhance_id = 11;
-  repeated .EquipRelic equip_relic_list = 15;
-  repeated uint32 ex_rank_id_list = 5 [packed = true];
+  optional uint32 avatar_id = 7;
+  optional uint32 path_equipment_id = 1;
+  repeated .AvatarPathSkillTree skilltree_list = 2;
+  optional uint32 rank = 5;
+  optional uint32 avatar_skin = 11;
+  optional uint32 enhance_id = 15;
+  repeated .EquipRelic equip_relic_list = 13;
+  repeated uint32 ex_rank_id_list = 3 [packed = true];
 }

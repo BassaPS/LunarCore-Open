@@ -6,10 +6,10 @@ option java_outer_classname = "SceneSummonUnitInfoOuterClass";
 option java_multiple_files = false;
 
 message SceneSummonUnitInfo {
-  optional int32 life_time_ms = 2;
-  optional uint32 summon_unit_id = 7;
-  optional uint64 create_time_ms = 10;
-  optional uint32 attach_entity_id = 11;
-  optional uint32 caster_entity_id = 12;
-  repeated string trigger_name_list = 13;
+  optional int32 life_time_ms = 7;
+  optional uint32 summon_unit_id = 8;
+  optional uint64 create_time_ms = 4;
+  optional uint32 attach_entity_id = 2;
+  optional uint32 caster_entity_id = 15;
+  repeated string trigger_name_list = 14;
 }

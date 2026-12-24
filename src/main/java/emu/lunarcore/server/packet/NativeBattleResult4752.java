@@ -16,15 +16,16 @@ import us.hebi.quickbuf.ProtoSink;
  * This encodes existing values and does not calculate or grant any rewards.
  */
 public final class NativeBattleResult4752 {
-    private static final int RETCODE = 3;
+    // 4.8.51 PVEBattleResultScRsp (101)
+    private static final int RETCODE = 5;
     private static final int EMPTY_ITEM_LIST_FIELD_4 = 4;
-    private static final int STAGE_ID = 10;
-    private static final int CHECK_IDENTICAL = 11;
-    private static final int END_STATUS = 12;
-    private static final int BATTLE_ID = 13;
+    private static final int STAGE_ID = 3;
+    private static final int CHECK_IDENTICAL = 13;
+    private static final int END_STATUS = 10;
+    private static final int BATTLE_ID = 8;
     private static final int EMPTY_ITEM_LIST_FIELD_14 = 14;
-    private static final int DROP_DATA = 15;
-    private static final int EMPTY_ITEM_LIST_FIELD_713 = 713;
+    private static final int DROP_DATA = 2;
+    private static final int EMPTY_ITEM_LIST_FIELD_713 = 794;
 
     private NativeBattleResult4752() {
     }

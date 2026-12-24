@@ -8,8 +8,8 @@ option java_multiple_files = false;
 import "ItemListOuterClass.proto";
 
 message UseItemScRsp {
-  optional uint32 use_item_count = 4;
-  optional .ItemList return_data = 8;
-  optional uint32 use_item_id = 9;
-  optional uint32 retcode = 10;
+  optional uint32 use_item_count = 3;
+  optional .ItemList return_data = 14;
+  optional uint32 use_item_id = 10;
+  optional uint32 retcode = 7;
 }

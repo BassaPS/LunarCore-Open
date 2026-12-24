@@ -29,7 +29,8 @@ public enum AvatarSkillTreeAnchorType {
     Point20 (20),
     Point21 (21),
     Point22 (22),
-    Point23 (23);
+    Point23 (23),
+    Point24 (24);
     
     private int value;
     private static Object2IntMap<String> map = new Object2IntOpenHashMap<>();

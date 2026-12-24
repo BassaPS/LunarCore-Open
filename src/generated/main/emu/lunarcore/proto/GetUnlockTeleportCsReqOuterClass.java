@@ -20,7 +20,7 @@ public final class GetUnlockTeleportCsReqOuterClass {
     private static final long serialVersionUID = 0L;
 
     /**
-     * <code>repeated uint32 entry_id_list = 10 [packed = true];</code>
+     * <code>repeated uint32 entry_id_list = 5 [packed = true];</code>
      */
     private final RepeatedInt entryIdList = RepeatedInt.newEmptyInstance();
 
@@ -35,7 +35,7 @@ public final class GetUnlockTeleportCsReqOuterClass {
     }
 
     /**
-     * <code>repeated uint32 entry_id_list = 10 [packed = true];</code>
+     * <code>repeated uint32 entry_id_list = 5 [packed = true];</code>
      * @return whether the entryIdList field is set
      */
     public boolean hasEntryIdList() {
@@ -43,7 +43,7 @@ public final class GetUnlockTeleportCsReqOuterClass {
     }
 
     /**
-     * <code>repeated uint32 entry_id_list = 10 [packed = true];</code>
+     * <code>repeated uint32 entry_id_list = 5 [packed = true];</code>
      * @return this
      */
     public GetUnlockTeleportCsReq clearEntryIdList() {
@@ -53,7 +53,7 @@ public final class GetUnlockTeleportCsReqOuterClass {
     }
 
     /**
-     * <code>repeated uint32 entry_id_list = 10 [packed = true];</code>
+     * <code>repeated uint32 entry_id_list = 5 [packed = true];</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -67,7 +67,7 @@ public final class GetUnlockTeleportCsReqOuterClass {
     }
 
     /**
-     * <code>repeated uint32 entry_id_list = 10 [packed = true];</code>
+     * <code>repeated uint32 entry_id_list = 5 [packed = true];</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -81,7 +81,7 @@ public final class GetUnlockTeleportCsReqOuterClass {
     }
 
     /**
-     * <code>repeated uint32 entry_id_list = 10 [packed = true];</code>
+     * <code>repeated uint32 entry_id_list = 5 [packed = true];</code>
      * @param value the entryIdList to add
      * @return this
      */
@@ -92,7 +92,7 @@ public final class GetUnlockTeleportCsReqOuterClass {
     }
 
     /**
-     * <code>repeated uint32 entry_id_list = 10 [packed = true];</code>
+     * <code>repeated uint32 entry_id_list = 5 [packed = true];</code>
      * @param values the entryIdList to add
      * @return this
      */
@@ -162,7 +162,7 @@ public final class GetUnlockTeleportCsReqOuterClass {
     @Override
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeRawByte((byte) 82);
+        output.writeRawByte((byte) 42);
         output.writePackedUInt32NoTag(entryIdList);
       }
     }
@@ -184,7 +184,7 @@ public final class GetUnlockTeleportCsReqOuterClass {
       int tag = input.readTag();
       while (true) {
         switch (tag) {
-          case 82: {
+          case 42: {
             // entryIdList [packed=true]
             input.readPackedUInt32(entryIdList, tag);
             bitField0_ |= 0x00000001;
@@ -203,7 +203,7 @@ public final class GetUnlockTeleportCsReqOuterClass {
             tag = input.readTag();
             break;
           }
-          case 80: {
+          case 40: {
             // entryIdList [packed=false]
             tag = input.readRepeatedUInt32(entryIdList, tag);
             bitField0_ |= 0x00000001;

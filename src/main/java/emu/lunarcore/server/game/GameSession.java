@@ -4,6 +4,7 @@ import java.net.InetSocketAddress;
 
 import emu.lunarcore.LunarCore;
 import emu.lunarcore.game.account.Account;
+import emu.lunarcore.game.challenge.horiz.ChallengeHorizOpcodes;
 import emu.lunarcore.game.player.Player;
 import emu.lunarcore.server.packet.BasePacket;
 import emu.lunarcore.server.packet.CmdId;
@@ -280,6 +281,9 @@ public class GameSession {
         if (NativeRogueModeCommands4752.isKnown(cmdId)) {
             return PacketHead4752.encode(NativeRogueModeCommands4752.isResponse(cmdId)
                     && packetId != null ? packetId : 0);
+        }
+        if (ChallengeHorizOpcodes.isResponse(cmdId)) {
+            return PacketHead4752.encode(packetId == null ? 0 : packetId);
         }
         // New native reply IDs may have no name in the retained legacy catalog.
         // Only explicitly reviewed responses inherit the current request ID.

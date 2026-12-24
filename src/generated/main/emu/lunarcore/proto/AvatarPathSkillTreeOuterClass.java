@@ -19,14 +19,14 @@ public final class AvatarPathSkillTreeOuterClass {
     private static final long serialVersionUID = 0L;
 
     /**
-     * <code>optional uint32 anchor_point_id = 5;</code>
-     */
-    private int anchorPointId;
-
-    /**
-     * <code>optional uint32 level = 9;</code>
+     * <code>optional uint32 level = 7;</code>
      */
     private int level;
+
+    /**
+     * <code>optional uint32 anchor_point_id = 12;</code>
+     */
+    private int anchorPointId;
 
     private AvatarPathSkillTree() {
     }
@@ -39,62 +39,25 @@ public final class AvatarPathSkillTreeOuterClass {
     }
 
     /**
-     * <code>optional uint32 anchor_point_id = 5;</code>
-     * @return whether the anchorPointId field is set
+     * <code>optional uint32 level = 7;</code>
+     * @return whether the level field is set
      */
-    public boolean hasAnchorPointId() {
+    public boolean hasLevel() {
       return (bitField0_ & 0x00000001) != 0;
     }
 
     /**
-     * <code>optional uint32 anchor_point_id = 5;</code>
-     * @return this
-     */
-    public AvatarPathSkillTree clearAnchorPointId() {
-      bitField0_ &= ~0x00000001;
-      anchorPointId = 0;
-      return this;
-    }
-
-    /**
-     * <code>optional uint32 anchor_point_id = 5;</code>
-     * @return the anchorPointId
-     */
-    public int getAnchorPointId() {
-      return anchorPointId;
-    }
-
-    /**
-     * <code>optional uint32 anchor_point_id = 5;</code>
-     * @param value the anchorPointId to set
-     * @return this
-     */
-    public AvatarPathSkillTree setAnchorPointId(final int value) {
-      bitField0_ |= 0x00000001;
-      anchorPointId = value;
-      return this;
-    }
-
-    /**
-     * <code>optional uint32 level = 9;</code>
-     * @return whether the level field is set
-     */
-    public boolean hasLevel() {
-      return (bitField0_ & 0x00000002) != 0;
-    }
-
-    /**
-     * <code>optional uint32 level = 9;</code>
+     * <code>optional uint32 level = 7;</code>
      * @return this
      */
     public AvatarPathSkillTree clearLevel() {
-      bitField0_ &= ~0x00000002;
+      bitField0_ &= ~0x00000001;
       level = 0;
       return this;
     }
 
     /**
-     * <code>optional uint32 level = 9;</code>
+     * <code>optional uint32 level = 7;</code>
      * @return the level
      */
     public int getLevel() {
@@ -102,13 +65,50 @@ public final class AvatarPathSkillTreeOuterClass {
     }
 
     /**
-     * <code>optional uint32 level = 9;</code>
+     * <code>optional uint32 level = 7;</code>
      * @param value the level to set
      * @return this
      */
     public AvatarPathSkillTree setLevel(final int value) {
-      bitField0_ |= 0x00000002;
+      bitField0_ |= 0x00000001;
       level = value;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 anchor_point_id = 12;</code>
+     * @return whether the anchorPointId field is set
+     */
+    public boolean hasAnchorPointId() {
+      return (bitField0_ & 0x00000002) != 0;
+    }
+
+    /**
+     * <code>optional uint32 anchor_point_id = 12;</code>
+     * @return this
+     */
+    public AvatarPathSkillTree clearAnchorPointId() {
+      bitField0_ &= ~0x00000002;
+      anchorPointId = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 anchor_point_id = 12;</code>
+     * @return the anchorPointId
+     */
+    public int getAnchorPointId() {
+      return anchorPointId;
+    }
+
+    /**
+     * <code>optional uint32 anchor_point_id = 12;</code>
+     * @param value the anchorPointId to set
+     * @return this
+     */
+    public AvatarPathSkillTree setAnchorPointId(final int value) {
+      bitField0_ |= 0x00000002;
+      anchorPointId = value;
       return this;
     }
 
@@ -117,8 +117,8 @@ public final class AvatarPathSkillTreeOuterClass {
       cachedSize = other.cachedSize;
       if ((bitField0_ | other.bitField0_) != 0) {
         bitField0_ = other.bitField0_;
-        anchorPointId = other.anchorPointId;
         level = other.level;
+        anchorPointId = other.anchorPointId;
       }
       return this;
     }
@@ -129,11 +129,11 @@ public final class AvatarPathSkillTreeOuterClass {
         return this;
       }
       cachedSize = -1;
-      if (other.hasAnchorPointId()) {
-        setAnchorPointId(other.anchorPointId);
-      }
       if (other.hasLevel()) {
         setLevel(other.level);
+      }
+      if (other.hasAnchorPointId()) {
+        setAnchorPointId(other.anchorPointId);
       }
       return this;
     }
@@ -145,8 +145,8 @@ public final class AvatarPathSkillTreeOuterClass {
       }
       cachedSize = -1;
       bitField0_ = 0;
-      anchorPointId = 0;
       level = 0;
+      anchorPointId = 0;
       return this;
     }
 
@@ -170,19 +170,19 @@ public final class AvatarPathSkillTreeOuterClass {
       }
       AvatarPathSkillTree other = (AvatarPathSkillTree) o;
       return bitField0_ == other.bitField0_
-        && (!hasAnchorPointId() || anchorPointId == other.anchorPointId)
-        && (!hasLevel() || level == other.level);
+        && (!hasLevel() || level == other.level)
+        && (!hasAnchorPointId() || anchorPointId == other.anchorPointId);
     }
 
     @Override
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeRawByte((byte) 40);
-        output.writeUInt32NoTag(anchorPointId);
+        output.writeRawByte((byte) 56);
+        output.writeUInt32NoTag(level);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        output.writeRawByte((byte) 72);
-        output.writeUInt32NoTag(level);
+        output.writeRawByte((byte) 96);
+        output.writeUInt32NoTag(anchorPointId);
       }
     }
 
@@ -190,10 +190,10 @@ public final class AvatarPathSkillTreeOuterClass {
     protected int computeSerializedSize() {
       int size = 0;
       if ((bitField0_ & 0x00000001) != 0) {
-        size += 1 + ProtoSink.computeUInt32SizeNoTag(anchorPointId);
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(level);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        size += 1 + ProtoSink.computeUInt32SizeNoTag(level);
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(anchorPointId);
       }
       return size;
     }
@@ -205,18 +205,18 @@ public final class AvatarPathSkillTreeOuterClass {
       int tag = input.readTag();
       while (true) {
         switch (tag) {
-          case 40: {
-            // anchorPointId
-            anchorPointId = input.readUInt32();
+          case 56: {
+            // level
+            level = input.readUInt32();
             bitField0_ |= 0x00000001;
             tag = input.readTag();
-            if (tag != 72) {
+            if (tag != 96) {
               break;
             }
           }
-          case 72: {
-            // level
-            level = input.readUInt32();
+          case 96: {
+            // anchorPointId
+            anchorPointId = input.readUInt32();
             bitField0_ |= 0x00000002;
             tag = input.readTag();
             if (tag != 0) {
@@ -241,10 +241,10 @@ public final class AvatarPathSkillTreeOuterClass {
     public void writeTo(final JsonSink output) throws IOException {
       output.beginObject();
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeUInt32(FieldNames.anchorPointId, anchorPointId);
+        output.writeUInt32(FieldNames.level, level);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        output.writeUInt32(FieldNames.level, level);
+        output.writeUInt32(FieldNames.anchorPointId, anchorPointId);
       }
       output.endObject();
     }
@@ -256,11 +256,10 @@ public final class AvatarPathSkillTreeOuterClass {
       }
       while (!input.isAtEnd()) {
         switch (input.readFieldHash()) {
-          case 1468762710:
-          case -279831436: {
-            if (input.isAtField(FieldNames.anchorPointId)) {
+          case 102865796: {
+            if (input.isAtField(FieldNames.level)) {
               if (!input.trySkipNullValue()) {
-                anchorPointId = input.readUInt32();
+                level = input.readUInt32();
                 bitField0_ |= 0x00000001;
               }
             } else {
@@ -268,10 +267,11 @@ public final class AvatarPathSkillTreeOuterClass {
             }
             break;
           }
-          case 102865796: {
-            if (input.isAtField(FieldNames.level)) {
+          case 1468762710:
+          case -279831436: {
+            if (input.isAtField(FieldNames.anchorPointId)) {
               if (!input.trySkipNullValue()) {
-                level = input.readUInt32();
+                anchorPointId = input.readUInt32();
                 bitField0_ |= 0x00000002;
               }
             } else {
@@ -332,9 +332,9 @@ public final class AvatarPathSkillTreeOuterClass {
      * Contains name constants used for serializing JSON
      */
     static class FieldNames {
-      static final FieldName anchorPointId = FieldName.forField("anchorPointId", "anchor_point_id");
-
       static final FieldName level = FieldName.forField("level");
+
+      static final FieldName anchorPointId = FieldName.forField("anchorPointId", "anchor_point_id");
     }
   }
 }

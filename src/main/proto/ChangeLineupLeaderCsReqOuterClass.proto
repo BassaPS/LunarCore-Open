@@ -6,5 +6,5 @@ option java_outer_classname = "ChangeLineupLeaderCsReqOuterClass";
 option java_multiple_files = false;
 
 message ChangeLineupLeaderCsReq {
-  optional uint32 slot = 15;
+  optional uint32 slot = 7;
 }

@@ -21,52 +21,52 @@ public final class ClientMailOuterClass {
     private static final long serialVersionUID = 0L;
 
     /**
-     * <code>optional int64 time = 8;</code>
+     * <code>optional int64 time = 11;</code>
      */
     private long time;
 
     /**
-     * <code>optional int64 expire_time = 10;</code>
+     * <code>optional int64 expire_time = 13;</code>
      */
     private long expireTime;
 
     /**
-     * <code>optional uint32 id = 13;</code>
+     * <code>optional uint32 id = 7;</code>
      */
     private int id;
 
     /**
-     * <code>optional uint32 template_id = 14;</code>
+     * <code>optional uint32 template_id = 15;</code>
      */
     private int templateId;
 
     /**
-     * <code>optional bool is_read = 12;</code>
+     * <code>optional bool is_read = 5;</code>
      */
     private boolean isRead;
 
     /**
-     * <code>optional .ItemList attachment = 2;</code>
+     * <code>optional .ItemList attachment = 3;</code>
      */
     private final ItemListOuterClass.ItemList attachment = ItemListOuterClass.ItemList.newInstance();
 
     /**
-     * <code>optional string content = 3;</code>
-     */
-    private final Utf8String content = Utf8String.newEmptyInstance();
-
-    /**
-     * <code>optional string title = 9;</code>
-     */
-    private final Utf8String title = Utf8String.newEmptyInstance();
-
-    /**
-     * <code>optional string sender = 15;</code>
+     * <code>optional string sender = 2;</code>
      */
     private final Utf8String sender = Utf8String.newEmptyInstance();
 
     /**
-     * <code>repeated string para_list = 11;</code>
+     * <code>optional string title = 4;</code>
+     */
+    private final Utf8String title = Utf8String.newEmptyInstance();
+
+    /**
+     * <code>optional string content = 14;</code>
+     */
+    private final Utf8String content = Utf8String.newEmptyInstance();
+
+    /**
+     * <code>repeated string para_list = 9;</code>
      */
     private final RepeatedString paraList = RepeatedString.newEmptyInstance();
 
@@ -81,7 +81,7 @@ public final class ClientMailOuterClass {
     }
 
     /**
-     * <code>optional int64 time = 8;</code>
+     * <code>optional int64 time = 11;</code>
      * @return whether the time field is set
      */
     public boolean hasTime() {
@@ -89,7 +89,7 @@ public final class ClientMailOuterClass {
     }
 
     /**
-     * <code>optional int64 time = 8;</code>
+     * <code>optional int64 time = 11;</code>
      * @return this
      */
     public ClientMail clearTime() {
@@ -99,7 +99,7 @@ public final class ClientMailOuterClass {
     }
 
     /**
-     * <code>optional int64 time = 8;</code>
+     * <code>optional int64 time = 11;</code>
      * @return the time
      */
     public long getTime() {
@@ -107,7 +107,7 @@ public final class ClientMailOuterClass {
     }
 
     /**
-     * <code>optional int64 time = 8;</code>
+     * <code>optional int64 time = 11;</code>
      * @param value the time to set
      * @return this
      */
@@ -118,7 +118,7 @@ public final class ClientMailOuterClass {
     }
 
     /**
-     * <code>optional int64 expire_time = 10;</code>
+     * <code>optional int64 expire_time = 13;</code>
      * @return whether the expireTime field is set
      */
     public boolean hasExpireTime() {
@@ -126,7 +126,7 @@ public final class ClientMailOuterClass {
     }
 
     /**
-     * <code>optional int64 expire_time = 10;</code>
+     * <code>optional int64 expire_time = 13;</code>
      * @return this
      */
     public ClientMail clearExpireTime() {
@@ -136,7 +136,7 @@ public final class ClientMailOuterClass {
     }
 
     /**
-     * <code>optional int64 expire_time = 10;</code>
+     * <code>optional int64 expire_time = 13;</code>
      * @return the expireTime
      */
     public long getExpireTime() {
@@ -144,7 +144,7 @@ public final class ClientMailOuterClass {
     }
 
     /**
-     * <code>optional int64 expire_time = 10;</code>
+     * <code>optional int64 expire_time = 13;</code>
      * @param value the expireTime to set
      * @return this
      */
@@ -155,7 +155,7 @@ public final class ClientMailOuterClass {
     }
 
     /**
-     * <code>optional uint32 id = 13;</code>
+     * <code>optional uint32 id = 7;</code>
      * @return whether the id field is set
      */
     public boolean hasId() {
@@ -163,7 +163,7 @@ public final class ClientMailOuterClass {
     }
 
     /**
-     * <code>optional uint32 id = 13;</code>
+     * <code>optional uint32 id = 7;</code>
      * @return this
      */
     public ClientMail clearId() {
@@ -173,7 +173,7 @@ public final class ClientMailOuterClass {
     }
 
     /**
-     * <code>optional uint32 id = 13;</code>
+     * <code>optional uint32 id = 7;</code>
      * @return the id
      */
     public int getId() {
@@ -181,7 +181,7 @@ public final class ClientMailOuterClass {
     }
 
     /**
-     * <code>optional uint32 id = 13;</code>
+     * <code>optional uint32 id = 7;</code>
      * @param value the id to set
      * @return this
      */
@@ -192,7 +192,7 @@ public final class ClientMailOuterClass {
     }
 
     /**
-     * <code>optional uint32 template_id = 14;</code>
+     * <code>optional uint32 template_id = 15;</code>
      * @return whether the templateId field is set
      */
     public boolean hasTemplateId() {
@@ -200,7 +200,7 @@ public final class ClientMailOuterClass {
     }
 
     /**
-     * <code>optional uint32 template_id = 14;</code>
+     * <code>optional uint32 template_id = 15;</code>
      * @return this
      */
     public ClientMail clearTemplateId() {
@@ -210,7 +210,7 @@ public final class ClientMailOuterClass {
     }
 
     /**
-     * <code>optional uint32 template_id = 14;</code>
+     * <code>optional uint32 template_id = 15;</code>
      * @return the templateId
      */
     public int getTemplateId() {
@@ -218,7 +218,7 @@ public final class ClientMailOuterClass {
     }
 
     /**
-     * <code>optional uint32 template_id = 14;</code>
+     * <code>optional uint32 template_id = 15;</code>
      * @param value the templateId to set
      * @return this
      */
@@ -229,7 +229,7 @@ public final class ClientMailOuterClass {
     }
 
     /**
-     * <code>optional bool is_read = 12;</code>
+     * <code>optional bool is_read = 5;</code>
      * @return whether the isRead field is set
      */
     public boolean hasIsRead() {
@@ -237,7 +237,7 @@ public final class ClientMailOuterClass {
     }
 
     /**
-     * <code>optional bool is_read = 12;</code>
+     * <code>optional bool is_read = 5;</code>
      * @return this
      */
     public ClientMail clearIsRead() {
@@ -247,7 +247,7 @@ public final class ClientMailOuterClass {
     }
 
     /**
-     * <code>optional bool is_read = 12;</code>
+     * <code>optional bool is_read = 5;</code>
      * @return the isRead
      */
     public boolean getIsRead() {
@@ -255,7 +255,7 @@ public final class ClientMailOuterClass {
     }
 
     /**
-     * <code>optional bool is_read = 12;</code>
+     * <code>optional bool is_read = 5;</code>
      * @param value the isRead to set
      * @return this
      */
@@ -266,7 +266,7 @@ public final class ClientMailOuterClass {
     }
 
     /**
-     * <code>optional .ItemList attachment = 2;</code>
+     * <code>optional .ItemList attachment = 3;</code>
      * @return whether the attachment field is set
      */
     public boolean hasAttachment() {
@@ -274,7 +274,7 @@ public final class ClientMailOuterClass {
     }
 
     /**
-     * <code>optional .ItemList attachment = 2;</code>
+     * <code>optional .ItemList attachment = 3;</code>
      * @return this
      */
     public ClientMail clearAttachment() {
@@ -284,7 +284,7 @@ public final class ClientMailOuterClass {
     }
 
     /**
-     * <code>optional .ItemList attachment = 2;</code>
+     * <code>optional .ItemList attachment = 3;</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -298,7 +298,7 @@ public final class ClientMailOuterClass {
     }
 
     /**
-     * <code>optional .ItemList attachment = 2;</code>
+     * <code>optional .ItemList attachment = 3;</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -312,7 +312,7 @@ public final class ClientMailOuterClass {
     }
 
     /**
-     * <code>optional .ItemList attachment = 2;</code>
+     * <code>optional .ItemList attachment = 3;</code>
      * @param value the attachment to set
      * @return this
      */
@@ -323,72 +323,72 @@ public final class ClientMailOuterClass {
     }
 
     /**
-     * <code>optional string content = 3;</code>
-     * @return whether the content field is set
+     * <code>optional string sender = 2;</code>
+     * @return whether the sender field is set
      */
-    public boolean hasContent() {
+    public boolean hasSender() {
       return (bitField0_ & 0x00000040) != 0;
     }
 
     /**
-     * <code>optional string content = 3;</code>
+     * <code>optional string sender = 2;</code>
      * @return this
      */
-    public ClientMail clearContent() {
+    public ClientMail clearSender() {
       bitField0_ &= ~0x00000040;
-      content.clear();
+      sender.clear();
       return this;
     }
 
     /**
-     * <code>optional string content = 3;</code>
-     * @return the content
+     * <code>optional string sender = 2;</code>
+     * @return the sender
      */
-    public String getContent() {
-      return content.getString();
+    public String getSender() {
+      return sender.getString();
     }
 
     /**
-     * <code>optional string content = 3;</code>
-     * @return internal {@code Utf8String} representation of content for reading
+     * <code>optional string sender = 2;</code>
+     * @return internal {@code Utf8String} representation of sender for reading
      */
-    public Utf8String getContentBytes() {
-      return this.content;
+    public Utf8String getSenderBytes() {
+      return this.sender;
     }
 
     /**
-     * <code>optional string content = 3;</code>
-     * @return internal {@code Utf8String} representation of content for modifications
+     * <code>optional string sender = 2;</code>
+     * @return internal {@code Utf8String} representation of sender for modifications
      */
-    public Utf8String getMutableContentBytes() {
+    public Utf8String getMutableSenderBytes() {
       bitField0_ |= 0x00000040;
-      return this.content;
+      return this.sender;
     }
 
     /**
-     * <code>optional string content = 3;</code>
-     * @param value the content to set
+     * <code>optional string sender = 2;</code>
+     * @param value the sender to set
      * @return this
      */
-    public ClientMail setContent(final CharSequence value) {
+    public ClientMail setSender(final CharSequence value) {
       bitField0_ |= 0x00000040;
-      content.copyFrom(value);
+      sender.copyFrom(value);
       return this;
     }
 
     /**
-     * <code>optional string content = 3;</code>
-     * @param value the content to set
+     * <code>optional string sender = 2;</code>
+     * @param value the sender to set
      * @return this
      */
-    public ClientMail setContent(final Utf8String value) {
+    public ClientMail setSender(final Utf8String value) {
       bitField0_ |= 0x00000040;
-      content.copyFrom(value);
+      sender.copyFrom(value);
       return this;
     }
 
     /**
-     * <code>optional string title = 9;</code>
+     * <code>optional string title = 4;</code>
      * @return whether the title field is set
      */
     public boolean hasTitle() {
@@ -396,7 +396,7 @@ public final class ClientMailOuterClass {
     }
 
     /**
-     * <code>optional string title = 9;</code>
+     * <code>optional string title = 4;</code>
      * @return this
      */
     public ClientMail clearTitle() {
@@ -406,7 +406,7 @@ public final class ClientMailOuterClass {
     }
 
     /**
-     * <code>optional string title = 9;</code>
+     * <code>optional string title = 4;</code>
      * @return the title
      */
     public String getTitle() {
@@ -414,7 +414,7 @@ public final class ClientMailOuterClass {
     }
 
     /**
-     * <code>optional string title = 9;</code>
+     * <code>optional string title = 4;</code>
      * @return internal {@code Utf8String} representation of title for reading
      */
     public Utf8String getTitleBytes() {
@@ -422,7 +422,7 @@ public final class ClientMailOuterClass {
     }
 
     /**
-     * <code>optional string title = 9;</code>
+     * <code>optional string title = 4;</code>
      * @return internal {@code Utf8String} representation of title for modifications
      */
     public Utf8String getMutableTitleBytes() {
@@ -431,7 +431,7 @@ public final class ClientMailOuterClass {
     }
 
     /**
-     * <code>optional string title = 9;</code>
+     * <code>optional string title = 4;</code>
      * @param value the title to set
      * @return this
      */
@@ -442,7 +442,7 @@ public final class ClientMailOuterClass {
     }
 
     /**
-     * <code>optional string title = 9;</code>
+     * <code>optional string title = 4;</code>
      * @param value the title to set
      * @return this
      */
@@ -453,72 +453,72 @@ public final class ClientMailOuterClass {
     }
 
     /**
-     * <code>optional string sender = 15;</code>
-     * @return whether the sender field is set
+     * <code>optional string content = 14;</code>
+     * @return whether the content field is set
      */
-    public boolean hasSender() {
+    public boolean hasContent() {
       return (bitField0_ & 0x00000100) != 0;
     }
 
     /**
-     * <code>optional string sender = 15;</code>
+     * <code>optional string content = 14;</code>
      * @return this
      */
-    public ClientMail clearSender() {
+    public ClientMail clearContent() {
       bitField0_ &= ~0x00000100;
-      sender.clear();
+      content.clear();
       return this;
     }
 
     /**
-     * <code>optional string sender = 15;</code>
-     * @return the sender
+     * <code>optional string content = 14;</code>
+     * @return the content
      */
-    public String getSender() {
-      return sender.getString();
+    public String getContent() {
+      return content.getString();
     }
 
     /**
-     * <code>optional string sender = 15;</code>
-     * @return internal {@code Utf8String} representation of sender for reading
+     * <code>optional string content = 14;</code>
+     * @return internal {@code Utf8String} representation of content for reading
      */
-    public Utf8String getSenderBytes() {
-      return this.sender;
+    public Utf8String getContentBytes() {
+      return this.content;
     }
 
     /**
-     * <code>optional string sender = 15;</code>
-     * @return internal {@code Utf8String} representation of sender for modifications
+     * <code>optional string content = 14;</code>
+     * @return internal {@code Utf8String} representation of content for modifications
      */
-    public Utf8String getMutableSenderBytes() {
+    public Utf8String getMutableContentBytes() {
       bitField0_ |= 0x00000100;
-      return this.sender;
+      return this.content;
     }
 
     /**
-     * <code>optional string sender = 15;</code>
-     * @param value the sender to set
+     * <code>optional string content = 14;</code>
+     * @param value the content to set
      * @return this
      */
-    public ClientMail setSender(final CharSequence value) {
+    public ClientMail setContent(final CharSequence value) {
       bitField0_ |= 0x00000100;
-      sender.copyFrom(value);
+      content.copyFrom(value);
       return this;
     }
 
     /**
-     * <code>optional string sender = 15;</code>
-     * @param value the sender to set
+     * <code>optional string content = 14;</code>
+     * @param value the content to set
      * @return this
      */
-    public ClientMail setSender(final Utf8String value) {
+    public ClientMail setContent(final Utf8String value) {
       bitField0_ |= 0x00000100;
-      sender.copyFrom(value);
+      content.copyFrom(value);
       return this;
     }
 
     /**
-     * <code>repeated string para_list = 11;</code>
+     * <code>repeated string para_list = 9;</code>
      * @return whether the paraList field is set
      */
     public boolean hasParaList() {
@@ -526,7 +526,7 @@ public final class ClientMailOuterClass {
     }
 
     /**
-     * <code>repeated string para_list = 11;</code>
+     * <code>repeated string para_list = 9;</code>
      * @return this
      */
     public ClientMail clearParaList() {
@@ -536,7 +536,7 @@ public final class ClientMailOuterClass {
     }
 
     /**
-     * <code>repeated string para_list = 11;</code>
+     * <code>repeated string para_list = 9;</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -550,7 +550,7 @@ public final class ClientMailOuterClass {
     }
 
     /**
-     * <code>repeated string para_list = 11;</code>
+     * <code>repeated string para_list = 9;</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -564,7 +564,7 @@ public final class ClientMailOuterClass {
     }
 
     /**
-     * <code>repeated string para_list = 11;</code>
+     * <code>repeated string para_list = 9;</code>
      * @param value the paraList to add
      * @return this
      */
@@ -575,7 +575,7 @@ public final class ClientMailOuterClass {
     }
 
     /**
-     * <code>repeated string para_list = 11;</code>
+     * <code>repeated string para_list = 9;</code>
      * @param values the paraList to add
      * @return this
      */
@@ -596,9 +596,9 @@ public final class ClientMailOuterClass {
         templateId = other.templateId;
         isRead = other.isRead;
         attachment.copyFrom(other.attachment);
-        content.copyFrom(other.content);
-        title.copyFrom(other.title);
         sender.copyFrom(other.sender);
+        title.copyFrom(other.title);
+        content.copyFrom(other.content);
         paraList.copyFrom(other.paraList);
       }
       return this;
@@ -628,14 +628,14 @@ public final class ClientMailOuterClass {
       if (other.hasAttachment()) {
         getMutableAttachment().mergeFrom(other.attachment);
       }
-      if (other.hasContent()) {
-        getMutableContentBytes().copyFrom(other.content);
+      if (other.hasSender()) {
+        getMutableSenderBytes().copyFrom(other.sender);
       }
       if (other.hasTitle()) {
         getMutableTitleBytes().copyFrom(other.title);
       }
-      if (other.hasSender()) {
-        getMutableSenderBytes().copyFrom(other.sender);
+      if (other.hasContent()) {
+        getMutableContentBytes().copyFrom(other.content);
       }
       if (other.hasParaList()) {
         getMutableParaList().addAll(other.paraList);
@@ -656,9 +656,9 @@ public final class ClientMailOuterClass {
       templateId = 0;
       isRead = false;
       attachment.clear();
-      content.clear();
-      title.clear();
       sender.clear();
+      title.clear();
+      content.clear();
       paraList.clear();
       return this;
     }
@@ -671,9 +671,9 @@ public final class ClientMailOuterClass {
       cachedSize = -1;
       bitField0_ = 0;
       attachment.clearQuick();
-      content.clear();
-      title.clear();
       sender.clear();
+      title.clear();
+      content.clear();
       paraList.clear();
       return this;
     }
@@ -694,53 +694,53 @@ public final class ClientMailOuterClass {
         && (!hasTemplateId() || templateId == other.templateId)
         && (!hasIsRead() || isRead == other.isRead)
         && (!hasAttachment() || attachment.equals(other.attachment))
-        && (!hasContent() || content.equals(other.content))
-        && (!hasTitle() || title.equals(other.title))
         && (!hasSender() || sender.equals(other.sender))
+        && (!hasTitle() || title.equals(other.title))
+        && (!hasContent() || content.equals(other.content))
         && (!hasParaList() || paraList.equals(other.paraList));
     }
 
     @Override
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeRawByte((byte) 64);
+        output.writeRawByte((byte) 88);
         output.writeInt64NoTag(time);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        output.writeRawByte((byte) 80);
+        output.writeRawByte((byte) 104);
         output.writeInt64NoTag(expireTime);
       }
       if ((bitField0_ & 0x00000004) != 0) {
-        output.writeRawByte((byte) 104);
+        output.writeRawByte((byte) 56);
         output.writeUInt32NoTag(id);
       }
       if ((bitField0_ & 0x00000008) != 0) {
-        output.writeRawByte((byte) 112);
+        output.writeRawByte((byte) 120);
         output.writeUInt32NoTag(templateId);
       }
       if ((bitField0_ & 0x00000010) != 0) {
-        output.writeRawByte((byte) 96);
+        output.writeRawByte((byte) 40);
         output.writeBoolNoTag(isRead);
       }
       if ((bitField0_ & 0x00000020) != 0) {
-        output.writeRawByte((byte) 18);
+        output.writeRawByte((byte) 26);
         output.writeMessageNoTag(attachment);
       }
       if ((bitField0_ & 0x00000040) != 0) {
-        output.writeRawByte((byte) 26);
-        output.writeStringNoTag(content);
+        output.writeRawByte((byte) 18);
+        output.writeStringNoTag(sender);
       }
       if ((bitField0_ & 0x00000080) != 0) {
-        output.writeRawByte((byte) 74);
+        output.writeRawByte((byte) 34);
         output.writeStringNoTag(title);
       }
       if ((bitField0_ & 0x00000100) != 0) {
-        output.writeRawByte((byte) 122);
-        output.writeStringNoTag(sender);
+        output.writeRawByte((byte) 114);
+        output.writeStringNoTag(content);
       }
       if ((bitField0_ & 0x00000200) != 0) {
         for (int i = 0; i < paraList.length(); i++) {
-          output.writeRawByte((byte) 90);
+          output.writeRawByte((byte) 74);
           output.writeStringNoTag(paraList.get(i));
         }
       }
@@ -768,13 +768,13 @@ public final class ClientMailOuterClass {
         size += 1 + ProtoSink.computeMessageSizeNoTag(attachment);
       }
       if ((bitField0_ & 0x00000040) != 0) {
-        size += 1 + ProtoSink.computeStringSizeNoTag(content);
+        size += 1 + ProtoSink.computeStringSizeNoTag(sender);
       }
       if ((bitField0_ & 0x00000080) != 0) {
         size += 1 + ProtoSink.computeStringSizeNoTag(title);
       }
       if ((bitField0_ & 0x00000100) != 0) {
-        size += 1 + ProtoSink.computeStringSizeNoTag(sender);
+        size += 1 + ProtoSink.computeStringSizeNoTag(content);
       }
       if ((bitField0_ & 0x00000200) != 0) {
         size += (1 * paraList.length()) + ProtoSink.computeRepeatedStringSizeNoTag(paraList);
@@ -789,88 +789,88 @@ public final class ClientMailOuterClass {
       int tag = input.readTag();
       while (true) {
         switch (tag) {
-          case 64: {
+          case 88: {
             // time
             time = input.readInt64();
             bitField0_ |= 0x00000001;
-            tag = input.readTag();
-            if (tag != 80) {
-              break;
-            }
-          }
-          case 80: {
-            // expireTime
-            expireTime = input.readInt64();
-            bitField0_ |= 0x00000002;
             tag = input.readTag();
             if (tag != 104) {
               break;
             }
           }
           case 104: {
+            // expireTime
+            expireTime = input.readInt64();
+            bitField0_ |= 0x00000002;
+            tag = input.readTag();
+            if (tag != 56) {
+              break;
+            }
+          }
+          case 56: {
             // id
             id = input.readUInt32();
             bitField0_ |= 0x00000004;
             tag = input.readTag();
-            if (tag != 112) {
+            if (tag != 120) {
               break;
             }
           }
-          case 112: {
+          case 120: {
             // templateId
             templateId = input.readUInt32();
             bitField0_ |= 0x00000008;
             tag = input.readTag();
-            if (tag != 96) {
+            if (tag != 40) {
               break;
             }
           }
-          case 96: {
+          case 40: {
             // isRead
             isRead = input.readBool();
             bitField0_ |= 0x00000010;
-            tag = input.readTag();
-            if (tag != 18) {
-              break;
-            }
-          }
-          case 18: {
-            // attachment
-            input.readMessage(attachment);
-            bitField0_ |= 0x00000020;
             tag = input.readTag();
             if (tag != 26) {
               break;
             }
           }
           case 26: {
+            // attachment
+            input.readMessage(attachment);
+            bitField0_ |= 0x00000020;
+            tag = input.readTag();
+            if (tag != 18) {
+              break;
+            }
+          }
+          case 18: {
+            // sender
+            input.readString(sender);
+            bitField0_ |= 0x00000040;
+            tag = input.readTag();
+            if (tag != 34) {
+              break;
+            }
+          }
+          case 34: {
+            // title
+            input.readString(title);
+            bitField0_ |= 0x00000080;
+            tag = input.readTag();
+            if (tag != 114) {
+              break;
+            }
+          }
+          case 114: {
             // content
             input.readString(content);
-            bitField0_ |= 0x00000040;
+            bitField0_ |= 0x00000100;
             tag = input.readTag();
             if (tag != 74) {
               break;
             }
           }
           case 74: {
-            // title
-            input.readString(title);
-            bitField0_ |= 0x00000080;
-            tag = input.readTag();
-            if (tag != 122) {
-              break;
-            }
-          }
-          case 122: {
-            // sender
-            input.readString(sender);
-            bitField0_ |= 0x00000100;
-            tag = input.readTag();
-            if (tag != 90) {
-              break;
-            }
-          }
-          case 90: {
             // paraList
             tag = input.readRepeatedString(paraList, tag);
             bitField0_ |= 0x00000200;
@@ -914,13 +914,13 @@ public final class ClientMailOuterClass {
         output.writeMessage(FieldNames.attachment, attachment);
       }
       if ((bitField0_ & 0x00000040) != 0) {
-        output.writeString(FieldNames.content, content);
+        output.writeString(FieldNames.sender, sender);
       }
       if ((bitField0_ & 0x00000080) != 0) {
         output.writeString(FieldNames.title, title);
       }
       if ((bitField0_ & 0x00000100) != 0) {
-        output.writeString(FieldNames.sender, sender);
+        output.writeString(FieldNames.content, content);
       }
       if ((bitField0_ & 0x00000200) != 0) {
         output.writeRepeatedString(FieldNames.paraList, paraList);
@@ -1004,10 +1004,10 @@ public final class ClientMailOuterClass {
             }
             break;
           }
-          case 951530617: {
-            if (input.isAtField(FieldNames.content)) {
+          case -905962955: {
+            if (input.isAtField(FieldNames.sender)) {
               if (!input.trySkipNullValue()) {
-                input.readString(content);
+                input.readString(sender);
                 bitField0_ |= 0x00000040;
               }
             } else {
@@ -1026,10 +1026,10 @@ public final class ClientMailOuterClass {
             }
             break;
           }
-          case -905962955: {
-            if (input.isAtField(FieldNames.sender)) {
+          case 951530617: {
+            if (input.isAtField(FieldNames.content)) {
               if (!input.trySkipNullValue()) {
-                input.readString(sender);
+                input.readString(content);
                 bitField0_ |= 0x00000100;
               }
             } else {
@@ -1113,11 +1113,11 @@ public final class ClientMailOuterClass {
 
       static final FieldName attachment = FieldName.forField("attachment");
 
-      static final FieldName content = FieldName.forField("content");
+      static final FieldName sender = FieldName.forField("sender");
 
       static final FieldName title = FieldName.forField("title");
 
-      static final FieldName sender = FieldName.forField("sender");
+      static final FieldName content = FieldName.forField("content");
 
       static final FieldName paraList = FieldName.forField("paraList", "para_list");
     }

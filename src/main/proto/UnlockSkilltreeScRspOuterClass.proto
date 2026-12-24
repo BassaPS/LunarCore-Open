@@ -7,6 +7,6 @@ option java_multiple_files = false;
 
 message UnlockSkilltreeScRsp {
   optional uint32 level = 6;
-  optional uint32 point_id = 9;
-  optional uint32 retcode = 11;
+  optional uint32 point_id = 12;
+  optional uint32 retcode = 3;
 }

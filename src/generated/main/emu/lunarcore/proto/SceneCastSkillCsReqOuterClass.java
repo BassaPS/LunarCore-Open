@@ -21,32 +21,32 @@ public final class SceneCastSkillCsReqOuterClass {
     private static final long serialVersionUID = 0L;
 
     /**
-     * <code>optional uint32 caster_id = 3;</code>
-     */
-    private int casterId;
-
-    /**
-     * <code>optional uint32 skill_index = 6;</code>
+     * <code>optional uint32 skill_index = 3;</code>
      */
     private int skillIndex;
 
     /**
-     * <code>optional uint32 attacked_group_id = 11;</code>
+     * <code>optional uint32 caster_id = 6;</code>
+     */
+    private int casterId;
+
+    /**
+     * <code>optional uint32 attacked_group_id = 13;</code>
      */
     private int attackedGroupId;
 
     /**
-     * <code>optional .MotionInfo target_motion = 8;</code>
+     * <code>optional .MotionInfo target_motion = 4;</code>
      */
     private final MotionInfoOuterClass.MotionInfo targetMotion = MotionInfoOuterClass.MotionInfo.newInstance();
 
     /**
-     * <code>repeated uint32 hit_target_entity_id_list = 7 [packed = true];</code>
+     * <code>repeated uint32 hit_target_entity_id_list = 10 [packed = true];</code>
      */
     private final RepeatedInt hitTargetEntityIdList = RepeatedInt.newEmptyInstance();
 
     /**
-     * <code>repeated .AssistMonsterWave assist_monster_wave_list = 2;</code>
+     * <code>repeated .AssistMonsterWave assist_monster_wave_list = 11;</code>
      */
     private final RepeatedMessage<AssistMonsterWaveOuterClass.AssistMonsterWave> assistMonsterWaveList = RepeatedMessage.newEmptyInstance(AssistMonsterWaveOuterClass.AssistMonsterWave.getFactory());
 
@@ -61,62 +61,25 @@ public final class SceneCastSkillCsReqOuterClass {
     }
 
     /**
-     * <code>optional uint32 caster_id = 3;</code>
-     * @return whether the casterId field is set
+     * <code>optional uint32 skill_index = 3;</code>
+     * @return whether the skillIndex field is set
      */
-    public boolean hasCasterId() {
+    public boolean hasSkillIndex() {
       return (bitField0_ & 0x00000001) != 0;
     }
 
     /**
-     * <code>optional uint32 caster_id = 3;</code>
-     * @return this
-     */
-    public SceneCastSkillCsReq clearCasterId() {
-      bitField0_ &= ~0x00000001;
-      casterId = 0;
-      return this;
-    }
-
-    /**
-     * <code>optional uint32 caster_id = 3;</code>
-     * @return the casterId
-     */
-    public int getCasterId() {
-      return casterId;
-    }
-
-    /**
-     * <code>optional uint32 caster_id = 3;</code>
-     * @param value the casterId to set
-     * @return this
-     */
-    public SceneCastSkillCsReq setCasterId(final int value) {
-      bitField0_ |= 0x00000001;
-      casterId = value;
-      return this;
-    }
-
-    /**
-     * <code>optional uint32 skill_index = 6;</code>
-     * @return whether the skillIndex field is set
-     */
-    public boolean hasSkillIndex() {
-      return (bitField0_ & 0x00000002) != 0;
-    }
-
-    /**
-     * <code>optional uint32 skill_index = 6;</code>
+     * <code>optional uint32 skill_index = 3;</code>
      * @return this
      */
     public SceneCastSkillCsReq clearSkillIndex() {
-      bitField0_ &= ~0x00000002;
+      bitField0_ &= ~0x00000001;
       skillIndex = 0;
       return this;
     }
 
     /**
-     * <code>optional uint32 skill_index = 6;</code>
+     * <code>optional uint32 skill_index = 3;</code>
      * @return the skillIndex
      */
     public int getSkillIndex() {
@@ -124,18 +87,55 @@ public final class SceneCastSkillCsReqOuterClass {
     }
 
     /**
-     * <code>optional uint32 skill_index = 6;</code>
+     * <code>optional uint32 skill_index = 3;</code>
      * @param value the skillIndex to set
      * @return this
      */
     public SceneCastSkillCsReq setSkillIndex(final int value) {
-      bitField0_ |= 0x00000002;
+      bitField0_ |= 0x00000001;
       skillIndex = value;
       return this;
     }
 
     /**
-     * <code>optional uint32 attacked_group_id = 11;</code>
+     * <code>optional uint32 caster_id = 6;</code>
+     * @return whether the casterId field is set
+     */
+    public boolean hasCasterId() {
+      return (bitField0_ & 0x00000002) != 0;
+    }
+
+    /**
+     * <code>optional uint32 caster_id = 6;</code>
+     * @return this
+     */
+    public SceneCastSkillCsReq clearCasterId() {
+      bitField0_ &= ~0x00000002;
+      casterId = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 caster_id = 6;</code>
+     * @return the casterId
+     */
+    public int getCasterId() {
+      return casterId;
+    }
+
+    /**
+     * <code>optional uint32 caster_id = 6;</code>
+     * @param value the casterId to set
+     * @return this
+     */
+    public SceneCastSkillCsReq setCasterId(final int value) {
+      bitField0_ |= 0x00000002;
+      casterId = value;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 attacked_group_id = 13;</code>
      * @return whether the attackedGroupId field is set
      */
     public boolean hasAttackedGroupId() {
@@ -143,7 +143,7 @@ public final class SceneCastSkillCsReqOuterClass {
     }
 
     /**
-     * <code>optional uint32 attacked_group_id = 11;</code>
+     * <code>optional uint32 attacked_group_id = 13;</code>
      * @return this
      */
     public SceneCastSkillCsReq clearAttackedGroupId() {
@@ -153,7 +153,7 @@ public final class SceneCastSkillCsReqOuterClass {
     }
 
     /**
-     * <code>optional uint32 attacked_group_id = 11;</code>
+     * <code>optional uint32 attacked_group_id = 13;</code>
      * @return the attackedGroupId
      */
     public int getAttackedGroupId() {
@@ -161,7 +161,7 @@ public final class SceneCastSkillCsReqOuterClass {
     }
 
     /**
-     * <code>optional uint32 attacked_group_id = 11;</code>
+     * <code>optional uint32 attacked_group_id = 13;</code>
      * @param value the attackedGroupId to set
      * @return this
      */
@@ -172,7 +172,7 @@ public final class SceneCastSkillCsReqOuterClass {
     }
 
     /**
-     * <code>optional .MotionInfo target_motion = 8;</code>
+     * <code>optional .MotionInfo target_motion = 4;</code>
      * @return whether the targetMotion field is set
      */
     public boolean hasTargetMotion() {
@@ -180,7 +180,7 @@ public final class SceneCastSkillCsReqOuterClass {
     }
 
     /**
-     * <code>optional .MotionInfo target_motion = 8;</code>
+     * <code>optional .MotionInfo target_motion = 4;</code>
      * @return this
      */
     public SceneCastSkillCsReq clearTargetMotion() {
@@ -190,7 +190,7 @@ public final class SceneCastSkillCsReqOuterClass {
     }
 
     /**
-     * <code>optional .MotionInfo target_motion = 8;</code>
+     * <code>optional .MotionInfo target_motion = 4;</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -204,7 +204,7 @@ public final class SceneCastSkillCsReqOuterClass {
     }
 
     /**
-     * <code>optional .MotionInfo target_motion = 8;</code>
+     * <code>optional .MotionInfo target_motion = 4;</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -218,7 +218,7 @@ public final class SceneCastSkillCsReqOuterClass {
     }
 
     /**
-     * <code>optional .MotionInfo target_motion = 8;</code>
+     * <code>optional .MotionInfo target_motion = 4;</code>
      * @param value the targetMotion to set
      * @return this
      */
@@ -229,7 +229,7 @@ public final class SceneCastSkillCsReqOuterClass {
     }
 
     /**
-     * <code>repeated uint32 hit_target_entity_id_list = 7 [packed = true];</code>
+     * <code>repeated uint32 hit_target_entity_id_list = 10 [packed = true];</code>
      * @return whether the hitTargetEntityIdList field is set
      */
     public boolean hasHitTargetEntityIdList() {
@@ -237,7 +237,7 @@ public final class SceneCastSkillCsReqOuterClass {
     }
 
     /**
-     * <code>repeated uint32 hit_target_entity_id_list = 7 [packed = true];</code>
+     * <code>repeated uint32 hit_target_entity_id_list = 10 [packed = true];</code>
      * @return this
      */
     public SceneCastSkillCsReq clearHitTargetEntityIdList() {
@@ -247,7 +247,7 @@ public final class SceneCastSkillCsReqOuterClass {
     }
 
     /**
-     * <code>repeated uint32 hit_target_entity_id_list = 7 [packed = true];</code>
+     * <code>repeated uint32 hit_target_entity_id_list = 10 [packed = true];</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -261,7 +261,7 @@ public final class SceneCastSkillCsReqOuterClass {
     }
 
     /**
-     * <code>repeated uint32 hit_target_entity_id_list = 7 [packed = true];</code>
+     * <code>repeated uint32 hit_target_entity_id_list = 10 [packed = true];</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -275,7 +275,7 @@ public final class SceneCastSkillCsReqOuterClass {
     }
 
     /**
-     * <code>repeated uint32 hit_target_entity_id_list = 7 [packed = true];</code>
+     * <code>repeated uint32 hit_target_entity_id_list = 10 [packed = true];</code>
      * @param value the hitTargetEntityIdList to add
      * @return this
      */
@@ -286,7 +286,7 @@ public final class SceneCastSkillCsReqOuterClass {
     }
 
     /**
-     * <code>repeated uint32 hit_target_entity_id_list = 7 [packed = true];</code>
+     * <code>repeated uint32 hit_target_entity_id_list = 10 [packed = true];</code>
      * @param values the hitTargetEntityIdList to add
      * @return this
      */
@@ -297,7 +297,7 @@ public final class SceneCastSkillCsReqOuterClass {
     }
 
     /**
-     * <code>repeated .AssistMonsterWave assist_monster_wave_list = 2;</code>
+     * <code>repeated .AssistMonsterWave assist_monster_wave_list = 11;</code>
      * @return whether the assistMonsterWaveList field is set
      */
     public boolean hasAssistMonsterWaveList() {
@@ -305,7 +305,7 @@ public final class SceneCastSkillCsReqOuterClass {
     }
 
     /**
-     * <code>repeated .AssistMonsterWave assist_monster_wave_list = 2;</code>
+     * <code>repeated .AssistMonsterWave assist_monster_wave_list = 11;</code>
      * @return this
      */
     public SceneCastSkillCsReq clearAssistMonsterWaveList() {
@@ -315,7 +315,7 @@ public final class SceneCastSkillCsReqOuterClass {
     }
 
     /**
-     * <code>repeated .AssistMonsterWave assist_monster_wave_list = 2;</code>
+     * <code>repeated .AssistMonsterWave assist_monster_wave_list = 11;</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -330,7 +330,7 @@ public final class SceneCastSkillCsReqOuterClass {
     }
 
     /**
-     * <code>repeated .AssistMonsterWave assist_monster_wave_list = 2;</code>
+     * <code>repeated .AssistMonsterWave assist_monster_wave_list = 11;</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -345,7 +345,7 @@ public final class SceneCastSkillCsReqOuterClass {
     }
 
     /**
-     * <code>repeated .AssistMonsterWave assist_monster_wave_list = 2;</code>
+     * <code>repeated .AssistMonsterWave assist_monster_wave_list = 11;</code>
      * @param value the assistMonsterWaveList to add
      * @return this
      */
@@ -357,7 +357,7 @@ public final class SceneCastSkillCsReqOuterClass {
     }
 
     /**
-     * <code>repeated .AssistMonsterWave assist_monster_wave_list = 2;</code>
+     * <code>repeated .AssistMonsterWave assist_monster_wave_list = 11;</code>
      * @param values the assistMonsterWaveList to add
      * @return this
      */
@@ -373,8 +373,8 @@ public final class SceneCastSkillCsReqOuterClass {
       cachedSize = other.cachedSize;
       if ((bitField0_ | other.bitField0_) != 0) {
         bitField0_ = other.bitField0_;
-        casterId = other.casterId;
         skillIndex = other.skillIndex;
+        casterId = other.casterId;
         attackedGroupId = other.attackedGroupId;
         targetMotion.copyFrom(other.targetMotion);
         hitTargetEntityIdList.copyFrom(other.hitTargetEntityIdList);
@@ -389,11 +389,11 @@ public final class SceneCastSkillCsReqOuterClass {
         return this;
       }
       cachedSize = -1;
-      if (other.hasCasterId()) {
-        setCasterId(other.casterId);
-      }
       if (other.hasSkillIndex()) {
         setSkillIndex(other.skillIndex);
+      }
+      if (other.hasCasterId()) {
+        setCasterId(other.casterId);
       }
       if (other.hasAttackedGroupId()) {
         setAttackedGroupId(other.attackedGroupId);
@@ -417,8 +417,8 @@ public final class SceneCastSkillCsReqOuterClass {
       }
       cachedSize = -1;
       bitField0_ = 0;
-      casterId = 0;
       skillIndex = 0;
+      casterId = 0;
       attackedGroupId = 0;
       targetMotion.clear();
       hitTargetEntityIdList.clear();
@@ -449,8 +449,8 @@ public final class SceneCastSkillCsReqOuterClass {
       }
       SceneCastSkillCsReq other = (SceneCastSkillCsReq) o;
       return bitField0_ == other.bitField0_
-        && (!hasCasterId() || casterId == other.casterId)
         && (!hasSkillIndex() || skillIndex == other.skillIndex)
+        && (!hasCasterId() || casterId == other.casterId)
         && (!hasAttackedGroupId() || attackedGroupId == other.attackedGroupId)
         && (!hasTargetMotion() || targetMotion.equals(other.targetMotion))
         && (!hasHitTargetEntityIdList() || hitTargetEntityIdList.equals(other.hitTargetEntityIdList))
@@ -461,27 +461,27 @@ public final class SceneCastSkillCsReqOuterClass {
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
         output.writeRawByte((byte) 24);
-        output.writeUInt32NoTag(casterId);
+        output.writeUInt32NoTag(skillIndex);
       }
       if ((bitField0_ & 0x00000002) != 0) {
         output.writeRawByte((byte) 48);
-        output.writeUInt32NoTag(skillIndex);
+        output.writeUInt32NoTag(casterId);
       }
       if ((bitField0_ & 0x00000004) != 0) {
-        output.writeRawByte((byte) 88);
+        output.writeRawByte((byte) 104);
         output.writeUInt32NoTag(attackedGroupId);
       }
       if ((bitField0_ & 0x00000008) != 0) {
-        output.writeRawByte((byte) 66);
+        output.writeRawByte((byte) 34);
         output.writeMessageNoTag(targetMotion);
       }
       if ((bitField0_ & 0x00000010) != 0) {
-        output.writeRawByte((byte) 58);
+        output.writeRawByte((byte) 82);
         output.writePackedUInt32NoTag(hitTargetEntityIdList);
       }
       if ((bitField0_ & 0x00000020) != 0) {
         for (int i = 0; i < assistMonsterWaveList.length(); i++) {
-          output.writeRawByte((byte) 18);
+          output.writeRawByte((byte) 90);
           output.writeMessageNoTag(assistMonsterWaveList.get(i));
         }
       }
@@ -491,10 +491,10 @@ public final class SceneCastSkillCsReqOuterClass {
     protected int computeSerializedSize() {
       int size = 0;
       if ((bitField0_ & 0x00000001) != 0) {
-        size += 1 + ProtoSink.computeUInt32SizeNoTag(casterId);
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(skillIndex);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        size += 1 + ProtoSink.computeUInt32SizeNoTag(skillIndex);
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(casterId);
       }
       if ((bitField0_ & 0x00000004) != 0) {
         size += 1 + ProtoSink.computeUInt32SizeNoTag(attackedGroupId);
@@ -520,8 +520,8 @@ public final class SceneCastSkillCsReqOuterClass {
       while (true) {
         switch (tag) {
           case 24: {
-            // casterId
-            casterId = input.readUInt32();
+            // skillIndex
+            skillIndex = input.readUInt32();
             bitField0_ |= 0x00000001;
             tag = input.readTag();
             if (tag != 48) {
@@ -529,42 +529,42 @@ public final class SceneCastSkillCsReqOuterClass {
             }
           }
           case 48: {
-            // skillIndex
-            skillIndex = input.readUInt32();
+            // casterId
+            casterId = input.readUInt32();
             bitField0_ |= 0x00000002;
             tag = input.readTag();
-            if (tag != 88) {
+            if (tag != 104) {
               break;
             }
           }
-          case 88: {
+          case 104: {
             // attackedGroupId
             attackedGroupId = input.readUInt32();
             bitField0_ |= 0x00000004;
             tag = input.readTag();
-            if (tag != 66) {
+            if (tag != 34) {
               break;
             }
           }
-          case 66: {
+          case 34: {
             // targetMotion
             input.readMessage(targetMotion);
             bitField0_ |= 0x00000008;
             tag = input.readTag();
-            if (tag != 58) {
+            if (tag != 82) {
               break;
             }
           }
-          case 58: {
+          case 82: {
             // hitTargetEntityIdList [packed=true]
             input.readPackedUInt32(hitTargetEntityIdList, tag);
             bitField0_ |= 0x00000010;
             tag = input.readTag();
-            if (tag != 18) {
+            if (tag != 90) {
               break;
             }
           }
-          case 18: {
+          case 90: {
             // assistMonsterWaveList
             tag = input.readRepeatedMessage(assistMonsterWaveList, tag);
             bitField0_ |= 0x00000020;
@@ -582,7 +582,7 @@ public final class SceneCastSkillCsReqOuterClass {
             tag = input.readTag();
             break;
           }
-          case 56: {
+          case 80: {
             // hitTargetEntityIdList [packed=false]
             tag = input.readRepeatedUInt32(hitTargetEntityIdList, tag);
             bitField0_ |= 0x00000010;
@@ -596,10 +596,10 @@ public final class SceneCastSkillCsReqOuterClass {
     public void writeTo(final JsonSink output) throws IOException {
       output.beginObject();
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeUInt32(FieldNames.casterId, casterId);
+        output.writeUInt32(FieldNames.skillIndex, skillIndex);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        output.writeUInt32(FieldNames.skillIndex, skillIndex);
+        output.writeUInt32(FieldNames.casterId, casterId);
       }
       if ((bitField0_ & 0x00000004) != 0) {
         output.writeUInt32(FieldNames.attackedGroupId, attackedGroupId);
@@ -623,11 +623,11 @@ public final class SceneCastSkillCsReqOuterClass {
       }
       while (!input.isAtEnd()) {
         switch (input.readFieldHash()) {
-          case 35676775:
-          case 1106001422: {
-            if (input.isAtField(FieldNames.casterId)) {
+          case 1587034369:
+          case -1716021916: {
+            if (input.isAtField(FieldNames.skillIndex)) {
               if (!input.trySkipNullValue()) {
-                casterId = input.readUInt32();
+                skillIndex = input.readUInt32();
                 bitField0_ |= 0x00000001;
               }
             } else {
@@ -635,11 +635,11 @@ public final class SceneCastSkillCsReqOuterClass {
             }
             break;
           }
-          case 1587034369:
-          case -1716021916: {
-            if (input.isAtField(FieldNames.skillIndex)) {
+          case 35676775:
+          case 1106001422: {
+            if (input.isAtField(FieldNames.casterId)) {
               if (!input.trySkipNullValue()) {
-                skillIndex = input.readUInt32();
+                casterId = input.readUInt32();
                 bitField0_ |= 0x00000002;
               }
             } else {
@@ -748,9 +748,9 @@ public final class SceneCastSkillCsReqOuterClass {
      * Contains name constants used for serializing JSON
      */
     static class FieldNames {
-      static final FieldName casterId = FieldName.forField("casterId", "caster_id");
-
       static final FieldName skillIndex = FieldName.forField("skillIndex", "skill_index");
+
+      static final FieldName casterId = FieldName.forField("casterId", "caster_id");
 
       static final FieldName attackedGroupId = FieldName.forField("attackedGroupId", "attacked_group_id");
 

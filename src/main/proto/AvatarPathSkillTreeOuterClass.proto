@@ -6,6 +6,6 @@ option java_outer_classname = "AvatarPathSkillTreeOuterClass";
 option java_multiple_files = false;
 
 message AvatarPathSkillTree {
-  optional uint32 anchor_point_id = 5;
-  optional uint32 level = 9;
+  optional uint32 anchor_point_id = 12;
+  optional uint32 level = 7;
 }

@@ -8,6 +8,6 @@ option java_multiple_files = false;
 import "LineupInfoOuterClass.proto";
 
 message GetCurLineupDataScRsp {
-  optional .LineupInfo lineup = 9;
-  optional uint32 retcode = 12;
+  optional .LineupInfo lineup = 8;
+  optional uint32 retcode = 10;
 }

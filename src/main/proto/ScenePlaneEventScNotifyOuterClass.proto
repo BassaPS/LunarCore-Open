@@ -8,5 +8,5 @@ option java_multiple_files = false;
 import "ItemListOuterClass.proto";
 
 message ScenePlaneEventScNotify {
-  optional .ItemList get_item_list = 3;
+  optional .ItemList get_item_list = 10;
 }

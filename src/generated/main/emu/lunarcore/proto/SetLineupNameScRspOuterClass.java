@@ -20,12 +20,12 @@ public final class SetLineupNameScRspOuterClass {
     private static final long serialVersionUID = 0L;
 
     /**
-     * <code>optional uint32 retcode = 2;</code>
+     * <code>optional uint32 retcode = 7;</code>
      */
     private int retcode;
 
     /**
-     * <code>optional uint32 index = 5;</code>
+     * <code>optional uint32 index = 10;</code>
      */
     private int index;
 
@@ -45,7 +45,7 @@ public final class SetLineupNameScRspOuterClass {
     }
 
     /**
-     * <code>optional uint32 retcode = 2;</code>
+     * <code>optional uint32 retcode = 7;</code>
      * @return whether the retcode field is set
      */
     public boolean hasRetcode() {
@@ -53,7 +53,7 @@ public final class SetLineupNameScRspOuterClass {
     }
 
     /**
-     * <code>optional uint32 retcode = 2;</code>
+     * <code>optional uint32 retcode = 7;</code>
      * @return this
      */
     public SetLineupNameScRsp clearRetcode() {
@@ -63,7 +63,7 @@ public final class SetLineupNameScRspOuterClass {
     }
 
     /**
-     * <code>optional uint32 retcode = 2;</code>
+     * <code>optional uint32 retcode = 7;</code>
      * @return the retcode
      */
     public int getRetcode() {
@@ -71,7 +71,7 @@ public final class SetLineupNameScRspOuterClass {
     }
 
     /**
-     * <code>optional uint32 retcode = 2;</code>
+     * <code>optional uint32 retcode = 7;</code>
      * @param value the retcode to set
      * @return this
      */
@@ -82,7 +82,7 @@ public final class SetLineupNameScRspOuterClass {
     }
 
     /**
-     * <code>optional uint32 index = 5;</code>
+     * <code>optional uint32 index = 10;</code>
      * @return whether the index field is set
      */
     public boolean hasIndex() {
@@ -90,7 +90,7 @@ public final class SetLineupNameScRspOuterClass {
     }
 
     /**
-     * <code>optional uint32 index = 5;</code>
+     * <code>optional uint32 index = 10;</code>
      * @return this
      */
     public SetLineupNameScRsp clearIndex() {
@@ -100,7 +100,7 @@ public final class SetLineupNameScRspOuterClass {
     }
 
     /**
-     * <code>optional uint32 index = 5;</code>
+     * <code>optional uint32 index = 10;</code>
      * @return the index
      */
     public int getIndex() {
@@ -108,7 +108,7 @@ public final class SetLineupNameScRspOuterClass {
     }
 
     /**
-     * <code>optional uint32 index = 5;</code>
+     * <code>optional uint32 index = 10;</code>
      * @param value the index to set
      * @return this
      */
@@ -255,11 +255,11 @@ public final class SetLineupNameScRspOuterClass {
     @Override
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeRawByte((byte) 16);
+        output.writeRawByte((byte) 56);
         output.writeUInt32NoTag(retcode);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        output.writeRawByte((byte) 40);
+        output.writeRawByte((byte) 80);
         output.writeUInt32NoTag(index);
       }
       if ((bitField0_ & 0x00000004) != 0) {
@@ -290,16 +290,16 @@ public final class SetLineupNameScRspOuterClass {
       int tag = input.readTag();
       while (true) {
         switch (tag) {
-          case 16: {
+          case 56: {
             // retcode
             retcode = input.readUInt32();
             bitField0_ |= 0x00000001;
             tag = input.readTag();
-            if (tag != 40) {
+            if (tag != 80) {
               break;
             }
           }
-          case 40: {
+          case 80: {
             // index
             index = input.readUInt32();
             bitField0_ |= 0x00000002;

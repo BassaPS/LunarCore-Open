@@ -19,22 +19,22 @@ public final class DoGachaCsReqOuterClass {
     private static final long serialVersionUID = 0L;
 
     /**
-     * <code>optional uint32 simulate_magic = 2;</code>
+     * <code>optional uint32 simulate_magic = 4;</code>
      */
     private int simulateMagic;
 
     /**
-     * <code>optional uint32 gacha_random = 6;</code>
+     * <code>optional uint32 gacha_random = 11;</code>
      */
     private int gachaRandom;
 
     /**
-     * <code>optional uint32 gacha_num = 7;</code>
+     * <code>optional uint32 gacha_num = 13;</code>
      */
     private int gachaNum;
 
     /**
-     * <code>optional uint32 gacha_id = 13;</code>
+     * <code>optional uint32 gacha_id = 15;</code>
      */
     private int gachaId;
 
@@ -49,7 +49,7 @@ public final class DoGachaCsReqOuterClass {
     }
 
     /**
-     * <code>optional uint32 simulate_magic = 2;</code>
+     * <code>optional uint32 simulate_magic = 4;</code>
      * @return whether the simulateMagic field is set
      */
     public boolean hasSimulateMagic() {
@@ -57,7 +57,7 @@ public final class DoGachaCsReqOuterClass {
     }
 
     /**
-     * <code>optional uint32 simulate_magic = 2;</code>
+     * <code>optional uint32 simulate_magic = 4;</code>
      * @return this
      */
     public DoGachaCsReq clearSimulateMagic() {
@@ -67,7 +67,7 @@ public final class DoGachaCsReqOuterClass {
     }
 
     /**
-     * <code>optional uint32 simulate_magic = 2;</code>
+     * <code>optional uint32 simulate_magic = 4;</code>
      * @return the simulateMagic
      */
     public int getSimulateMagic() {
@@ -75,7 +75,7 @@ public final class DoGachaCsReqOuterClass {
     }
 
     /**
-     * <code>optional uint32 simulate_magic = 2;</code>
+     * <code>optional uint32 simulate_magic = 4;</code>
      * @param value the simulateMagic to set
      * @return this
      */
@@ -86,7 +86,7 @@ public final class DoGachaCsReqOuterClass {
     }
 
     /**
-     * <code>optional uint32 gacha_random = 6;</code>
+     * <code>optional uint32 gacha_random = 11;</code>
      * @return whether the gachaRandom field is set
      */
     public boolean hasGachaRandom() {
@@ -94,7 +94,7 @@ public final class DoGachaCsReqOuterClass {
     }
 
     /**
-     * <code>optional uint32 gacha_random = 6;</code>
+     * <code>optional uint32 gacha_random = 11;</code>
      * @return this
      */
     public DoGachaCsReq clearGachaRandom() {
@@ -104,7 +104,7 @@ public final class DoGachaCsReqOuterClass {
     }
 
     /**
-     * <code>optional uint32 gacha_random = 6;</code>
+     * <code>optional uint32 gacha_random = 11;</code>
      * @return the gachaRandom
      */
     public int getGachaRandom() {
@@ -112,7 +112,7 @@ public final class DoGachaCsReqOuterClass {
     }
 
     /**
-     * <code>optional uint32 gacha_random = 6;</code>
+     * <code>optional uint32 gacha_random = 11;</code>
      * @param value the gachaRandom to set
      * @return this
      */
@@ -123,7 +123,7 @@ public final class DoGachaCsReqOuterClass {
     }
 
     /**
-     * <code>optional uint32 gacha_num = 7;</code>
+     * <code>optional uint32 gacha_num = 13;</code>
      * @return whether the gachaNum field is set
      */
     public boolean hasGachaNum() {
@@ -131,7 +131,7 @@ public final class DoGachaCsReqOuterClass {
     }
 
     /**
-     * <code>optional uint32 gacha_num = 7;</code>
+     * <code>optional uint32 gacha_num = 13;</code>
      * @return this
      */
     public DoGachaCsReq clearGachaNum() {
@@ -141,7 +141,7 @@ public final class DoGachaCsReqOuterClass {
     }
 
     /**
-     * <code>optional uint32 gacha_num = 7;</code>
+     * <code>optional uint32 gacha_num = 13;</code>
      * @return the gachaNum
      */
     public int getGachaNum() {
@@ -149,7 +149,7 @@ public final class DoGachaCsReqOuterClass {
     }
 
     /**
-     * <code>optional uint32 gacha_num = 7;</code>
+     * <code>optional uint32 gacha_num = 13;</code>
      * @param value the gachaNum to set
      * @return this
      */
@@ -160,7 +160,7 @@ public final class DoGachaCsReqOuterClass {
     }
 
     /**
-     * <code>optional uint32 gacha_id = 13;</code>
+     * <code>optional uint32 gacha_id = 15;</code>
      * @return whether the gachaId field is set
      */
     public boolean hasGachaId() {
@@ -168,7 +168,7 @@ public final class DoGachaCsReqOuterClass {
     }
 
     /**
-     * <code>optional uint32 gacha_id = 13;</code>
+     * <code>optional uint32 gacha_id = 15;</code>
      * @return this
      */
     public DoGachaCsReq clearGachaId() {
@@ -178,7 +178,7 @@ public final class DoGachaCsReqOuterClass {
     }
 
     /**
-     * <code>optional uint32 gacha_id = 13;</code>
+     * <code>optional uint32 gacha_id = 15;</code>
      * @return the gachaId
      */
     public int getGachaId() {
@@ -186,7 +186,7 @@ public final class DoGachaCsReqOuterClass {
     }
 
     /**
-     * <code>optional uint32 gacha_id = 13;</code>
+     * <code>optional uint32 gacha_id = 15;</code>
      * @param value the gachaId to set
      * @return this
      */
@@ -273,19 +273,19 @@ public final class DoGachaCsReqOuterClass {
     @Override
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeRawByte((byte) 16);
+        output.writeRawByte((byte) 32);
         output.writeUInt32NoTag(simulateMagic);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        output.writeRawByte((byte) 48);
+        output.writeRawByte((byte) 88);
         output.writeUInt32NoTag(gachaRandom);
       }
       if ((bitField0_ & 0x00000004) != 0) {
-        output.writeRawByte((byte) 56);
+        output.writeRawByte((byte) 104);
         output.writeUInt32NoTag(gachaNum);
       }
       if ((bitField0_ & 0x00000008) != 0) {
-        output.writeRawByte((byte) 104);
+        output.writeRawByte((byte) 120);
         output.writeUInt32NoTag(gachaId);
       }
     }
@@ -315,34 +315,34 @@ public final class DoGachaCsReqOuterClass {
       int tag = input.readTag();
       while (true) {
         switch (tag) {
-          case 16: {
+          case 32: {
             // simulateMagic
             simulateMagic = input.readUInt32();
             bitField0_ |= 0x00000001;
             tag = input.readTag();
-            if (tag != 48) {
+            if (tag != 88) {
               break;
             }
           }
-          case 48: {
+          case 88: {
             // gachaRandom
             gachaRandom = input.readUInt32();
             bitField0_ |= 0x00000002;
-            tag = input.readTag();
-            if (tag != 56) {
-              break;
-            }
-          }
-          case 56: {
-            // gachaNum
-            gachaNum = input.readUInt32();
-            bitField0_ |= 0x00000004;
             tag = input.readTag();
             if (tag != 104) {
               break;
             }
           }
           case 104: {
+            // gachaNum
+            gachaNum = input.readUInt32();
+            bitField0_ |= 0x00000004;
+            tag = input.readTag();
+            if (tag != 120) {
+              break;
+            }
+          }
+          case 120: {
             // gachaId
             gachaId = input.readUInt32();
             bitField0_ |= 0x00000008;

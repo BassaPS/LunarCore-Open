@@ -1,9 +1,9 @@
-![LunarCore](https://socialify.git.ci/BassaPS/LunarCore-Open/image?description=1&descriptionEditable=A%20game%20server%20reimplementation%20for%20version%204.7.54%20of%20a%20certain%20turn-based%20anime%20game%20for%20educational%20purposes.%20&font=Inter&forks=1&issues=1&language=1&name=1&owner=1&pulls=1&stargazers=1&theme=Light)
+![LunarCore](https://socialify.git.ci/BassaPS/LunarCore-Open/image?description=1&descriptionEditable=A%20game%20server%20reimplementation%20for%20version%204.8.51%20of%20a%20certain%20turn-based%20anime%20game%20for%20educational%20purposes.%20&font=Inter&forks=1&issues=1&language=1&name=1&owner=1&pulls=1&stargazers=1&theme=Light)
 <div align="center"><img alt="GitHub release (latest by date)" src="https://img.shields.io/github/v/release/BassaPS/LunarCore-Open?logo=java&style=for-the-badge"> <img alt="GitHub" src="https://img.shields.io/github/license/BassaPS/LunarCore-Open?style=for-the-badge"> <img alt="GitHub last commit" src="https://img.shields.io/github/last-commit/BassaPS/LunarCore-Open?style=for-the-badge"></div>
 
 [EN](README.md) | [ID](docs/README_id-ID.md) | [简中](docs/README_zh-CN.md) | [繁中](docs/README_zh-TW.md) | [JP](docs/README_ja-JP.md) | [RU](docs/README_ru-RU.md) | [FR](docs/README_fr-FR.md) | [KR](docs/README_ko-KR.md) | [VI](docs/README_vi-VI.md)
 
-Modified fork of [Melledy/LunarCore](https://github.com/Melledy/LunarCore) updated for version **4.7.54** (`v104`), licensed under **GNU AGPL-3.0** (see [`LICENSE`](LICENSE)).  
+Modified fork of [Melledy/LunarCore](https://github.com/Melledy/LunarCore) updated for version **4.8.51** (`v114`), licensed under **GNU AGPL-3.0** (see [`LICENSE`](LICENSE)).  
 This repository publishes the complete corresponding source code of the BassaPS server (`https://bassaps.com`).
 
 ### Notable features
@@ -20,6 +20,7 @@ This repository publishes the complete corresponding source code of the BassaPS 
 - Pure Fiction
 - Apocalyptic Shadow
 - Anomaly Arbitration (Challenge Peak) & Star Shatter (Challenge Tierce)
+- ChallengeHoriz endgame mode (node graph, branching prerequisites, squad/path switching, rollback, star rewards)
 - Simulated Universe / Divergent Universe / Gold & Gears / Unknowable Domain
 - Currency Wars (GridFight) & Conventional Memoir events (`/memoir`)
 - Permanent gacha banner management (`/gacha`)
@@ -39,7 +40,7 @@ This repository publishes the complete corresponding source code of the BassaPS 
 * [MongoDB 4.0+](https://www.mongodb.com/try/download/community)
 
 ### Compiling the server
-1. Open your system terminal, and compile the server with `./gradlew jar` (set `GENERATE_PROTO=false` to build using the checked-in 4.7.54 proto sources)
+1. Open your system terminal, and compile the server with `./gradlew jar` (uses the checked-in 4.8.51 proto sources by default; set `GENERATE_PROTO=true` only when regenerating protos)
 2. Create a folder named `resources` in your server directory
 3. Download the `Config`, `TextMap`, and `ExcelBin` folders from [https://github.com/Dimbreath/StarRailData](https://gitlab.com/Dimbreath/turnbasedgamedata) and place them into your resources folder.
 4. Run the server with `java -jar LunarCore.jar` from your system terminal. Lunar Core comes with a built-in internal MongoDB server for its database, so no Mongodb installation is required. However, it is highly recommended to install Mongodb anyway.

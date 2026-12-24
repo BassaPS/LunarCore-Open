@@ -15,31 +15,33 @@ public final class NativeArchive4752 {
             if (archive.getGLHNOAKHHPD().length() != 0 || archive.getOOICHLFIHLF().length() != 0)
                 throw new UnsupportedOperationException("Legacy opaque archive lists have no verified native mapping");
         }
+        // 4.8.51 GetArchiveDataScRsp (2301): archive_data=4, retcode=8
+        // 4.8.51 ArchiveData: monster_list=3 (GKIDLFGHOPP: num=2, id=9), equip=10, relic=12 (GJPOKDFLDBJ: id=1, type=9)
         return message(out -> {
-            if (data.hasRetcode()) out.writeUInt32(4, data.getRetcode());
+            if (data.hasRetcode()) out.writeUInt32(8, data.getRetcode());
             if (!data.hasArchiveData()) return;
             var archive = data.getArchiveData();
             byte[] body = message(child -> {
                 for (var monster : archive.getMonsterList()) {
                     byte[] monsterBody = message(item -> {
-                        if (monster.hasMonsterId()) item.writeUInt32(1, monster.getMonsterId());
-                        if (monster.hasNum()) item.writeUInt32(9, monster.getNum());
+                        if (monster.hasNum()) item.writeUInt32(2, monster.getNum());
+                        if (monster.hasMonsterId()) item.writeUInt32(9, monster.getMonsterId());
                     });
-                    bytes(child, 2, monsterBody);
+                    bytes(child, 3, monsterBody);
                 }
                 if (archive.getArchiveEquipmentIdList().length() > 0) {
-                    child.writeUInt32NoTag(34);
+                    child.writeUInt32NoTag((10 << 3) | 2);
                     child.writePackedUInt32NoTag(archive.getArchiveEquipmentIdList());
                 }
                 for (var relic : archive.getRelicList()) {
                     byte[] relicBody = message(item -> {
-                        if (relic.hasRelicId()) item.writeUInt32(3, relic.getRelicId());
-                        if (relic.hasSlot()) item.writeUInt32(4, relic.getSlot());
+                        if (relic.hasRelicId()) item.writeUInt32(1, relic.getRelicId());
+                        if (relic.hasSlot()) item.writeUInt32(9, relic.getSlot());
                     });
-                    bytes(child, 7, relicBody);
+                    bytes(child, 12, relicBody);
                 }
             });
-            bytes(out, 10, body);
+            bytes(out, 4, body);
         });
     }
 

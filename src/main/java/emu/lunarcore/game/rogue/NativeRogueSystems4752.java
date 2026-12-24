@@ -47,20 +47,22 @@ public final class NativeRogueSystems4752 {
     }
 
     public static byte[] encodeTalentInfoList(Map<Integer, Integer> statusByTalentId) {
+        // 4.8.51 FDBDLBAPDBE: 10=repeated OKPIPFKONMG(3=status, 11=talent_id)
         return encode(out -> {
             for (var e : statusByTalentId.entrySet()) {
-                sub(out, 9, encode(t -> {
-                    t.writeUInt32(4, e.getKey());
-                    t.writeUInt32(14, e.getValue()); // 1=LOCK, 2=UNLOCK, 3=ENABLE
+                sub(out, 10, encode(t -> {
+                    t.writeUInt32(3, e.getValue()); // 1=LOCK, 2=UNLOCK, 3=ENABLE
+                    t.writeUInt32(11, e.getKey());
                 }));
             }
         });
     }
 
     public static byte[] encodeGetTalentInfoRsp(int retcode, Map<Integer, Integer> statusByTalentId) {
+        // 4.8.51 GetRogueTalentInfoScRsp (1820): 6=FDBDLBAPDBE, 11=retcode
         return encode(out -> {
-            if (retcode != 0) out.writeUInt32(5, retcode);
-            sub(out, 13, encodeTalentInfoList(statusByTalentId));
+            sub(out, 6, encodeTalentInfoList(statusByTalentId));
+            if (retcode != 0) out.writeUInt32(11, retcode);
         });
     }
 
@@ -157,29 +159,30 @@ public final class NativeRogueSystems4752 {
         });
     }
 
-    // ---- Handbook & Exhibition (5613/5637, 5601/5644, 5664/5638, 5611/5666, 5647/5671) ----
+    // ---- Handbook & Exhibition (4.8.51: 5633/5629) ----
     public static byte[] encodeHandbookDataRsp(int retcode, List<AeonRow> aeons, Map<Integer, List<Integer>> claimedAeonLevels,
             List<Integer> buffs, List<Integer> miracles, List<Integer> claimedMiracles, List<Integer> events, List<Integer> claimedEvents) {
+        // 4.8.51 GetRogueHandbookDataScRsp (5629): 5=retcode, 15=NHGJEIHKKHB(4=events, 10=aeons, 11=buffs, 13=miracles)
         return encode(out -> {
-            if (retcode != 0) out.writeUInt32(6, retcode);
-            sub(out, 12, encode(hb -> {
+            if (retcode != 0) out.writeUInt32(5, retcode);
+            sub(out, 15, encode(hb -> {
+                for (int ev : events) sub(hb, 4, encode(eo -> {
+                    if (claimedEvents.contains(ev)) eo.writeBool(5, true);
+                    eo.writeUInt32(8, ev);
+                }));
                 for (var a : aeons) {
-                    sub(hb, 9, encode(ae -> {
-                        ae.writeUInt32(2, a.maxLevel);
-                        ae.writeUInt32(3, a.id);
-                        ae.writeUInt32(5, a.exp);
+                    sub(hb, 10, encode(ae -> {
+                        ae.writeUInt32(1, a.exp);
+                        ae.writeUInt32(7, a.id);
+                        ae.writeUInt32(8, a.maxLevel);
                         for (int lv : claimedAeonLevels.getOrDefault(a.id, List.of())) ae.writeUInt32(9, lv);
-                        ae.writeUInt32(13, a.level);
+                        ae.writeUInt32(12, a.level);
                     }));
                 }
-                for (int b : buffs) sub(hb, 10, encode(bo -> bo.writeUInt32(10, b)));
+                for (int b : buffs) sub(hb, 11, encode(bo -> bo.writeUInt32(8, b)));
                 for (int m : miracles) sub(hb, 13, encode(mo -> {
-                    mo.writeUInt32(7, m);
-                    if (claimedMiracles.contains(m)) mo.writeBool(10, true);
-                }));
-                for (int ev : events) sub(hb, 14, encode(eo -> {
-                    if (claimedEvents.contains(ev)) eo.writeBool(7, true);
-                    eo.writeUInt32(10, ev);
+                    if (claimedMiracles.contains(m)) mo.writeBool(8, true);
+                    mo.writeUInt32(10, m);
                 }));
             }));
         });

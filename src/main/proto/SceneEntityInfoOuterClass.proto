@@ -13,15 +13,15 @@ import "ScenePropInfoOuterClass.proto";
 import "SceneSummonUnitInfoOuterClass.proto";
 
 message SceneEntityInfo {
-  optional uint32 entity_id = 1;
+  optional uint32 entity_id = 9;
   oneof entity {
-    .SceneActorInfo actor = 2;
-    .SceneNpcInfo npc = 3;
-    .ScenePropInfo prop = 4;
-    .SceneSummonUnitInfo summon_unit = 9;
-    .SceneNpcMonsterInfo npc_monster = 11;
+    .SceneActorInfo actor = 7;
+    .SceneNpcInfo npc = 6;
+    .ScenePropInfo prop = 5;
+    .SceneSummonUnitInfo summon_unit = 10;
+    .SceneNpcMonsterInfo npc_monster = 13;
   }
-  optional uint32 group_id = 5;
-  optional .MotionInfo motion = 13;
-  optional uint32 inst_id = 14;
+  optional uint32 group_id = 2;
+  optional .MotionInfo motion = 8;
+  optional uint32 inst_id = 11;
 }

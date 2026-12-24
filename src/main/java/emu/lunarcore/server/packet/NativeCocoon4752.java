@@ -18,13 +18,15 @@ public final class NativeCocoon4752 {
     public record Request(int cocoonId, int worldLevel, int wave, int propEntityId) { }
 
     public static Request parse(byte[] bytes, boolean quick) throws IOException {
+        // 4.8.51 StartCocoonStageCsReq (1415): wave=3, cocoon=4, prop=13, world=15
+        // 4.8.51 StartQuickCocoonStageCsReq (1360): prop=3, world=11, cocoon=13, wave=15
         var input = ProtoSource.newInstance(bytes);
         int cocoon = 0, world = 0, wave = 0, prop = 0;
         for (int tag; (tag = input.readTag()) != 0;) {
-            if (tag == (quick ? 104 : 120)) cocoon = input.readUInt32();
-            else if (tag == (quick ? 64 : 72)) world = input.readUInt32();
-            else if (tag == (quick ? 88 : 32)) wave = input.readUInt32();
-            else if (!quick && tag == 96) prop = input.readUInt32();
+            if (tag == ((quick ? 13 : 4) << 3)) cocoon = input.readUInt32();
+            else if (tag == ((quick ? 11 : 15) << 3)) world = input.readUInt32();
+            else if (tag == ((quick ? 15 : 3) << 3)) wave = input.readUInt32();
+            else if (tag == ((quick ? 3 : 13) << 3)) prop = input.readUInt32();
             else skip(input, tag);
         }
         return new Request(cocoon, world, wave, prop);
@@ -40,32 +42,35 @@ public final class NativeCocoon4752 {
     }
 
     public static byte[] encode(StartCocoonStageScRsp data) {
+        // 4.8.51 StartCocoonStageRsp (1433): wave=4, retcode=5, cocoon_id=9, battle_info=10, prop_entity_id=12
         return message(out -> {
-            if (data.hasRetcode()) out.writeUInt32(2, data.getRetcode());
-            if (data.hasBattleInfo()) out.writeMessage(4, data.getBattleInfo());
-            if (data.hasPropEntityId()) out.writeUInt32(7, data.getPropEntityId());
-            if (data.hasWave()) out.writeUInt32(10, data.getWave());
-            if (data.hasCocoonId()) out.writeUInt32(13, data.getCocoonId());
+            if (data.hasWave()) out.writeUInt32(4, data.getWave());
+            if (data.hasRetcode()) out.writeUInt32(5, data.getRetcode());
+            if (data.hasCocoonId()) out.writeUInt32(9, data.getCocoonId());
+            if (data.hasBattleInfo()) out.writeMessage(10, data.getBattleInfo());
+            if (data.hasPropEntityId()) out.writeUInt32(12, data.getPropEntityId());
         });
     }
 
     public static byte[] encode(QuickStartCocoonStageScRsp data) {
         if (data.hasWaveCount())
             throw new UnsupportedOperationException("Legacy quick-start wave_count response has no native equivalent; use wave");
+        // 4.8.51 StartQuickCocoonStageRsp (1304): wave=2, retcode=9, battle_info=11, cocoon_id=15
         return message(out -> {
-            if (data.hasCocoonId()) out.writeUInt32(1, data.getCocoonId());
-            if (data.hasBattleInfo()) out.writeMessage(2, data.getBattleInfo());
-            if (data.hasRetcode()) out.writeUInt32(3, data.getRetcode());
-            if (data.hasWave()) out.writeUInt32(10, data.getWave());
+            if (data.hasWave()) out.writeUInt32(2, data.getWave());
+            if (data.hasRetcode()) out.writeUInt32(9, data.getRetcode());
+            if (data.hasBattleInfo()) out.writeMessage(11, data.getBattleInfo());
+            if (data.hasCocoonId()) out.writeUInt32(15, data.getCocoonId());
         });
     }
 
     public static RepeatedInt parseFarmIds(byte[] bytes) throws IOException {
+        // 4.8.51 GetFarmStageGachaInfoCsReq (1316): farm_stage_gacha_id_list = 6
         var input = ProtoSource.newInstance(bytes);
         var ids = RepeatedInt.newEmptyInstance();
         for (int tag; (tag = input.readTag()) != 0;) {
-            if (tag == 80) ids.add(input.readUInt32());
-            else if (tag == 82) {
+            if (tag == (6 << 3)) ids.add(input.readUInt32());
+            else if (tag == ((6 << 3) | 2)) {
                 int length = input.readLength();
                 if (length > 65536) throw new IOException("Farm ID list exceeds size limit");
                 int oldLimit = input.pushLimit(length);
@@ -77,18 +82,19 @@ public final class NativeCocoon4752 {
     }
 
     public static byte[] encode(GetFarmStageGachaInfoScRsp data) {
+        // 4.8.51 GetFarmStageGachaInfoScRsp (1388): retcode=1, list=7 (BEDLDBOAPPM: end_time=2, begin_time=9, gacha_id=14)
         return message(out -> {
+            if (data.hasRetcode()) out.writeUInt32(1, data.getRetcode());
             for (var item : data.getFarmStageGachaInfoList()) {
                 byte[] body = message(child -> {
-                    if (item.hasGachaId()) child.writeUInt32(2, item.getGachaId());
-                    if (item.hasEndTime()) child.writeInt64(6, item.getEndTime());
-                    if (item.hasBeginTime()) child.writeInt64(13, item.getBeginTime());
+                    if (item.hasEndTime()) child.writeInt64(2, item.getEndTime());
+                    if (item.hasBeginTime()) child.writeInt64(9, item.getBeginTime());
+                    if (item.hasGachaId()) child.writeUInt32(14, item.getGachaId());
                 });
-                out.writeUInt32NoTag((5 << 3) | 2);
+                out.writeUInt32NoTag((7 << 3) | 2);
                 out.writeUInt32NoTag(body.length);
                 out.writeRawBytes(body);
             }
-            if (data.hasRetcode()) out.writeUInt32(10, data.getRetcode());
         });
     }
 

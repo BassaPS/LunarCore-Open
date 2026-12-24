@@ -10,8 +10,8 @@ import "MaterialOuterClass.proto";
 import "RelicOuterClass.proto";
 
 message GetBagScRsp {
-  repeated .Equipment equipment_list = 1;
-  repeated .Material material_list = 11;
-  repeated .Relic relic_list = 12;
-  optional uint32 retcode = 14;
+  repeated .Equipment equipment_list = 9;
+  repeated .Material material_list = 5;
+  repeated .Relic relic_list = 13;
+  optional uint32 retcode = 6;
 }

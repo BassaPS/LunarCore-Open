@@ -6,9 +6,9 @@ option java_outer_classname = "DisplayEquipmentInfoOuterClass";
 option java_multiple_files = false;
 
 message DisplayEquipmentInfo {
-  optional uint32 level = 1;
-  optional uint32 exp = 5;
-  optional uint32 promotion = 6;
-  optional uint32 tid = 11;
-  optional uint32 rank = 13;
+  optional uint32 level = 14;
+  optional uint32 exp = 6;
+  optional uint32 promotion = 5;
+  optional uint32 tid = 7;
+  optional uint32 rank = 11;
 }

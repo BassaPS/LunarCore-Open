@@ -6,5 +6,5 @@ option java_outer_classname = "GetOfferingInfoCsReqOuterClass";
 option java_multiple_files = false;
 
 message GetOfferingInfoCsReq {
-  repeated uint32 offering_id_list = 1 [packed = true];
+  repeated uint32 offering_id_list = 10 [packed = true];
 }

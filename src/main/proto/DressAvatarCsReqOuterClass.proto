@@ -6,6 +6,6 @@ option java_outer_classname = "DressAvatarCsReqOuterClass";
 option java_multiple_files = false;
 
 message DressAvatarCsReq {
-  optional uint32 avatar_id = 2;
-  optional uint32 equipment_unique_id = 10;
+  optional uint32 avatar_id = 11;
+  optional uint32 equipment_unique_id = 6;
 }

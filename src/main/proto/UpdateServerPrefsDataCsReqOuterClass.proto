@@ -8,5 +8,5 @@ option java_multiple_files = false;
 import "ServerPrefsOuterClass.proto";
 
 message UpdateServerPrefsDataCsReq {
-  optional .ServerPrefs server_prefs = 11;
+  optional .ServerPrefs server_prefs = 6;
 }

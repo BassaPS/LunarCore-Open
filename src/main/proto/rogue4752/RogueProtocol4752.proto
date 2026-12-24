@@ -5,75 +5,75 @@ option java_package = "emu.lunarcore.proto.rogue4752";
 option java_outer_classname = "RogueProtocol4752";
 
 message ABOFJEIMLLJ {
-  uint32 level = 2;
-  uint32 buff_id = 3;
+  uint32 level = 11;
+  uint32 buff_id = 5;
 }
 
 message ACMKPNMKOKH {
-  uint32 queue_position = 2;
-  FKBOOENADFM detail = 14;
+  uint32 queue_position = 14;
+  FKBOOENADFM detail = 12;
 }
 
 message AEJLPCAIODP {
-  uint32 BAOFIGFFMLN = 4;
+  uint32 BAOFIGFFMLN = 14;
 }
 
 message AGEHGBKOBEF {
-  HNKAOFDGLIE CFDIKLBINHK = 169;
-  EDOIEMCFFCA LFLCDNGALME = 395;
+  HNKAOFDGLIE CFDIKLBINHK = 1908;
+  EDOIEMCFFCA LFLCDNGALME = 151;
 }
 
 message AGEOGDOGDMM {
-  uint32 rogue_money = 2;
+  uint32 rogue_money = 4;
 }
 
 message AHCLMAGAHPN {
-  MotionInfo motion = 1;
-  uint32 entity_id = 7;
+  MotionInfo motion = 6;
+  uint32 entity_id = 10;
 }
 
 message AHLALEEJOEG {
-  repeated MGJDNGHDIKG LFCGPOKMJLC = 3;
+  repeated MGJDNGHDIKG LFCGPOKMJLC = 10;
 }
 
 message AHNLMMFHOME {
-  MMBBHFNJILI ACCCINPPINC = 14;
+  MMBBHFNJILI ACCCINPPINC = 15;
 }
 
 message AKMCODLAEKI {
-  string key = 5;
-  double value = 6;
+  string key = 12;
+  double value = 2;
 }
 
 message ALBLEFHHJIC {
-  uint32 id = 5;
-  AvatarType avatar_type = 7;
+  uint32 id = 14;
+  AvatarType avatar_type = 8;
   uint32 level = 13;
-  uint32 slot = 14;
+  uint32 slot = 1;
 }
 
 message ALMGFDOPLGA {
-  uint32 FGIHKKKOGJD = 14;
+  uint32 FGIHKKKOGJD = 3;
 }
 
 message AMKALFJHFJP {
-  uint32 LIFJCJKNKNJ = 1;
-  repeated uint32 BPDDBKGDMDD = 6;
-  uint32 FAHAMJFPMMI = 9;
-  uint32 LGIPILAKIKB = 14;
+  uint32 LIFJCJKNKNJ = 4;
+  repeated uint32 BPDDBKGDMDD = 11;
+  uint32 FAHAMJFPMMI = 1;
+  uint32 LGIPILAKIKB = 7;
 }
 
 message AOFKCKOIFCM {
-  DNLKMHLAPHC LANFFLCLGAH = 9;
+  DNLKMHLAPHC LANFFLCLGAH = 15;
 }
 
 message AOMOENMNCNB {
-  uint32 OJPGDDFJCHB = 15;
+  uint32 OJPGDDFJCHB = 12;
 }
 
 message APKENKIDMGC {
-  uint32 PBJPEOEDEDF = 2;
-  repeated DAAKGEDPPJJ GMGPFAIONNG = 13;
+  uint32 PBJPEOEDEDF = 5;
+  repeated DAAKGEDPPJJ GMGPFAIONNG = 4;
 }
 
 message APOKGADPHDC {
@@ -96,30 +96,30 @@ message BAFNNCHIALG {
 }
 
 message BDJLHJDPEEK {
-  uint32 composition_type = 2;
-  uint32 level = 6;
-  uint32 unique_id = 10;
-  repeated uint32 attribute_list = 11;
+  uint32 composition_type = 10;
+  uint32 level = 5;
+  uint32 unique_id = 14;
+  repeated uint32 attribute_list = 12;
 }
 
 message BFAMBJHPNGE {
-  uint32 GEGJGJKMELD = 11;
+  uint32 GEGJGJKMELD = 4;
 }
 
 message BGFLAKMOIGC {
-  bool JJMKAHIBDBH = 12;
-  bool AMICPGOIHLL = 13;
+  bool JJMKAHIBDBH = 7;
+  bool AMICPGOIHLL = 10;
 }
 
 message BHPBJOMBCAD {
-  bool NOALGKCLDHF = 4;
-  repeated NEJPAGJBMDA IJKIBLJEGGE = 5;
-  uint32 group_id = 9;
+  bool NOALGKCLDHF = 11;
+  repeated NEJPAGJBMDA IJKIBLJEGGE = 6;
+  uint32 group_id = 13;
 }
 
 message BLPHONLBNBO {
-  uint32 group_id = 8;
-  uint32 instance_id = 14;
+  uint32 group_id = 5;
+  uint32 instance_id = 7;
 }
 
 message BOHAJCPBBJI {
@@ -130,28 +130,28 @@ message BPLNKHGAILK {
 }
 
 message BuffInfo {
-  uint32 base_avatar_id = 1;
-  uint32 buff_summon_entity_id = 6;
+  uint32 base_avatar_id = 14;
+  uint32 buff_summon_entity_id = 4;
   uint32 level = 8;
-  map<string, float> dynamic_values = 9;
-  float life_time = 11;
-  uint64 add_time_ms = 13;
-  uint32 count = 14;
-  uint32 buff_id = 15;
+  map<string, float> dynamic_values = 5;
+  float life_time = 12;
+  uint64 add_time_ms = 1;
+  uint32 count = 6;
+  uint32 buff_id = 7;
 }
 
 message CAJEBOPPMCJ {
-  uint32 area_id = 2;
-  RogueAreaStatus area_status = 5;
-  bool ALAJJMKOMML = 6;
-  uint32 map_id = 9;
-  RogueStatus NHDLEFAAPOB = 11;
-  uint32 KNDHMNBIIDF = 15;
+  uint32 area_id = 7;
+  RogueAreaStatus area_status = 4;
+  bool ALAJJMKOMML = 5;
+  uint32 map_id = 2;
+  RogueStatus NHDLEFAAPOB = 6;
+  uint32 KNDHMNBIIDF = 11;
 }
 
 message CBDMGEGELFM {
-  int32 DPICNGBHFAC = 9;
-  uint32 key = 15;
+  int32 DPICNGBHFAC = 6;
+  uint32 key = 13;
 }
 
 enum CBPDACMBHGL {
@@ -161,108 +161,108 @@ enum CBPDACMBHGL {
 }
 
 message CDDEIPOBBCN {
-  repeated uint32 BHAGLNBNGBP = 10;
+  repeated uint32 BHAGLNBNGBP = 4;
 }
 
 message CDDIJCBEAHJ {
-  repeated uint32 CEMOJMBHLDD = 3;
+  repeated uint32 CEMOJMBHLDD = 4;
 }
 
 message CFJNAPDIMKM {
-  repeated OMJGKNJKHCH EMLLEPOADED = 12;
+  repeated OMJGKNJKHCH EMLLEPOADED = 6;
 }
 
 message CFMHEMGEANC {
-  repeated ABOFJEIMLLJ CHCMEKAFKAF = 14;
+  repeated ABOFJEIMLLJ CHCMEKAFKAF = 11;
 }
 
 message CGNNMPIKBBB {
-  uint32 LJNGPCKPJLF = 2;
-  int64 begin_time = 10;
-  int64 end_time = 14;
+  uint32 LJNGPCKPJLF = 10;
+  int64 begin_time = 14;
+  int64 end_time = 15;
 }
 
 message CHDPILMCJNP {
 }
 
 message CHEPPLBNOFF {
-  uint32 OJPGDDFJCHB = 3;
+  uint32 OJPGDDFJCHB = 14;
 }
 
 message CIBMBDDOGBH {
-  uint32 OOMKNHFIGAF = 8;
+  uint32 OOMKNHFIGAF = 6;
 }
 
 message CIFCAIEDOLK {
   uint32 unlock_aeon_enhance_num = 3;
-  uint32 JPPAGGPJOMO = 10;
+  uint32 JPPAGGPJOMO = 15;
 }
 
 message CJAFLDKHDAF {
-  HMAAICNBKCI value = 13;
+  HMAAICNBKCI value = 2;
 }
 
 message CKEOMFNPKPO {
-  KOFMGCNIMIN miracle = 15;
+  KOFMGCNIMIN miracle = 1;
 }
 
 message CLMPCCGCADK {
-  uint32 EOOLCIACHFJ = 5;
+  uint32 EOOLCIACHFJ = 8;
 }
 
 message ChargerInfo {
-  uint32 group_id = 3;
-  uint32 instance_id = 13;
+  uint32 group_id = 11;
+  uint32 instance_id = 15;
 }
 
 message CommonRogueUpdateScNotify {
   oneof NOKMOIHLGBN {
-    AHLALEEJOEG BBEKBJPHEJK = 8;
-    KPIHDPGDMKB BMGOLFNGHGH = 10;
-    CDDEIPOBBCN MECOEFEJANE = 14;
+    AHLALEEJOEG BBEKBJPHEJK = 13;
+    KPIHDPGDMKB BMGOLFNGHGH = 5;
+    CDDEIPOBBCN MECOEFEJANE = 10;
   }
 }
 
 message CustomSaveData {
   string save_data = 5;
-  uint32 group_id = 15;
+  uint32 group_id = 2;
 }
 
 message DAAKGEDPPJJ {
-  bool is_valid = 5;
-  uint32 func_id = 14;
+  bool is_valid = 7;
+  uint32 func_id = 2;
 }
 
 message DCFPEIMAMCN {
   oneof KKNBOACNCON {
-    JJPDJPINDOA CNANEDFPNKJ = 33;
-    KPOFAPDKBJA MMHGAEBEIHD = 101;
-    PGMIABHEJNB HDAHOBBJDIF = 131;
-    OFGGMBHCKPJ IJMIEMKJCHM = 209;
-    NGEBIKIHIDD PMKJIMIIOGM = 269;
-    INKPGECIDNE JIPEPMDMCMB = 403;
-    GGGBAIAPDLO PCHGEGFBKLF = 409;
-    KPJBDOPFPDL FAENLPCFFEB = 497;
-    OHJJMCMJEHL KBEBGLAAEGM = 532;
-    GCCIOBKOFJN JFNHDJIDJDA = 593;
-    MBPJGCJEGJB NGCJBBCOOCF = 670;
-    OFMCKLEMOMP FNEOOMHHGGB = 871;
-    JDFNPICGCGI IFPBFMOAJOP = 1084;
-    LBKIKIGLIMJ BJKEDGMKOLM = 1101;
-    NIHKHKONHPN KNKAPJOCNGM = 1152;
-    AMKALFJHFJP AMIBPAGBMFP = 1262;
-    OFGGMBHCKPJ JCBNIADPOGN = 1275;
-    JIGLEHNAKNJ EMOJGAFOCML = 1326;
-    DNGEEKCHHED CDFPGKGILAJ = 1398;
-    PKFNILLONDF GHBBKKABKBN = 1523;
-    PBMGACMAMBE HBLHLFDHIGP = 1577;
-    KBKLNECKDEN GOIFJFKIFFF = 1749;
-    IEJIOGIGFAI FEMFJIDBEAB = 1771;
-    FDICOMLMBME PHGLAEOGJKM = 1810;
-    LFKOLKFKOAP PAKPHFJOBAF = 1829;
-    PAGJKBPPOKL BMEMABNEFKK = 1868;
-    NFNMMFBJBLC FJCHODNDIKA = 1983;
-    OFGGMBHCKPJ NLAMHGACGIO = 2015;
+    JJPDJPINDOA CNANEDFPNKJ = 1205;
+    KPOFAPDKBJA MMHGAEBEIHD = 422;
+    PGMIABHEJNB HDAHOBBJDIF = 1973;
+    OFGGMBHCKPJ IJMIEMKJCHM = 2029;
+    NGEBIKIHIDD PMKJIMIIOGM = 1826;
+    INKPGECIDNE JIPEPMDMCMB = 1624;
+    GGGBAIAPDLO PCHGEGFBKLF = 131;
+    KPJBDOPFPDL FAENLPCFFEB = 505;
+    OHJJMCMJEHL KBEBGLAAEGM = 33;
+    GCCIOBKOFJN JFNHDJIDJDA = 1924;
+    MBPJGCJEGJB NGCJBBCOOCF = 1865;
+    OFMCKLEMOMP FNEOOMHHGGB = 328;
+    JDFNPICGCGI IFPBFMOAJOP = 524;
+    LBKIKIGLIMJ BJKEDGMKOLM = 1747;
+    NIHKHKONHPN KNKAPJOCNGM = 145;
+    AMKALFJHFJP AMIBPAGBMFP = 1483;
+    OFGGMBHCKPJ JCBNIADPOGN = 421;
+    JIGLEHNAKNJ EMOJGAFOCML = 962;
+    DNGEEKCHHED CDFPGKGILAJ = 1333;
+    PKFNILLONDF GHBBKKABKBN = 578;
+    PBMGACMAMBE HBLHLFDHIGP = 827;
+    KBKLNECKDEN GOIFJFKIFFF = 441;
+    IEJIOGIGFAI FEMFJIDBEAB = 1459;
+    FDICOMLMBME PHGLAEOGJKM = 1513;
+    LFKOLKFKOAP PAKPHFJOBAF = 233;
+    PAGJKBPPOKL BMEMABNEFKK = 56;
+    NFNMMFBJBLC FJCHODNDIKA = 648;
+    OFGGMBHCKPJ NLAMHGACGIO = 617;
   }
 }
 
@@ -270,10 +270,10 @@ message DEMENEAAGAA {
 }
 
 message DGHPIDMDOJM {
-  BLPHONLBNBO OEIBHLMDJKA = 5;
-  uint32 GABODFDMPMM = 6;
-  AHCLMAGAHPN PPJFMBIGIGB = 12;
-  string uuid = 15;
+  BLPHONLBNBO OEIBHLMDJKA = 15;
+  uint32 GABODFDMPMM = 11;
+  AHCLMAGAHPN PPJFMBIGIGB = 7;
+  string uuid = 5;
 }
 
 enum DICEONDKEFF {
@@ -283,110 +283,110 @@ enum DICEONDKEFF {
 }
 
 message DJEECBNBGMN {
-  uint32 HAFOKMHCGFM = 12;
+  uint32 HAFOKMHCGFM = 9;
 }
 
 message DNDMLICBKEF {
-  uint32 area_id = 2;
-  uint32 HPKMGKPPELC = 4;
-  uint32 ANHDBMOPGDC = 5;
-  repeated PAIJCBOKIFO LLNICHDDIAN = 7;
-  uint32 map_id = 8;
+  uint32 area_id = 5;
+  uint32 HPKMGKPPELC = 10;
+  uint32 ANHDBMOPGDC = 1;
+  repeated PAIJCBOKIFO LLNICHDDIAN = 8;
+  uint32 map_id = 3;
 }
 
 message DNGEEKCHHED {
-  repeated uint32 BGAFHIOEHFH = 10;
-  uint32 LGIPILAKIKB = 12;
+  repeated uint32 BGAFHIOEHFH = 1;
+  uint32 LGIPILAKIKB = 15;
 }
 
 message DNLKMHLAPHC {
-  repeated OKCCLEEPELM AJFLAHGJELP = 6;
-  repeated LDKMOFFMGEL LEDNAHCKMHK = 10;
-  OCBPJLLLJGO OOPCPMANCBO = 12;
-  map<uint32, uint32> HCPNPDLJKGF = 15;
+  repeated OKCCLEEPELM AJFLAHGJELP = 12;
+  repeated LDKMOFFMGEL LEDNAHCKMHK = 2;
+  OCBPJLLLJGO OOPCPMANCBO = 9;
+  map<uint32, uint32> HCPNPDLJKGF = 14;
 }
 
 message EBBOJACNHEC {
-  bool OEEDPJHLPHL = 3;
-  uint32 GHEHGIOAGDG = 9;
-  uint32 LHLKJIDFLIN = 12;
+  bool OEEDPJHLPHL = 4;
+  uint32 GHEHGIOAGDG = 11;
+  uint32 LHLKJIDFLIN = 6;
 }
 
 message EBOLNPIMDAL {
-  uint32 battle_event_id = 7;
-  bool is_win = 9;
-  map<uint32, uint32> NGJJMOIAJKO = 12;
+  uint32 battle_event_id = 9;
+  bool is_win = 8;
+  map<uint32, uint32> NGJJMOIAJKO = 7;
 }
 
 message EDDEOKAIJAB {
-  uint32 AMOABLICEDP = 3;
+  uint32 AMOABLICEDP = 14;
 }
 
 message EDOIEMCFFCA {
-  GFGHGCIMKGA AEFMMOHKCHJ = 2;
-  CGNNMPIKBBB HHFAAFOBKME = 5;
-  MBCBDJNKFEB NIKDPODBIEF = 10;
-  GOIEJOCFKEE ACLKMFCDMED = 14;
+  GFGHGCIMKGA AEFMMOHKCHJ = 7;
+  CGNNMPIKBBB HHFAAFOBKME = 11;
+  MBCBDJNKFEB NIKDPODBIEF = 8;
+  GOIEJOCFKEE ACLKMFCDMED = 2;
 }
 
 message EFDAIBDBFEA {
-  uint32 total_count = 1;
-  uint32 NPHAJEKCBKF = 8;
-  uint32 LJCEOGPOGBE = 9;
-  uint32 DGGCFDKJDPO = 14;
+  uint32 total_count = 3;
+  uint32 NPHAJEKCBKF = 9;
+  uint32 LJCEOGPOGBE = 2;
+  uint32 DGGCFDKJDPO = 5;
 }
 
 message EGAILAEBLIG {
-  uint32 LJCEOGPOGBE = 13;
+  uint32 LJCEOGPOGBE = 7;
 }
 
 message EGMPACONNFP {
-  uint32 NPBLEKPLPFA = 8;
-  uint32 GNCFHIKODKE = 12;
-  uint32 unique_id = 13;
+  uint32 NPBLEKPLPFA = 5;
+  uint32 GNCFHIKODKE = 7;
+  uint32 unique_id = 14;
 }
 
 message EKIFAOJKOCL {
   oneof GBFHOGKMMEA {
-    uint32 unique_id = 5;
-    uint32 JAMNNBEPPKE = 6;
+    uint32 unique_id = 2;
+    uint32 JAMNNBEPPKE = 13;
   }
 }
 
 message ELJDPDFMLPM {
-  KPOFAPDKBJA ICKMKPJACAB = 9;
+  KPOFAPDKBJA ICKMKPJACAB = 11;
 }
 
 message ENOBKLGCHOD {
-  KCMFAIBMOHB MFEODNJNGDP = 5;
-  repeated uint32 unfinished_story_line_id_list = 8;
-  repeated uint32 NOEPBNMJFGL = 9;
+  KCMFAIBMOHB MFEODNJNGDP = 15;
+  repeated uint32 unfinished_story_line_id_list = 4;
+  repeated uint32 NOEPBNMJFGL = 10;
 }
 
 message EOIFLHMPBIF {
-  uint64 GAHFPGCPAJA = 10;
-  MMFOGJPOHGJ owner_type = 15;
+  uint64 GAHFPGCPAJA = 13;
+  MMFOGJPOHGJ owner_type = 11;
 }
 
 message EnterRogueMapRoomCsReq {
-  uint32 room_id = 8;
-  uint32 MAJKFIMPOOF = 14;
+  uint32 room_id = 6;
+  uint32 MAJKFIMPOOF = 2;
 }
 
 message EnterRogueMapRoomScRsp {
   SceneInfo scene = 5;
-  LineupInfo lineup = 6;
-  uint32 retcode = 8;
-  FHEGNOPNICH JNKLNLKHGBB = 9;
+  LineupInfo lineup = 4;
+  uint32 retcode = 9;
+  FHEGNOPNICH JNKLNLKHGBB = 11;
   uint32 ANHDBMOPGDC = 12;
 }
 
 message EnterRogueScRsp {
-  SceneInfo scene = 1;
-  AGEHGBKOBEF rogue_game_info = 7;
-  FHEGNOPNICH JNKLNLKHGBB = 8;
-  uint32 retcode = 10;
-  LineupInfo lineup = 14;
+  SceneInfo scene = 3;
+  AGEHGBKOBEF rogue_game_info = 6;
+  FHEGNOPNICH JNKLNLKHGBB = 2;
+  uint32 retcode = 9;
+  LineupInfo lineup = 1;
 }
 
 enum ExtraLineupType {
@@ -414,15 +414,15 @@ enum ExtraLineupType {
 }
 
 message FBGIINJFCCD {
-  LEJFIEPMMGG DKEENIMPLKD = 14;
+  LEJFIEPMMGG DKEENIMPLKD = 1;
 }
 
 message FBLONDAEJMC {
-  PGMIABHEJNB CICDCBECKHP = 1;
+  PGMIABHEJNB CICDCBECKHP = 9;
 }
 
 message FDBDLBAPDBE {
-  repeated OKPIPFKONMG BLHJIPBHHFO = 9;
+  repeated OKPIPFKONMG BLHJIPBHHFO = 10;
 }
 
 message FDICOMLMBME {
@@ -430,252 +430,252 @@ message FDICOMLMBME {
 }
 
 message FEGKCMBHHJP {
-  uint32 FGFFLBHLKDF = 6;
-  uint32 level = 14;
+  uint32 FGFFLBHLKDF = 12;
+  uint32 level = 3;
 }
 
 message FHBDPOJEEMJ {
   oneof KOEFMOAPDGI {
-    HLEBBGFAKAK HDFLCOIDCPE = 7;
-    EGAILAEBLIG ECCLOKPNFHP = 8;
-    DJEECBNBGMN HHBPBGMNGPN = 12;
+    HLEBBGFAKAK HDFLCOIDCPE = 3;
+    EGAILAEBLIG ECCLOKPNFHP = 15;
+    DJEECBNBGMN HHBPBGMNGPN = 2;
   }
 }
 
 message FHEGNOPNICH {
-  RotaterEnergyInfo energy_info = 6;
-  repeated ChargerInfo EGAGKNADAHJ = 7;
-  RotateMapInfo COOOMDKGODF = 9;
+  RotaterEnergyInfo energy_info = 14;
+  repeated ChargerInfo EGAGKNADAHJ = 6;
+  RotateMapInfo COOOMDKGODF = 3;
   bool MJIPOJPBKNB = 11;
-  repeated RotaterData CEDGGDFMILP = 12;
-  uint32 JPPMEKJGJFD = 13;
-  int32 region_id = 14;
+  repeated RotaterData CEDGGDFMILP = 7;
+  uint32 JPPMEKJGJFD = 9;
+  int32 region_id = 5;
 }
 
 message FKBOOENADFM {
   oneof MMCGBGDJIPN {
-    KNOLJDOPBDG LIAODKPFBHA = 1;
-    GGCFMPIBGHA KBAMEDDAIIN = 3;
-    IDMHNMOLHKN HIMDHCBOFEH = 6;
-    EOIFLHMPBIF NGEFAPOENBD = 10;
-    LPLHNOPDKHI PDFDENDALFD = 13;
+    KNOLJDOPBDG LIAODKPFBHA = 2;
+    GGCFMPIBGHA KBAMEDDAIIN = 12;
+    IDMHNMOLHKN HIMDHCBOFEH = 8;
+    EOIFLHMPBIF NGEFAPOENBD = 7;
+    LPLHNOPDKHI PDFDENDALFD = 3;
   }
 }
 
 message FKOGDINOBDF {
-  GGGBAIAPDLO PCHGEGFBKLF = 1;
+  GGGBAIAPDLO PCHGEGFBKLF = 7;
 }
 
 message FLCPJJMHAGO {
-  uint32 AFEMBLFCCCH = 1;
-  uint32 max_level = 3;
-  uint32 exp = 11;
-  uint32 level = 12;
+  uint32 AFEMBLFCCCH = 12;
+  uint32 max_level = 4;
+  uint32 exp = 9;
+  uint32 level = 14;
 }
 
 message GAOBHBLFPEC {
-  uint32 DBHOIDLKMAB = 2;
-  uint32 OFHBBKOKANF = 3;
-  uint32 GBIEAMKLONK = 6;
-  uint32 LKHAIEIDAJL = 7;
+  uint32 DBHOIDLKMAB = 15;
+  uint32 OFHBBKOKANF = 2;
+  uint32 GBIEAMKLONK = 7;
+  uint32 LKHAIEIDAJL = 5;
 }
 
 message GBKILNHHGLB {
-  repeated uint32 GMMAFIONFNF = 15;
+  repeated uint32 GMMAFIONFNF = 8;
 }
 
 message GCCIOBKOFJN {
-  uint32 LGIPILAKIKB = 7;
-  repeated KJAMNOGFAMJ JJDILEHLHDH = 15;
+  uint32 LGIPILAKIKB = 15;
+  repeated KJAMNOGFAMJ JJDILEHLHDH = 5;
 }
 
 message GDIKLACNOEJ {
-  OKCCLEEPELM ACCCINPPINC = 14;
+  OKCCLEEPELM ACCCINPPINC = 10;
 }
 
 message GFGHGCIMKGA {
-  repeated uint32 OPAEGCBNACJ = 2;
-  uint32 unlock_aeon_enhance_num = 11;
+  repeated uint32 OPAEGCBNACJ = 13;
+  uint32 unlock_aeon_enhance_num = 6;
 }
 
 message GGCFMPIBGHA {
-  repeated AKMCODLAEKI GFKAFIFMHNF = 6;
+  repeated AKMCODLAEKI GFKAFIFMHNF = 14;
 }
 
 message GGGBAIAPDLO {
-  uint32 FIMMFJCKCNK = 1;
-  uint32 NKGGAOJLCMD = 2;
-  uint32 EIALMEADLGF = 3;
-  RogueCommonBuffSelectSourceType source_type = 5;
-  uint32 PCGFIOKLIBE = 8;
-  repeated KJAMNOGFAMJ LEOFNINDJDB = 9;
-  uint32 EGFOLKEPNCI = 10;
-  ItemCostData DEHJDNIEKHB = 11;
-  repeated uint32 EBMEEKJGPPM = 13;
-  uint32 NOAMCDNNHMD = 14;
-  bool can_roll = 15;
+  uint32 FIMMFJCKCNK = 5;
+  uint32 NKGGAOJLCMD = 10;
+  uint32 EIALMEADLGF = 14;
+  RogueCommonBuffSelectSourceType source_type = 8;
+  uint32 PCGFIOKLIBE = 4;
+  repeated KJAMNOGFAMJ LEOFNINDJDB = 13;
+  uint32 EGFOLKEPNCI = 1;
+  ItemCostData DEHJDNIEKHB = 2;
+  repeated uint32 EBMEEKJGPPM = 9;
+  uint32 NOAMCDNNHMD = 12;
+  bool can_roll = 3;
 }
 
 message GILBMELHGCB {
-  repeated uint32 JMMBAALIOJL = 1;
-  uint32 stage_id = 15;
+  repeated uint32 JMMBAALIOJL = 10;
+  uint32 stage_id = 14;
 }
 
 message GJIHIMKICLG {
-  uint32 MEOHDNHGPMF = 5;
+  uint32 MEOHDNHGPMF = 7;
 }
 
 message GKFGIMIBBHF {
   uint32 progress = 6;
-  uint32 MMFGAJNCAOA = 9;
-  bool finish = 14;
+  uint32 MMFGAJNCAOA = 11;
+  bool finish = 9;
 }
 
 message GKHGFCBMLBL {
-  KCOEJJKGNIG record_info = 2;
-  ItemList LHPNJLBPACA = 3;
-  uint32 GMIIMAHLIJF = 7;
-  uint32 GHCBFCIGIBF = 8;
+  KCOEJJKGNIG record_info = 1;
+  ItemList LHPNJLBPACA = 2;
+  uint32 GMIIMAHLIJF = 6;
+  uint32 GHCBFCIGIBF = 14;
   uint32 score_id = 10;
-  uint32 GEBGGMAGDJB = 11;
-  bool is_win = 13;
-  uint32 MHPHDCFKMLF = 14;
-  uint32 HEOMALBNJLL = 496;
-  uint32 area_id = 1445;
+  uint32 GEBGGMAGDJB = 12;
+  bool is_win = 3;
+  uint32 MHPHDCFKMLF = 11;
+  uint32 HEOMALBNJLL = 1372;
+  uint32 area_id = 1903;
 }
 
 message GNGIHJIJGMD {
-  DNLKMHLAPHC LANFFLCLGAH = 9;
+  DNLKMHLAPHC LANFFLCLGAH = 12;
 }
 
 message GNLBCCHFILK {
-  BDJLHJDPEEK KDFKDNLNDHN = 12;
-  bool BJDEBHMKJBC = 15;
+  BDJLHJDPEEK KDFKDNLNDHN = 2;
+  bool BJDEBHMKJBC = 10;
 }
 
 message GOIEJOCFKEE {
-  repeated CAJEBOPPMCJ OJGOAOPLMLB = 14;
+  repeated CAJEBOPPMCJ OJGOAOPLMLB = 4;
 }
 
 message GetRogueAeonInfoScRsp {
-  uint32 retcode = 2;
-  repeated FLCPJJMHAGO JHEHAIBMNNF = 7;
+  uint32 retcode = 13;
+  repeated FLCPJJMHAGO JHEHAIBMNNF = 6;
 }
 
 message GetRogueInfoScRsp {
   uint32 retcode = 2;
-  AGEHGBKOBEF rogue_game_info = 6;
+  AGEHGBKOBEF rogue_game_info = 5;
 }
 
 message GetRogueTalentInfoScRsp {
-  uint32 retcode = 5;
-  FDBDLBAPDBE JCOBJAMPOAL = 13;
+  uint32 retcode = 11;
+  FDBDLBAPDBE JCOBJAMPOAL = 6;
 }
 
 message HCNEFGJCCMB {
-  uint32 PEKGIDFPBNJ = 7;
+  uint32 PEKGIDFPBNJ = 11;
 }
 
 message HELGMBBOGMJ {
-  uint32 JMNMFMHPCKD = 1;
+  uint32 JMNMFMHPCKD = 8;
 }
 
 message HGNBPANECAL {
-  repeated BuffInfo buff_list = 5;
-  uint32 entity_id = 14;
+  repeated BuffInfo buff_list = 3;
+  uint32 entity_id = 7;
 }
 
 message HIEKLHPINHL {
-  uint32 max_count = 5;
-  uint32 OFBPKCNCGFG = 13;
+  uint32 max_count = 2;
+  uint32 OFBPKCNCGFG = 15;
 }
 
 message HIKOBOMBMPB {
-  OEDNNHAOHAB DNPCCFFFBHN = 2;
+  OEDNNHAOHAB DNPCCFFFBHN = 9;
 }
 
 message HIMJNABCJMM {
-  repeated EGMPACONNFP JKFNAKBGIBF = 8;
+  repeated EGMPACONNFP JKFNAKBGIBF = 10;
 }
 
 message HJDCJNOFBHH {
-  uint32 LJCEOGPOGBE = 7;
+  uint32 LJCEOGPOGBE = 12;
 }
 
 message HKOEAOPNEAC {
-  uint32 GPNJGMEPMMD = 1;
-  bool CEIIGJEOIAD = 2;
-  uint32 KMNDBEPFMGN = 6;
-  ItemCostData CANJGJIDKHK = 10;
-  uint32 DGGCFDKJDPO = 12;
-  uint32 JAEDKHMMPIH = 13;
-  repeated BHPBJOMBCAD AJKOKAJABFG = 15;
+  uint32 GPNJGMEPMMD = 12;
+  bool CEIIGJEOIAD = 9;
+  uint32 KMNDBEPFMGN = 13;
+  ItemCostData CANJGJIDKHK = 7;
+  uint32 DGGCFDKJDPO = 5;
+  uint32 JAEDKHMMPIH = 3;
+  repeated BHPBJOMBCAD AJKOKAJABFG = 1;
 }
 
 message HLEBBGFAKAK {
-  uint32 GNCFHIKODKE = 5;
+  uint32 GNCFHIKODKE = 13;
 }
 
 message HLFAKEOBFAB {
-  uint32 HJMACPMOINC = 2;
-  uint32 PBMAHOJBAGG = 8;
-  uint32 AFEMBLFCCCH = 12;
+  uint32 HJMACPMOINC = 5;
+  uint32 PBMAHOJBAGG = 11;
+  uint32 AFEMBLFCCCH = 1;
 }
 
 message HMAAICNBKCI {
-  map<uint32, int32> DCLBHOHPGMB = 1;
+  map<uint32, int32> DCLBHOHPGMB = 2;
 }
 
 message HNKAOFDGLIE {
-  CDDIJCBEAHJ IELPCHGLFCA = 1;
-  CFMHEMGEANC HABJHGPFGEB = 2;
-  ENOBKLGCHOD EIOHFJMFOKF = 3;
-  CIFCAIEDOLK AEFMMOHKCHJ = 6;
-  RogueStatus status = 8;
-  DNDMLICBKEF COOOMDKGODF = 9;
-  HIKOBOMBMPB DNPCCFFFBHN = 10;
-  AGEOGDOGDMM DHEKLJDBNNP = 12;
-  bool ILOFGCAFHAH = 14;
-  INHBMHCJJCN FMIGOKIDKJL = 15;
+  CDDIJCBEAHJ IELPCHGLFCA = 6;
+  CFMHEMGEANC HABJHGPFGEB = 15;
+  ENOBKLGCHOD EIOHFJMFOKF = 7;
+  CIFCAIEDOLK AEFMMOHKCHJ = 11;
+  RogueStatus status = 10;
+  DNDMLICBKEF COOOMDKGODF = 14;
+  HIKOBOMBMPB DNPCCFFFBHN = 3;
+  AGEOGDOGDMM DHEKLJDBNNP = 1;
+  bool ILOFGCAFHAH = 8;
+  INHBMHCJJCN FMIGOKIDKJL = 2;
 }
 
 message HPIPKICGABB {
-  AMKALFJHFJP AMIBPAGBMFP = 13;
+  AMKALFJHFJP AMIBPAGBMFP = 11;
 }
 
 message HandleRogueCommonPendingActionScRsp {
-  uint32 BFNEPPCNOOI = 4;
-  uint32 queue_position = 5;
-  uint32 retcode = 9;
+  uint32 BFNEPPCNOOI = 10;
+  uint32 queue_position = 12;
+  uint32 retcode = 14;
   oneof KKNBOACNCON {
-    OKFPPPBNJNH LDOFNPGNJJC = 2;
-    FKOGDINOBDF JFHKDEIDMOG = 3;
-    OBNEOHHDAIP FPJABECNFNA = 6;
-    HPIPKICGABB COBNPFDHMEA = 7;
-    ELJDPDFMLPM PKBOEKFFMKM = 10;
-    FBLONDAEJMC FIPEBNNBAMA = 1156;
-    KLEHEHAMKLC HGBKMEHOMHA = 1811;
+    OKFPPPBNJNH LDOFNPGNJJC = 11;
+    FKOGDINOBDF JFHKDEIDMOG = 4;
+    OBNEOHHDAIP FPJABECNFNA = 7;
+    HPIPKICGABB COBNPFDHMEA = 8;
+    ELJDPDFMLPM PKBOEKFFMKM = 3;
+    FBLONDAEJMC FIPEBNNBAMA = 1694;
+    KLEHEHAMKLC HGBKMEHOMHA = 255;
   }
 }
 
 message IDMHNMOLHKN {
-  uint64 GAHFPGCPAJA = 3;
-  repeated AKMCODLAEKI GFKAFIFMHNF = 5;
-  MMFOGJPOHGJ owner_type = 7;
+  uint64 GAHFPGCPAJA = 12;
+  repeated AKMCODLAEKI GFKAFIFMHNF = 14;
+  MMFOGJPOHGJ owner_type = 4;
 }
 
 message IEJIOGIGFAI {
-  repeated KJAMNOGFAMJ CGAEPNOCDIG = 3;
-  uint32 LGIPILAKIKB = 13;
+  repeated KJAMNOGFAMJ CGAEPNOCDIG = 10;
+  uint32 LGIPILAKIKB = 11;
 }
 
 message IGODPKFLDNE {
-  uint32 JMNMFMHPCKD = 12;
+  uint32 JMNMFMHPCKD = 1;
 }
 
 message IHOFKNBNNLB {
-  OCBPJLLLJGO NBKMDMGMOGK = 3;
-  bool AJPLPEFCNAM = 7;
+  OCBPJLLLJGO NBKMDMGMOGK = 2;
+  bool AJPLPEFCNAM = 6;
 }
 
 message IKHMHNOIGAB {
@@ -683,103 +683,103 @@ message IKHMHNOIGAB {
 }
 
 message INHBMHCJJCN {
-  uint32 queue_position = 1;
-  DCFPEIMAMCN detail = 9;
+  uint32 queue_position = 6;
+  DCFPEIMAMCN detail = 8;
 }
 
 message INKPGECIDNE {
-  repeated uint32 KPJPABDIOJB = 15;
+  repeated uint32 KPJPABDIOJB = 8;
 }
 
 message IOMEMIEAPJO {
-  KOFMGCNIMIN miracle = 9;
+  KOFMGCNIMIN miracle = 4;
 }
 
 message IPKOBBJPKML {
-  uint32 unique_id = 3;
+  uint32 unique_id = 11;
 }
 
 message Item {
-  uint32 unique_id = 4;
-  uint32 num = 5;
-  uint32 promotion = 10;
-  uint32 rank = 11;
-  uint32 main_affix_id = 13;
-  uint32 level = 14;
-  uint32 item_id = 15;
+  uint32 unique_id = 11;
+  uint32 num = 7;
+  uint32 promotion = 9;
+  uint32 rank = 13;
+  uint32 main_affix_id = 1;
+  uint32 level = 3;
+  uint32 item_id = 6;
   oneof extra_info {
-    LHCBKDNHGCG blind_box_pet_extra_info = 1715;
+    LHCBKDNHGCG blind_box_pet_extra_info = 104;
   }
 }
 
 message ItemCost {
   oneof item {
-    uint32 relic_unique_id = 2;
-    uint32 equipment_unique_id = 3;
-    uint64 blind_box_pet_uid = 7;
-    PileItem pile_item = 12;
+    uint32 relic_unique_id = 7;
+    uint32 equipment_unique_id = 15;
+    uint64 blind_box_pet_uid = 11;
+    PileItem pile_item = 6;
   }
 }
 
 message ItemCostData {
-  repeated ItemCost item_list = 4;
+  repeated ItemCost item_list = 13;
 }
 
 message ItemList {
-  repeated Item ItemList_ = 10;
+  repeated Item ItemList_ = 8;
 }
 
 message JDFNPICGCGI {
-  uint32 LIFJCJKNKNJ = 1;
-  map<uint32, uint32> KEGHPOHGPFF = 2;
-  repeated uint32 MLIDKPGKCIL = 4;
+  uint32 LIFJCJKNKNJ = 14;
+  map<uint32, uint32> KEGHPOHGPFF = 3;
+  repeated uint32 MLIDKPGKCIL = 10;
   ODHJEDHKHOD JBEBEKECKJN = 6;
-  repeated uint32 FNIPHPIEBNB = 7;
-  repeated uint32 GJFPEFCOBFJ = 9;
+  repeated uint32 FNIPHPIEBNB = 15;
+  repeated uint32 GJFPEFCOBFJ = 12;
   bool PLJNPPKFFCO = 11;
-  uint32 FAHAMJFPMMI = 12;
-  repeated uint32 OIMCPHNONPF = 14;
-  bool KLGGHNILHIC = 15;
+  uint32 FAHAMJFPMMI = 1;
+  repeated uint32 OIMCPHNONPF = 2;
+  bool KLGGHNILHIC = 4;
 }
 
 message JEKGAINCPNH {
-  uint32 AHPLANFABJH = 5;
+  uint32 AHPLANFABJH = 10;
 }
 
 message JGCMGAMHDHM {
-  uint32 PGGDEHKKINP = 3;
-  uint32 HGKBJMGGPGL = 5;
+  uint32 PGGDEHKKINP = 8;
+  uint32 HGKBJMGGPGL = 6;
 }
 
 message JHBEOHDMHDA {
   OCBPJLLLJGO PJJNMNJMKBG = 8;
-  bool OKJJOMMGIGD = 9;
+  bool OKJJOMMGIGD = 14;
 }
 
 message JIGLEHNAKNJ {
-  repeated uint32 KLLIJGIHFAP = 13;
-  uint32 LGIPILAKIKB = 14;
+  repeated uint32 KLLIJGIHFAP = 8;
+  uint32 LGIPILAKIKB = 9;
 }
 
 message JINFLJMPPHN {
-  uint32 OJPGDDFJCHB = 12;
+  uint32 OJPGDDFJCHB = 11;
 }
 
 message JJEMDNEIMOJ {
-  LEJFIEPMMGG DKEENIMPLKD = 7;
+  LEJFIEPMMGG DKEENIMPLKD = 4;
 }
 
 message JJPDJPINDOA {
-  uint32 LGIPILAKIKB = 7;
-  repeated uint32 ANINMMMGLLL = 11;
+  uint32 LGIPILAKIKB = 9;
+  repeated uint32 ANINMMMGLLL = 13;
 }
 
 message JKLLLNDHJHI {
-  uint32 PGDEHMAGGLF = 11;
+  uint32 PGDEHMAGGLF = 12;
 }
 
 message JLHJICBCHMO {
-  KOFMGCNIMIN HLCPFLOPGBM = 7;
+  KOFMGCNIMIN HLCPFLOPGBM = 4;
   uint32 BJIBCOHEGIJ = 14;
 }
 
@@ -789,117 +789,117 @@ enum JNBOIFCNBCH {
 }
 
 message KBKLNECKDEN {
-  uint32 LGIPILAKIKB = 4;
-  OKCCLEEPELM EPOCLANFIAC = 5;
-  uint32 NKGGAOJLCMD = 11;
-  uint32 EIALMEADLGF = 12;
-  repeated OKCCLEEPELM AGKFAODICEA = 13;
+  uint32 LGIPILAKIKB = 5;
+  OKCCLEEPELM EPOCLANFIAC = 1;
+  uint32 NKGGAOJLCMD = 12;
+  uint32 EIALMEADLGF = 13;
+  repeated OKCCLEEPELM AGKFAODICEA = 4;
 }
 
 message KCMFAIBMOHB {
-  ItemCostData LNIEFKBMIPD = 14;
+  ItemCostData LNIEFKBMIPD = 10;
 }
 
 message KCOEJJKGNIG {
-  repeated ALBLEFHHJIC avatar_list = 2;
-  repeated ABOFJEIMLLJ buff_list = 9;
-  repeated uint32 MAJGMMCOCIG = 15;
+  repeated ALBLEFHHJIC avatar_list = 4;
+  repeated ABOFJEIMLLJ buff_list = 7;
+  repeated uint32 MAJGMMCOCIG = 8;
 }
 
 message KGLIOOODBPN {
-  uint32 level = 8;
-  repeated uint32 OEOMILPAFGI = 13;
-  uint32 composition_type = 14;
+  uint32 level = 7;
+  repeated uint32 OEOMILPAFGI = 11;
+  uint32 composition_type = 3;
 }
 
 message KIHMNMMJIDL {
-  uint32 LJGNHKCBAIO = 10;
+  uint32 LJGNHKCBAIO = 8;
 }
 
 message KJAMNOGFAMJ {
   uint32 buff_id = 3;
-  uint32 HAGDKKBAAKK = 12;
+  uint32 HAGDKKBAAKK = 1;
 }
 
 message KLEHEHAMKLC {
-  OHJJMCMJEHL KBEBGLAAEGM = 14;
+  OHJJMCMJEHL KBEBGLAAEGM = 13;
 }
 
 message KNEJEHOOFGI {
-  AvatarType avatar_type = 4;
-  uint32 avatar_id = 15;
+  AvatarType avatar_type = 8;
+  uint32 avatar_id = 12;
 }
 
 message KNOLJDOPBDG {
-  repeated AKMCODLAEKI GFKAFIFMHNF = 1;
-  MMFOGJPOHGJ owner_type = 4;
-  uint64 GAHFPGCPAJA = 8;
+  repeated AKMCODLAEKI GFKAFIFMHNF = 9;
+  MMFOGJPOHGJ owner_type = 11;
+  uint64 GAHFPGCPAJA = 13;
 }
 
 message KOFMGCNIMIN {
-  uint32 DGGCFDKJDPO = 3;
-  uint32 LJCEOGPOGBE = 9;
-  uint32 total_count = 10;
+  uint32 DGGCFDKJDPO = 14;
+  uint32 LJCEOGPOGBE = 4;
+  uint32 total_count = 5;
 }
 
 message KPDALNGIDAG {
-  uint32 PBGBMGIIHHA = 14;
+  uint32 PBGBMGIIHHA = 3;
 }
 
 message KPIHDPGDMKB {
-  uint32 DGJPGMGPCCE = 4;
-  uint32 NBBABABPEBE = 8;
-  uint32 OCAGIAKNGPG = 14;
+  uint32 DGJPGMGPCCE = 8;
+  uint32 NBBABABPEBE = 12;
+  uint32 OCAGIAKNGPG = 9;
 }
 
 message KPJBDOPFPDL {
-  OCBPJLLLJGO MAAGBKHLECB = 9;
+  OCBPJLLLJGO MAAGBKHLECB = 4;
 }
 
 message KPOFAPDKBJA {
-  uint32 DAEMEBCKHIK = 1;
-  repeated uint32 PGACPPNAFFF = 2;
-  uint32 FBJLLMGOPHO = 4;
-  uint32 PNNCEGEMAPP = 7;
-  uint32 LGIPILAKIKB = 9;
+  uint32 DAEMEBCKHIK = 8;
+  repeated uint32 PGACPPNAFFF = 13;
+  uint32 FBJLLMGOPHO = 2;
+  uint32 PNNCEGEMAPP = 4;
+  uint32 LGIPILAKIKB = 7;
 }
 
 message KVP {
-  uint32 value = 4;
-  uint32 key = 10;
+  uint32 value = 7;
+  uint32 key = 12;
 }
 
 message LBBCNOOOCNE {
-  DNLKMHLAPHC LANFFLCLGAH = 14;
+  DNLKMHLAPHC LANFFLCLGAH = 9;
 }
 
 message LBKIKIGLIMJ {
-  repeated uint32 MJGBLEBKMDH = 1;
-  uint32 LGIPILAKIKB = 6;
+  repeated uint32 MJGBLEBKMDH = 5;
+  uint32 LGIPILAKIKB = 12;
 }
 
 message LDFJBLDICPJ {
 }
 
 message LDKMOFFMGEL {
-  uint32 slot = 6;
-  uint32 type = 7;
-  uint32 LPOLPDBELON = 12;
+  uint32 slot = 1;
+  uint32 type = 10;
+  uint32 LPOLPDBELON = 13;
 }
 
 message LEJFIEPMMGG {
-  bool is_activated = 3;
-  uint32 KAHMGPGPOII = 9;
-  repeated CBDMGEGELFM IFJIHNBDNGN = 12;
+  bool is_activated = 4;
+  uint32 KAHMGPGPOII = 14;
+  repeated CBDMGEGELFM IFJIHNBDNGN = 1;
 }
 
 message LFKOLKFKOAP {
-  repeated uint32 CLEJHGMAFOD = 1;
-  uint32 LGIPILAKIKB = 4;
+  repeated uint32 CLEJHGMAFOD = 12;
+  uint32 LGIPILAKIKB = 7;
 }
 
 message LFLMJKLKBIL {
-  uint32 PEKGIDFPBNJ = 12;
+  uint32 PEKGIDFPBNJ = 4;
 }
 
 message LHCBKDNHGCG {
@@ -907,72 +907,72 @@ message LHCBKDNHGCG {
 }
 
 message LHKAOPAPJEK {
-  LineupInfo lineup = 4;
-  SceneInfo scene = 6;
+  LineupInfo lineup = 15;
+  SceneInfo scene = 13;
   FHEGNOPNICH JNKLNLKHGBB = 10;
 }
 
 message LHKNCMFEPFK {
-  KOFMGCNIMIN miracle = 5;
-  uint32 FDEECOEDJEB = 12;
-  uint32 EGJIEAAEEBD = 13;
+  KOFMGCNIMIN miracle = 1;
+  uint32 FDEECOEDJEB = 9;
+  uint32 EGJIEAAEEBD = 2;
 }
 
 message LPLHNOPDKHI {
   uint64 GAHFPGCPAJA = 7;
-  MMFOGJPOHGJ owner_type = 11;
-  repeated AKMCODLAEKI GFKAFIFMHNF = 13;
+  MMFOGJPOHGJ owner_type = 5;
+  repeated AKMCODLAEKI GFKAFIFMHNF = 3;
 }
 
 message LeaveRogueScRsp {
-  SceneInfo scene = 3;
-  LineupInfo lineup = 4;
-  FHEGNOPNICH JNKLNLKHGBB = 6;
+  SceneInfo scene = 14;
+  LineupInfo lineup = 8;
+  FHEGNOPNICH JNKLNLKHGBB = 9;
   uint32 retcode = 13;
 }
 
 message LineupAvatar {
-  uint32 satiety = 5;
-  SpBarInfo sp_bar = 7;
-  uint32 hp = 8;
-  uint32 id = 9;
-  AvatarType avatar_type = 12;
-  uint32 slot = 14;
+  uint32 satiety = 14;
+  SpBarInfo sp_bar = 10;
+  uint32 hp = 15;
+  uint32 id = 3;
+  AvatarType avatar_type = 8;
+  uint32 slot = 1;
 }
 
 message LineupInfo {
-  bool _is_favourite = 1;
-  uint32 max_mp = 2;
-  uint32 index = 3;
-  repeated LineupAvatar avatar_list = 4;
+  bool _is_favourite = 2;
+  uint32 max_mp = 6;
+  uint32 index = 9;
+  repeated LineupAvatar avatar_list = 11;
   uint32 leader_slot = 5;
-  string name = 6;
-  uint32 game_story_line_id = 7;
-  ExtraLineupType extra_lineup_type = 8;
-  bool _is_virtual = 9;
-  uint32 mp = 10;
-  repeated uint32 locked_avatar_i_ds = 11;
-  uint32 plane_id = 12;
-  repeated uint32 available_trial_avatar_i_ds = 13;
-  repeated uint32 story_line_avatar_id_list = 14;
-  bool ABHONGJHICF = 15;
+  string name = 4;
+  uint32 game_story_line_id = 14;
+  ExtraLineupType extra_lineup_type = 1;
+  bool _is_virtual = 15;
+  uint32 mp = 12;
+  repeated uint32 locked_avatar_i_ds = 8;
+  uint32 plane_id = 13;
+  repeated uint32 available_trial_avatar_i_ds = 10;
+  repeated uint32 story_line_avatar_id_list = 7;
+  bool ABHONGJHICF = 3;
 }
 
 message MAOKMPOELCO {
-  NHHMEPILLHL source = 5;
-  uint32 queue_position = 7;
-  PKHKEEKIODC detail = 10;
+  NHHMEPILLHL source = 3;
+  uint32 queue_position = 8;
+  PKHKEEKIODC detail = 6;
 }
 
 message MBCBDJNKFEB {
-  uint32 CICAENDEDFE = 4;
-  uint32 GEBGGMAGDJB = 9;
-  uint32 PDGBEJHNHHE = 15;
+  uint32 CICAENDEDFE = 8;
+  uint32 GEBGGMAGDJB = 12;
+  uint32 PDGBEJHNHHE = 9;
 }
 
 message MBPJGCJEGJB {
-  repeated uint32 LHMIIFKPPAG = 6;
-  uint32 LGIPILAKIKB = 12;
+  repeated uint32 LHMIIFKPPAG = 5;
+  uint32 LGIPILAKIKB = 9;
 }
 
 message MCFEKKMFEHA {
@@ -988,21 +988,21 @@ enum MGJDNGHDIKG {
 }
 
 message MHGAOLCDONK {
-  uint32 OPEEIFGGMIA = 11;
-  uint32 NLMMKAEJEKH = 15;
+  uint32 OPEEIFGGMIA = 14;
+  uint32 NLMMKAEJEKH = 8;
 }
 
 message MHLLNFJHMEK {
-  uint32 AIAFEKGBFIF = 1;
+  uint32 AIAFEKGBFIF = 12;
 }
 
 message MKNALGLEBNA {
-  LEJFIEPMMGG DKEENIMPLKD = 10;
+  LEJFIEPMMGG DKEENIMPLKD = 5;
 }
 
 message MMBBHFNJILI {
-  uint32 unique_id = 2;
-  OKCCLEEPELM OJEANDPABHC = 4;
+  uint32 unique_id = 3;
+  OKCCLEEPELM OJEANDPABHC = 1;
 }
 
 enum MMFOGJPOHGJ {
@@ -1015,20 +1015,20 @@ enum MMFOGJPOHGJ {
 }
 
 message MainMissionCustomValue {
-  uint32 main_mission_id = 2;
-  ONHKODAFEMH custom_value_list = 6;
+  uint32 main_mission_id = 6;
+  ONHKODAFEMH custom_value_list = 14;
 }
 
 message Mission {
-  uint32 progress = 5;
-  MissionStatus status = 7;
+  uint32 progress = 7;
+  MissionStatus status = 12;
   uint32 id = 15;
 }
 
 message MissionCustomValue {
-  uint32 index = 2;
-  uint32 custom_value = 10;
-  string BGDFHBAANLB = 12;
+  uint32 index = 6;
+  uint32 custom_value = 12;
+  string BGDFHBAANLB = 1;
 }
 
 enum MissionStatus {
@@ -1039,49 +1039,49 @@ enum MissionStatus {
 }
 
 message MissionStatusBySceneInfo {
-  repeated uint32 finished_main_mission_id_list = 2;
-  repeated MainMissionCustomValue JLMGBADJBKN = 4;
-  repeated uint32 disabled_main_mission_id_list = 7;
-  repeated Mission sub_mission_status_list = 8;
-  repeated uint32 unfinished_main_mission_id_list = 14;
+  repeated uint32 finished_main_mission_id_list = 13;
+  repeated MainMissionCustomValue JLMGBADJBKN = 5;
+  repeated uint32 disabled_main_mission_id_list = 10;
+  repeated Mission sub_mission_status_list = 14;
+  repeated uint32 unfinished_main_mission_id_list = 6;
 }
 
 message MotionInfo {
-  Vector pos = 4;
+  Vector pos = 7;
   Vector rot = 10;
 }
 
 message NBDKNCJGOMN {
-  HKOEAOPNEAC KOBBMDFPNKA = 1;
-  uint32 FOKPPMBIDID = 13;
+  HKOEAOPNEAC KOBBMDFPNKA = 5;
+  uint32 FOKPPMBIDID = 9;
 }
 
 message NBFAGOOJIOB {
-  uint32 OMHHOADFMLI = 5;
+  uint32 OMHHOADFMLI = 6;
 }
 
 message NEJPAGJBMDA {
-  bool OGNBANANFCC = 4;
-  uint32 FGFFLBHLKDF = 5;
+  bool OGNBANANFCC = 14;
+  uint32 FGFFLBHLKDF = 8;
   oneof MOKOADHEBBA {
-    HJDCJNOFBHH AOLFPJFJPEO = 14;
-    FEGKCMBHHJP NGALCDKBGBK = 15;
+    HJDCJNOFBHH AOLFPJFJPEO = 13;
+    FEGKCMBHHJP NGALCDKBGBK = 4;
   }
 }
 
 message NEMJDLLBBGN {
-  MMBBHFNJILI BLEBJLDOLII = 3;
-  repeated uint32 LIIJNIKIGJD = 8;
+  MMBBHFNJILI BLEBJLDOLII = 15;
+  repeated uint32 LIIJNIKIGJD = 1;
 }
 
 message NFNMMFBJBLC {
-  repeated OCBPJLLLJGO INLDHMAIPMH = 4;
-  uint32 LGIPILAKIKB = 10;
+  repeated OCBPJLLLJGO INLDHMAIPMH = 8;
+  uint32 LGIPILAKIKB = 9;
 }
 
 message NGEBIKIHIDD {
-  uint32 LGIPILAKIKB = 2;
-  repeated uint32 BGAFHIOEHFH = 9;
+  uint32 LGIPILAKIKB = 7;
+  repeated uint32 BGAFHIOEHFH = 4;
 }
 
 enum NHHMEPILLHL {
@@ -1106,37 +1106,37 @@ enum NHHMEPILLHL {
 }
 
 message NIHKHKONHPN {
-  FHBDPOJEEMJ CPOHGLHEOLG = 5;
-  uint32 LGIPILAKIKB = 6;
-  repeated uint32 LEOPMIGFDLK = 12;
-  repeated uint32 FNCIOCCACMD = 13;
+  FHBDPOJEEMJ CPOHGLHEOLG = 11;
+  uint32 LGIPILAKIKB = 2;
+  repeated uint32 LEOPMIGFDLK = 7;
+  repeated uint32 FNCIOCCACMD = 15;
 }
 
 message NKOBPBBONDJ {
-  BDJLHJDPEEK KDFKDNLNDHN = 1;
-  bool BJDEBHMKJBC = 14;
+  BDJLHJDPEEK KDFKDNLNDHN = 12;
+  bool BJDEBHMKJBC = 10;
 }
 
 message NMMLEBEEJLB {
-  uint32 NNNJECNENGA = 15;
+  uint32 NNNJECNENGA = 2;
 }
 
 message NPCIGEBNOFG {
-  uint32 num = 4;
-  uint32 display_type = 11;
+  uint32 num = 6;
+  uint32 display_type = 2;
 }
 
 message NpcExtraInfo {
   oneof KKNBOACNCON {
-    MHGAOLCDONK DKPFHLBFFHI = 1;
-    PAGOHCJGOLC MBLFFIKGMOP = 7;
+    MHGAOLCDONK DKPFHLBFFHI = 15;
+    PAGOHCJGOLC MBLFFIKGMOP = 4;
     NpcRogueGameInfo rogue_game_info = 11;
   }
 }
 
 message NpcMonsterExtraInfo {
   oneof KKNBOACNCON {
-    NpcMonsterRogueInfo rogue_game_info = 8;
+    NpcMonsterRogueInfo rogue_game_info = 6;
   }
 }
 
@@ -1160,30 +1160,30 @@ message NpcRogueGameInfo {
 }
 
 message OBNEOHHDAIP {
-  JDFNPICGCGI IFPBFMOAJOP = 3;
+  JDFNPICGCGI IFPBFMOAJOP = 12;
 }
 
 message OCBPJLLLJGO {
-  uint32 level = 10;
-  uint32 GCAHKLNGFCK = 11;
+  uint32 level = 15;
+  uint32 GCAHKLNGFCK = 12;
 }
 
 message ODHJEDHKHOD {
-  repeated uint32 NMMCOBBKKHA = 4;
-  repeated uint32 BIMFEAHDMIK = 14;
+  repeated uint32 NMMCOBBKKHA = 5;
+  repeated uint32 BIMFEAHDMIK = 1;
 }
 
 message OECNJOAPCKO {
-  uint32 FAGJACOFHGF = 8;
-  uint32 KMIKBANMAFK = 15;
+  uint32 FAGJACOFHGF = 4;
+  uint32 KMIKBANMAFK = 3;
 }
 
 message OEDNNHAOHAB {
-  repeated EFDAIBDBFEA MAJGMMCOCIG = 10;
+  repeated EFDAIBDBFEA MAJGMMCOCIG = 1;
 }
 
 message OEPIHJOHLKM {
-  LHKAOPAPJEK IDCMACCPCBH = 7;
+  LHKAOPAPJEK IDCMACCPCBH = 8;
 }
 
 message OFEDNNJIJFL {
@@ -1231,28 +1231,28 @@ message OFEDNNJIJFL {
 
 message OFGGMBHCKPJ {
   uint32 LGIPILAKIKB = 6;
-  repeated MMBBHFNJILI AGKFAODICEA = 14;
+  repeated MMBBHFNJILI AGKFAODICEA = 9;
 }
 
 message OFMCKLEMOMP {
-  uint32 LGIPILAKIKB = 2;
-  uint32 OJCEEICJBGI = 5;
-  uint32 DENIIHGKNFM = 6;
-  repeated uint32 ONECEAIJLAM = 7;
-  bool can_roll = 11;
-  ItemCostData GOOMJPLEIKL = 15;
+  uint32 LGIPILAKIKB = 13;
+  uint32 OJCEEICJBGI = 1;
+  uint32 DENIIHGKNFM = 2;
+  repeated uint32 ONECEAIJLAM = 11;
+  bool can_roll = 12;
+  ItemCostData GOOMJPLEIKL = 4;
 }
 
 message OGPOHFPHEOB {
-  uint32 PMILABMFMMM = 6;
+  uint32 PMILABMFMMM = 3;
 }
 
 message OHJJMCMJEHL {
-  uint32 DAEMEBCKHIK = 4;
-  uint32 NAENAEGAEAF = 8;
-  bool ODBKCIBGLLP = 9;
-  uint32 MLJHCOGNJEL = 10;
-  repeated uint32 BLAHNLDHINC = 12;
+  uint32 DAEMEBCKHIK = 14;
+  uint32 NAENAEGAEAF = 5;
+  bool ODBKCIBGLLP = 1;
+  uint32 MLJHCOGNJEL = 8;
+  repeated uint32 BLAHNLDHINC = 2;
 }
 
 message OKBLBLPOENO {
@@ -1260,8 +1260,8 @@ message OKBLBLPOENO {
 }
 
 message OKCCLEEPELM {
-  uint32 CFKKKPNKHEL = 7;
-  uint32 level = 9;
+  uint32 CFKKKPNKHEL = 8;
+  uint32 level = 6;
 }
 
 message OKFPPPBNJNH {
@@ -1269,180 +1269,180 @@ message OKFPPPBNJNH {
 }
 
 message OKPIPFKONMG {
-  repeated GKFGIMIBBHF LDHIJAHNEGK = 2;
-  uint32 CKHCLKOALKE = 4;
-  RogueTalentStatus status = 14;
+  repeated GKFGIMIBBHF LDHIJAHNEGK = 15;
+  uint32 CKHCLKOALKE = 11;
+  RogueTalentStatus status = 3;
 }
 
 message OMACAKFNAOA {
-  repeated KVP IHFEBNBHDFM = 13;
+  repeated KVP IHFEBNBHDFM = 8;
 }
 
 message OMJGKNJKHCH {
-  int32 JOCCAPDMHGB = 2;
-  uint32 IGNACLJKFGO = 12;
-  int32 NGIBKCODMAL = 14;
+  int32 JOCCAPDMHGB = 8;
+  uint32 IGNACLJKFGO = 14;
+  int32 NGIBKCODMAL = 2;
 }
 
 message ONHKODAFEMH {
-  repeated MissionCustomValue custom_value_list = 2;
+  repeated MissionCustomValue custom_value_list = 1;
 }
 
 message ONNEJIPGHCK {
-  uint32 chest_id = 11;
+  uint32 chest_id = 2;
 }
 
 message PAGJKBPPOKL {
-  OFMCKLEMOMP FNEOOMHHGGB = 6;
+  OFMCKLEMOMP FNEOOMHHGGB = 3;
 }
 
 message PAGOHCJGOLC {
-  uint32 DOOACEHOPEE = 6;
-  bool is_meet = 10;
-  uint32 PPFJGJNCOKI = 11;
+  uint32 DOOACEHOPEE = 8;
+  bool is_meet = 15;
+  uint32 PPFJGJNCOKI = 2;
 }
 
 message PAIJCBOKIFO {
-  uint32 PGACMFLCDID = 2;
-  uint32 MAJKFIMPOOF = 4;
-  RogueRoomStatus CAGDNHCOCKM = 10;
+  uint32 PGACMFLCDID = 4;
+  uint32 MAJKFIMPOOF = 15;
+  RogueRoomStatus CAGDNHCOCKM = 9;
   uint32 room_id = 12;
-  RogueRoomStatus FCHHPCIDNGM = 13;
+  RogueRoomStatus FCHHPCIDNGM = 2;
 }
 
 message PBMGACMAMBE {
-  repeated KGLIOOODBPN JKFNAKBGIBF = 9;
-  uint32 IOJPOKCDFHM = 13;
+  repeated KGLIOOODBPN JKFNAKBGIBF = 2;
+  uint32 IOJPOKCDFHM = 12;
 }
 
 message PGLLFCMEFKG {
-  uint32 LHLKJIDFLIN = 2;
-  bool OEEDPJHLPHL = 11;
-  uint32 GHEHGIOAGDG = 13;
+  uint32 LHLKJIDFLIN = 12;
+  bool OEEDPJHLPHL = 6;
+  uint32 GHEHGIOAGDG = 9;
 }
 
 message PGMIABHEJNB {
-  bool EAGILFBCKJH = 4;
-  uint32 DAEMEBCKHIK = 6;
-  uint32 NAENAEGAEAF = 11;
-  repeated uint32 ICCMIEHKDAO = 12;
+  bool EAGILFBCKJH = 13;
+  uint32 DAEMEBCKHIK = 11;
+  uint32 NAENAEGAEAF = 4;
+  repeated uint32 ICCMIEHKDAO = 14;
 }
 
 message PIBOMOCKACA {
-  uint32 KDIDDHIDNCG = 2;
+  uint32 KDIDDHIDNCG = 14;
 }
 
 message PIJDFMAJMFD {
-  uint32 JMNMFMHPCKD = 15;
+  uint32 JMNMFMHPCKD = 7;
 }
 
 message PJMEDBOACGL {
-  uint32 BAOFIGFFMLN = 14;
+  uint32 BAOFIGFFMLN = 4;
 }
 
 message PKFNILLONDF {
-  uint32 LGIPILAKIKB = 10;
-  repeated KJAMNOGFAMJ LEOFNINDJDB = 13;
+  uint32 LGIPILAKIKB = 2;
+  repeated KJAMNOGFAMJ LEOFNINDJDB = 15;
 }
 
 message PKHKEEKIODC {
   oneof KKNBOACNCON {
-    NPCIGEBNOFG DDCLCNPONOH = 5;
-    NPCIGEBNOFG CONDGFPOFKD = 15;
-    LBBCNOOOCNE JDCMEPIOMPN = 116;
-    GNGIHJIJGMD EBFCOMCMGLC = 139;
-    NPCIGEBNOFG NBDEKEHMGNA = 200;
-    KNEJEHOOFGI ACIFEIPPILA = 222;
-    OECNJOAPCKO MIDFLEHKPBF = 290;
-    MMBBHFNJILI MCPKPJHBEAK = 331;
-    OEPIHJOHLKM FLPDILMMCFK = 389;
-    IPKOBBJPKML BIJODAGIKNF = 422;
-    MKNALGLEBNA JOCLINGHBHE = 495;
-    LHKNCMFEPFK KDJBDMLDMHG = 553;
-    NKOBPBBONDJ CIOLGFNLEBB = 573;
-    OKBLBLPOENO CBPINAOHEBD = 611;
-    HCNEFGJCCMB GHMKDCKJILO = 650;
-    JGCMGAMHDHM JKLJBCBFNPL = 651;
-    EDDEOKAIJAB EMKIGHCFKCN = 675;
-    KJAMNOGFAMJ CMPNCFCJCNE = 699;
-    DNLKMHLAPHC APGPOGAKPAC = 833;
-    NBFAGOOJIOB AEGMECDFNBE = 836;
-    NEMJDLLBBGN JOLNBCHMDNN = 838;
-    IOMEMIEAPJO GPJJMPCMAAA = 914;
-    JLHJICBCHMO OMFLCEBLLMI = 925;
-    AOFKCKOIFCM KCGHLOHDMBM = 929;
-    PPHLEBFJIGM EGPLOEAAFGL = 942;
-    JJEMDNEIMOJ MDGNDLLEFJE = 1031;
-    LFLMJKLKBIL CEICJPEMGHD = 1116;
-    IKHMHNOIGAB LAEFENCCBBC = 1152;
-    KJAMNOGFAMJ IFOOEPKGGAG = 1224;
-    MMBBHFNJILI JMJPONNLJEJ = 1294;
-    MMBBHFNJILI GDABGNBKFPA = 1403;
-    NBFAGOOJIOB KOHOCJAMJAN = 1450;
-    CJAFLDKHDAF JEBLGELGBHM = 1463;
-    PKOOFPOCNKB KAHKMDHFLOH = 1610;
-    CFJNAPDIMKM JEJCFJEDOLA = 1616;
-    NPCIGEBNOFG EMNGKIJHLHL = 1617;
-    OMACAKFNAOA NBEKLDCBJCH = 1643;
-    HIMJNABCJMM ALNEINEOJOJ = 1718;
-    CKEOMFNPKPO FLGGFGCIGNJ = 1796;
-    FBGIINJFCCD KMAMKBKNCPM = 1833;
-    GBKILNHHGLB DFJCKBLAOBN = 1962;
-    GNLBCCHFILK MELCFMHKECA = 1993;
-    PKOHBLEGMAO HPMJHOGCLGG = 2045;
+    NPCIGEBNOFG DDCLCNPONOH = 14;
+    NPCIGEBNOFG CONDGFPOFKD = 9;
+    LBBCNOOOCNE JDCMEPIOMPN = 874;
+    GNGIHJIJGMD EBFCOMCMGLC = 968;
+    NPCIGEBNOFG NBDEKEHMGNA = 1449;
+    KNEJEHOOFGI ACIFEIPPILA = 1991;
+    OECNJOAPCKO MIDFLEHKPBF = 544;
+    MMBBHFNJILI MCPKPJHBEAK = 157;
+    OEPIHJOHLKM FLPDILMMCFK = 260;
+    IPKOBBJPKML BIJODAGIKNF = 272;
+    MKNALGLEBNA JOCLINGHBHE = 1645;
+    LHKNCMFEPFK KDJBDMLDMHG = 1062;
+    NKOBPBBONDJ CIOLGFNLEBB = 1722;
+    OKBLBLPOENO CBPINAOHEBD = 647;
+    HCNEFGJCCMB GHMKDCKJILO = 1162;
+    JGCMGAMHDHM JKLJBCBFNPL = 553;
+    EDDEOKAIJAB EMKIGHCFKCN = 586;
+    KJAMNOGFAMJ CMPNCFCJCNE = 842;
+    DNLKMHLAPHC APGPOGAKPAC = 512;
+    NBFAGOOJIOB AEGMECDFNBE = 429;
+    NEMJDLLBBGN JOLNBCHMDNN = 1509;
+    IOMEMIEAPJO GPJJMPCMAAA = 343;
+    JLHJICBCHMO OMFLCEBLLMI = 1968;
+    AOFKCKOIFCM KCGHLOHDMBM = 1422;
+    PPHLEBFJIGM EGPLOEAAFGL = 944;
+    JJEMDNEIMOJ MDGNDLLEFJE = 186;
+    LFLMJKLKBIL CEICJPEMGHD = 1521;
+    IKHMHNOIGAB LAEFENCCBBC = 786;
+    KJAMNOGFAMJ IFOOEPKGGAG = 1941;
+    MMBBHFNJILI JMJPONNLJEJ = 1256;
+    MMBBHFNJILI GDABGNBKFPA = 416;
+    NBFAGOOJIOB KOHOCJAMJAN = 1181;
+    CJAFLDKHDAF JEBLGELGBHM = 1143;
+    PKOOFPOCNKB KAHKMDHFLOH = 1170;
+    CFJNAPDIMKM JEJCFJEDOLA = 587;
+    NPCIGEBNOFG EMNGKIJHLHL = 288;
+    OMACAKFNAOA NBEKLDCBJCH = 1179;
+    HIMJNABCJMM ALNEINEOJOJ = 1045;
+    CKEOMFNPKPO FLGGFGCIGNJ = 1285;
+    FBGIINJFCCD KMAMKBKNCPM = 782;
+    GBKILNHHGLB DFJCKBLAOBN = 1295;
+    GNLBCCHFILK MELCFMHKECA = 1832;
+    PKOHBLEGMAO HPMJHOGCLGG = 1693;
   }
 }
 
 message PKOHBLEGMAO {
-  LEJFIEPMMGG DKEENIMPLKD = 15;
+  LEJFIEPMMGG DKEENIMPLKD = 8;
 }
 
 message PKOOFPOCNKB {
-  uint32 DBPAHBJPFLJ = 5;
-  uint32 IFDIHFKKCLE = 6;
+  uint32 DBPAHBJPFLJ = 8;
+  uint32 IFDIHFKKCLE = 5;
 }
 
 message PPHLEBFJIGM {
-  uint32 AIIFGDGONIF = 4;
-  uint32 style_exp = 8;
-  uint32 OIIJCLJHPPE = 9;
-  uint32 style_level = 13;
+  uint32 AIIFGDGONIF = 12;
+  uint32 style_exp = 10;
+  uint32 OIIJCLJHPPE = 14;
+  uint32 style_level = 8;
 }
 
 message PileItem {
-  uint32 item_num = 1;
-  uint32 item_id = 4;
+  uint32 item_num = 6;
+  uint32 item_id = 8;
 }
 
 message PropExtraInfo {
-  PropTimelineInfo timeline_info = 5;
+  PropTimelineInfo timeline_info = 4;
   oneof KKNBOACNCON {
-    BGFLAKMOIGC OGLJIOJBIEN = 1;
-    ONNEJIPGHCK MFCPLGHHPNP = 4;
-    PGLLFCMEFKG IDMAELPELLA = 7;
-    HLFAKEOBFAB AEFMMOHKCHJ = 9;
-    NBDKNCJGOMN OEMHOKEMBKM = 10;
-    PropRogueInfo rogue_game_info = 13;
-    APKENKIDMGC ACJPMKHJLDB = 14;
-    EBBOJACNHEC ADNHHAELLNC = 15;
+    BGFLAKMOIGC OGLJIOJBIEN = 14;
+    ONNEJIPGHCK MFCPLGHHPNP = 2;
+    PGLLFCMEFKG IDMAELPELLA = 11;
+    HLFAKEOBFAB AEFMMOHKCHJ = 10;
+    NBDKNCJGOMN OEMHOKEMBKM = 5;
+    PropRogueInfo rogue_game_info = 7;
+    APKENKIDMGC ACJPMKHJLDB = 13;
+    EBBOJACNHEC ADNHHAELLNC = 6;
   }
 }
 
 message PropRogueInfo {
-  uint32 GECOCMLBBPE = 4;
-  uint32 KKMEFDEFLBI = 9;
-  uint32 room_id = 12;
-  uint32 MAJKFIMPOOF = 15;
+  uint32 GECOCMLBBPE = 12;
+  uint32 KKMEFDEFLBI = 14;
+  uint32 room_id = 1;
+  uint32 MAJKFIMPOOF = 4;
 }
 
 message PropTimelineInfo {
-  bool timeline_bool_value = 13;
-  bytes timeline_byte_value = 15;
+  bool timeline_bool_value = 3;
+  bytes timeline_byte_value = 10;
 }
 
 message QuitRogueScRsp {
-  uint32 retcode = 8;
-  AGEHGBKOBEF rogue_game_info = 12;
+  uint32 retcode = 12;
+  AGEHGBKOBEF rogue_game_info = 11;
 }
 
 enum RogueAreaStatus {
@@ -1483,89 +1483,89 @@ enum RogueTalentStatus {
 }
 
 message RotateMapInfo {
-  Vector ELFDIEFKCMH = 8;
-  Vector4 MIACNFDGKCE = 9;
+  Vector ELFDIEFKCMH = 12;
+  Vector4 MIACNFDGKCE = 10;
 }
 
 message RotaterData {
-  uint32 instance_id = 2;
-  uint32 group_id = 4;
-  float position = 8;
+  uint32 instance_id = 9;
+  uint32 group_id = 2;
+  float position = 7;
 }
 
 message RotaterEnergyInfo {
-  uint32 cur_num = 1;
+  uint32 cur_num = 7;
   uint32 max_num = 2;
 }
 
 message SceneActorInfo {
-  uint32 base_avatar_id = 3;
-  uint32 map_layer = 4;
-  uint32 uid = 8;
-  AvatarType avatar_type = 10;
+  uint32 base_avatar_id = 2;
+  uint32 map_layer = 11;
+  uint32 uid = 1;
+  AvatarType avatar_type = 8;
 }
 
 message SceneEntityGroupInfo {
-  uint32 group_id = 1;
-  uint32 state = 6;
+  uint32 group_id = 6;
+  uint32 state = 5;
   map<string, int32> BANBECDCDHG = 11;
-  repeated SceneEntityInfo entity_list = 13;
+  repeated SceneEntityInfo entity_list = 9;
 }
 
 message SceneEntityInfo {
-  uint32 entity_id = 1;
-  uint32 group_id = 5;
-  MotionInfo motion = 13;
-  uint32 inst_id = 14;
+  uint32 entity_id = 9;
+  uint32 group_id = 2;
+  MotionInfo motion = 8;
+  uint32 inst_id = 11;
   oneof entity {
-    SceneActorInfo actor = 2;
-    SceneNpcInfo npc = 3;
-    ScenePropInfo prop = 4;
-    SceneSummonUnitInfo summon_unit = 9;
-    SceneNpcMonsterInfo npc_monster = 11;
+    SceneActorInfo actor = 7;
+    SceneNpcInfo npc = 6;
+    ScenePropInfo prop = 5;
+    SceneSummonUnitInfo summon_unit = 10;
+    SceneNpcMonsterInfo npc_monster = 13;
   }
 }
 
 message SceneFiveDimGameData {
-  repeated uint32 HLLLIKPGOFG = 4;
-  FHEGNOPNICH BGEMGEBEHKO = 5;
-  DGHPIDMDOJM JHBAAHGLFCB = 10;
-  uint32 max_jump_energy = 14;
+  repeated uint32 HLLLIKPGOFG = 13;
+  FHEGNOPNICH BGEMGEBEHKO = 9;
+  DGHPIDMDOJM JHBAAHGLFCB = 1;
+  uint32 max_jump_energy = 10;
 }
 
 message SceneIdentifier {
-  uint32 floor_id = 6;
-  uint32 game_story_line_id = 10;
+  uint32 floor_id = 14;
+  uint32 game_story_line_id = 1;
   uint32 content_id = 11;
   oneof AOKGBOOKMFP {
-    TeleportInfo teleport_info = 1029;
+    TeleportInfo teleport_info = 428;
   }
 }
 
 message SceneInfo {
-  uint32 world_id = 1;
-  repeated HGNBPANECAL CPIKFGPCOCE = 2;
-  uint32 entry_id = 3;
-  repeated CustomSaveData custom_data_list = 4;
-  uint32 plane_id = 6;
-  uint32 leader_entity_id = 7;
-  uint32 floor_id = 8;
-  repeated uint32 opened_chests_list = 10;
-  uint32 client_pos_version = 11;
-  uint32 game_mode_type = 12;
-  map<uint32, HIEKLHPINHL> BIKBFGPFAAC = 13;
-  repeated BuffInfo scene_buff_info_list = 14;
-  repeated SceneEntityInfo entity_list = 15;
-  SceneFiveDimGameData five_dim_game_data = 187;
-  uint32 content_id = 466;
-  uint32 game_story_line_id = 714;
-  repeated SceneEntityGroupInfo entity_group_list = 914;
-  repeated uint32 lighten_section_list = 930;
-  uint64 interact_id = 1196;
-  SceneIdentifier scene_identifier = 1481;
-  MissionStatusBySceneInfo scene_mission_info = 1607;
-  map<string, int32> floor_saved_data = 1616;
-  uint32 dimension_id = 1764;
+  uint32 world_id = 10;
+  repeated HGNBPANECAL CPIKFGPCOCE = 11;
+  uint32 entry_id = 13;
+  repeated CustomSaveData custom_data_list = 5;
+  uint32 plane_id = 2;
+  uint32 leader_entity_id = 12;
+  uint32 floor_id = 3;
+  repeated uint32 opened_chests_list = 14;
+  uint32 client_pos_version = 15;
+  uint32 game_mode_type = 6;
+  map<uint32, HIEKLHPINHL> BIKBFGPFAAC = 7;
+  repeated BuffInfo scene_buff_info_list = 4;
+  repeated SceneEntityInfo entity_list = 8;
+  SceneFiveDimGameData five_dim_game_data = 86;
+  uint32 content_id = 1107;
+  uint32 game_story_line_id = 225;
+  repeated SceneEntityGroupInfo entity_group_list = 1852;
+  repeated uint32 lighten_section_list = 1939;
+  uint64 interact_id = 1878;
+  SceneIdentifier scene_identifier = 1550;
+  MissionStatusBySceneInfo scene_mission_info = 2037;
+  map<string, int32> floor_saved_data = 531;
+  uint32 dimension_id = 200;
 }
 
 message SceneNpcInfo {
@@ -1574,31 +1574,31 @@ message SceneNpcInfo {
 }
 
 message SceneNpcMonsterInfo {
-  bool NHKJKNJAGMF = 1;
-  uint32 monster_id = 4;
-  NpcMonsterExtraInfo extra_info = 7;
-  uint32 world_level = 8;
-  bool NMPEOMMHMPP = 10;
+  bool NHKJKNJAGMF = 3;
+  uint32 monster_id = 7;
+  NpcMonsterExtraInfo extra_info = 2;
+  uint32 world_level = 13;
+  bool NMPEOMMHMPP = 1;
   uint32 event_id = 12;
   GILBMELHGCB BMIJGBFJMCF = 15;
 }
 
 message ScenePropInfo {
-  uint32 prop_state = 4;
-  uint64 create_time_ms = 5;
-  uint32 prop_id = 7;
-  repeated string trigger_name_list = 10;
-  PropExtraInfo extra_info = 11;
-  uint32 life_time_ms = 12;
+  uint32 prop_state = 13;
+  uint64 create_time_ms = 3;
+  uint32 prop_id = 11;
+  repeated string trigger_name_list = 4;
+  PropExtraInfo extra_info = 1;
+  uint32 life_time_ms = 5;
 }
 
 message SceneSummonUnitInfo {
-  int32 life_time_ms = 2;
-  uint32 summon_unit_id = 7;
-  uint64 create_time_ms = 10;
-  uint32 attach_entity_id = 11;
-  uint32 caster_entity_id = 12;
-  repeated string trigger_name_list = 13;
+  int32 life_time_ms = 7;
+  uint32 summon_unit_id = 8;
+  uint64 create_time_ms = 4;
+  uint32 attach_entity_id = 2;
+  uint32 caster_entity_id = 15;
+  repeated string trigger_name_list = 14;
 }
 
 message SpBarInfo {
@@ -1607,59 +1607,59 @@ message SpBarInfo {
 }
 
 message StartRogueCsReq {
-  uint32 AFEMBLFCCCH = 1;
-  repeated uint32 unfinished_story_line_id_list = 4;
-  repeated uint32 NOEPBNMJFGL = 6;
-  uint32 area_id = 12;
-  repeated uint32 JKPIPNMGGOA = 13;
+  uint32 AFEMBLFCCCH = 2;
+  repeated uint32 unfinished_story_line_id_list = 12;
+  repeated uint32 NOEPBNMJFGL = 9;
+  uint32 area_id = 3;
+  repeated uint32 JKPIPNMGGOA = 15;
 }
 
 message StartRogueScRsp {
-  SceneInfo scene = 2;
-  LineupInfo lineup = 3;
-  uint32 retcode = 9;
-  AGEHGBKOBEF rogue_game_info = 11;
-  FHEGNOPNICH JNKLNLKHGBB = 14;
+  SceneInfo scene = 6;
+  LineupInfo lineup = 1;
+  uint32 retcode = 5;
+  AGEHGBKOBEF rogue_game_info = 13;
+  FHEGNOPNICH JNKLNLKHGBB = 15;
 }
 
 message SyncRogueCommonActionResultScNotify {
-  repeated ACMKPNMKOKH KCLBFINDGNA = 3;
-  repeated MAOKMPOELCO CLGGKLNPLCK = 6;
-  uint32 DLOJFEEHLIJ = 11;
-  DICEONDKEFF display_type = 13;
+  repeated ACMKPNMKOKH KCLBFINDGNA = 7;
+  repeated MAOKMPOELCO CLGGKLNPLCK = 15;
+  uint32 DLOJFEEHLIJ = 9;
+  DICEONDKEFF display_type = 3;
 }
 
 message SyncRogueCommonPendingActionScNotify {
-  uint32 DLOJFEEHLIJ = 3;
-  INHBMHCJJCN action = 7;
+  uint32 DLOJFEEHLIJ = 4;
+  INHBMHCJJCN action = 13;
 }
 
 message SyncRogueExploreWinScNotify {
-  bool ILOFGCAFHAH = 5;
+  bool ILOFGCAFHAH = 14;
 }
 
 message SyncRogueFinishScNotify {
-  GKHGFCBMLBL NLEOMLNOKCC = 4;
+  GKHGFCBMLBL NLEOMLNOKCC = 3;
 }
 
 message SyncRogueMapRoomScNotify {
-  PAIJCBOKIFO HNEANMNJHDB = 1;
-  uint32 map_id = 12;
+  PAIJCBOKIFO HNEANMNJHDB = 7;
+  uint32 map_id = 15;
 }
 
 message SyncRogueStatusScNotify {
-  RogueStatus status = 8;
-  bool AOBCKABCHGO = 11;
+  RogueStatus status = 10;
+  bool AOBCKABCHGO = 12;
 }
 
 message SyncRogueVirtualItemInfoScNotify {
-  GAOBHBLFPEC NIKDPODBIEF = 8;
+  GAOBHBLFPEC NIKDPODBIEF = 7;
 }
 
 message TeleportInfo {
-  CBPDACMBHGL LHLKJIDFLIN = 7;
-  uint32 reason = 8;
-  uint32 teleport_id = 9;
+  CBPDACMBHGL LHLKJIDFLIN = 10;
+  uint32 reason = 15;
+  uint32 teleport_id = 13;
 }
 
 message Vector {
@@ -1669,8 +1669,8 @@ message Vector {
 }
 
 message Vector4 {
-  float y = 2;
-  float z = 6;
-  float w = 13;
-  float x = 15;
+  float y = 12;
+  float z = 10;
+  float w = 11;
+  float x = 6;
 }

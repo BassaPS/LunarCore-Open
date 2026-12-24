@@ -20,12 +20,12 @@ public final class AvatarSyncOuterClass {
     private static final long serialVersionUID = 0L;
 
     /**
-     * <code>repeated .Avatar avatar_list = 2;</code>
+     * <code>repeated .Avatar avatar_list = 5;</code>
      */
     private final RepeatedMessage<AvatarOuterClass.Avatar> avatarList = RepeatedMessage.newEmptyInstance(AvatarOuterClass.Avatar.getFactory());
 
     /**
-     * <code>repeated .AvatarPathInfo avatar_path_info_list = 15;</code>
+     * <code>repeated .AvatarPathInfo avatar_path_info_list = 7;</code>
      */
     private final RepeatedMessage<AvatarPathInfoOuterClass.AvatarPathInfo> avatarPathInfoList = RepeatedMessage.newEmptyInstance(AvatarPathInfoOuterClass.AvatarPathInfo.getFactory());
 
@@ -40,7 +40,7 @@ public final class AvatarSyncOuterClass {
     }
 
     /**
-     * <code>repeated .Avatar avatar_list = 2;</code>
+     * <code>repeated .Avatar avatar_list = 5;</code>
      * @return whether the avatarList field is set
      */
     public boolean hasAvatarList() {
@@ -48,7 +48,7 @@ public final class AvatarSyncOuterClass {
     }
 
     /**
-     * <code>repeated .Avatar avatar_list = 2;</code>
+     * <code>repeated .Avatar avatar_list = 5;</code>
      * @return this
      */
     public AvatarSync clearAvatarList() {
@@ -58,7 +58,7 @@ public final class AvatarSyncOuterClass {
     }
 
     /**
-     * <code>repeated .Avatar avatar_list = 2;</code>
+     * <code>repeated .Avatar avatar_list = 5;</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -72,7 +72,7 @@ public final class AvatarSyncOuterClass {
     }
 
     /**
-     * <code>repeated .Avatar avatar_list = 2;</code>
+     * <code>repeated .Avatar avatar_list = 5;</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -86,7 +86,7 @@ public final class AvatarSyncOuterClass {
     }
 
     /**
-     * <code>repeated .Avatar avatar_list = 2;</code>
+     * <code>repeated .Avatar avatar_list = 5;</code>
      * @param value the avatarList to add
      * @return this
      */
@@ -97,7 +97,7 @@ public final class AvatarSyncOuterClass {
     }
 
     /**
-     * <code>repeated .Avatar avatar_list = 2;</code>
+     * <code>repeated .Avatar avatar_list = 5;</code>
      * @param values the avatarList to add
      * @return this
      */
@@ -108,7 +108,7 @@ public final class AvatarSyncOuterClass {
     }
 
     /**
-     * <code>repeated .AvatarPathInfo avatar_path_info_list = 15;</code>
+     * <code>repeated .AvatarPathInfo avatar_path_info_list = 7;</code>
      * @return whether the avatarPathInfoList field is set
      */
     public boolean hasAvatarPathInfoList() {
@@ -116,7 +116,7 @@ public final class AvatarSyncOuterClass {
     }
 
     /**
-     * <code>repeated .AvatarPathInfo avatar_path_info_list = 15;</code>
+     * <code>repeated .AvatarPathInfo avatar_path_info_list = 7;</code>
      * @return this
      */
     public AvatarSync clearAvatarPathInfoList() {
@@ -126,7 +126,7 @@ public final class AvatarSyncOuterClass {
     }
 
     /**
-     * <code>repeated .AvatarPathInfo avatar_path_info_list = 15;</code>
+     * <code>repeated .AvatarPathInfo avatar_path_info_list = 7;</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -140,7 +140,7 @@ public final class AvatarSyncOuterClass {
     }
 
     /**
-     * <code>repeated .AvatarPathInfo avatar_path_info_list = 15;</code>
+     * <code>repeated .AvatarPathInfo avatar_path_info_list = 7;</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -154,7 +154,7 @@ public final class AvatarSyncOuterClass {
     }
 
     /**
-     * <code>repeated .AvatarPathInfo avatar_path_info_list = 15;</code>
+     * <code>repeated .AvatarPathInfo avatar_path_info_list = 7;</code>
      * @param value the avatarPathInfoList to add
      * @return this
      */
@@ -165,7 +165,7 @@ public final class AvatarSyncOuterClass {
     }
 
     /**
-     * <code>repeated .AvatarPathInfo avatar_path_info_list = 15;</code>
+     * <code>repeated .AvatarPathInfo avatar_path_info_list = 7;</code>
      * @param values the avatarPathInfoList to add
      * @return this
      */
@@ -244,13 +244,13 @@ public final class AvatarSyncOuterClass {
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
         for (int i = 0; i < avatarList.length(); i++) {
-          output.writeRawByte((byte) 18);
+          output.writeRawByte((byte) 42);
           output.writeMessageNoTag(avatarList.get(i));
         }
       }
       if ((bitField0_ & 0x00000002) != 0) {
         for (int i = 0; i < avatarPathInfoList.length(); i++) {
-          output.writeRawByte((byte) 122);
+          output.writeRawByte((byte) 58);
           output.writeMessageNoTag(avatarPathInfoList.get(i));
         }
       }
@@ -275,15 +275,15 @@ public final class AvatarSyncOuterClass {
       int tag = input.readTag();
       while (true) {
         switch (tag) {
-          case 18: {
+          case 42: {
             // avatarList
             tag = input.readRepeatedMessage(avatarList, tag);
             bitField0_ |= 0x00000001;
-            if (tag != 122) {
+            if (tag != 58) {
               break;
             }
           }
-          case 122: {
+          case 58: {
             // avatarPathInfoList
             tag = input.readRepeatedMessage(avatarPathInfoList, tag);
             bitField0_ |= 0x00000002;

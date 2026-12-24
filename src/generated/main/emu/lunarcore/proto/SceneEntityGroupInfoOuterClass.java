@@ -21,24 +21,24 @@ public final class SceneEntityGroupInfoOuterClass {
     private static final long serialVersionUID = 0L;
 
     /**
-     * <code>optional uint32 group_id = 1;</code>
+     * <code>optional uint32 state = 5;</code>
+     */
+    private int state;
+
+    /**
+     * <code>optional uint32 group_id = 6;</code>
      */
     private int groupId;
 
     /**
-     * <code>optional uint32 state = 6;</code>
+     * <code>repeated .SceneEntityInfo entity_list = 9;</code>
      */
-    private int state;
+    private final RepeatedMessage<SceneEntityInfoOuterClass.SceneEntityInfo> entityList = RepeatedMessage.newEmptyInstance(SceneEntityInfoOuterClass.SceneEntityInfo.getFactory());
 
     /**
      * <code>repeated .SceneEntityGroupInfo.GroupPropertyMapEntry group_property_map = 11;</code>
      */
     private final RepeatedMessage<GroupPropertyMapEntry> groupPropertyMap = RepeatedMessage.newEmptyInstance(GroupPropertyMapEntry.getFactory());
-
-    /**
-     * <code>repeated .SceneEntityInfo entity_list = 13;</code>
-     */
-    private final RepeatedMessage<SceneEntityInfoOuterClass.SceneEntityInfo> entityList = RepeatedMessage.newEmptyInstance(SceneEntityInfoOuterClass.SceneEntityInfo.getFactory());
 
     private SceneEntityGroupInfo() {
     }
@@ -51,62 +51,25 @@ public final class SceneEntityGroupInfoOuterClass {
     }
 
     /**
-     * <code>optional uint32 group_id = 1;</code>
-     * @return whether the groupId field is set
+     * <code>optional uint32 state = 5;</code>
+     * @return whether the state field is set
      */
-    public boolean hasGroupId() {
+    public boolean hasState() {
       return (bitField0_ & 0x00000001) != 0;
     }
 
     /**
-     * <code>optional uint32 group_id = 1;</code>
-     * @return this
-     */
-    public SceneEntityGroupInfo clearGroupId() {
-      bitField0_ &= ~0x00000001;
-      groupId = 0;
-      return this;
-    }
-
-    /**
-     * <code>optional uint32 group_id = 1;</code>
-     * @return the groupId
-     */
-    public int getGroupId() {
-      return groupId;
-    }
-
-    /**
-     * <code>optional uint32 group_id = 1;</code>
-     * @param value the groupId to set
-     * @return this
-     */
-    public SceneEntityGroupInfo setGroupId(final int value) {
-      bitField0_ |= 0x00000001;
-      groupId = value;
-      return this;
-    }
-
-    /**
-     * <code>optional uint32 state = 6;</code>
-     * @return whether the state field is set
-     */
-    public boolean hasState() {
-      return (bitField0_ & 0x00000002) != 0;
-    }
-
-    /**
-     * <code>optional uint32 state = 6;</code>
+     * <code>optional uint32 state = 5;</code>
      * @return this
      */
     public SceneEntityGroupInfo clearState() {
-      bitField0_ &= ~0x00000002;
+      bitField0_ &= ~0x00000001;
       state = 0;
       return this;
     }
 
     /**
-     * <code>optional uint32 state = 6;</code>
+     * <code>optional uint32 state = 5;</code>
      * @return the state
      */
     public int getState() {
@@ -114,13 +77,120 @@ public final class SceneEntityGroupInfoOuterClass {
     }
 
     /**
-     * <code>optional uint32 state = 6;</code>
+     * <code>optional uint32 state = 5;</code>
      * @param value the state to set
      * @return this
      */
     public SceneEntityGroupInfo setState(final int value) {
-      bitField0_ |= 0x00000002;
+      bitField0_ |= 0x00000001;
       state = value;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 group_id = 6;</code>
+     * @return whether the groupId field is set
+     */
+    public boolean hasGroupId() {
+      return (bitField0_ & 0x00000002) != 0;
+    }
+
+    /**
+     * <code>optional uint32 group_id = 6;</code>
+     * @return this
+     */
+    public SceneEntityGroupInfo clearGroupId() {
+      bitField0_ &= ~0x00000002;
+      groupId = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 group_id = 6;</code>
+     * @return the groupId
+     */
+    public int getGroupId() {
+      return groupId;
+    }
+
+    /**
+     * <code>optional uint32 group_id = 6;</code>
+     * @param value the groupId to set
+     * @return this
+     */
+    public SceneEntityGroupInfo setGroupId(final int value) {
+      bitField0_ |= 0x00000002;
+      groupId = value;
+      return this;
+    }
+
+    /**
+     * <code>repeated .SceneEntityInfo entity_list = 9;</code>
+     * @return whether the entityList field is set
+     */
+    public boolean hasEntityList() {
+      return (bitField0_ & 0x00000004) != 0;
+    }
+
+    /**
+     * <code>repeated .SceneEntityInfo entity_list = 9;</code>
+     * @return this
+     */
+    public SceneEntityGroupInfo clearEntityList() {
+      bitField0_ &= ~0x00000004;
+      entityList.clear();
+      return this;
+    }
+
+    /**
+     * <code>repeated .SceneEntityInfo entity_list = 9;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableEntityList()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedMessage<SceneEntityInfoOuterClass.SceneEntityInfo> getEntityList() {
+      return entityList;
+    }
+
+    /**
+     * <code>repeated .SceneEntityInfo entity_list = 9;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedMessage<SceneEntityInfoOuterClass.SceneEntityInfo> getMutableEntityList() {
+      bitField0_ |= 0x00000004;
+      return entityList;
+    }
+
+    /**
+     * <code>repeated .SceneEntityInfo entity_list = 9;</code>
+     * @param value the entityList to add
+     * @return this
+     */
+    public SceneEntityGroupInfo addEntityList(
+        final SceneEntityInfoOuterClass.SceneEntityInfo value) {
+      bitField0_ |= 0x00000004;
+      entityList.add(value);
+      return this;
+    }
+
+    /**
+     * <code>repeated .SceneEntityInfo entity_list = 9;</code>
+     * @param values the entityList to add
+     * @return this
+     */
+    public SceneEntityGroupInfo addAllEntityList(
+        final SceneEntityInfoOuterClass.SceneEntityInfo... values) {
+      bitField0_ |= 0x00000004;
+      entityList.addAll(values);
       return this;
     }
 
@@ -129,7 +199,7 @@ public final class SceneEntityGroupInfoOuterClass {
      * @return whether the groupPropertyMap field is set
      */
     public boolean hasGroupPropertyMap() {
-      return (bitField0_ & 0x00000004) != 0;
+      return (bitField0_ & 0x00000008) != 0;
     }
 
     /**
@@ -137,7 +207,7 @@ public final class SceneEntityGroupInfoOuterClass {
      * @return this
      */
     public SceneEntityGroupInfo clearGroupPropertyMap() {
-      bitField0_ &= ~0x00000004;
+      bitField0_ &= ~0x00000008;
       groupPropertyMap.clear();
       return this;
     }
@@ -166,7 +236,7 @@ public final class SceneEntityGroupInfoOuterClass {
      * @return internal storage object for modifications
      */
     public RepeatedMessage<GroupPropertyMapEntry> getMutableGroupPropertyMap() {
-      bitField0_ |= 0x00000004;
+      bitField0_ |= 0x00000008;
       return groupPropertyMap;
     }
 
@@ -176,7 +246,7 @@ public final class SceneEntityGroupInfoOuterClass {
      * @return this
      */
     public SceneEntityGroupInfo addGroupPropertyMap(final GroupPropertyMapEntry value) {
-      bitField0_ |= 0x00000004;
+      bitField0_ |= 0x00000008;
       groupPropertyMap.add(value);
       return this;
     }
@@ -187,78 +257,8 @@ public final class SceneEntityGroupInfoOuterClass {
      * @return this
      */
     public SceneEntityGroupInfo addAllGroupPropertyMap(final GroupPropertyMapEntry... values) {
-      bitField0_ |= 0x00000004;
+      bitField0_ |= 0x00000008;
       groupPropertyMap.addAll(values);
-      return this;
-    }
-
-    /**
-     * <code>repeated .SceneEntityInfo entity_list = 13;</code>
-     * @return whether the entityList field is set
-     */
-    public boolean hasEntityList() {
-      return (bitField0_ & 0x00000008) != 0;
-    }
-
-    /**
-     * <code>repeated .SceneEntityInfo entity_list = 13;</code>
-     * @return this
-     */
-    public SceneEntityGroupInfo clearEntityList() {
-      bitField0_ &= ~0x00000008;
-      entityList.clear();
-      return this;
-    }
-
-    /**
-     * <code>repeated .SceneEntityInfo entity_list = 13;</code>
-     *
-     * This method returns the internal storage object without modifying any has state.
-     * The returned object should not be modified and be treated as read-only.
-     *
-     * Use {@link #getMutableEntityList()} if you want to modify it.
-     *
-     * @return internal storage object for reading
-     */
-    public RepeatedMessage<SceneEntityInfoOuterClass.SceneEntityInfo> getEntityList() {
-      return entityList;
-    }
-
-    /**
-     * <code>repeated .SceneEntityInfo entity_list = 13;</code>
-     *
-     * This method returns the internal storage object and sets the corresponding
-     * has state. The returned object will become part of this message and its
-     * contents may be modified as long as the has state is not cleared.
-     *
-     * @return internal storage object for modifications
-     */
-    public RepeatedMessage<SceneEntityInfoOuterClass.SceneEntityInfo> getMutableEntityList() {
-      bitField0_ |= 0x00000008;
-      return entityList;
-    }
-
-    /**
-     * <code>repeated .SceneEntityInfo entity_list = 13;</code>
-     * @param value the entityList to add
-     * @return this
-     */
-    public SceneEntityGroupInfo addEntityList(
-        final SceneEntityInfoOuterClass.SceneEntityInfo value) {
-      bitField0_ |= 0x00000008;
-      entityList.add(value);
-      return this;
-    }
-
-    /**
-     * <code>repeated .SceneEntityInfo entity_list = 13;</code>
-     * @param values the entityList to add
-     * @return this
-     */
-    public SceneEntityGroupInfo addAllEntityList(
-        final SceneEntityInfoOuterClass.SceneEntityInfo... values) {
-      bitField0_ |= 0x00000008;
-      entityList.addAll(values);
       return this;
     }
 
@@ -267,10 +267,10 @@ public final class SceneEntityGroupInfoOuterClass {
       cachedSize = other.cachedSize;
       if ((bitField0_ | other.bitField0_) != 0) {
         bitField0_ = other.bitField0_;
-        groupId = other.groupId;
         state = other.state;
-        groupPropertyMap.copyFrom(other.groupPropertyMap);
+        groupId = other.groupId;
         entityList.copyFrom(other.entityList);
+        groupPropertyMap.copyFrom(other.groupPropertyMap);
       }
       return this;
     }
@@ -281,17 +281,17 @@ public final class SceneEntityGroupInfoOuterClass {
         return this;
       }
       cachedSize = -1;
-      if (other.hasGroupId()) {
-        setGroupId(other.groupId);
-      }
       if (other.hasState()) {
         setState(other.state);
       }
-      if (other.hasGroupPropertyMap()) {
-        getMutableGroupPropertyMap().addAll(other.groupPropertyMap);
+      if (other.hasGroupId()) {
+        setGroupId(other.groupId);
       }
       if (other.hasEntityList()) {
         getMutableEntityList().addAll(other.entityList);
+      }
+      if (other.hasGroupPropertyMap()) {
+        getMutableGroupPropertyMap().addAll(other.groupPropertyMap);
       }
       return this;
     }
@@ -303,10 +303,10 @@ public final class SceneEntityGroupInfoOuterClass {
       }
       cachedSize = -1;
       bitField0_ = 0;
-      groupId = 0;
       state = 0;
-      groupPropertyMap.clear();
+      groupId = 0;
       entityList.clear();
+      groupPropertyMap.clear();
       return this;
     }
 
@@ -317,8 +317,8 @@ public final class SceneEntityGroupInfoOuterClass {
       }
       cachedSize = -1;
       bitField0_ = 0;
-      groupPropertyMap.clearQuick();
       entityList.clearQuick();
+      groupPropertyMap.clearQuick();
       return this;
     }
 
@@ -332,32 +332,32 @@ public final class SceneEntityGroupInfoOuterClass {
       }
       SceneEntityGroupInfo other = (SceneEntityGroupInfo) o;
       return bitField0_ == other.bitField0_
-        && (!hasGroupId() || groupId == other.groupId)
         && (!hasState() || state == other.state)
-        && (!hasGroupPropertyMap() || groupPropertyMap.equals(other.groupPropertyMap))
-        && (!hasEntityList() || entityList.equals(other.entityList));
+        && (!hasGroupId() || groupId == other.groupId)
+        && (!hasEntityList() || entityList.equals(other.entityList))
+        && (!hasGroupPropertyMap() || groupPropertyMap.equals(other.groupPropertyMap));
     }
 
     @Override
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeRawByte((byte) 8);
-        output.writeUInt32NoTag(groupId);
+        output.writeRawByte((byte) 40);
+        output.writeUInt32NoTag(state);
       }
       if ((bitField0_ & 0x00000002) != 0) {
         output.writeRawByte((byte) 48);
-        output.writeUInt32NoTag(state);
+        output.writeUInt32NoTag(groupId);
       }
       if ((bitField0_ & 0x00000004) != 0) {
-        for (int i = 0; i < groupPropertyMap.length(); i++) {
-          output.writeRawByte((byte) 90);
-          output.writeMessageNoTag(groupPropertyMap.get(i));
+        for (int i = 0; i < entityList.length(); i++) {
+          output.writeRawByte((byte) 74);
+          output.writeMessageNoTag(entityList.get(i));
         }
       }
       if ((bitField0_ & 0x00000008) != 0) {
-        for (int i = 0; i < entityList.length(); i++) {
-          output.writeRawByte((byte) 106);
-          output.writeMessageNoTag(entityList.get(i));
+        for (int i = 0; i < groupPropertyMap.length(); i++) {
+          output.writeRawByte((byte) 90);
+          output.writeMessageNoTag(groupPropertyMap.get(i));
         }
       }
     }
@@ -366,16 +366,16 @@ public final class SceneEntityGroupInfoOuterClass {
     protected int computeSerializedSize() {
       int size = 0;
       if ((bitField0_ & 0x00000001) != 0) {
-        size += 1 + ProtoSink.computeUInt32SizeNoTag(groupId);
-      }
-      if ((bitField0_ & 0x00000002) != 0) {
         size += 1 + ProtoSink.computeUInt32SizeNoTag(state);
       }
+      if ((bitField0_ & 0x00000002) != 0) {
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(groupId);
+      }
       if ((bitField0_ & 0x00000004) != 0) {
-        size += (1 * groupPropertyMap.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(groupPropertyMap);
+        size += (1 * entityList.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(entityList);
       }
       if ((bitField0_ & 0x00000008) != 0) {
-        size += (1 * entityList.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(entityList);
+        size += (1 * groupPropertyMap.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(groupPropertyMap);
       }
       return size;
     }
@@ -387,9 +387,9 @@ public final class SceneEntityGroupInfoOuterClass {
       int tag = input.readTag();
       while (true) {
         switch (tag) {
-          case 8: {
-            // groupId
-            groupId = input.readUInt32();
+          case 40: {
+            // state
+            state = input.readUInt32();
             bitField0_ |= 0x00000001;
             tag = input.readTag();
             if (tag != 48) {
@@ -397,10 +397,18 @@ public final class SceneEntityGroupInfoOuterClass {
             }
           }
           case 48: {
-            // state
-            state = input.readUInt32();
+            // groupId
+            groupId = input.readUInt32();
             bitField0_ |= 0x00000002;
             tag = input.readTag();
+            if (tag != 74) {
+              break;
+            }
+          }
+          case 74: {
+            // entityList
+            tag = input.readRepeatedMessage(entityList, tag);
+            bitField0_ |= 0x00000004;
             if (tag != 90) {
               break;
             }
@@ -408,14 +416,6 @@ public final class SceneEntityGroupInfoOuterClass {
           case 90: {
             // groupPropertyMap
             tag = input.readRepeatedMessage(groupPropertyMap, tag);
-            bitField0_ |= 0x00000004;
-            if (tag != 106) {
-              break;
-            }
-          }
-          case 106: {
-            // entityList
-            tag = input.readRepeatedMessage(entityList, tag);
             bitField0_ |= 0x00000008;
             if (tag != 0) {
               break;
@@ -439,16 +439,16 @@ public final class SceneEntityGroupInfoOuterClass {
     public void writeTo(final JsonSink output) throws IOException {
       output.beginObject();
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeUInt32(FieldNames.groupId, groupId);
-      }
-      if ((bitField0_ & 0x00000002) != 0) {
         output.writeUInt32(FieldNames.state, state);
       }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeUInt32(FieldNames.groupId, groupId);
+      }
       if ((bitField0_ & 0x00000004) != 0) {
-        output.writeRepeatedMessage(FieldNames.groupPropertyMap, groupPropertyMap);
+        output.writeRepeatedMessage(FieldNames.entityList, entityList);
       }
       if ((bitField0_ & 0x00000008) != 0) {
-        output.writeRepeatedMessage(FieldNames.entityList, entityList);
+        output.writeRepeatedMessage(FieldNames.groupPropertyMap, groupPropertyMap);
       }
       output.endObject();
     }
@@ -460,11 +460,10 @@ public final class SceneEntityGroupInfoOuterClass {
       }
       while (!input.isAtEnd()) {
         switch (input.readFieldHash()) {
-          case 293428218:
-          case 506361563: {
-            if (input.isAtField(FieldNames.groupId)) {
+          case 109757585: {
+            if (input.isAtField(FieldNames.state)) {
               if (!input.trySkipNullValue()) {
-                groupId = input.readUInt32();
+                state = input.readUInt32();
                 bitField0_ |= 0x00000001;
               }
             } else {
@@ -472,23 +471,12 @@ public final class SceneEntityGroupInfoOuterClass {
             }
             break;
           }
-          case 109757585: {
-            if (input.isAtField(FieldNames.state)) {
+          case 293428218:
+          case 506361563: {
+            if (input.isAtField(FieldNames.groupId)) {
               if (!input.trySkipNullValue()) {
-                state = input.readUInt32();
+                groupId = input.readUInt32();
                 bitField0_ |= 0x00000002;
-              }
-            } else {
-              input.skipUnknownField();
-            }
-            break;
-          }
-          case -931201208:
-          case 33749426: {
-            if (input.isAtField(FieldNames.groupPropertyMap)) {
-              if (!input.trySkipNullValue()) {
-                input.readRepeatedMessage(groupPropertyMap);
-                bitField0_ |= 0x00000004;
               }
             } else {
               input.skipUnknownField();
@@ -500,6 +488,18 @@ public final class SceneEntityGroupInfoOuterClass {
             if (input.isAtField(FieldNames.entityList)) {
               if (!input.trySkipNullValue()) {
                 input.readRepeatedMessage(entityList);
+                bitField0_ |= 0x00000004;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case -931201208:
+          case 33749426: {
+            if (input.isAtField(FieldNames.groupPropertyMap)) {
+              if (!input.trySkipNullValue()) {
+                input.readRepeatedMessage(groupPropertyMap);
                 bitField0_ |= 0x00000008;
               }
             } else {
@@ -914,13 +914,13 @@ public final class SceneEntityGroupInfoOuterClass {
      * Contains name constants used for serializing JSON
      */
     static class FieldNames {
-      static final FieldName groupId = FieldName.forField("groupId", "group_id");
-
       static final FieldName state = FieldName.forField("state");
 
-      static final FieldName groupPropertyMap = FieldName.forField("groupPropertyMap", "group_property_map");
+      static final FieldName groupId = FieldName.forField("groupId", "group_id");
 
       static final FieldName entityList = FieldName.forField("entityList", "entity_list");
+
+      static final FieldName groupPropertyMap = FieldName.forField("groupPropertyMap", "group_property_map");
     }
   }
 }

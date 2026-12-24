@@ -20,12 +20,12 @@ public final class SyncLineupNotifyOuterClass {
     private static final long serialVersionUID = 0L;
 
     /**
-     * <code>optional .LineupInfo lineup = 6;</code>
+     * <code>optional .LineupInfo lineup = 10;</code>
      */
     private final LineupInfoOuterClass.LineupInfo lineup = LineupInfoOuterClass.LineupInfo.newInstance();
 
     /**
-     * <code>repeated .SyncLineupReason reason_list = 9 [packed = true];</code>
+     * <code>repeated .SyncLineupReason reason_list = 14 [packed = true];</code>
      */
     private final RepeatedEnum<SyncLineupReasonOuterClass.SyncLineupReason> reasonList = RepeatedEnum.newEmptyInstance(SyncLineupReasonOuterClass.SyncLineupReason.converter());
 
@@ -40,7 +40,7 @@ public final class SyncLineupNotifyOuterClass {
     }
 
     /**
-     * <code>optional .LineupInfo lineup = 6;</code>
+     * <code>optional .LineupInfo lineup = 10;</code>
      * @return whether the lineup field is set
      */
     public boolean hasLineup() {
@@ -48,7 +48,7 @@ public final class SyncLineupNotifyOuterClass {
     }
 
     /**
-     * <code>optional .LineupInfo lineup = 6;</code>
+     * <code>optional .LineupInfo lineup = 10;</code>
      * @return this
      */
     public SyncLineupNotify clearLineup() {
@@ -58,7 +58,7 @@ public final class SyncLineupNotifyOuterClass {
     }
 
     /**
-     * <code>optional .LineupInfo lineup = 6;</code>
+     * <code>optional .LineupInfo lineup = 10;</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -72,7 +72,7 @@ public final class SyncLineupNotifyOuterClass {
     }
 
     /**
-     * <code>optional .LineupInfo lineup = 6;</code>
+     * <code>optional .LineupInfo lineup = 10;</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -86,7 +86,7 @@ public final class SyncLineupNotifyOuterClass {
     }
 
     /**
-     * <code>optional .LineupInfo lineup = 6;</code>
+     * <code>optional .LineupInfo lineup = 10;</code>
      * @param value the lineup to set
      * @return this
      */
@@ -97,7 +97,7 @@ public final class SyncLineupNotifyOuterClass {
     }
 
     /**
-     * <code>repeated .SyncLineupReason reason_list = 9 [packed = true];</code>
+     * <code>repeated .SyncLineupReason reason_list = 14 [packed = true];</code>
      * @return whether the reasonList field is set
      */
     public boolean hasReasonList() {
@@ -105,7 +105,7 @@ public final class SyncLineupNotifyOuterClass {
     }
 
     /**
-     * <code>repeated .SyncLineupReason reason_list = 9 [packed = true];</code>
+     * <code>repeated .SyncLineupReason reason_list = 14 [packed = true];</code>
      * @return this
      */
     public SyncLineupNotify clearReasonList() {
@@ -115,7 +115,7 @@ public final class SyncLineupNotifyOuterClass {
     }
 
     /**
-     * <code>repeated .SyncLineupReason reason_list = 9 [packed = true];</code>
+     * <code>repeated .SyncLineupReason reason_list = 14 [packed = true];</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -129,7 +129,7 @@ public final class SyncLineupNotifyOuterClass {
     }
 
     /**
-     * <code>repeated .SyncLineupReason reason_list = 9 [packed = true];</code>
+     * <code>repeated .SyncLineupReason reason_list = 14 [packed = true];</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -143,7 +143,7 @@ public final class SyncLineupNotifyOuterClass {
     }
 
     /**
-     * <code>repeated .SyncLineupReason reason_list = 9 [packed = true];</code>
+     * <code>repeated .SyncLineupReason reason_list = 14 [packed = true];</code>
      * @param value the reasonList to add
      * @return this
      */
@@ -154,7 +154,7 @@ public final class SyncLineupNotifyOuterClass {
     }
 
     /**
-     * <code>repeated .SyncLineupReason reason_list = 9 [packed = true];</code>
+     * <code>repeated .SyncLineupReason reason_list = 14 [packed = true];</code>
      * @param values the reasonList to add
      * @return this
      */
@@ -232,11 +232,11 @@ public final class SyncLineupNotifyOuterClass {
     @Override
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeRawByte((byte) 50);
+        output.writeRawByte((byte) 82);
         output.writeMessageNoTag(lineup);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        output.writeRawByte((byte) 74);
+        output.writeRawByte((byte) 114);
         output.writePackedEnumNoTag(reasonList);
       }
     }
@@ -261,16 +261,16 @@ public final class SyncLineupNotifyOuterClass {
       int tag = input.readTag();
       while (true) {
         switch (tag) {
-          case 50: {
+          case 82: {
             // lineup
             input.readMessage(lineup);
             bitField0_ |= 0x00000001;
             tag = input.readTag();
-            if (tag != 74) {
+            if (tag != 114) {
               break;
             }
           }
-          case 74: {
+          case 114: {
             // reasonList [packed=true]
             input.readPackedEnum(reasonList, tag);
             bitField0_ |= 0x00000002;
@@ -289,7 +289,7 @@ public final class SyncLineupNotifyOuterClass {
             tag = input.readTag();
             break;
           }
-          case 72: {
+          case 112: {
             // reasonList [packed=false]
             tag = input.readRepeatedEnum(reasonList, tag);
             bitField0_ |= 0x00000002;

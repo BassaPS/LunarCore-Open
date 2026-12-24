@@ -21,24 +21,19 @@ public final class PeakProtocol4752 {
     private static final long serialVersionUID = 0L;
 
     /**
-     * <code>optional uint32 peak_id = 11;</code>
-     */
-    private int peakId;
-
-    /**
-     * <code>optional uint32 cycles_used = 14;</code>
+     * <code>optional uint32 cycles_used = 3;</code>
      */
     private int cyclesUsed;
 
     /**
-     * <code>optional bool has_passed = 1;</code>
+     * <code>optional uint32 peak_id = 9;</code>
      */
-    private boolean hasPassed;
+    private int peakId;
 
     /**
-     * <code>repeated uint32 finished_target_list = 10;</code>
+     * <code>optional bool has_passed = 10;</code>
      */
-    private final RepeatedInt finishedTargetList = RepeatedInt.newEmptyInstance();
+    private boolean hasPassed;
 
     /**
      * <code>repeated uint32 peak_avatar_id_list = 12;</code>
@@ -46,7 +41,12 @@ public final class PeakProtocol4752 {
     private final RepeatedInt peakAvatarIdList = RepeatedInt.newEmptyInstance();
 
     /**
-     * <code>repeated .lunar.peak4752.ChallengePeakBuild peak_build_list = 5;</code>
+     * <code>repeated uint32 finished_target_list = 14;</code>
+     */
+    private final RepeatedInt finishedTargetList = RepeatedInt.newEmptyInstance();
+
+    /**
+     * <code>repeated .lunar.peak4752.ChallengePeakBuild peak_build_list = 15;</code>
      */
     private final RepeatedMessage<ChallengePeakBuild> peakBuildList = RepeatedMessage.newEmptyInstance(ChallengePeakBuild.getFactory());
 
@@ -61,62 +61,25 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 peak_id = 11;</code>
-     * @return whether the peakId field is set
+     * <code>optional uint32 cycles_used = 3;</code>
+     * @return whether the cyclesUsed field is set
      */
-    public boolean hasPeakId() {
+    public boolean hasCyclesUsed() {
       return (bitField0_ & 0x00000001) != 0;
     }
 
     /**
-     * <code>optional uint32 peak_id = 11;</code>
-     * @return this
-     */
-    public ChallengePeak clearPeakId() {
-      bitField0_ &= ~0x00000001;
-      peakId = 0;
-      return this;
-    }
-
-    /**
-     * <code>optional uint32 peak_id = 11;</code>
-     * @return the peakId
-     */
-    public int getPeakId() {
-      return peakId;
-    }
-
-    /**
-     * <code>optional uint32 peak_id = 11;</code>
-     * @param value the peakId to set
-     * @return this
-     */
-    public ChallengePeak setPeakId(final int value) {
-      bitField0_ |= 0x00000001;
-      peakId = value;
-      return this;
-    }
-
-    /**
-     * <code>optional uint32 cycles_used = 14;</code>
-     * @return whether the cyclesUsed field is set
-     */
-    public boolean hasCyclesUsed() {
-      return (bitField0_ & 0x00000002) != 0;
-    }
-
-    /**
-     * <code>optional uint32 cycles_used = 14;</code>
+     * <code>optional uint32 cycles_used = 3;</code>
      * @return this
      */
     public ChallengePeak clearCyclesUsed() {
-      bitField0_ &= ~0x00000002;
+      bitField0_ &= ~0x00000001;
       cyclesUsed = 0;
       return this;
     }
 
     /**
-     * <code>optional uint32 cycles_used = 14;</code>
+     * <code>optional uint32 cycles_used = 3;</code>
      * @return the cyclesUsed
      */
     public int getCyclesUsed() {
@@ -124,18 +87,55 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 cycles_used = 14;</code>
+     * <code>optional uint32 cycles_used = 3;</code>
      * @param value the cyclesUsed to set
      * @return this
      */
     public ChallengePeak setCyclesUsed(final int value) {
-      bitField0_ |= 0x00000002;
+      bitField0_ |= 0x00000001;
       cyclesUsed = value;
       return this;
     }
 
     /**
-     * <code>optional bool has_passed = 1;</code>
+     * <code>optional uint32 peak_id = 9;</code>
+     * @return whether the peakId field is set
+     */
+    public boolean hasPeakId() {
+      return (bitField0_ & 0x00000002) != 0;
+    }
+
+    /**
+     * <code>optional uint32 peak_id = 9;</code>
+     * @return this
+     */
+    public ChallengePeak clearPeakId() {
+      bitField0_ &= ~0x00000002;
+      peakId = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 peak_id = 9;</code>
+     * @return the peakId
+     */
+    public int getPeakId() {
+      return peakId;
+    }
+
+    /**
+     * <code>optional uint32 peak_id = 9;</code>
+     * @param value the peakId to set
+     * @return this
+     */
+    public ChallengePeak setPeakId(final int value) {
+      bitField0_ |= 0x00000002;
+      peakId = value;
+      return this;
+    }
+
+    /**
+     * <code>optional bool has_passed = 10;</code>
      * @return whether the hasPassed field is set
      */
     public boolean hasHasPassed() {
@@ -143,7 +143,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional bool has_passed = 1;</code>
+     * <code>optional bool has_passed = 10;</code>
      * @return this
      */
     public ChallengePeak clearHasPassed() {
@@ -153,7 +153,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional bool has_passed = 1;</code>
+     * <code>optional bool has_passed = 10;</code>
      * @return the hasPassed
      */
     public boolean getHasPassed() {
@@ -161,7 +161,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional bool has_passed = 1;</code>
+     * <code>optional bool has_passed = 10;</code>
      * @param value the hasPassed to set
      * @return this
      */
@@ -172,79 +172,11 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated uint32 finished_target_list = 10;</code>
-     * @return whether the finishedTargetList field is set
-     */
-    public boolean hasFinishedTargetList() {
-      return (bitField0_ & 0x00000008) != 0;
-    }
-
-    /**
-     * <code>repeated uint32 finished_target_list = 10;</code>
-     * @return this
-     */
-    public ChallengePeak clearFinishedTargetList() {
-      bitField0_ &= ~0x00000008;
-      finishedTargetList.clear();
-      return this;
-    }
-
-    /**
-     * <code>repeated uint32 finished_target_list = 10;</code>
-     *
-     * This method returns the internal storage object without modifying any has state.
-     * The returned object should not be modified and be treated as read-only.
-     *
-     * Use {@link #getMutableFinishedTargetList()} if you want to modify it.
-     *
-     * @return internal storage object for reading
-     */
-    public RepeatedInt getFinishedTargetList() {
-      return finishedTargetList;
-    }
-
-    /**
-     * <code>repeated uint32 finished_target_list = 10;</code>
-     *
-     * This method returns the internal storage object and sets the corresponding
-     * has state. The returned object will become part of this message and its
-     * contents may be modified as long as the has state is not cleared.
-     *
-     * @return internal storage object for modifications
-     */
-    public RepeatedInt getMutableFinishedTargetList() {
-      bitField0_ |= 0x00000008;
-      return finishedTargetList;
-    }
-
-    /**
-     * <code>repeated uint32 finished_target_list = 10;</code>
-     * @param value the finishedTargetList to add
-     * @return this
-     */
-    public ChallengePeak addFinishedTargetList(final int value) {
-      bitField0_ |= 0x00000008;
-      finishedTargetList.add(value);
-      return this;
-    }
-
-    /**
-     * <code>repeated uint32 finished_target_list = 10;</code>
-     * @param values the finishedTargetList to add
-     * @return this
-     */
-    public ChallengePeak addAllFinishedTargetList(final int... values) {
-      bitField0_ |= 0x00000008;
-      finishedTargetList.addAll(values);
-      return this;
-    }
-
-    /**
      * <code>repeated uint32 peak_avatar_id_list = 12;</code>
      * @return whether the peakAvatarIdList field is set
      */
     public boolean hasPeakAvatarIdList() {
-      return (bitField0_ & 0x00000010) != 0;
+      return (bitField0_ & 0x00000008) != 0;
     }
 
     /**
@@ -252,7 +184,7 @@ public final class PeakProtocol4752 {
      * @return this
      */
     public ChallengePeak clearPeakAvatarIdList() {
-      bitField0_ &= ~0x00000010;
+      bitField0_ &= ~0x00000008;
       peakAvatarIdList.clear();
       return this;
     }
@@ -281,7 +213,7 @@ public final class PeakProtocol4752 {
      * @return internal storage object for modifications
      */
     public RepeatedInt getMutablePeakAvatarIdList() {
-      bitField0_ |= 0x00000010;
+      bitField0_ |= 0x00000008;
       return peakAvatarIdList;
     }
 
@@ -291,7 +223,7 @@ public final class PeakProtocol4752 {
      * @return this
      */
     public ChallengePeak addPeakAvatarIdList(final int value) {
-      bitField0_ |= 0x00000010;
+      bitField0_ |= 0x00000008;
       peakAvatarIdList.add(value);
       return this;
     }
@@ -302,13 +234,81 @@ public final class PeakProtocol4752 {
      * @return this
      */
     public ChallengePeak addAllPeakAvatarIdList(final int... values) {
-      bitField0_ |= 0x00000010;
+      bitField0_ |= 0x00000008;
       peakAvatarIdList.addAll(values);
       return this;
     }
 
     /**
-     * <code>repeated .lunar.peak4752.ChallengePeakBuild peak_build_list = 5;</code>
+     * <code>repeated uint32 finished_target_list = 14;</code>
+     * @return whether the finishedTargetList field is set
+     */
+    public boolean hasFinishedTargetList() {
+      return (bitField0_ & 0x00000010) != 0;
+    }
+
+    /**
+     * <code>repeated uint32 finished_target_list = 14;</code>
+     * @return this
+     */
+    public ChallengePeak clearFinishedTargetList() {
+      bitField0_ &= ~0x00000010;
+      finishedTargetList.clear();
+      return this;
+    }
+
+    /**
+     * <code>repeated uint32 finished_target_list = 14;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableFinishedTargetList()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedInt getFinishedTargetList() {
+      return finishedTargetList;
+    }
+
+    /**
+     * <code>repeated uint32 finished_target_list = 14;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedInt getMutableFinishedTargetList() {
+      bitField0_ |= 0x00000010;
+      return finishedTargetList;
+    }
+
+    /**
+     * <code>repeated uint32 finished_target_list = 14;</code>
+     * @param value the finishedTargetList to add
+     * @return this
+     */
+    public ChallengePeak addFinishedTargetList(final int value) {
+      bitField0_ |= 0x00000010;
+      finishedTargetList.add(value);
+      return this;
+    }
+
+    /**
+     * <code>repeated uint32 finished_target_list = 14;</code>
+     * @param values the finishedTargetList to add
+     * @return this
+     */
+    public ChallengePeak addAllFinishedTargetList(final int... values) {
+      bitField0_ |= 0x00000010;
+      finishedTargetList.addAll(values);
+      return this;
+    }
+
+    /**
+     * <code>repeated .lunar.peak4752.ChallengePeakBuild peak_build_list = 15;</code>
      * @return whether the peakBuildList field is set
      */
     public boolean hasPeakBuildList() {
@@ -316,7 +316,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated .lunar.peak4752.ChallengePeakBuild peak_build_list = 5;</code>
+     * <code>repeated .lunar.peak4752.ChallengePeakBuild peak_build_list = 15;</code>
      * @return this
      */
     public ChallengePeak clearPeakBuildList() {
@@ -326,7 +326,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated .lunar.peak4752.ChallengePeakBuild peak_build_list = 5;</code>
+     * <code>repeated .lunar.peak4752.ChallengePeakBuild peak_build_list = 15;</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -340,7 +340,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated .lunar.peak4752.ChallengePeakBuild peak_build_list = 5;</code>
+     * <code>repeated .lunar.peak4752.ChallengePeakBuild peak_build_list = 15;</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -354,7 +354,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated .lunar.peak4752.ChallengePeakBuild peak_build_list = 5;</code>
+     * <code>repeated .lunar.peak4752.ChallengePeakBuild peak_build_list = 15;</code>
      * @param value the peakBuildList to add
      * @return this
      */
@@ -365,7 +365,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated .lunar.peak4752.ChallengePeakBuild peak_build_list = 5;</code>
+     * <code>repeated .lunar.peak4752.ChallengePeakBuild peak_build_list = 15;</code>
      * @param values the peakBuildList to add
      * @return this
      */
@@ -380,11 +380,11 @@ public final class PeakProtocol4752 {
       cachedSize = other.cachedSize;
       if ((bitField0_ | other.bitField0_) != 0) {
         bitField0_ = other.bitField0_;
-        peakId = other.peakId;
         cyclesUsed = other.cyclesUsed;
+        peakId = other.peakId;
         hasPassed = other.hasPassed;
-        finishedTargetList.copyFrom(other.finishedTargetList);
         peakAvatarIdList.copyFrom(other.peakAvatarIdList);
+        finishedTargetList.copyFrom(other.finishedTargetList);
         peakBuildList.copyFrom(other.peakBuildList);
       }
       return this;
@@ -396,20 +396,20 @@ public final class PeakProtocol4752 {
         return this;
       }
       cachedSize = -1;
-      if (other.hasPeakId()) {
-        setPeakId(other.peakId);
-      }
       if (other.hasCyclesUsed()) {
         setCyclesUsed(other.cyclesUsed);
+      }
+      if (other.hasPeakId()) {
+        setPeakId(other.peakId);
       }
       if (other.hasHasPassed()) {
         setHasPassed(other.hasPassed);
       }
-      if (other.hasFinishedTargetList()) {
-        getMutableFinishedTargetList().addAll(other.finishedTargetList);
-      }
       if (other.hasPeakAvatarIdList()) {
         getMutablePeakAvatarIdList().addAll(other.peakAvatarIdList);
+      }
+      if (other.hasFinishedTargetList()) {
+        getMutableFinishedTargetList().addAll(other.finishedTargetList);
       }
       if (other.hasPeakBuildList()) {
         getMutablePeakBuildList().addAll(other.peakBuildList);
@@ -424,11 +424,11 @@ public final class PeakProtocol4752 {
       }
       cachedSize = -1;
       bitField0_ = 0;
-      peakId = 0;
       cyclesUsed = 0;
+      peakId = 0;
       hasPassed = false;
-      finishedTargetList.clear();
       peakAvatarIdList.clear();
+      finishedTargetList.clear();
       peakBuildList.clear();
       return this;
     }
@@ -440,8 +440,8 @@ public final class PeakProtocol4752 {
       }
       cachedSize = -1;
       bitField0_ = 0;
-      finishedTargetList.clear();
       peakAvatarIdList.clear();
+      finishedTargetList.clear();
       peakBuildList.clearQuick();
       return this;
     }
@@ -456,43 +456,43 @@ public final class PeakProtocol4752 {
       }
       ChallengePeak other = (ChallengePeak) o;
       return bitField0_ == other.bitField0_
-        && (!hasPeakId() || peakId == other.peakId)
         && (!hasCyclesUsed() || cyclesUsed == other.cyclesUsed)
+        && (!hasPeakId() || peakId == other.peakId)
         && (!hasHasPassed() || hasPassed == other.hasPassed)
-        && (!hasFinishedTargetList() || finishedTargetList.equals(other.finishedTargetList))
         && (!hasPeakAvatarIdList() || peakAvatarIdList.equals(other.peakAvatarIdList))
+        && (!hasFinishedTargetList() || finishedTargetList.equals(other.finishedTargetList))
         && (!hasPeakBuildList() || peakBuildList.equals(other.peakBuildList));
     }
 
     @Override
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeRawByte((byte) 88);
-        output.writeUInt32NoTag(peakId);
-      }
-      if ((bitField0_ & 0x00000002) != 0) {
-        output.writeRawByte((byte) 112);
+        output.writeRawByte((byte) 24);
         output.writeUInt32NoTag(cyclesUsed);
       }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeRawByte((byte) 72);
+        output.writeUInt32NoTag(peakId);
+      }
       if ((bitField0_ & 0x00000004) != 0) {
-        output.writeRawByte((byte) 8);
+        output.writeRawByte((byte) 80);
         output.writeBoolNoTag(hasPassed);
       }
       if ((bitField0_ & 0x00000008) != 0) {
-        for (int i = 0; i < finishedTargetList.length(); i++) {
-          output.writeRawByte((byte) 80);
-          output.writeUInt32NoTag(finishedTargetList.array()[i]);
-        }
-      }
-      if ((bitField0_ & 0x00000010) != 0) {
         for (int i = 0; i < peakAvatarIdList.length(); i++) {
           output.writeRawByte((byte) 96);
           output.writeUInt32NoTag(peakAvatarIdList.array()[i]);
         }
       }
+      if ((bitField0_ & 0x00000010) != 0) {
+        for (int i = 0; i < finishedTargetList.length(); i++) {
+          output.writeRawByte((byte) 112);
+          output.writeUInt32NoTag(finishedTargetList.array()[i]);
+        }
+      }
       if ((bitField0_ & 0x00000020) != 0) {
         for (int i = 0; i < peakBuildList.length(); i++) {
-          output.writeRawByte((byte) 42);
+          output.writeRawByte((byte) 122);
           output.writeMessageNoTag(peakBuildList.get(i));
         }
       }
@@ -502,19 +502,19 @@ public final class PeakProtocol4752 {
     protected int computeSerializedSize() {
       int size = 0;
       if ((bitField0_ & 0x00000001) != 0) {
-        size += 1 + ProtoSink.computeUInt32SizeNoTag(peakId);
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(cyclesUsed);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        size += 1 + ProtoSink.computeUInt32SizeNoTag(cyclesUsed);
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(peakId);
       }
       if ((bitField0_ & 0x00000004) != 0) {
         size += 2;
       }
       if ((bitField0_ & 0x00000008) != 0) {
-        size += (1 * finishedTargetList.length()) + ProtoSink.computeRepeatedUInt32SizeNoTag(finishedTargetList);
+        size += (1 * peakAvatarIdList.length()) + ProtoSink.computeRepeatedUInt32SizeNoTag(peakAvatarIdList);
       }
       if ((bitField0_ & 0x00000010) != 0) {
-        size += (1 * peakAvatarIdList.length()) + ProtoSink.computeRepeatedUInt32SizeNoTag(peakAvatarIdList);
+        size += (1 * finishedTargetList.length()) + ProtoSink.computeRepeatedUInt32SizeNoTag(finishedTargetList);
       }
       if ((bitField0_ & 0x00000020) != 0) {
         size += (1 * peakBuildList.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(peakBuildList);
@@ -529,37 +529,28 @@ public final class PeakProtocol4752 {
       int tag = input.readTag();
       while (true) {
         switch (tag) {
-          case 88: {
-            // peakId
-            peakId = input.readUInt32();
-            bitField0_ |= 0x00000001;
-            tag = input.readTag();
-            if (tag != 112) {
-              break;
-            }
-          }
-          case 112: {
+          case 24: {
             // cyclesUsed
             cyclesUsed = input.readUInt32();
-            bitField0_ |= 0x00000002;
+            bitField0_ |= 0x00000001;
             tag = input.readTag();
-            if (tag != 8) {
+            if (tag != 72) {
               break;
             }
           }
-          case 8: {
+          case 72: {
+            // peakId
+            peakId = input.readUInt32();
+            bitField0_ |= 0x00000002;
+            tag = input.readTag();
+            if (tag != 80) {
+              break;
+            }
+          }
+          case 80: {
             // hasPassed
             hasPassed = input.readBool();
             bitField0_ |= 0x00000004;
-            tag = input.readTag();
-            if (tag != 82) {
-              break;
-            }
-          }
-          case 82: {
-            // finishedTargetList [packed=true]
-            input.readPackedUInt32(finishedTargetList, tag);
-            bitField0_ |= 0x00000008;
             tag = input.readTag();
             if (tag != 98) {
               break;
@@ -568,13 +559,22 @@ public final class PeakProtocol4752 {
           case 98: {
             // peakAvatarIdList [packed=true]
             input.readPackedUInt32(peakAvatarIdList, tag);
-            bitField0_ |= 0x00000010;
+            bitField0_ |= 0x00000008;
             tag = input.readTag();
-            if (tag != 42) {
+            if (tag != 114) {
               break;
             }
           }
-          case 42: {
+          case 114: {
+            // finishedTargetList [packed=true]
+            input.readPackedUInt32(finishedTargetList, tag);
+            bitField0_ |= 0x00000010;
+            tag = input.readTag();
+            if (tag != 122) {
+              break;
+            }
+          }
+          case 122: {
             // peakBuildList
             tag = input.readRepeatedMessage(peakBuildList, tag);
             bitField0_ |= 0x00000020;
@@ -592,15 +592,15 @@ public final class PeakProtocol4752 {
             tag = input.readTag();
             break;
           }
-          case 80: {
-            // finishedTargetList [packed=false]
-            tag = input.readRepeatedUInt32(finishedTargetList, tag);
-            bitField0_ |= 0x00000008;
-            break;
-          }
           case 96: {
             // peakAvatarIdList [packed=false]
             tag = input.readRepeatedUInt32(peakAvatarIdList, tag);
+            bitField0_ |= 0x00000008;
+            break;
+          }
+          case 112: {
+            // finishedTargetList [packed=false]
+            tag = input.readRepeatedUInt32(finishedTargetList, tag);
             bitField0_ |= 0x00000010;
             break;
           }
@@ -612,19 +612,19 @@ public final class PeakProtocol4752 {
     public void writeTo(final JsonSink output) throws IOException {
       output.beginObject();
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeUInt32(FieldNames.peakId, peakId);
+        output.writeUInt32(FieldNames.cyclesUsed, cyclesUsed);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        output.writeUInt32(FieldNames.cyclesUsed, cyclesUsed);
+        output.writeUInt32(FieldNames.peakId, peakId);
       }
       if ((bitField0_ & 0x00000004) != 0) {
         output.writeBool(FieldNames.hasPassed, hasPassed);
       }
       if ((bitField0_ & 0x00000008) != 0) {
-        output.writeRepeatedUInt32(FieldNames.finishedTargetList, finishedTargetList);
+        output.writeRepeatedUInt32(FieldNames.peakAvatarIdList, peakAvatarIdList);
       }
       if ((bitField0_ & 0x00000010) != 0) {
-        output.writeRepeatedUInt32(FieldNames.peakAvatarIdList, peakAvatarIdList);
+        output.writeRepeatedUInt32(FieldNames.finishedTargetList, finishedTargetList);
       }
       if ((bitField0_ & 0x00000020) != 0) {
         output.writeRepeatedMessage(FieldNames.peakBuildList, peakBuildList);
@@ -639,11 +639,11 @@ public final class PeakProtocol4752 {
       }
       while (!input.isAtEnd()) {
         switch (input.readFieldHash()) {
-          case -992231846:
-          case -694394757: {
-            if (input.isAtField(FieldNames.peakId)) {
+          case -1127549526:
+          case -584988561: {
+            if (input.isAtField(FieldNames.cyclesUsed)) {
               if (!input.trySkipNullValue()) {
-                peakId = input.readUInt32();
+                cyclesUsed = input.readUInt32();
                 bitField0_ |= 0x00000001;
               }
             } else {
@@ -651,11 +651,11 @@ public final class PeakProtocol4752 {
             }
             break;
           }
-          case -1127549526:
-          case -584988561: {
-            if (input.isAtField(FieldNames.cyclesUsed)) {
+          case -992231846:
+          case -694394757: {
+            if (input.isAtField(FieldNames.peakId)) {
               if (!input.trySkipNullValue()) {
-                cyclesUsed = input.readUInt32();
+                peakId = input.readUInt32();
                 bitField0_ |= 0x00000002;
               }
             } else {
@@ -675,11 +675,11 @@ public final class PeakProtocol4752 {
             }
             break;
           }
-          case 1368366049:
-          case -1380299201: {
-            if (input.isAtField(FieldNames.finishedTargetList)) {
+          case 714744209:
+          case 630626236: {
+            if (input.isAtField(FieldNames.peakAvatarIdList)) {
               if (!input.trySkipNullValue()) {
-                input.readRepeatedUInt32(finishedTargetList);
+                input.readRepeatedUInt32(peakAvatarIdList);
                 bitField0_ |= 0x00000008;
               }
             } else {
@@ -687,11 +687,11 @@ public final class PeakProtocol4752 {
             }
             break;
           }
-          case 714744209:
-          case 630626236: {
-            if (input.isAtField(FieldNames.peakAvatarIdList)) {
+          case 1368366049:
+          case -1380299201: {
+            if (input.isAtField(FieldNames.finishedTargetList)) {
               if (!input.trySkipNullValue()) {
-                input.readRepeatedUInt32(peakAvatarIdList);
+                input.readRepeatedUInt32(finishedTargetList);
                 bitField0_ |= 0x00000010;
               }
             } else {
@@ -763,15 +763,15 @@ public final class PeakProtocol4752 {
      * Contains name constants used for serializing JSON
      */
     static class FieldNames {
-      static final FieldName peakId = FieldName.forField("peakId", "peak_id");
-
       static final FieldName cyclesUsed = FieldName.forField("cyclesUsed", "cycles_used");
+
+      static final FieldName peakId = FieldName.forField("peakId", "peak_id");
 
       static final FieldName hasPassed = FieldName.forField("hasPassed", "has_passed");
 
-      static final FieldName finishedTargetList = FieldName.forField("finishedTargetList", "finished_target_list");
-
       static final FieldName peakAvatarIdList = FieldName.forField("peakAvatarIdList", "peak_avatar_id_list");
+
+      static final FieldName finishedTargetList = FieldName.forField("finishedTargetList", "finished_target_list");
 
       static final FieldName peakBuildList = FieldName.forField("peakBuildList", "peak_build_list");
     }
@@ -784,22 +784,22 @@ public final class PeakProtocol4752 {
     private static final long serialVersionUID = 0L;
 
     /**
-     * <code>optional uint32 peak_id = 3;</code>
-     */
-    private int peakId;
-
-    /**
-     * <code>optional uint32 cycles_used = 10;</code>
+     * <code>optional uint32 cycles_used = 9;</code>
      */
     private int cyclesUsed;
 
     /**
-     * <code>repeated uint32 finished_target_list = 9;</code>
+     * <code>optional uint32 peak_id = 13;</code>
+     */
+    private int peakId;
+
+    /**
+     * <code>repeated uint32 finished_target_list = 14;</code>
      */
     private final RepeatedInt finishedTargetList = RepeatedInt.newEmptyInstance();
 
     /**
-     * <code>repeated .lunar.peak4752.ChallengePeakRecordAvatar peak_avatar_id_list = 12;</code>
+     * <code>repeated .lunar.peak4752.ChallengePeakRecordAvatar peak_avatar_id_list = 10;</code>
      */
     private final RepeatedMessage<ChallengePeakRecordAvatar> peakAvatarIdList = RepeatedMessage.newEmptyInstance(ChallengePeakRecordAvatar.getFactory());
 
@@ -814,62 +814,25 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 peak_id = 3;</code>
-     * @return whether the peakId field is set
+     * <code>optional uint32 cycles_used = 9;</code>
+     * @return whether the cyclesUsed field is set
      */
-    public boolean hasPeakId() {
+    public boolean hasCyclesUsed() {
       return (bitField0_ & 0x00000001) != 0;
     }
 
     /**
-     * <code>optional uint32 peak_id = 3;</code>
-     * @return this
-     */
-    public ChallengePeakBestRecord clearPeakId() {
-      bitField0_ &= ~0x00000001;
-      peakId = 0;
-      return this;
-    }
-
-    /**
-     * <code>optional uint32 peak_id = 3;</code>
-     * @return the peakId
-     */
-    public int getPeakId() {
-      return peakId;
-    }
-
-    /**
-     * <code>optional uint32 peak_id = 3;</code>
-     * @param value the peakId to set
-     * @return this
-     */
-    public ChallengePeakBestRecord setPeakId(final int value) {
-      bitField0_ |= 0x00000001;
-      peakId = value;
-      return this;
-    }
-
-    /**
-     * <code>optional uint32 cycles_used = 10;</code>
-     * @return whether the cyclesUsed field is set
-     */
-    public boolean hasCyclesUsed() {
-      return (bitField0_ & 0x00000002) != 0;
-    }
-
-    /**
-     * <code>optional uint32 cycles_used = 10;</code>
+     * <code>optional uint32 cycles_used = 9;</code>
      * @return this
      */
     public ChallengePeakBestRecord clearCyclesUsed() {
-      bitField0_ &= ~0x00000002;
+      bitField0_ &= ~0x00000001;
       cyclesUsed = 0;
       return this;
     }
 
     /**
-     * <code>optional uint32 cycles_used = 10;</code>
+     * <code>optional uint32 cycles_used = 9;</code>
      * @return the cyclesUsed
      */
     public int getCyclesUsed() {
@@ -877,18 +840,55 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 cycles_used = 10;</code>
+     * <code>optional uint32 cycles_used = 9;</code>
      * @param value the cyclesUsed to set
      * @return this
      */
     public ChallengePeakBestRecord setCyclesUsed(final int value) {
-      bitField0_ |= 0x00000002;
+      bitField0_ |= 0x00000001;
       cyclesUsed = value;
       return this;
     }
 
     /**
-     * <code>repeated uint32 finished_target_list = 9;</code>
+     * <code>optional uint32 peak_id = 13;</code>
+     * @return whether the peakId field is set
+     */
+    public boolean hasPeakId() {
+      return (bitField0_ & 0x00000002) != 0;
+    }
+
+    /**
+     * <code>optional uint32 peak_id = 13;</code>
+     * @return this
+     */
+    public ChallengePeakBestRecord clearPeakId() {
+      bitField0_ &= ~0x00000002;
+      peakId = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 peak_id = 13;</code>
+     * @return the peakId
+     */
+    public int getPeakId() {
+      return peakId;
+    }
+
+    /**
+     * <code>optional uint32 peak_id = 13;</code>
+     * @param value the peakId to set
+     * @return this
+     */
+    public ChallengePeakBestRecord setPeakId(final int value) {
+      bitField0_ |= 0x00000002;
+      peakId = value;
+      return this;
+    }
+
+    /**
+     * <code>repeated uint32 finished_target_list = 14;</code>
      * @return whether the finishedTargetList field is set
      */
     public boolean hasFinishedTargetList() {
@@ -896,7 +896,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated uint32 finished_target_list = 9;</code>
+     * <code>repeated uint32 finished_target_list = 14;</code>
      * @return this
      */
     public ChallengePeakBestRecord clearFinishedTargetList() {
@@ -906,7 +906,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated uint32 finished_target_list = 9;</code>
+     * <code>repeated uint32 finished_target_list = 14;</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -920,7 +920,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated uint32 finished_target_list = 9;</code>
+     * <code>repeated uint32 finished_target_list = 14;</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -934,7 +934,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated uint32 finished_target_list = 9;</code>
+     * <code>repeated uint32 finished_target_list = 14;</code>
      * @param value the finishedTargetList to add
      * @return this
      */
@@ -945,7 +945,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated uint32 finished_target_list = 9;</code>
+     * <code>repeated uint32 finished_target_list = 14;</code>
      * @param values the finishedTargetList to add
      * @return this
      */
@@ -956,7 +956,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated .lunar.peak4752.ChallengePeakRecordAvatar peak_avatar_id_list = 12;</code>
+     * <code>repeated .lunar.peak4752.ChallengePeakRecordAvatar peak_avatar_id_list = 10;</code>
      * @return whether the peakAvatarIdList field is set
      */
     public boolean hasPeakAvatarIdList() {
@@ -964,7 +964,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated .lunar.peak4752.ChallengePeakRecordAvatar peak_avatar_id_list = 12;</code>
+     * <code>repeated .lunar.peak4752.ChallengePeakRecordAvatar peak_avatar_id_list = 10;</code>
      * @return this
      */
     public ChallengePeakBestRecord clearPeakAvatarIdList() {
@@ -974,7 +974,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated .lunar.peak4752.ChallengePeakRecordAvatar peak_avatar_id_list = 12;</code>
+     * <code>repeated .lunar.peak4752.ChallengePeakRecordAvatar peak_avatar_id_list = 10;</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -988,7 +988,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated .lunar.peak4752.ChallengePeakRecordAvatar peak_avatar_id_list = 12;</code>
+     * <code>repeated .lunar.peak4752.ChallengePeakRecordAvatar peak_avatar_id_list = 10;</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -1002,7 +1002,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated .lunar.peak4752.ChallengePeakRecordAvatar peak_avatar_id_list = 12;</code>
+     * <code>repeated .lunar.peak4752.ChallengePeakRecordAvatar peak_avatar_id_list = 10;</code>
      * @param value the peakAvatarIdList to add
      * @return this
      */
@@ -1013,7 +1013,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated .lunar.peak4752.ChallengePeakRecordAvatar peak_avatar_id_list = 12;</code>
+     * <code>repeated .lunar.peak4752.ChallengePeakRecordAvatar peak_avatar_id_list = 10;</code>
      * @param values the peakAvatarIdList to add
      * @return this
      */
@@ -1029,8 +1029,8 @@ public final class PeakProtocol4752 {
       cachedSize = other.cachedSize;
       if ((bitField0_ | other.bitField0_) != 0) {
         bitField0_ = other.bitField0_;
-        peakId = other.peakId;
         cyclesUsed = other.cyclesUsed;
+        peakId = other.peakId;
         finishedTargetList.copyFrom(other.finishedTargetList);
         peakAvatarIdList.copyFrom(other.peakAvatarIdList);
       }
@@ -1043,11 +1043,11 @@ public final class PeakProtocol4752 {
         return this;
       }
       cachedSize = -1;
-      if (other.hasPeakId()) {
-        setPeakId(other.peakId);
-      }
       if (other.hasCyclesUsed()) {
         setCyclesUsed(other.cyclesUsed);
+      }
+      if (other.hasPeakId()) {
+        setPeakId(other.peakId);
       }
       if (other.hasFinishedTargetList()) {
         getMutableFinishedTargetList().addAll(other.finishedTargetList);
@@ -1065,8 +1065,8 @@ public final class PeakProtocol4752 {
       }
       cachedSize = -1;
       bitField0_ = 0;
-      peakId = 0;
       cyclesUsed = 0;
+      peakId = 0;
       finishedTargetList.clear();
       peakAvatarIdList.clear();
       return this;
@@ -1094,8 +1094,8 @@ public final class PeakProtocol4752 {
       }
       ChallengePeakBestRecord other = (ChallengePeakBestRecord) o;
       return bitField0_ == other.bitField0_
-        && (!hasPeakId() || peakId == other.peakId)
         && (!hasCyclesUsed() || cyclesUsed == other.cyclesUsed)
+        && (!hasPeakId() || peakId == other.peakId)
         && (!hasFinishedTargetList() || finishedTargetList.equals(other.finishedTargetList))
         && (!hasPeakAvatarIdList() || peakAvatarIdList.equals(other.peakAvatarIdList));
     }
@@ -1103,22 +1103,22 @@ public final class PeakProtocol4752 {
     @Override
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeRawByte((byte) 24);
-        output.writeUInt32NoTag(peakId);
+        output.writeRawByte((byte) 72);
+        output.writeUInt32NoTag(cyclesUsed);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        output.writeRawByte((byte) 80);
-        output.writeUInt32NoTag(cyclesUsed);
+        output.writeRawByte((byte) 104);
+        output.writeUInt32NoTag(peakId);
       }
       if ((bitField0_ & 0x00000004) != 0) {
         for (int i = 0; i < finishedTargetList.length(); i++) {
-          output.writeRawByte((byte) 72);
+          output.writeRawByte((byte) 112);
           output.writeUInt32NoTag(finishedTargetList.array()[i]);
         }
       }
       if ((bitField0_ & 0x00000008) != 0) {
         for (int i = 0; i < peakAvatarIdList.length(); i++) {
-          output.writeRawByte((byte) 98);
+          output.writeRawByte((byte) 82);
           output.writeMessageNoTag(peakAvatarIdList.get(i));
         }
       }
@@ -1128,10 +1128,10 @@ public final class PeakProtocol4752 {
     protected int computeSerializedSize() {
       int size = 0;
       if ((bitField0_ & 0x00000001) != 0) {
-        size += 1 + ProtoSink.computeUInt32SizeNoTag(peakId);
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(cyclesUsed);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        size += 1 + ProtoSink.computeUInt32SizeNoTag(cyclesUsed);
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(peakId);
       }
       if ((bitField0_ & 0x00000004) != 0) {
         size += (1 * finishedTargetList.length()) + ProtoSink.computeRepeatedUInt32SizeNoTag(finishedTargetList);
@@ -1149,34 +1149,34 @@ public final class PeakProtocol4752 {
       int tag = input.readTag();
       while (true) {
         switch (tag) {
-          case 24: {
-            // peakId
-            peakId = input.readUInt32();
-            bitField0_ |= 0x00000001;
-            tag = input.readTag();
-            if (tag != 80) {
-              break;
-            }
-          }
-          case 80: {
+          case 72: {
             // cyclesUsed
             cyclesUsed = input.readUInt32();
-            bitField0_ |= 0x00000002;
+            bitField0_ |= 0x00000001;
             tag = input.readTag();
-            if (tag != 74) {
+            if (tag != 104) {
               break;
             }
           }
-          case 74: {
+          case 104: {
+            // peakId
+            peakId = input.readUInt32();
+            bitField0_ |= 0x00000002;
+            tag = input.readTag();
+            if (tag != 114) {
+              break;
+            }
+          }
+          case 114: {
             // finishedTargetList [packed=true]
             input.readPackedUInt32(finishedTargetList, tag);
             bitField0_ |= 0x00000004;
             tag = input.readTag();
-            if (tag != 98) {
+            if (tag != 82) {
               break;
             }
           }
-          case 98: {
+          case 82: {
             // peakAvatarIdList
             tag = input.readRepeatedMessage(peakAvatarIdList, tag);
             bitField0_ |= 0x00000008;
@@ -1194,7 +1194,7 @@ public final class PeakProtocol4752 {
             tag = input.readTag();
             break;
           }
-          case 72: {
+          case 112: {
             // finishedTargetList [packed=false]
             tag = input.readRepeatedUInt32(finishedTargetList, tag);
             bitField0_ |= 0x00000004;
@@ -1208,10 +1208,10 @@ public final class PeakProtocol4752 {
     public void writeTo(final JsonSink output) throws IOException {
       output.beginObject();
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeUInt32(FieldNames.peakId, peakId);
+        output.writeUInt32(FieldNames.cyclesUsed, cyclesUsed);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        output.writeUInt32(FieldNames.cyclesUsed, cyclesUsed);
+        output.writeUInt32(FieldNames.peakId, peakId);
       }
       if ((bitField0_ & 0x00000004) != 0) {
         output.writeRepeatedUInt32(FieldNames.finishedTargetList, finishedTargetList);
@@ -1229,11 +1229,11 @@ public final class PeakProtocol4752 {
       }
       while (!input.isAtEnd()) {
         switch (input.readFieldHash()) {
-          case -992231846:
-          case -694394757: {
-            if (input.isAtField(FieldNames.peakId)) {
+          case -1127549526:
+          case -584988561: {
+            if (input.isAtField(FieldNames.cyclesUsed)) {
               if (!input.trySkipNullValue()) {
-                peakId = input.readUInt32();
+                cyclesUsed = input.readUInt32();
                 bitField0_ |= 0x00000001;
               }
             } else {
@@ -1241,11 +1241,11 @@ public final class PeakProtocol4752 {
             }
             break;
           }
-          case -1127549526:
-          case -584988561: {
-            if (input.isAtField(FieldNames.cyclesUsed)) {
+          case -992231846:
+          case -694394757: {
+            if (input.isAtField(FieldNames.peakId)) {
               if (!input.trySkipNullValue()) {
-                cyclesUsed = input.readUInt32();
+                peakId = input.readUInt32();
                 bitField0_ |= 0x00000002;
               }
             } else {
@@ -1330,9 +1330,9 @@ public final class PeakProtocol4752 {
      * Contains name constants used for serializing JSON
      */
     static class FieldNames {
-      static final FieldName peakId = FieldName.forField("peakId", "peak_id");
-
       static final FieldName cyclesUsed = FieldName.forField("cyclesUsed", "cycles_used");
+
+      static final FieldName peakId = FieldName.forField("peakId", "peak_id");
 
       static final FieldName finishedTargetList = FieldName.forField("finishedTargetList", "finished_target_list");
 
@@ -1626,14 +1626,19 @@ public final class PeakProtocol4752 {
     private static final long serialVersionUID = 0L;
 
     /**
-     * <code>optional uint32 BFBHCKEJDIG = 14;</code>
+     * <code>optional uint32 BFBHCKEJDIG = 11;</code>
      */
     private int bFBHCKEJDIG;
 
     /**
-     * <code>optional bool hard_mode_has_passed = 11;</code>
+     * <code>optional bool hard_mode_has_passed = 1;</code>
      */
     private boolean hardModeHasPassed;
+
+    /**
+     * <code>optional .lunar.peak4752.ChallengePeakBossClearance hard_mode = 6;</code>
+     */
+    private final ChallengePeakBossClearance hardMode = ChallengePeakBossClearance.newInstance();
 
     /**
      * <code>optional .lunar.peak4752.ChallengePeakBossClearance easy_mode = 7;</code>
@@ -1641,12 +1646,7 @@ public final class PeakProtocol4752 {
     private final ChallengePeakBossClearance easyMode = ChallengePeakBossClearance.newInstance();
 
     /**
-     * <code>optional .lunar.peak4752.ChallengePeakBossClearance hard_mode = 15;</code>
-     */
-    private final ChallengePeakBossClearance hardMode = ChallengePeakBossClearance.newInstance();
-
-    /**
-     * <code>repeated uint32 finished_target_list = 1;</code>
+     * <code>repeated uint32 finished_target_list = 10;</code>
      */
     private final RepeatedInt finishedTargetList = RepeatedInt.newEmptyInstance();
 
@@ -1661,7 +1661,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 BFBHCKEJDIG = 14;</code>
+     * <code>optional uint32 BFBHCKEJDIG = 11;</code>
      * @return whether the bFBHCKEJDIG field is set
      */
     public boolean hasBFBHCKEJDIG() {
@@ -1669,7 +1669,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 BFBHCKEJDIG = 14;</code>
+     * <code>optional uint32 BFBHCKEJDIG = 11;</code>
      * @return this
      */
     public ChallengePeakBoss clearBFBHCKEJDIG() {
@@ -1679,7 +1679,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 BFBHCKEJDIG = 14;</code>
+     * <code>optional uint32 BFBHCKEJDIG = 11;</code>
      * @return the bFBHCKEJDIG
      */
     public int getBFBHCKEJDIG() {
@@ -1687,7 +1687,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 BFBHCKEJDIG = 14;</code>
+     * <code>optional uint32 BFBHCKEJDIG = 11;</code>
      * @param value the bFBHCKEJDIG to set
      * @return this
      */
@@ -1698,7 +1698,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional bool hard_mode_has_passed = 11;</code>
+     * <code>optional bool hard_mode_has_passed = 1;</code>
      * @return whether the hardModeHasPassed field is set
      */
     public boolean hasHardModeHasPassed() {
@@ -1706,7 +1706,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional bool hard_mode_has_passed = 11;</code>
+     * <code>optional bool hard_mode_has_passed = 1;</code>
      * @return this
      */
     public ChallengePeakBoss clearHardModeHasPassed() {
@@ -1716,7 +1716,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional bool hard_mode_has_passed = 11;</code>
+     * <code>optional bool hard_mode_has_passed = 1;</code>
      * @return the hardModeHasPassed
      */
     public boolean getHardModeHasPassed() {
@@ -1724,7 +1724,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional bool hard_mode_has_passed = 11;</code>
+     * <code>optional bool hard_mode_has_passed = 1;</code>
      * @param value the hardModeHasPassed to set
      * @return this
      */
@@ -1735,11 +1735,68 @@ public final class PeakProtocol4752 {
     }
 
     /**
+     * <code>optional .lunar.peak4752.ChallengePeakBossClearance hard_mode = 6;</code>
+     * @return whether the hardMode field is set
+     */
+    public boolean hasHardMode() {
+      return (bitField0_ & 0x00000004) != 0;
+    }
+
+    /**
+     * <code>optional .lunar.peak4752.ChallengePeakBossClearance hard_mode = 6;</code>
+     * @return this
+     */
+    public ChallengePeakBoss clearHardMode() {
+      bitField0_ &= ~0x00000004;
+      hardMode.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional .lunar.peak4752.ChallengePeakBossClearance hard_mode = 6;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableHardMode()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public ChallengePeakBossClearance getHardMode() {
+      return hardMode;
+    }
+
+    /**
+     * <code>optional .lunar.peak4752.ChallengePeakBossClearance hard_mode = 6;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public ChallengePeakBossClearance getMutableHardMode() {
+      bitField0_ |= 0x00000004;
+      return hardMode;
+    }
+
+    /**
+     * <code>optional .lunar.peak4752.ChallengePeakBossClearance hard_mode = 6;</code>
+     * @param value the hardMode to set
+     * @return this
+     */
+    public ChallengePeakBoss setHardMode(final ChallengePeakBossClearance value) {
+      bitField0_ |= 0x00000004;
+      hardMode.copyFrom(value);
+      return this;
+    }
+
+    /**
      * <code>optional .lunar.peak4752.ChallengePeakBossClearance easy_mode = 7;</code>
      * @return whether the easyMode field is set
      */
     public boolean hasEasyMode() {
-      return (bitField0_ & 0x00000004) != 0;
+      return (bitField0_ & 0x00000008) != 0;
     }
 
     /**
@@ -1747,7 +1804,7 @@ public final class PeakProtocol4752 {
      * @return this
      */
     public ChallengePeakBoss clearEasyMode() {
-      bitField0_ &= ~0x00000004;
+      bitField0_ &= ~0x00000008;
       easyMode.clear();
       return this;
     }
@@ -1776,7 +1833,7 @@ public final class PeakProtocol4752 {
      * @return internal storage object for modifications
      */
     public ChallengePeakBossClearance getMutableEasyMode() {
-      bitField0_ |= 0x00000004;
+      bitField0_ |= 0x00000008;
       return easyMode;
     }
 
@@ -1786,70 +1843,13 @@ public final class PeakProtocol4752 {
      * @return this
      */
     public ChallengePeakBoss setEasyMode(final ChallengePeakBossClearance value) {
-      bitField0_ |= 0x00000004;
+      bitField0_ |= 0x00000008;
       easyMode.copyFrom(value);
       return this;
     }
 
     /**
-     * <code>optional .lunar.peak4752.ChallengePeakBossClearance hard_mode = 15;</code>
-     * @return whether the hardMode field is set
-     */
-    public boolean hasHardMode() {
-      return (bitField0_ & 0x00000008) != 0;
-    }
-
-    /**
-     * <code>optional .lunar.peak4752.ChallengePeakBossClearance hard_mode = 15;</code>
-     * @return this
-     */
-    public ChallengePeakBoss clearHardMode() {
-      bitField0_ &= ~0x00000008;
-      hardMode.clear();
-      return this;
-    }
-
-    /**
-     * <code>optional .lunar.peak4752.ChallengePeakBossClearance hard_mode = 15;</code>
-     *
-     * This method returns the internal storage object without modifying any has state.
-     * The returned object should not be modified and be treated as read-only.
-     *
-     * Use {@link #getMutableHardMode()} if you want to modify it.
-     *
-     * @return internal storage object for reading
-     */
-    public ChallengePeakBossClearance getHardMode() {
-      return hardMode;
-    }
-
-    /**
-     * <code>optional .lunar.peak4752.ChallengePeakBossClearance hard_mode = 15;</code>
-     *
-     * This method returns the internal storage object and sets the corresponding
-     * has state. The returned object will become part of this message and its
-     * contents may be modified as long as the has state is not cleared.
-     *
-     * @return internal storage object for modifications
-     */
-    public ChallengePeakBossClearance getMutableHardMode() {
-      bitField0_ |= 0x00000008;
-      return hardMode;
-    }
-
-    /**
-     * <code>optional .lunar.peak4752.ChallengePeakBossClearance hard_mode = 15;</code>
-     * @param value the hardMode to set
-     * @return this
-     */
-    public ChallengePeakBoss setHardMode(final ChallengePeakBossClearance value) {
-      bitField0_ |= 0x00000008;
-      hardMode.copyFrom(value);
-      return this;
-    }
-
-    /**
-     * <code>repeated uint32 finished_target_list = 1;</code>
+     * <code>repeated uint32 finished_target_list = 10;</code>
      * @return whether the finishedTargetList field is set
      */
     public boolean hasFinishedTargetList() {
@@ -1857,7 +1857,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated uint32 finished_target_list = 1;</code>
+     * <code>repeated uint32 finished_target_list = 10;</code>
      * @return this
      */
     public ChallengePeakBoss clearFinishedTargetList() {
@@ -1867,7 +1867,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated uint32 finished_target_list = 1;</code>
+     * <code>repeated uint32 finished_target_list = 10;</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -1881,7 +1881,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated uint32 finished_target_list = 1;</code>
+     * <code>repeated uint32 finished_target_list = 10;</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -1895,7 +1895,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated uint32 finished_target_list = 1;</code>
+     * <code>repeated uint32 finished_target_list = 10;</code>
      * @param value the finishedTargetList to add
      * @return this
      */
@@ -1906,7 +1906,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated uint32 finished_target_list = 1;</code>
+     * <code>repeated uint32 finished_target_list = 10;</code>
      * @param values the finishedTargetList to add
      * @return this
      */
@@ -1923,8 +1923,8 @@ public final class PeakProtocol4752 {
         bitField0_ = other.bitField0_;
         bFBHCKEJDIG = other.bFBHCKEJDIG;
         hardModeHasPassed = other.hardModeHasPassed;
-        easyMode.copyFrom(other.easyMode);
         hardMode.copyFrom(other.hardMode);
+        easyMode.copyFrom(other.easyMode);
         finishedTargetList.copyFrom(other.finishedTargetList);
       }
       return this;
@@ -1942,11 +1942,11 @@ public final class PeakProtocol4752 {
       if (other.hasHardModeHasPassed()) {
         setHardModeHasPassed(other.hardModeHasPassed);
       }
-      if (other.hasEasyMode()) {
-        getMutableEasyMode().mergeFrom(other.easyMode);
-      }
       if (other.hasHardMode()) {
         getMutableHardMode().mergeFrom(other.hardMode);
+      }
+      if (other.hasEasyMode()) {
+        getMutableEasyMode().mergeFrom(other.easyMode);
       }
       if (other.hasFinishedTargetList()) {
         getMutableFinishedTargetList().addAll(other.finishedTargetList);
@@ -1963,8 +1963,8 @@ public final class PeakProtocol4752 {
       bitField0_ = 0;
       bFBHCKEJDIG = 0;
       hardModeHasPassed = false;
-      easyMode.clear();
       hardMode.clear();
+      easyMode.clear();
       finishedTargetList.clear();
       return this;
     }
@@ -1976,8 +1976,8 @@ public final class PeakProtocol4752 {
       }
       cachedSize = -1;
       bitField0_ = 0;
-      easyMode.clearQuick();
       hardMode.clearQuick();
+      easyMode.clearQuick();
       finishedTargetList.clear();
       return this;
     }
@@ -1994,32 +1994,32 @@ public final class PeakProtocol4752 {
       return bitField0_ == other.bitField0_
         && (!hasBFBHCKEJDIG() || bFBHCKEJDIG == other.bFBHCKEJDIG)
         && (!hasHardModeHasPassed() || hardModeHasPassed == other.hardModeHasPassed)
-        && (!hasEasyMode() || easyMode.equals(other.easyMode))
         && (!hasHardMode() || hardMode.equals(other.hardMode))
+        && (!hasEasyMode() || easyMode.equals(other.easyMode))
         && (!hasFinishedTargetList() || finishedTargetList.equals(other.finishedTargetList));
     }
 
     @Override
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeRawByte((byte) 112);
+        output.writeRawByte((byte) 88);
         output.writeUInt32NoTag(bFBHCKEJDIG);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        output.writeRawByte((byte) 88);
+        output.writeRawByte((byte) 8);
         output.writeBoolNoTag(hardModeHasPassed);
       }
       if ((bitField0_ & 0x00000004) != 0) {
+        output.writeRawByte((byte) 50);
+        output.writeMessageNoTag(hardMode);
+      }
+      if ((bitField0_ & 0x00000008) != 0) {
         output.writeRawByte((byte) 58);
         output.writeMessageNoTag(easyMode);
       }
-      if ((bitField0_ & 0x00000008) != 0) {
-        output.writeRawByte((byte) 122);
-        output.writeMessageNoTag(hardMode);
-      }
       if ((bitField0_ & 0x00000010) != 0) {
         for (int i = 0; i < finishedTargetList.length(); i++) {
-          output.writeRawByte((byte) 8);
+          output.writeRawByte((byte) 80);
           output.writeUInt32NoTag(finishedTargetList.array()[i]);
         }
       }
@@ -2035,10 +2035,10 @@ public final class PeakProtocol4752 {
         size += 2;
       }
       if ((bitField0_ & 0x00000004) != 0) {
-        size += 1 + ProtoSink.computeMessageSizeNoTag(easyMode);
+        size += 1 + ProtoSink.computeMessageSizeNoTag(hardMode);
       }
       if ((bitField0_ & 0x00000008) != 0) {
-        size += 1 + ProtoSink.computeMessageSizeNoTag(hardMode);
+        size += 1 + ProtoSink.computeMessageSizeNoTag(easyMode);
       }
       if ((bitField0_ & 0x00000010) != 0) {
         size += (1 * finishedTargetList.length()) + ProtoSink.computeRepeatedUInt32SizeNoTag(finishedTargetList);
@@ -2053,19 +2053,28 @@ public final class PeakProtocol4752 {
       int tag = input.readTag();
       while (true) {
         switch (tag) {
-          case 112: {
+          case 88: {
             // bFBHCKEJDIG
             bFBHCKEJDIG = input.readUInt32();
             bitField0_ |= 0x00000001;
             tag = input.readTag();
-            if (tag != 88) {
+            if (tag != 8) {
               break;
             }
           }
-          case 88: {
+          case 8: {
             // hardModeHasPassed
             hardModeHasPassed = input.readBool();
             bitField0_ |= 0x00000002;
+            tag = input.readTag();
+            if (tag != 50) {
+              break;
+            }
+          }
+          case 50: {
+            // hardMode
+            input.readMessage(hardMode);
+            bitField0_ |= 0x00000004;
             tag = input.readTag();
             if (tag != 58) {
               break;
@@ -2074,22 +2083,13 @@ public final class PeakProtocol4752 {
           case 58: {
             // easyMode
             input.readMessage(easyMode);
-            bitField0_ |= 0x00000004;
-            tag = input.readTag();
-            if (tag != 122) {
-              break;
-            }
-          }
-          case 122: {
-            // hardMode
-            input.readMessage(hardMode);
             bitField0_ |= 0x00000008;
             tag = input.readTag();
-            if (tag != 10) {
+            if (tag != 82) {
               break;
             }
           }
-          case 10: {
+          case 82: {
             // finishedTargetList [packed=true]
             input.readPackedUInt32(finishedTargetList, tag);
             bitField0_ |= 0x00000010;
@@ -2108,7 +2108,7 @@ public final class PeakProtocol4752 {
             tag = input.readTag();
             break;
           }
-          case 8: {
+          case 80: {
             // finishedTargetList [packed=false]
             tag = input.readRepeatedUInt32(finishedTargetList, tag);
             bitField0_ |= 0x00000010;
@@ -2128,10 +2128,10 @@ public final class PeakProtocol4752 {
         output.writeBool(FieldNames.hardModeHasPassed, hardModeHasPassed);
       }
       if ((bitField0_ & 0x00000004) != 0) {
-        output.writeMessage(FieldNames.easyMode, easyMode);
+        output.writeMessage(FieldNames.hardMode, hardMode);
       }
       if ((bitField0_ & 0x00000008) != 0) {
-        output.writeMessage(FieldNames.hardMode, hardMode);
+        output.writeMessage(FieldNames.easyMode, easyMode);
       }
       if ((bitField0_ & 0x00000010) != 0) {
         output.writeRepeatedUInt32(FieldNames.finishedTargetList, finishedTargetList);
@@ -2169,11 +2169,11 @@ public final class PeakProtocol4752 {
             }
             break;
           }
-          case -769769275:
-          case 1923530688: {
-            if (input.isAtField(FieldNames.easyMode)) {
+          case 115671342:
+          case -692581257: {
+            if (input.isAtField(FieldNames.hardMode)) {
               if (!input.trySkipNullValue()) {
-                input.readMessage(easyMode);
+                input.readMessage(hardMode);
                 bitField0_ |= 0x00000004;
               }
             } else {
@@ -2181,11 +2181,11 @@ public final class PeakProtocol4752 {
             }
             break;
           }
-          case 115671342:
-          case -692581257: {
-            if (input.isAtField(FieldNames.hardMode)) {
+          case -769769275:
+          case 1923530688: {
+            if (input.isAtField(FieldNames.easyMode)) {
               if (!input.trySkipNullValue()) {
-                input.readMessage(hardMode);
+                input.readMessage(easyMode);
                 bitField0_ |= 0x00000008;
               }
             } else {
@@ -2262,9 +2262,9 @@ public final class PeakProtocol4752 {
 
       static final FieldName hardModeHasPassed = FieldName.forField("hardModeHasPassed", "hard_mode_has_passed");
 
-      static final FieldName easyMode = FieldName.forField("easyMode", "easy_mode");
-
       static final FieldName hardMode = FieldName.forField("hardMode", "hard_mode");
+
+      static final FieldName easyMode = FieldName.forField("easyMode", "easy_mode");
 
       static final FieldName finishedTargetList = FieldName.forField("finishedTargetList", "finished_target_list");
     }
@@ -2277,42 +2277,42 @@ public final class PeakProtocol4752 {
     private static final long serialVersionUID = 0L;
 
     /**
-     * <code>optional uint32 best_cycle_count = 1;</code>
-     */
-    private int bestCycleCount;
-
-    /**
-     * <code>optional uint32 best_record_buff_id = 3;</code>
+     * <code>optional uint32 best_record_buff_id = 1;</code>
      */
     private int bestRecordBuffId;
 
     /**
-     * <code>optional uint32 buff_id = 4;</code>
+     * <code>optional uint32 buff_id = 6;</code>
      */
     private int buffId;
 
     /**
-     * <code>optional uint32 max_left_turn = 7;</code>
+     * <code>optional uint32 best_cycle_count = 11;</code>
+     */
+    private int bestCycleCount;
+
+    /**
+     * <code>optional uint32 max_left_turn = 12;</code>
      */
     private int maxLeftTurn;
 
     /**
-     * <code>optional bool has_passed = 5;</code>
+     * <code>optional bool has_passed = 9;</code>
      */
     private boolean hasPassed;
 
     /**
-     * <code>repeated uint32 peak_avatar_id_list = 2;</code>
+     * <code>repeated uint32 peak_avatar_id_list = 10;</code>
      */
     private final RepeatedInt peakAvatarIdList = RepeatedInt.newEmptyInstance();
 
     /**
-     * <code>repeated uint32 LAMPCACOCHP = 10;</code>
+     * <code>repeated uint32 LAMPCACOCHP = 15;</code>
      */
     private final RepeatedInt lAMPCACOCHP = RepeatedInt.newEmptyInstance();
 
     /**
-     * <code>repeated .lunar.peak4752.ChallengePeakRecordAvatar best_record_avatar_list = 13;</code>
+     * <code>repeated .lunar.peak4752.ChallengePeakRecordAvatar best_record_avatar_list = 14;</code>
      */
     private final RepeatedMessage<ChallengePeakRecordAvatar> bestRecordAvatarList = RepeatedMessage.newEmptyInstance(ChallengePeakRecordAvatar.getFactory());
 
@@ -2327,62 +2327,25 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 best_cycle_count = 1;</code>
-     * @return whether the bestCycleCount field is set
+     * <code>optional uint32 best_record_buff_id = 1;</code>
+     * @return whether the bestRecordBuffId field is set
      */
-    public boolean hasBestCycleCount() {
+    public boolean hasBestRecordBuffId() {
       return (bitField0_ & 0x00000001) != 0;
     }
 
     /**
-     * <code>optional uint32 best_cycle_count = 1;</code>
-     * @return this
-     */
-    public ChallengePeakBossClearance clearBestCycleCount() {
-      bitField0_ &= ~0x00000001;
-      bestCycleCount = 0;
-      return this;
-    }
-
-    /**
-     * <code>optional uint32 best_cycle_count = 1;</code>
-     * @return the bestCycleCount
-     */
-    public int getBestCycleCount() {
-      return bestCycleCount;
-    }
-
-    /**
-     * <code>optional uint32 best_cycle_count = 1;</code>
-     * @param value the bestCycleCount to set
-     * @return this
-     */
-    public ChallengePeakBossClearance setBestCycleCount(final int value) {
-      bitField0_ |= 0x00000001;
-      bestCycleCount = value;
-      return this;
-    }
-
-    /**
-     * <code>optional uint32 best_record_buff_id = 3;</code>
-     * @return whether the bestRecordBuffId field is set
-     */
-    public boolean hasBestRecordBuffId() {
-      return (bitField0_ & 0x00000002) != 0;
-    }
-
-    /**
-     * <code>optional uint32 best_record_buff_id = 3;</code>
+     * <code>optional uint32 best_record_buff_id = 1;</code>
      * @return this
      */
     public ChallengePeakBossClearance clearBestRecordBuffId() {
-      bitField0_ &= ~0x00000002;
+      bitField0_ &= ~0x00000001;
       bestRecordBuffId = 0;
       return this;
     }
 
     /**
-     * <code>optional uint32 best_record_buff_id = 3;</code>
+     * <code>optional uint32 best_record_buff_id = 1;</code>
      * @return the bestRecordBuffId
      */
     public int getBestRecordBuffId() {
@@ -2390,36 +2353,36 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 best_record_buff_id = 3;</code>
+     * <code>optional uint32 best_record_buff_id = 1;</code>
      * @param value the bestRecordBuffId to set
      * @return this
      */
     public ChallengePeakBossClearance setBestRecordBuffId(final int value) {
-      bitField0_ |= 0x00000002;
+      bitField0_ |= 0x00000001;
       bestRecordBuffId = value;
       return this;
     }
 
     /**
-     * <code>optional uint32 buff_id = 4;</code>
+     * <code>optional uint32 buff_id = 6;</code>
      * @return whether the buffId field is set
      */
     public boolean hasBuffId() {
-      return (bitField0_ & 0x00000004) != 0;
+      return (bitField0_ & 0x00000002) != 0;
     }
 
     /**
-     * <code>optional uint32 buff_id = 4;</code>
+     * <code>optional uint32 buff_id = 6;</code>
      * @return this
      */
     public ChallengePeakBossClearance clearBuffId() {
-      bitField0_ &= ~0x00000004;
+      bitField0_ &= ~0x00000002;
       buffId = 0;
       return this;
     }
 
     /**
-     * <code>optional uint32 buff_id = 4;</code>
+     * <code>optional uint32 buff_id = 6;</code>
      * @return the buffId
      */
     public int getBuffId() {
@@ -2427,18 +2390,55 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 buff_id = 4;</code>
+     * <code>optional uint32 buff_id = 6;</code>
      * @param value the buffId to set
      * @return this
      */
     public ChallengePeakBossClearance setBuffId(final int value) {
-      bitField0_ |= 0x00000004;
+      bitField0_ |= 0x00000002;
       buffId = value;
       return this;
     }
 
     /**
-     * <code>optional uint32 max_left_turn = 7;</code>
+     * <code>optional uint32 best_cycle_count = 11;</code>
+     * @return whether the bestCycleCount field is set
+     */
+    public boolean hasBestCycleCount() {
+      return (bitField0_ & 0x00000004) != 0;
+    }
+
+    /**
+     * <code>optional uint32 best_cycle_count = 11;</code>
+     * @return this
+     */
+    public ChallengePeakBossClearance clearBestCycleCount() {
+      bitField0_ &= ~0x00000004;
+      bestCycleCount = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 best_cycle_count = 11;</code>
+     * @return the bestCycleCount
+     */
+    public int getBestCycleCount() {
+      return bestCycleCount;
+    }
+
+    /**
+     * <code>optional uint32 best_cycle_count = 11;</code>
+     * @param value the bestCycleCount to set
+     * @return this
+     */
+    public ChallengePeakBossClearance setBestCycleCount(final int value) {
+      bitField0_ |= 0x00000004;
+      bestCycleCount = value;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 max_left_turn = 12;</code>
      * @return whether the maxLeftTurn field is set
      */
     public boolean hasMaxLeftTurn() {
@@ -2446,7 +2446,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 max_left_turn = 7;</code>
+     * <code>optional uint32 max_left_turn = 12;</code>
      * @return this
      */
     public ChallengePeakBossClearance clearMaxLeftTurn() {
@@ -2456,7 +2456,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 max_left_turn = 7;</code>
+     * <code>optional uint32 max_left_turn = 12;</code>
      * @return the maxLeftTurn
      */
     public int getMaxLeftTurn() {
@@ -2464,7 +2464,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 max_left_turn = 7;</code>
+     * <code>optional uint32 max_left_turn = 12;</code>
      * @param value the maxLeftTurn to set
      * @return this
      */
@@ -2475,7 +2475,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional bool has_passed = 5;</code>
+     * <code>optional bool has_passed = 9;</code>
      * @return whether the hasPassed field is set
      */
     public boolean hasHasPassed() {
@@ -2483,7 +2483,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional bool has_passed = 5;</code>
+     * <code>optional bool has_passed = 9;</code>
      * @return this
      */
     public ChallengePeakBossClearance clearHasPassed() {
@@ -2493,7 +2493,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional bool has_passed = 5;</code>
+     * <code>optional bool has_passed = 9;</code>
      * @return the hasPassed
      */
     public boolean getHasPassed() {
@@ -2501,7 +2501,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional bool has_passed = 5;</code>
+     * <code>optional bool has_passed = 9;</code>
      * @param value the hasPassed to set
      * @return this
      */
@@ -2512,7 +2512,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated uint32 peak_avatar_id_list = 2;</code>
+     * <code>repeated uint32 peak_avatar_id_list = 10;</code>
      * @return whether the peakAvatarIdList field is set
      */
     public boolean hasPeakAvatarIdList() {
@@ -2520,7 +2520,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated uint32 peak_avatar_id_list = 2;</code>
+     * <code>repeated uint32 peak_avatar_id_list = 10;</code>
      * @return this
      */
     public ChallengePeakBossClearance clearPeakAvatarIdList() {
@@ -2530,7 +2530,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated uint32 peak_avatar_id_list = 2;</code>
+     * <code>repeated uint32 peak_avatar_id_list = 10;</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -2544,7 +2544,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated uint32 peak_avatar_id_list = 2;</code>
+     * <code>repeated uint32 peak_avatar_id_list = 10;</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -2558,7 +2558,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated uint32 peak_avatar_id_list = 2;</code>
+     * <code>repeated uint32 peak_avatar_id_list = 10;</code>
      * @param value the peakAvatarIdList to add
      * @return this
      */
@@ -2569,7 +2569,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated uint32 peak_avatar_id_list = 2;</code>
+     * <code>repeated uint32 peak_avatar_id_list = 10;</code>
      * @param values the peakAvatarIdList to add
      * @return this
      */
@@ -2580,7 +2580,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated uint32 LAMPCACOCHP = 10;</code>
+     * <code>repeated uint32 LAMPCACOCHP = 15;</code>
      * @return whether the lAMPCACOCHP field is set
      */
     public boolean hasLAMPCACOCHP() {
@@ -2588,7 +2588,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated uint32 LAMPCACOCHP = 10;</code>
+     * <code>repeated uint32 LAMPCACOCHP = 15;</code>
      * @return this
      */
     public ChallengePeakBossClearance clearLAMPCACOCHP() {
@@ -2598,7 +2598,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated uint32 LAMPCACOCHP = 10;</code>
+     * <code>repeated uint32 LAMPCACOCHP = 15;</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -2612,7 +2612,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated uint32 LAMPCACOCHP = 10;</code>
+     * <code>repeated uint32 LAMPCACOCHP = 15;</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -2626,7 +2626,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated uint32 LAMPCACOCHP = 10;</code>
+     * <code>repeated uint32 LAMPCACOCHP = 15;</code>
      * @param value the lAMPCACOCHP to add
      * @return this
      */
@@ -2637,7 +2637,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated uint32 LAMPCACOCHP = 10;</code>
+     * <code>repeated uint32 LAMPCACOCHP = 15;</code>
      * @param values the lAMPCACOCHP to add
      * @return this
      */
@@ -2648,7 +2648,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated .lunar.peak4752.ChallengePeakRecordAvatar best_record_avatar_list = 13;</code>
+     * <code>repeated .lunar.peak4752.ChallengePeakRecordAvatar best_record_avatar_list = 14;</code>
      * @return whether the bestRecordAvatarList field is set
      */
     public boolean hasBestRecordAvatarList() {
@@ -2656,7 +2656,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated .lunar.peak4752.ChallengePeakRecordAvatar best_record_avatar_list = 13;</code>
+     * <code>repeated .lunar.peak4752.ChallengePeakRecordAvatar best_record_avatar_list = 14;</code>
      * @return this
      */
     public ChallengePeakBossClearance clearBestRecordAvatarList() {
@@ -2666,7 +2666,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated .lunar.peak4752.ChallengePeakRecordAvatar best_record_avatar_list = 13;</code>
+     * <code>repeated .lunar.peak4752.ChallengePeakRecordAvatar best_record_avatar_list = 14;</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -2680,7 +2680,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated .lunar.peak4752.ChallengePeakRecordAvatar best_record_avatar_list = 13;</code>
+     * <code>repeated .lunar.peak4752.ChallengePeakRecordAvatar best_record_avatar_list = 14;</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -2694,7 +2694,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated .lunar.peak4752.ChallengePeakRecordAvatar best_record_avatar_list = 13;</code>
+     * <code>repeated .lunar.peak4752.ChallengePeakRecordAvatar best_record_avatar_list = 14;</code>
      * @param value the bestRecordAvatarList to add
      * @return this
      */
@@ -2706,7 +2706,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated .lunar.peak4752.ChallengePeakRecordAvatar best_record_avatar_list = 13;</code>
+     * <code>repeated .lunar.peak4752.ChallengePeakRecordAvatar best_record_avatar_list = 14;</code>
      * @param values the bestRecordAvatarList to add
      * @return this
      */
@@ -2722,9 +2722,9 @@ public final class PeakProtocol4752 {
       cachedSize = other.cachedSize;
       if ((bitField0_ | other.bitField0_) != 0) {
         bitField0_ = other.bitField0_;
-        bestCycleCount = other.bestCycleCount;
         bestRecordBuffId = other.bestRecordBuffId;
         buffId = other.buffId;
+        bestCycleCount = other.bestCycleCount;
         maxLeftTurn = other.maxLeftTurn;
         hasPassed = other.hasPassed;
         peakAvatarIdList.copyFrom(other.peakAvatarIdList);
@@ -2740,14 +2740,14 @@ public final class PeakProtocol4752 {
         return this;
       }
       cachedSize = -1;
-      if (other.hasBestCycleCount()) {
-        setBestCycleCount(other.bestCycleCount);
-      }
       if (other.hasBestRecordBuffId()) {
         setBestRecordBuffId(other.bestRecordBuffId);
       }
       if (other.hasBuffId()) {
         setBuffId(other.buffId);
+      }
+      if (other.hasBestCycleCount()) {
+        setBestCycleCount(other.bestCycleCount);
       }
       if (other.hasMaxLeftTurn()) {
         setMaxLeftTurn(other.maxLeftTurn);
@@ -2774,9 +2774,9 @@ public final class PeakProtocol4752 {
       }
       cachedSize = -1;
       bitField0_ = 0;
-      bestCycleCount = 0;
       bestRecordBuffId = 0;
       buffId = 0;
+      bestCycleCount = 0;
       maxLeftTurn = 0;
       hasPassed = false;
       peakAvatarIdList.clear();
@@ -2808,9 +2808,9 @@ public final class PeakProtocol4752 {
       }
       ChallengePeakBossClearance other = (ChallengePeakBossClearance) o;
       return bitField0_ == other.bitField0_
-        && (!hasBestCycleCount() || bestCycleCount == other.bestCycleCount)
         && (!hasBestRecordBuffId() || bestRecordBuffId == other.bestRecordBuffId)
         && (!hasBuffId() || buffId == other.buffId)
+        && (!hasBestCycleCount() || bestCycleCount == other.bestCycleCount)
         && (!hasMaxLeftTurn() || maxLeftTurn == other.maxLeftTurn)
         && (!hasHasPassed() || hasPassed == other.hasPassed)
         && (!hasPeakAvatarIdList() || peakAvatarIdList.equals(other.peakAvatarIdList))
@@ -2822,39 +2822,39 @@ public final class PeakProtocol4752 {
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
         output.writeRawByte((byte) 8);
-        output.writeUInt32NoTag(bestCycleCount);
-      }
-      if ((bitField0_ & 0x00000002) != 0) {
-        output.writeRawByte((byte) 24);
         output.writeUInt32NoTag(bestRecordBuffId);
       }
-      if ((bitField0_ & 0x00000004) != 0) {
-        output.writeRawByte((byte) 32);
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeRawByte((byte) 48);
         output.writeUInt32NoTag(buffId);
       }
+      if ((bitField0_ & 0x00000004) != 0) {
+        output.writeRawByte((byte) 88);
+        output.writeUInt32NoTag(bestCycleCount);
+      }
       if ((bitField0_ & 0x00000008) != 0) {
-        output.writeRawByte((byte) 56);
+        output.writeRawByte((byte) 96);
         output.writeUInt32NoTag(maxLeftTurn);
       }
       if ((bitField0_ & 0x00000010) != 0) {
-        output.writeRawByte((byte) 40);
+        output.writeRawByte((byte) 72);
         output.writeBoolNoTag(hasPassed);
       }
       if ((bitField0_ & 0x00000020) != 0) {
         for (int i = 0; i < peakAvatarIdList.length(); i++) {
-          output.writeRawByte((byte) 16);
+          output.writeRawByte((byte) 80);
           output.writeUInt32NoTag(peakAvatarIdList.array()[i]);
         }
       }
       if ((bitField0_ & 0x00000040) != 0) {
         for (int i = 0; i < lAMPCACOCHP.length(); i++) {
-          output.writeRawByte((byte) 80);
+          output.writeRawByte((byte) 120);
           output.writeUInt32NoTag(lAMPCACOCHP.array()[i]);
         }
       }
       if ((bitField0_ & 0x00000080) != 0) {
         for (int i = 0; i < bestRecordAvatarList.length(); i++) {
-          output.writeRawByte((byte) 106);
+          output.writeRawByte((byte) 114);
           output.writeMessageNoTag(bestRecordAvatarList.get(i));
         }
       }
@@ -2864,13 +2864,13 @@ public final class PeakProtocol4752 {
     protected int computeSerializedSize() {
       int size = 0;
       if ((bitField0_ & 0x00000001) != 0) {
-        size += 1 + ProtoSink.computeUInt32SizeNoTag(bestCycleCount);
-      }
-      if ((bitField0_ & 0x00000002) != 0) {
         size += 1 + ProtoSink.computeUInt32SizeNoTag(bestRecordBuffId);
       }
-      if ((bitField0_ & 0x00000004) != 0) {
+      if ((bitField0_ & 0x00000002) != 0) {
         size += 1 + ProtoSink.computeUInt32SizeNoTag(buffId);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(bestCycleCount);
       }
       if ((bitField0_ & 0x00000008) != 0) {
         size += 1 + ProtoSink.computeUInt32SizeNoTag(maxLeftTurn);
@@ -2898,69 +2898,69 @@ public final class PeakProtocol4752 {
       while (true) {
         switch (tag) {
           case 8: {
-            // bestCycleCount
-            bestCycleCount = input.readUInt32();
-            bitField0_ |= 0x00000001;
-            tag = input.readTag();
-            if (tag != 24) {
-              break;
-            }
-          }
-          case 24: {
             // bestRecordBuffId
             bestRecordBuffId = input.readUInt32();
-            bitField0_ |= 0x00000002;
+            bitField0_ |= 0x00000001;
             tag = input.readTag();
-            if (tag != 32) {
+            if (tag != 48) {
               break;
             }
           }
-          case 32: {
+          case 48: {
             // buffId
             buffId = input.readUInt32();
-            bitField0_ |= 0x00000004;
+            bitField0_ |= 0x00000002;
             tag = input.readTag();
-            if (tag != 56) {
+            if (tag != 88) {
               break;
             }
           }
-          case 56: {
+          case 88: {
+            // bestCycleCount
+            bestCycleCount = input.readUInt32();
+            bitField0_ |= 0x00000004;
+            tag = input.readTag();
+            if (tag != 96) {
+              break;
+            }
+          }
+          case 96: {
             // maxLeftTurn
             maxLeftTurn = input.readUInt32();
             bitField0_ |= 0x00000008;
             tag = input.readTag();
-            if (tag != 40) {
+            if (tag != 72) {
               break;
             }
           }
-          case 40: {
+          case 72: {
             // hasPassed
             hasPassed = input.readBool();
             bitField0_ |= 0x00000010;
-            tag = input.readTag();
-            if (tag != 18) {
-              break;
-            }
-          }
-          case 18: {
-            // peakAvatarIdList [packed=true]
-            input.readPackedUInt32(peakAvatarIdList, tag);
-            bitField0_ |= 0x00000020;
             tag = input.readTag();
             if (tag != 82) {
               break;
             }
           }
           case 82: {
+            // peakAvatarIdList [packed=true]
+            input.readPackedUInt32(peakAvatarIdList, tag);
+            bitField0_ |= 0x00000020;
+            tag = input.readTag();
+            if (tag != 122) {
+              break;
+            }
+          }
+          case 122: {
             // lAMPCACOCHP [packed=true]
             input.readPackedUInt32(lAMPCACOCHP, tag);
             bitField0_ |= 0x00000040;
             tag = input.readTag();
-            if (tag != 106) {
+            if (tag != 114) {
               break;
             }
           }
-          case 106: {
+          case 114: {
             // bestRecordAvatarList
             tag = input.readRepeatedMessage(bestRecordAvatarList, tag);
             bitField0_ |= 0x00000080;
@@ -2978,13 +2978,13 @@ public final class PeakProtocol4752 {
             tag = input.readTag();
             break;
           }
-          case 16: {
+          case 80: {
             // peakAvatarIdList [packed=false]
             tag = input.readRepeatedUInt32(peakAvatarIdList, tag);
             bitField0_ |= 0x00000020;
             break;
           }
-          case 80: {
+          case 120: {
             // lAMPCACOCHP [packed=false]
             tag = input.readRepeatedUInt32(lAMPCACOCHP, tag);
             bitField0_ |= 0x00000040;
@@ -2998,13 +2998,13 @@ public final class PeakProtocol4752 {
     public void writeTo(final JsonSink output) throws IOException {
       output.beginObject();
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeUInt32(FieldNames.bestCycleCount, bestCycleCount);
-      }
-      if ((bitField0_ & 0x00000002) != 0) {
         output.writeUInt32(FieldNames.bestRecordBuffId, bestRecordBuffId);
       }
-      if ((bitField0_ & 0x00000004) != 0) {
+      if ((bitField0_ & 0x00000002) != 0) {
         output.writeUInt32(FieldNames.buffId, buffId);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        output.writeUInt32(FieldNames.bestCycleCount, bestCycleCount);
       }
       if ((bitField0_ & 0x00000008) != 0) {
         output.writeUInt32(FieldNames.maxLeftTurn, maxLeftTurn);
@@ -3031,24 +3031,12 @@ public final class PeakProtocol4752 {
       }
       while (!input.isAtEnd()) {
         switch (input.readFieldHash()) {
-          case -1374991155:
-          case -309639525: {
-            if (input.isAtField(FieldNames.bestCycleCount)) {
-              if (!input.trySkipNullValue()) {
-                bestCycleCount = input.readUInt32();
-                bitField0_ |= 0x00000001;
-              }
-            } else {
-              input.skipUnknownField();
-            }
-            break;
-          }
           case -1307419517:
           case -1736220076: {
             if (input.isAtField(FieldNames.bestRecordBuffId)) {
               if (!input.trySkipNullValue()) {
                 bestRecordBuffId = input.readUInt32();
-                bitField0_ |= 0x00000002;
+                bitField0_ |= 0x00000001;
               }
             } else {
               input.skipUnknownField();
@@ -3060,6 +3048,18 @@ public final class PeakProtocol4752 {
             if (input.isAtField(FieldNames.buffId)) {
               if (!input.trySkipNullValue()) {
                 buffId = input.readUInt32();
+                bitField0_ |= 0x00000002;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case -1374991155:
+          case -309639525: {
+            if (input.isAtField(FieldNames.bestCycleCount)) {
+              if (!input.trySkipNullValue()) {
+                bestCycleCount = input.readUInt32();
                 bitField0_ |= 0x00000004;
               }
             } else {
@@ -3179,11 +3179,11 @@ public final class PeakProtocol4752 {
      * Contains name constants used for serializing JSON
      */
     static class FieldNames {
-      static final FieldName bestCycleCount = FieldName.forField("bestCycleCount", "best_cycle_count");
-
       static final FieldName bestRecordBuffId = FieldName.forField("bestRecordBuffId", "best_record_buff_id");
 
       static final FieldName buffId = FieldName.forField("buffId", "buff_id");
+
+      static final FieldName bestCycleCount = FieldName.forField("bestCycleCount", "best_cycle_count");
 
       static final FieldName maxLeftTurn = FieldName.forField("maxLeftTurn", "max_left_turn");
 
@@ -3204,22 +3204,22 @@ public final class PeakProtocol4752 {
     private static final long serialVersionUID = 0L;
 
     /**
-     * <code>optional uint32 skin_id = 3;</code>
-     */
-    private int skinId;
-
-    /**
-     * <code>optional uint32 avatar_id = 4;</code>
+     * <code>optional uint32 avatar_id = 7;</code>
      */
     private int avatarId;
 
     /**
-     * <code>optional uint32 equipment_unique_id = 10;</code>
+     * <code>optional uint32 skin_id = 8;</code>
+     */
+    private int skinId;
+
+    /**
+     * <code>optional uint32 equipment_unique_id = 9;</code>
      */
     private int equipmentUniqueId;
 
     /**
-     * <code>repeated .lunar.peak4752.EquipRelic relic_list = 15;</code>
+     * <code>repeated .lunar.peak4752.EquipRelic relic_list = 1;</code>
      */
     private final RepeatedMessage<EquipRelic> relicList = RepeatedMessage.newEmptyInstance(EquipRelic.getFactory());
 
@@ -3234,62 +3234,25 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 skin_id = 3;</code>
-     * @return whether the skinId field is set
+     * <code>optional uint32 avatar_id = 7;</code>
+     * @return whether the avatarId field is set
      */
-    public boolean hasSkinId() {
+    public boolean hasAvatarId() {
       return (bitField0_ & 0x00000001) != 0;
     }
 
     /**
-     * <code>optional uint32 skin_id = 3;</code>
-     * @return this
-     */
-    public ChallengePeakBuild clearSkinId() {
-      bitField0_ &= ~0x00000001;
-      skinId = 0;
-      return this;
-    }
-
-    /**
-     * <code>optional uint32 skin_id = 3;</code>
-     * @return the skinId
-     */
-    public int getSkinId() {
-      return skinId;
-    }
-
-    /**
-     * <code>optional uint32 skin_id = 3;</code>
-     * @param value the skinId to set
-     * @return this
-     */
-    public ChallengePeakBuild setSkinId(final int value) {
-      bitField0_ |= 0x00000001;
-      skinId = value;
-      return this;
-    }
-
-    /**
-     * <code>optional uint32 avatar_id = 4;</code>
-     * @return whether the avatarId field is set
-     */
-    public boolean hasAvatarId() {
-      return (bitField0_ & 0x00000002) != 0;
-    }
-
-    /**
-     * <code>optional uint32 avatar_id = 4;</code>
+     * <code>optional uint32 avatar_id = 7;</code>
      * @return this
      */
     public ChallengePeakBuild clearAvatarId() {
-      bitField0_ &= ~0x00000002;
+      bitField0_ &= ~0x00000001;
       avatarId = 0;
       return this;
     }
 
     /**
-     * <code>optional uint32 avatar_id = 4;</code>
+     * <code>optional uint32 avatar_id = 7;</code>
      * @return the avatarId
      */
     public int getAvatarId() {
@@ -3297,18 +3260,55 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 avatar_id = 4;</code>
+     * <code>optional uint32 avatar_id = 7;</code>
      * @param value the avatarId to set
      * @return this
      */
     public ChallengePeakBuild setAvatarId(final int value) {
-      bitField0_ |= 0x00000002;
+      bitField0_ |= 0x00000001;
       avatarId = value;
       return this;
     }
 
     /**
-     * <code>optional uint32 equipment_unique_id = 10;</code>
+     * <code>optional uint32 skin_id = 8;</code>
+     * @return whether the skinId field is set
+     */
+    public boolean hasSkinId() {
+      return (bitField0_ & 0x00000002) != 0;
+    }
+
+    /**
+     * <code>optional uint32 skin_id = 8;</code>
+     * @return this
+     */
+    public ChallengePeakBuild clearSkinId() {
+      bitField0_ &= ~0x00000002;
+      skinId = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 skin_id = 8;</code>
+     * @return the skinId
+     */
+    public int getSkinId() {
+      return skinId;
+    }
+
+    /**
+     * <code>optional uint32 skin_id = 8;</code>
+     * @param value the skinId to set
+     * @return this
+     */
+    public ChallengePeakBuild setSkinId(final int value) {
+      bitField0_ |= 0x00000002;
+      skinId = value;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 equipment_unique_id = 9;</code>
      * @return whether the equipmentUniqueId field is set
      */
     public boolean hasEquipmentUniqueId() {
@@ -3316,7 +3316,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 equipment_unique_id = 10;</code>
+     * <code>optional uint32 equipment_unique_id = 9;</code>
      * @return this
      */
     public ChallengePeakBuild clearEquipmentUniqueId() {
@@ -3326,7 +3326,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 equipment_unique_id = 10;</code>
+     * <code>optional uint32 equipment_unique_id = 9;</code>
      * @return the equipmentUniqueId
      */
     public int getEquipmentUniqueId() {
@@ -3334,7 +3334,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 equipment_unique_id = 10;</code>
+     * <code>optional uint32 equipment_unique_id = 9;</code>
      * @param value the equipmentUniqueId to set
      * @return this
      */
@@ -3345,7 +3345,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated .lunar.peak4752.EquipRelic relic_list = 15;</code>
+     * <code>repeated .lunar.peak4752.EquipRelic relic_list = 1;</code>
      * @return whether the relicList field is set
      */
     public boolean hasRelicList() {
@@ -3353,7 +3353,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated .lunar.peak4752.EquipRelic relic_list = 15;</code>
+     * <code>repeated .lunar.peak4752.EquipRelic relic_list = 1;</code>
      * @return this
      */
     public ChallengePeakBuild clearRelicList() {
@@ -3363,7 +3363,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated .lunar.peak4752.EquipRelic relic_list = 15;</code>
+     * <code>repeated .lunar.peak4752.EquipRelic relic_list = 1;</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -3377,7 +3377,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated .lunar.peak4752.EquipRelic relic_list = 15;</code>
+     * <code>repeated .lunar.peak4752.EquipRelic relic_list = 1;</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -3391,7 +3391,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated .lunar.peak4752.EquipRelic relic_list = 15;</code>
+     * <code>repeated .lunar.peak4752.EquipRelic relic_list = 1;</code>
      * @param value the relicList to add
      * @return this
      */
@@ -3402,7 +3402,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated .lunar.peak4752.EquipRelic relic_list = 15;</code>
+     * <code>repeated .lunar.peak4752.EquipRelic relic_list = 1;</code>
      * @param values the relicList to add
      * @return this
      */
@@ -3417,8 +3417,8 @@ public final class PeakProtocol4752 {
       cachedSize = other.cachedSize;
       if ((bitField0_ | other.bitField0_) != 0) {
         bitField0_ = other.bitField0_;
-        skinId = other.skinId;
         avatarId = other.avatarId;
+        skinId = other.skinId;
         equipmentUniqueId = other.equipmentUniqueId;
         relicList.copyFrom(other.relicList);
       }
@@ -3431,11 +3431,11 @@ public final class PeakProtocol4752 {
         return this;
       }
       cachedSize = -1;
-      if (other.hasSkinId()) {
-        setSkinId(other.skinId);
-      }
       if (other.hasAvatarId()) {
         setAvatarId(other.avatarId);
+      }
+      if (other.hasSkinId()) {
+        setSkinId(other.skinId);
       }
       if (other.hasEquipmentUniqueId()) {
         setEquipmentUniqueId(other.equipmentUniqueId);
@@ -3453,8 +3453,8 @@ public final class PeakProtocol4752 {
       }
       cachedSize = -1;
       bitField0_ = 0;
-      skinId = 0;
       avatarId = 0;
+      skinId = 0;
       equipmentUniqueId = 0;
       relicList.clear();
       return this;
@@ -3481,8 +3481,8 @@ public final class PeakProtocol4752 {
       }
       ChallengePeakBuild other = (ChallengePeakBuild) o;
       return bitField0_ == other.bitField0_
-        && (!hasSkinId() || skinId == other.skinId)
         && (!hasAvatarId() || avatarId == other.avatarId)
+        && (!hasSkinId() || skinId == other.skinId)
         && (!hasEquipmentUniqueId() || equipmentUniqueId == other.equipmentUniqueId)
         && (!hasRelicList() || relicList.equals(other.relicList));
     }
@@ -3490,20 +3490,20 @@ public final class PeakProtocol4752 {
     @Override
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeRawByte((byte) 24);
-        output.writeUInt32NoTag(skinId);
-      }
-      if ((bitField0_ & 0x00000002) != 0) {
-        output.writeRawByte((byte) 32);
+        output.writeRawByte((byte) 56);
         output.writeUInt32NoTag(avatarId);
       }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeRawByte((byte) 64);
+        output.writeUInt32NoTag(skinId);
+      }
       if ((bitField0_ & 0x00000004) != 0) {
-        output.writeRawByte((byte) 80);
+        output.writeRawByte((byte) 72);
         output.writeUInt32NoTag(equipmentUniqueId);
       }
       if ((bitField0_ & 0x00000008) != 0) {
         for (int i = 0; i < relicList.length(); i++) {
-          output.writeRawByte((byte) 122);
+          output.writeRawByte((byte) 10);
           output.writeMessageNoTag(relicList.get(i));
         }
       }
@@ -3513,10 +3513,10 @@ public final class PeakProtocol4752 {
     protected int computeSerializedSize() {
       int size = 0;
       if ((bitField0_ & 0x00000001) != 0) {
-        size += 1 + ProtoSink.computeUInt32SizeNoTag(skinId);
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(avatarId);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        size += 1 + ProtoSink.computeUInt32SizeNoTag(avatarId);
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(skinId);
       }
       if ((bitField0_ & 0x00000004) != 0) {
         size += 1 + ProtoSink.computeUInt32SizeNoTag(equipmentUniqueId);
@@ -3534,34 +3534,34 @@ public final class PeakProtocol4752 {
       int tag = input.readTag();
       while (true) {
         switch (tag) {
-          case 24: {
-            // skinId
-            skinId = input.readUInt32();
-            bitField0_ |= 0x00000001;
-            tag = input.readTag();
-            if (tag != 32) {
-              break;
-            }
-          }
-          case 32: {
+          case 56: {
             // avatarId
             avatarId = input.readUInt32();
-            bitField0_ |= 0x00000002;
+            bitField0_ |= 0x00000001;
             tag = input.readTag();
-            if (tag != 80) {
+            if (tag != 64) {
               break;
             }
           }
-          case 80: {
+          case 64: {
+            // skinId
+            skinId = input.readUInt32();
+            bitField0_ |= 0x00000002;
+            tag = input.readTag();
+            if (tag != 72) {
+              break;
+            }
+          }
+          case 72: {
             // equipmentUniqueId
             equipmentUniqueId = input.readUInt32();
             bitField0_ |= 0x00000004;
             tag = input.readTag();
-            if (tag != 122) {
+            if (tag != 10) {
               break;
             }
           }
-          case 122: {
+          case 10: {
             // relicList
             tag = input.readRepeatedMessage(relicList, tag);
             bitField0_ |= 0x00000008;
@@ -3587,10 +3587,10 @@ public final class PeakProtocol4752 {
     public void writeTo(final JsonSink output) throws IOException {
       output.beginObject();
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeUInt32(FieldNames.skinId, skinId);
+        output.writeUInt32(FieldNames.avatarId, avatarId);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        output.writeUInt32(FieldNames.avatarId, avatarId);
+        output.writeUInt32(FieldNames.skinId, skinId);
       }
       if ((bitField0_ & 0x00000004) != 0) {
         output.writeUInt32(FieldNames.equipmentUniqueId, equipmentUniqueId);
@@ -3608,11 +3608,11 @@ public final class PeakProtocol4752 {
       }
       while (!input.isAtEnd()) {
         switch (input.readFieldHash()) {
-          case -900562056:
-          case 2147368733: {
-            if (input.isAtField(FieldNames.skinId)) {
+          case 1787287636:
+          case -428636735: {
+            if (input.isAtField(FieldNames.avatarId)) {
               if (!input.trySkipNullValue()) {
-                skinId = input.readUInt32();
+                avatarId = input.readUInt32();
                 bitField0_ |= 0x00000001;
               }
             } else {
@@ -3620,11 +3620,11 @@ public final class PeakProtocol4752 {
             }
             break;
           }
-          case 1787287636:
-          case -428636735: {
-            if (input.isAtField(FieldNames.avatarId)) {
+          case -900562056:
+          case 2147368733: {
+            if (input.isAtField(FieldNames.skinId)) {
               if (!input.trySkipNullValue()) {
-                avatarId = input.readUInt32();
+                skinId = input.readUInt32();
                 bitField0_ |= 0x00000002;
               }
             } else {
@@ -3709,9 +3709,9 @@ public final class PeakProtocol4752 {
      * Contains name constants used for serializing JSON
      */
     static class FieldNames {
-      static final FieldName skinId = FieldName.forField("skinId", "skin_id");
-
       static final FieldName avatarId = FieldName.forField("avatarId", "avatar_id");
+
+      static final FieldName skinId = FieldName.forField("skinId", "skin_id");
 
       static final FieldName equipmentUniqueId = FieldName.forField("equipmentUniqueId", "equipment_unique_id");
 
@@ -3726,47 +3726,47 @@ public final class PeakProtocol4752 {
     private static final long serialVersionUID = 0L;
 
     /**
-     * <code>optional uint32 count_of_peaks = 12;</code>
-     */
-    private int countOfPeaks;
-
-    /**
-     * <code>optional uint32 obtained_stars = 13;</code>
-     */
-    private int obtainedStars;
-
-    /**
-     * <code>optional uint32 peak_group_id = 14;</code>
+     * <code>optional uint32 peak_group_id = 5;</code>
      */
     private int peakGroupId;
 
     /**
-     * <code>optional bool disable_hard_mode = 15;</code>
+     * <code>optional uint32 count_of_peaks = 8;</code>
+     */
+    private int countOfPeaks;
+
+    /**
+     * <code>optional uint32 obtained_stars = 11;</code>
+     */
+    private int obtainedStars;
+
+    /**
+     * <code>optional bool disable_hard_mode = 1;</code>
      */
     private boolean disableHardMode;
 
     /**
-     * <code>optional .lunar.peak4752.WaitConfirmData wait_confirm_data = 4;</code>
-     */
-    private final WaitConfirmData waitConfirmData = WaitConfirmData.newInstance();
-
-    /**
-     * <code>optional .lunar.peak4752.ChallengePeakBestRecordList best_record_list = 8;</code>
-     */
-    private final ChallengePeakBestRecordList bestRecordList = ChallengePeakBestRecordList.newInstance();
-
-    /**
-     * <code>optional .lunar.peak4752.ChallengePeakBoss peak_boss = 9;</code>
+     * <code>optional .lunar.peak4752.ChallengePeakBoss peak_boss = 7;</code>
      */
     private final ChallengePeakBoss peakBoss = ChallengePeakBoss.newInstance();
 
     /**
-     * <code>repeated uint32 taken_star_rewards = 11;</code>
+     * <code>optional .lunar.peak4752.ChallengePeakBestRecordList best_record_list = 9;</code>
+     */
+    private final ChallengePeakBestRecordList bestRecordList = ChallengePeakBestRecordList.newInstance();
+
+    /**
+     * <code>optional .lunar.peak4752.WaitConfirmData wait_confirm_data = 15;</code>
+     */
+    private final WaitConfirmData waitConfirmData = WaitConfirmData.newInstance();
+
+    /**
+     * <code>repeated uint32 taken_star_rewards = 6;</code>
      */
     private final RepeatedInt takenStarRewards = RepeatedInt.newEmptyInstance();
 
     /**
-     * <code>repeated .lunar.peak4752.ChallengePeak peaks = 5;</code>
+     * <code>repeated .lunar.peak4752.ChallengePeak peaks = 14;</code>
      */
     private final RepeatedMessage<ChallengePeak> peaks = RepeatedMessage.newEmptyInstance(ChallengePeak.getFactory());
 
@@ -3781,99 +3781,25 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 count_of_peaks = 12;</code>
-     * @return whether the countOfPeaks field is set
+     * <code>optional uint32 peak_group_id = 5;</code>
+     * @return whether the peakGroupId field is set
      */
-    public boolean hasCountOfPeaks() {
+    public boolean hasPeakGroupId() {
       return (bitField0_ & 0x00000001) != 0;
     }
 
     /**
-     * <code>optional uint32 count_of_peaks = 12;</code>
-     * @return this
-     */
-    public ChallengePeakGroup clearCountOfPeaks() {
-      bitField0_ &= ~0x00000001;
-      countOfPeaks = 0;
-      return this;
-    }
-
-    /**
-     * <code>optional uint32 count_of_peaks = 12;</code>
-     * @return the countOfPeaks
-     */
-    public int getCountOfPeaks() {
-      return countOfPeaks;
-    }
-
-    /**
-     * <code>optional uint32 count_of_peaks = 12;</code>
-     * @param value the countOfPeaks to set
-     * @return this
-     */
-    public ChallengePeakGroup setCountOfPeaks(final int value) {
-      bitField0_ |= 0x00000001;
-      countOfPeaks = value;
-      return this;
-    }
-
-    /**
-     * <code>optional uint32 obtained_stars = 13;</code>
-     * @return whether the obtainedStars field is set
-     */
-    public boolean hasObtainedStars() {
-      return (bitField0_ & 0x00000002) != 0;
-    }
-
-    /**
-     * <code>optional uint32 obtained_stars = 13;</code>
-     * @return this
-     */
-    public ChallengePeakGroup clearObtainedStars() {
-      bitField0_ &= ~0x00000002;
-      obtainedStars = 0;
-      return this;
-    }
-
-    /**
-     * <code>optional uint32 obtained_stars = 13;</code>
-     * @return the obtainedStars
-     */
-    public int getObtainedStars() {
-      return obtainedStars;
-    }
-
-    /**
-     * <code>optional uint32 obtained_stars = 13;</code>
-     * @param value the obtainedStars to set
-     * @return this
-     */
-    public ChallengePeakGroup setObtainedStars(final int value) {
-      bitField0_ |= 0x00000002;
-      obtainedStars = value;
-      return this;
-    }
-
-    /**
-     * <code>optional uint32 peak_group_id = 14;</code>
-     * @return whether the peakGroupId field is set
-     */
-    public boolean hasPeakGroupId() {
-      return (bitField0_ & 0x00000004) != 0;
-    }
-
-    /**
-     * <code>optional uint32 peak_group_id = 14;</code>
+     * <code>optional uint32 peak_group_id = 5;</code>
      * @return this
      */
     public ChallengePeakGroup clearPeakGroupId() {
-      bitField0_ &= ~0x00000004;
+      bitField0_ &= ~0x00000001;
       peakGroupId = 0;
       return this;
     }
 
     /**
-     * <code>optional uint32 peak_group_id = 14;</code>
+     * <code>optional uint32 peak_group_id = 5;</code>
      * @return the peakGroupId
      */
     public int getPeakGroupId() {
@@ -3881,18 +3807,92 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 peak_group_id = 14;</code>
+     * <code>optional uint32 peak_group_id = 5;</code>
      * @param value the peakGroupId to set
      * @return this
      */
     public ChallengePeakGroup setPeakGroupId(final int value) {
-      bitField0_ |= 0x00000004;
+      bitField0_ |= 0x00000001;
       peakGroupId = value;
       return this;
     }
 
     /**
-     * <code>optional bool disable_hard_mode = 15;</code>
+     * <code>optional uint32 count_of_peaks = 8;</code>
+     * @return whether the countOfPeaks field is set
+     */
+    public boolean hasCountOfPeaks() {
+      return (bitField0_ & 0x00000002) != 0;
+    }
+
+    /**
+     * <code>optional uint32 count_of_peaks = 8;</code>
+     * @return this
+     */
+    public ChallengePeakGroup clearCountOfPeaks() {
+      bitField0_ &= ~0x00000002;
+      countOfPeaks = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 count_of_peaks = 8;</code>
+     * @return the countOfPeaks
+     */
+    public int getCountOfPeaks() {
+      return countOfPeaks;
+    }
+
+    /**
+     * <code>optional uint32 count_of_peaks = 8;</code>
+     * @param value the countOfPeaks to set
+     * @return this
+     */
+    public ChallengePeakGroup setCountOfPeaks(final int value) {
+      bitField0_ |= 0x00000002;
+      countOfPeaks = value;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 obtained_stars = 11;</code>
+     * @return whether the obtainedStars field is set
+     */
+    public boolean hasObtainedStars() {
+      return (bitField0_ & 0x00000004) != 0;
+    }
+
+    /**
+     * <code>optional uint32 obtained_stars = 11;</code>
+     * @return this
+     */
+    public ChallengePeakGroup clearObtainedStars() {
+      bitField0_ &= ~0x00000004;
+      obtainedStars = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 obtained_stars = 11;</code>
+     * @return the obtainedStars
+     */
+    public int getObtainedStars() {
+      return obtainedStars;
+    }
+
+    /**
+     * <code>optional uint32 obtained_stars = 11;</code>
+     * @param value the obtainedStars to set
+     * @return this
+     */
+    public ChallengePeakGroup setObtainedStars(final int value) {
+      bitField0_ |= 0x00000004;
+      obtainedStars = value;
+      return this;
+    }
+
+    /**
+     * <code>optional bool disable_hard_mode = 1;</code>
      * @return whether the disableHardMode field is set
      */
     public boolean hasDisableHardMode() {
@@ -3900,7 +3900,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional bool disable_hard_mode = 15;</code>
+     * <code>optional bool disable_hard_mode = 1;</code>
      * @return this
      */
     public ChallengePeakGroup clearDisableHardMode() {
@@ -3910,7 +3910,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional bool disable_hard_mode = 15;</code>
+     * <code>optional bool disable_hard_mode = 1;</code>
      * @return the disableHardMode
      */
     public boolean getDisableHardMode() {
@@ -3918,7 +3918,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional bool disable_hard_mode = 15;</code>
+     * <code>optional bool disable_hard_mode = 1;</code>
      * @param value the disableHardMode to set
      * @return this
      */
@@ -3929,139 +3929,25 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional .lunar.peak4752.WaitConfirmData wait_confirm_data = 4;</code>
-     * @return whether the waitConfirmData field is set
+     * <code>optional .lunar.peak4752.ChallengePeakBoss peak_boss = 7;</code>
+     * @return whether the peakBoss field is set
      */
-    public boolean hasWaitConfirmData() {
+    public boolean hasPeakBoss() {
       return (bitField0_ & 0x00000010) != 0;
     }
 
     /**
-     * <code>optional .lunar.peak4752.WaitConfirmData wait_confirm_data = 4;</code>
-     * @return this
-     */
-    public ChallengePeakGroup clearWaitConfirmData() {
-      bitField0_ &= ~0x00000010;
-      waitConfirmData.clear();
-      return this;
-    }
-
-    /**
-     * <code>optional .lunar.peak4752.WaitConfirmData wait_confirm_data = 4;</code>
-     *
-     * This method returns the internal storage object without modifying any has state.
-     * The returned object should not be modified and be treated as read-only.
-     *
-     * Use {@link #getMutableWaitConfirmData()} if you want to modify it.
-     *
-     * @return internal storage object for reading
-     */
-    public WaitConfirmData getWaitConfirmData() {
-      return waitConfirmData;
-    }
-
-    /**
-     * <code>optional .lunar.peak4752.WaitConfirmData wait_confirm_data = 4;</code>
-     *
-     * This method returns the internal storage object and sets the corresponding
-     * has state. The returned object will become part of this message and its
-     * contents may be modified as long as the has state is not cleared.
-     *
-     * @return internal storage object for modifications
-     */
-    public WaitConfirmData getMutableWaitConfirmData() {
-      bitField0_ |= 0x00000010;
-      return waitConfirmData;
-    }
-
-    /**
-     * <code>optional .lunar.peak4752.WaitConfirmData wait_confirm_data = 4;</code>
-     * @param value the waitConfirmData to set
-     * @return this
-     */
-    public ChallengePeakGroup setWaitConfirmData(final WaitConfirmData value) {
-      bitField0_ |= 0x00000010;
-      waitConfirmData.copyFrom(value);
-      return this;
-    }
-
-    /**
-     * <code>optional .lunar.peak4752.ChallengePeakBestRecordList best_record_list = 8;</code>
-     * @return whether the bestRecordList field is set
-     */
-    public boolean hasBestRecordList() {
-      return (bitField0_ & 0x00000020) != 0;
-    }
-
-    /**
-     * <code>optional .lunar.peak4752.ChallengePeakBestRecordList best_record_list = 8;</code>
-     * @return this
-     */
-    public ChallengePeakGroup clearBestRecordList() {
-      bitField0_ &= ~0x00000020;
-      bestRecordList.clear();
-      return this;
-    }
-
-    /**
-     * <code>optional .lunar.peak4752.ChallengePeakBestRecordList best_record_list = 8;</code>
-     *
-     * This method returns the internal storage object without modifying any has state.
-     * The returned object should not be modified and be treated as read-only.
-     *
-     * Use {@link #getMutableBestRecordList()} if you want to modify it.
-     *
-     * @return internal storage object for reading
-     */
-    public ChallengePeakBestRecordList getBestRecordList() {
-      return bestRecordList;
-    }
-
-    /**
-     * <code>optional .lunar.peak4752.ChallengePeakBestRecordList best_record_list = 8;</code>
-     *
-     * This method returns the internal storage object and sets the corresponding
-     * has state. The returned object will become part of this message and its
-     * contents may be modified as long as the has state is not cleared.
-     *
-     * @return internal storage object for modifications
-     */
-    public ChallengePeakBestRecordList getMutableBestRecordList() {
-      bitField0_ |= 0x00000020;
-      return bestRecordList;
-    }
-
-    /**
-     * <code>optional .lunar.peak4752.ChallengePeakBestRecordList best_record_list = 8;</code>
-     * @param value the bestRecordList to set
-     * @return this
-     */
-    public ChallengePeakGroup setBestRecordList(final ChallengePeakBestRecordList value) {
-      bitField0_ |= 0x00000020;
-      bestRecordList.copyFrom(value);
-      return this;
-    }
-
-    /**
-     * <code>optional .lunar.peak4752.ChallengePeakBoss peak_boss = 9;</code>
-     * @return whether the peakBoss field is set
-     */
-    public boolean hasPeakBoss() {
-      return (bitField0_ & 0x00000040) != 0;
-    }
-
-    /**
-     * <code>optional .lunar.peak4752.ChallengePeakBoss peak_boss = 9;</code>
+     * <code>optional .lunar.peak4752.ChallengePeakBoss peak_boss = 7;</code>
      * @return this
      */
     public ChallengePeakGroup clearPeakBoss() {
-      bitField0_ &= ~0x00000040;
+      bitField0_ &= ~0x00000010;
       peakBoss.clear();
       return this;
     }
 
     /**
-     * <code>optional .lunar.peak4752.ChallengePeakBoss peak_boss = 9;</code>
+     * <code>optional .lunar.peak4752.ChallengePeakBoss peak_boss = 7;</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -4075,7 +3961,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional .lunar.peak4752.ChallengePeakBoss peak_boss = 9;</code>
+     * <code>optional .lunar.peak4752.ChallengePeakBoss peak_boss = 7;</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -4084,23 +3970,137 @@ public final class PeakProtocol4752 {
      * @return internal storage object for modifications
      */
     public ChallengePeakBoss getMutablePeakBoss() {
-      bitField0_ |= 0x00000040;
+      bitField0_ |= 0x00000010;
       return peakBoss;
     }
 
     /**
-     * <code>optional .lunar.peak4752.ChallengePeakBoss peak_boss = 9;</code>
+     * <code>optional .lunar.peak4752.ChallengePeakBoss peak_boss = 7;</code>
      * @param value the peakBoss to set
      * @return this
      */
     public ChallengePeakGroup setPeakBoss(final ChallengePeakBoss value) {
-      bitField0_ |= 0x00000040;
+      bitField0_ |= 0x00000010;
       peakBoss.copyFrom(value);
       return this;
     }
 
     /**
-     * <code>repeated uint32 taken_star_rewards = 11;</code>
+     * <code>optional .lunar.peak4752.ChallengePeakBestRecordList best_record_list = 9;</code>
+     * @return whether the bestRecordList field is set
+     */
+    public boolean hasBestRecordList() {
+      return (bitField0_ & 0x00000020) != 0;
+    }
+
+    /**
+     * <code>optional .lunar.peak4752.ChallengePeakBestRecordList best_record_list = 9;</code>
+     * @return this
+     */
+    public ChallengePeakGroup clearBestRecordList() {
+      bitField0_ &= ~0x00000020;
+      bestRecordList.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional .lunar.peak4752.ChallengePeakBestRecordList best_record_list = 9;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableBestRecordList()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public ChallengePeakBestRecordList getBestRecordList() {
+      return bestRecordList;
+    }
+
+    /**
+     * <code>optional .lunar.peak4752.ChallengePeakBestRecordList best_record_list = 9;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public ChallengePeakBestRecordList getMutableBestRecordList() {
+      bitField0_ |= 0x00000020;
+      return bestRecordList;
+    }
+
+    /**
+     * <code>optional .lunar.peak4752.ChallengePeakBestRecordList best_record_list = 9;</code>
+     * @param value the bestRecordList to set
+     * @return this
+     */
+    public ChallengePeakGroup setBestRecordList(final ChallengePeakBestRecordList value) {
+      bitField0_ |= 0x00000020;
+      bestRecordList.copyFrom(value);
+      return this;
+    }
+
+    /**
+     * <code>optional .lunar.peak4752.WaitConfirmData wait_confirm_data = 15;</code>
+     * @return whether the waitConfirmData field is set
+     */
+    public boolean hasWaitConfirmData() {
+      return (bitField0_ & 0x00000040) != 0;
+    }
+
+    /**
+     * <code>optional .lunar.peak4752.WaitConfirmData wait_confirm_data = 15;</code>
+     * @return this
+     */
+    public ChallengePeakGroup clearWaitConfirmData() {
+      bitField0_ &= ~0x00000040;
+      waitConfirmData.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional .lunar.peak4752.WaitConfirmData wait_confirm_data = 15;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableWaitConfirmData()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public WaitConfirmData getWaitConfirmData() {
+      return waitConfirmData;
+    }
+
+    /**
+     * <code>optional .lunar.peak4752.WaitConfirmData wait_confirm_data = 15;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public WaitConfirmData getMutableWaitConfirmData() {
+      bitField0_ |= 0x00000040;
+      return waitConfirmData;
+    }
+
+    /**
+     * <code>optional .lunar.peak4752.WaitConfirmData wait_confirm_data = 15;</code>
+     * @param value the waitConfirmData to set
+     * @return this
+     */
+    public ChallengePeakGroup setWaitConfirmData(final WaitConfirmData value) {
+      bitField0_ |= 0x00000040;
+      waitConfirmData.copyFrom(value);
+      return this;
+    }
+
+    /**
+     * <code>repeated uint32 taken_star_rewards = 6;</code>
      * @return whether the takenStarRewards field is set
      */
     public boolean hasTakenStarRewards() {
@@ -4108,7 +4108,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated uint32 taken_star_rewards = 11;</code>
+     * <code>repeated uint32 taken_star_rewards = 6;</code>
      * @return this
      */
     public ChallengePeakGroup clearTakenStarRewards() {
@@ -4118,7 +4118,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated uint32 taken_star_rewards = 11;</code>
+     * <code>repeated uint32 taken_star_rewards = 6;</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -4132,7 +4132,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated uint32 taken_star_rewards = 11;</code>
+     * <code>repeated uint32 taken_star_rewards = 6;</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -4146,7 +4146,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated uint32 taken_star_rewards = 11;</code>
+     * <code>repeated uint32 taken_star_rewards = 6;</code>
      * @param value the takenStarRewards to add
      * @return this
      */
@@ -4157,7 +4157,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated uint32 taken_star_rewards = 11;</code>
+     * <code>repeated uint32 taken_star_rewards = 6;</code>
      * @param values the takenStarRewards to add
      * @return this
      */
@@ -4168,7 +4168,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated .lunar.peak4752.ChallengePeak peaks = 5;</code>
+     * <code>repeated .lunar.peak4752.ChallengePeak peaks = 14;</code>
      * @return whether the peaks field is set
      */
     public boolean hasPeaks() {
@@ -4176,7 +4176,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated .lunar.peak4752.ChallengePeak peaks = 5;</code>
+     * <code>repeated .lunar.peak4752.ChallengePeak peaks = 14;</code>
      * @return this
      */
     public ChallengePeakGroup clearPeaks() {
@@ -4186,7 +4186,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated .lunar.peak4752.ChallengePeak peaks = 5;</code>
+     * <code>repeated .lunar.peak4752.ChallengePeak peaks = 14;</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -4200,7 +4200,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated .lunar.peak4752.ChallengePeak peaks = 5;</code>
+     * <code>repeated .lunar.peak4752.ChallengePeak peaks = 14;</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -4214,7 +4214,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated .lunar.peak4752.ChallengePeak peaks = 5;</code>
+     * <code>repeated .lunar.peak4752.ChallengePeak peaks = 14;</code>
      * @param value the peaks to add
      * @return this
      */
@@ -4225,7 +4225,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated .lunar.peak4752.ChallengePeak peaks = 5;</code>
+     * <code>repeated .lunar.peak4752.ChallengePeak peaks = 14;</code>
      * @param values the peaks to add
      * @return this
      */
@@ -4240,13 +4240,13 @@ public final class PeakProtocol4752 {
       cachedSize = other.cachedSize;
       if ((bitField0_ | other.bitField0_) != 0) {
         bitField0_ = other.bitField0_;
+        peakGroupId = other.peakGroupId;
         countOfPeaks = other.countOfPeaks;
         obtainedStars = other.obtainedStars;
-        peakGroupId = other.peakGroupId;
         disableHardMode = other.disableHardMode;
-        waitConfirmData.copyFrom(other.waitConfirmData);
-        bestRecordList.copyFrom(other.bestRecordList);
         peakBoss.copyFrom(other.peakBoss);
+        bestRecordList.copyFrom(other.bestRecordList);
+        waitConfirmData.copyFrom(other.waitConfirmData);
         takenStarRewards.copyFrom(other.takenStarRewards);
         peaks.copyFrom(other.peaks);
       }
@@ -4259,26 +4259,26 @@ public final class PeakProtocol4752 {
         return this;
       }
       cachedSize = -1;
+      if (other.hasPeakGroupId()) {
+        setPeakGroupId(other.peakGroupId);
+      }
       if (other.hasCountOfPeaks()) {
         setCountOfPeaks(other.countOfPeaks);
       }
       if (other.hasObtainedStars()) {
         setObtainedStars(other.obtainedStars);
       }
-      if (other.hasPeakGroupId()) {
-        setPeakGroupId(other.peakGroupId);
-      }
       if (other.hasDisableHardMode()) {
         setDisableHardMode(other.disableHardMode);
       }
-      if (other.hasWaitConfirmData()) {
-        getMutableWaitConfirmData().mergeFrom(other.waitConfirmData);
+      if (other.hasPeakBoss()) {
+        getMutablePeakBoss().mergeFrom(other.peakBoss);
       }
       if (other.hasBestRecordList()) {
         getMutableBestRecordList().mergeFrom(other.bestRecordList);
       }
-      if (other.hasPeakBoss()) {
-        getMutablePeakBoss().mergeFrom(other.peakBoss);
+      if (other.hasWaitConfirmData()) {
+        getMutableWaitConfirmData().mergeFrom(other.waitConfirmData);
       }
       if (other.hasTakenStarRewards()) {
         getMutableTakenStarRewards().addAll(other.takenStarRewards);
@@ -4296,13 +4296,13 @@ public final class PeakProtocol4752 {
       }
       cachedSize = -1;
       bitField0_ = 0;
+      peakGroupId = 0;
       countOfPeaks = 0;
       obtainedStars = 0;
-      peakGroupId = 0;
       disableHardMode = false;
-      waitConfirmData.clear();
-      bestRecordList.clear();
       peakBoss.clear();
+      bestRecordList.clear();
+      waitConfirmData.clear();
       takenStarRewards.clear();
       peaks.clear();
       return this;
@@ -4315,9 +4315,9 @@ public final class PeakProtocol4752 {
       }
       cachedSize = -1;
       bitField0_ = 0;
-      waitConfirmData.clearQuick();
-      bestRecordList.clearQuick();
       peakBoss.clearQuick();
+      bestRecordList.clearQuick();
+      waitConfirmData.clearQuick();
       takenStarRewards.clear();
       peaks.clearQuick();
       return this;
@@ -4333,13 +4333,13 @@ public final class PeakProtocol4752 {
       }
       ChallengePeakGroup other = (ChallengePeakGroup) o;
       return bitField0_ == other.bitField0_
+        && (!hasPeakGroupId() || peakGroupId == other.peakGroupId)
         && (!hasCountOfPeaks() || countOfPeaks == other.countOfPeaks)
         && (!hasObtainedStars() || obtainedStars == other.obtainedStars)
-        && (!hasPeakGroupId() || peakGroupId == other.peakGroupId)
         && (!hasDisableHardMode() || disableHardMode == other.disableHardMode)
-        && (!hasWaitConfirmData() || waitConfirmData.equals(other.waitConfirmData))
-        && (!hasBestRecordList() || bestRecordList.equals(other.bestRecordList))
         && (!hasPeakBoss() || peakBoss.equals(other.peakBoss))
+        && (!hasBestRecordList() || bestRecordList.equals(other.bestRecordList))
+        && (!hasWaitConfirmData() || waitConfirmData.equals(other.waitConfirmData))
         && (!hasTakenStarRewards() || takenStarRewards.equals(other.takenStarRewards))
         && (!hasPeaks() || peaks.equals(other.peaks));
     }
@@ -4347,42 +4347,42 @@ public final class PeakProtocol4752 {
     @Override
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeRawByte((byte) 96);
-        output.writeUInt32NoTag(countOfPeaks);
-      }
-      if ((bitField0_ & 0x00000002) != 0) {
-        output.writeRawByte((byte) 104);
-        output.writeUInt32NoTag(obtainedStars);
-      }
-      if ((bitField0_ & 0x00000004) != 0) {
-        output.writeRawByte((byte) 112);
+        output.writeRawByte((byte) 40);
         output.writeUInt32NoTag(peakGroupId);
       }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeRawByte((byte) 64);
+        output.writeUInt32NoTag(countOfPeaks);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        output.writeRawByte((byte) 88);
+        output.writeUInt32NoTag(obtainedStars);
+      }
       if ((bitField0_ & 0x00000008) != 0) {
-        output.writeRawByte((byte) 120);
+        output.writeRawByte((byte) 8);
         output.writeBoolNoTag(disableHardMode);
       }
       if ((bitField0_ & 0x00000010) != 0) {
-        output.writeRawByte((byte) 34);
-        output.writeMessageNoTag(waitConfirmData);
+        output.writeRawByte((byte) 58);
+        output.writeMessageNoTag(peakBoss);
       }
       if ((bitField0_ & 0x00000020) != 0) {
-        output.writeRawByte((byte) 66);
+        output.writeRawByte((byte) 74);
         output.writeMessageNoTag(bestRecordList);
       }
       if ((bitField0_ & 0x00000040) != 0) {
-        output.writeRawByte((byte) 74);
-        output.writeMessageNoTag(peakBoss);
+        output.writeRawByte((byte) 122);
+        output.writeMessageNoTag(waitConfirmData);
       }
       if ((bitField0_ & 0x00000080) != 0) {
         for (int i = 0; i < takenStarRewards.length(); i++) {
-          output.writeRawByte((byte) 88);
+          output.writeRawByte((byte) 48);
           output.writeUInt32NoTag(takenStarRewards.array()[i]);
         }
       }
       if ((bitField0_ & 0x00000100) != 0) {
         for (int i = 0; i < peaks.length(); i++) {
-          output.writeRawByte((byte) 42);
+          output.writeRawByte((byte) 114);
           output.writeMessageNoTag(peaks.get(i));
         }
       }
@@ -4392,25 +4392,25 @@ public final class PeakProtocol4752 {
     protected int computeSerializedSize() {
       int size = 0;
       if ((bitField0_ & 0x00000001) != 0) {
-        size += 1 + ProtoSink.computeUInt32SizeNoTag(countOfPeaks);
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(peakGroupId);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        size += 1 + ProtoSink.computeUInt32SizeNoTag(obtainedStars);
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(countOfPeaks);
       }
       if ((bitField0_ & 0x00000004) != 0) {
-        size += 1 + ProtoSink.computeUInt32SizeNoTag(peakGroupId);
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(obtainedStars);
       }
       if ((bitField0_ & 0x00000008) != 0) {
         size += 2;
       }
       if ((bitField0_ & 0x00000010) != 0) {
-        size += 1 + ProtoSink.computeMessageSizeNoTag(waitConfirmData);
+        size += 1 + ProtoSink.computeMessageSizeNoTag(peakBoss);
       }
       if ((bitField0_ & 0x00000020) != 0) {
         size += 1 + ProtoSink.computeMessageSizeNoTag(bestRecordList);
       }
       if ((bitField0_ & 0x00000040) != 0) {
-        size += 1 + ProtoSink.computeMessageSizeNoTag(peakBoss);
+        size += 1 + ProtoSink.computeMessageSizeNoTag(waitConfirmData);
       }
       if ((bitField0_ & 0x00000080) != 0) {
         size += (1 * takenStarRewards.length()) + ProtoSink.computeRepeatedUInt32SizeNoTag(takenStarRewards);
@@ -4428,79 +4428,79 @@ public final class PeakProtocol4752 {
       int tag = input.readTag();
       while (true) {
         switch (tag) {
-          case 96: {
-            // countOfPeaks
-            countOfPeaks = input.readUInt32();
-            bitField0_ |= 0x00000001;
-            tag = input.readTag();
-            if (tag != 104) {
-              break;
-            }
-          }
-          case 104: {
-            // obtainedStars
-            obtainedStars = input.readUInt32();
-            bitField0_ |= 0x00000002;
-            tag = input.readTag();
-            if (tag != 112) {
-              break;
-            }
-          }
-          case 112: {
+          case 40: {
             // peakGroupId
             peakGroupId = input.readUInt32();
-            bitField0_ |= 0x00000004;
+            bitField0_ |= 0x00000001;
             tag = input.readTag();
-            if (tag != 120) {
+            if (tag != 64) {
               break;
             }
           }
-          case 120: {
+          case 64: {
+            // countOfPeaks
+            countOfPeaks = input.readUInt32();
+            bitField0_ |= 0x00000002;
+            tag = input.readTag();
+            if (tag != 88) {
+              break;
+            }
+          }
+          case 88: {
+            // obtainedStars
+            obtainedStars = input.readUInt32();
+            bitField0_ |= 0x00000004;
+            tag = input.readTag();
+            if (tag != 8) {
+              break;
+            }
+          }
+          case 8: {
             // disableHardMode
             disableHardMode = input.readBool();
             bitField0_ |= 0x00000008;
             tag = input.readTag();
-            if (tag != 34) {
+            if (tag != 58) {
               break;
             }
           }
-          case 34: {
-            // waitConfirmData
-            input.readMessage(waitConfirmData);
+          case 58: {
+            // peakBoss
+            input.readMessage(peakBoss);
             bitField0_ |= 0x00000010;
-            tag = input.readTag();
-            if (tag != 66) {
-              break;
-            }
-          }
-          case 66: {
-            // bestRecordList
-            input.readMessage(bestRecordList);
-            bitField0_ |= 0x00000020;
             tag = input.readTag();
             if (tag != 74) {
               break;
             }
           }
           case 74: {
-            // peakBoss
-            input.readMessage(peakBoss);
-            bitField0_ |= 0x00000040;
+            // bestRecordList
+            input.readMessage(bestRecordList);
+            bitField0_ |= 0x00000020;
             tag = input.readTag();
-            if (tag != 90) {
+            if (tag != 122) {
               break;
             }
           }
-          case 90: {
+          case 122: {
+            // waitConfirmData
+            input.readMessage(waitConfirmData);
+            bitField0_ |= 0x00000040;
+            tag = input.readTag();
+            if (tag != 50) {
+              break;
+            }
+          }
+          case 50: {
             // takenStarRewards [packed=true]
             input.readPackedUInt32(takenStarRewards, tag);
             bitField0_ |= 0x00000080;
             tag = input.readTag();
-            if (tag != 42) {
+            if (tag != 114) {
               break;
             }
           }
-          case 42: {
+          case 114: {
             // peaks
             tag = input.readRepeatedMessage(peaks, tag);
             bitField0_ |= 0x00000100;
@@ -4518,7 +4518,7 @@ public final class PeakProtocol4752 {
             tag = input.readTag();
             break;
           }
-          case 88: {
+          case 48: {
             // takenStarRewards [packed=false]
             tag = input.readRepeatedUInt32(takenStarRewards, tag);
             bitField0_ |= 0x00000080;
@@ -4532,25 +4532,25 @@ public final class PeakProtocol4752 {
     public void writeTo(final JsonSink output) throws IOException {
       output.beginObject();
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeUInt32(FieldNames.countOfPeaks, countOfPeaks);
+        output.writeUInt32(FieldNames.peakGroupId, peakGroupId);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        output.writeUInt32(FieldNames.obtainedStars, obtainedStars);
+        output.writeUInt32(FieldNames.countOfPeaks, countOfPeaks);
       }
       if ((bitField0_ & 0x00000004) != 0) {
-        output.writeUInt32(FieldNames.peakGroupId, peakGroupId);
+        output.writeUInt32(FieldNames.obtainedStars, obtainedStars);
       }
       if ((bitField0_ & 0x00000008) != 0) {
         output.writeBool(FieldNames.disableHardMode, disableHardMode);
       }
       if ((bitField0_ & 0x00000010) != 0) {
-        output.writeMessage(FieldNames.waitConfirmData, waitConfirmData);
+        output.writeMessage(FieldNames.peakBoss, peakBoss);
       }
       if ((bitField0_ & 0x00000020) != 0) {
         output.writeMessage(FieldNames.bestRecordList, bestRecordList);
       }
       if ((bitField0_ & 0x00000040) != 0) {
-        output.writeMessage(FieldNames.peakBoss, peakBoss);
+        output.writeMessage(FieldNames.waitConfirmData, waitConfirmData);
       }
       if ((bitField0_ & 0x00000080) != 0) {
         output.writeRepeatedUInt32(FieldNames.takenStarRewards, takenStarRewards);
@@ -4568,12 +4568,24 @@ public final class PeakProtocol4752 {
       }
       while (!input.isAtEnd()) {
         switch (input.readFieldHash()) {
+          case -1832281573:
+          case 190235195: {
+            if (input.isAtField(FieldNames.peakGroupId)) {
+              if (!input.trySkipNullValue()) {
+                peakGroupId = input.readUInt32();
+                bitField0_ |= 0x00000001;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
           case -74546226:
           case -1081425860: {
             if (input.isAtField(FieldNames.countOfPeaks)) {
               if (!input.trySkipNullValue()) {
                 countOfPeaks = input.readUInt32();
-                bitField0_ |= 0x00000001;
+                bitField0_ |= 0x00000002;
               }
             } else {
               input.skipUnknownField();
@@ -4585,18 +4597,6 @@ public final class PeakProtocol4752 {
             if (input.isAtField(FieldNames.obtainedStars)) {
               if (!input.trySkipNullValue()) {
                 obtainedStars = input.readUInt32();
-                bitField0_ |= 0x00000002;
-              }
-            } else {
-              input.skipUnknownField();
-            }
-            break;
-          }
-          case -1832281573:
-          case 190235195: {
-            if (input.isAtField(FieldNames.peakGroupId)) {
-              if (!input.trySkipNullValue()) {
-                peakGroupId = input.readUInt32();
                 bitField0_ |= 0x00000004;
               }
             } else {
@@ -4616,11 +4616,11 @@ public final class PeakProtocol4752 {
             }
             break;
           }
-          case 573437397:
-          case 710121555: {
-            if (input.isAtField(FieldNames.waitConfirmData)) {
+          case -52258580:
+          case -1593624883: {
+            if (input.isAtField(FieldNames.peakBoss)) {
               if (!input.trySkipNullValue()) {
-                input.readMessage(waitConfirmData);
+                input.readMessage(peakBoss);
                 bitField0_ |= 0x00000010;
               }
             } else {
@@ -4640,11 +4640,11 @@ public final class PeakProtocol4752 {
             }
             break;
           }
-          case -52258580:
-          case -1593624883: {
-            if (input.isAtField(FieldNames.peakBoss)) {
+          case 573437397:
+          case 710121555: {
+            if (input.isAtField(FieldNames.waitConfirmData)) {
               if (!input.trySkipNullValue()) {
-                input.readMessage(peakBoss);
+                input.readMessage(waitConfirmData);
                 bitField0_ |= 0x00000040;
               }
             } else {
@@ -4728,19 +4728,19 @@ public final class PeakProtocol4752 {
      * Contains name constants used for serializing JSON
      */
     static class FieldNames {
+      static final FieldName peakGroupId = FieldName.forField("peakGroupId", "peak_group_id");
+
       static final FieldName countOfPeaks = FieldName.forField("countOfPeaks", "count_of_peaks");
 
       static final FieldName obtainedStars = FieldName.forField("obtainedStars", "obtained_stars");
 
-      static final FieldName peakGroupId = FieldName.forField("peakGroupId", "peak_group_id");
-
       static final FieldName disableHardMode = FieldName.forField("disableHardMode", "disable_hard_mode");
 
-      static final FieldName waitConfirmData = FieldName.forField("waitConfirmData", "wait_confirm_data");
+      static final FieldName peakBoss = FieldName.forField("peakBoss", "peak_boss");
 
       static final FieldName bestRecordList = FieldName.forField("bestRecordList", "best_record_list");
 
-      static final FieldName peakBoss = FieldName.forField("peakBoss", "peak_boss");
+      static final FieldName waitConfirmData = FieldName.forField("waitConfirmData", "wait_confirm_data");
 
       static final FieldName takenStarRewards = FieldName.forField("takenStarRewards", "taken_star_rewards");
 
@@ -4755,7 +4755,7 @@ public final class PeakProtocol4752 {
     private static final long serialVersionUID = 0L;
 
     /**
-     * <code>optional .lunar.peak4752.ChallengePeakGroup challenge_peak_group = 6;</code>
+     * <code>optional .lunar.peak4752.ChallengePeakGroup challenge_peak_group = 14;</code>
      */
     private final ChallengePeakGroup challengePeakGroup = ChallengePeakGroup.newInstance();
 
@@ -4770,7 +4770,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional .lunar.peak4752.ChallengePeakGroup challenge_peak_group = 6;</code>
+     * <code>optional .lunar.peak4752.ChallengePeakGroup challenge_peak_group = 14;</code>
      * @return whether the challengePeakGroup field is set
      */
     public boolean hasChallengePeakGroup() {
@@ -4778,7 +4778,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional .lunar.peak4752.ChallengePeakGroup challenge_peak_group = 6;</code>
+     * <code>optional .lunar.peak4752.ChallengePeakGroup challenge_peak_group = 14;</code>
      * @return this
      */
     public ChallengePeakGroupDataUpdateScNotify clearChallengePeakGroup() {
@@ -4788,7 +4788,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional .lunar.peak4752.ChallengePeakGroup challenge_peak_group = 6;</code>
+     * <code>optional .lunar.peak4752.ChallengePeakGroup challenge_peak_group = 14;</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -4802,7 +4802,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional .lunar.peak4752.ChallengePeakGroup challenge_peak_group = 6;</code>
+     * <code>optional .lunar.peak4752.ChallengePeakGroup challenge_peak_group = 14;</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -4816,7 +4816,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional .lunar.peak4752.ChallengePeakGroup challenge_peak_group = 6;</code>
+     * <code>optional .lunar.peak4752.ChallengePeakGroup challenge_peak_group = 14;</code>
      * @param value the challengePeakGroup to set
      * @return this
      */
@@ -4889,7 +4889,7 @@ public final class PeakProtocol4752 {
     @Override
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeRawByte((byte) 50);
+        output.writeRawByte((byte) 114);
         output.writeMessageNoTag(challengePeakGroup);
       }
     }
@@ -4911,7 +4911,7 @@ public final class PeakProtocol4752 {
       int tag = input.readTag();
       while (true) {
         switch (tag) {
-          case 50: {
+          case 114: {
             // challengePeakGroup
             input.readMessage(challengePeakGroup);
             bitField0_ |= 0x00000001;
@@ -5029,12 +5029,12 @@ public final class PeakProtocol4752 {
     private static final long serialVersionUID = 0L;
 
     /**
-     * <code>optional uint32 peak_id = 11;</code>
+     * <code>optional uint32 peak_id = 12;</code>
      */
     private int peakId;
 
     /**
-     * <code>repeated uint32 peak_avatar_id_list = 14;</code>
+     * <code>repeated uint32 peak_avatar_id_list = 2;</code>
      */
     private final RepeatedInt peakAvatarIdList = RepeatedInt.newEmptyInstance();
 
@@ -5049,7 +5049,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 peak_id = 11;</code>
+     * <code>optional uint32 peak_id = 12;</code>
      * @return whether the peakId field is set
      */
     public boolean hasPeakId() {
@@ -5057,7 +5057,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 peak_id = 11;</code>
+     * <code>optional uint32 peak_id = 12;</code>
      * @return this
      */
     public ChallengePeakLineup clearPeakId() {
@@ -5067,7 +5067,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 peak_id = 11;</code>
+     * <code>optional uint32 peak_id = 12;</code>
      * @return the peakId
      */
     public int getPeakId() {
@@ -5075,7 +5075,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 peak_id = 11;</code>
+     * <code>optional uint32 peak_id = 12;</code>
      * @param value the peakId to set
      * @return this
      */
@@ -5086,7 +5086,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated uint32 peak_avatar_id_list = 14;</code>
+     * <code>repeated uint32 peak_avatar_id_list = 2;</code>
      * @return whether the peakAvatarIdList field is set
      */
     public boolean hasPeakAvatarIdList() {
@@ -5094,7 +5094,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated uint32 peak_avatar_id_list = 14;</code>
+     * <code>repeated uint32 peak_avatar_id_list = 2;</code>
      * @return this
      */
     public ChallengePeakLineup clearPeakAvatarIdList() {
@@ -5104,7 +5104,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated uint32 peak_avatar_id_list = 14;</code>
+     * <code>repeated uint32 peak_avatar_id_list = 2;</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -5118,7 +5118,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated uint32 peak_avatar_id_list = 14;</code>
+     * <code>repeated uint32 peak_avatar_id_list = 2;</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -5132,7 +5132,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated uint32 peak_avatar_id_list = 14;</code>
+     * <code>repeated uint32 peak_avatar_id_list = 2;</code>
      * @param value the peakAvatarIdList to add
      * @return this
      */
@@ -5143,7 +5143,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated uint32 peak_avatar_id_list = 14;</code>
+     * <code>repeated uint32 peak_avatar_id_list = 2;</code>
      * @param values the peakAvatarIdList to add
      * @return this
      */
@@ -5219,12 +5219,12 @@ public final class PeakProtocol4752 {
     @Override
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeRawByte((byte) 88);
+        output.writeRawByte((byte) 96);
         output.writeUInt32NoTag(peakId);
       }
       if ((bitField0_ & 0x00000002) != 0) {
         for (int i = 0; i < peakAvatarIdList.length(); i++) {
-          output.writeRawByte((byte) 112);
+          output.writeRawByte((byte) 16);
           output.writeUInt32NoTag(peakAvatarIdList.array()[i]);
         }
       }
@@ -5249,16 +5249,16 @@ public final class PeakProtocol4752 {
       int tag = input.readTag();
       while (true) {
         switch (tag) {
-          case 88: {
+          case 96: {
             // peakId
             peakId = input.readUInt32();
             bitField0_ |= 0x00000001;
             tag = input.readTag();
-            if (tag != 114) {
+            if (tag != 18) {
               break;
             }
           }
-          case 114: {
+          case 18: {
             // peakAvatarIdList [packed=true]
             input.readPackedUInt32(peakAvatarIdList, tag);
             bitField0_ |= 0x00000002;
@@ -5277,7 +5277,7 @@ public final class PeakProtocol4752 {
             tag = input.readTag();
             break;
           }
-          case 112: {
+          case 16: {
             // peakAvatarIdList [packed=false]
             tag = input.readRepeatedUInt32(peakAvatarIdList, tag);
             bitField0_ |= 0x00000002;
@@ -5401,7 +5401,7 @@ public final class PeakProtocol4752 {
     private int avatarId;
 
     /**
-     * <code>optional uint32 skin_id = 13;</code>
+     * <code>optional uint32 skin_id = 7;</code>
      */
     private int skinId;
 
@@ -5453,7 +5453,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 skin_id = 13;</code>
+     * <code>optional uint32 skin_id = 7;</code>
      * @return whether the skinId field is set
      */
     public boolean hasSkinId() {
@@ -5461,7 +5461,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 skin_id = 13;</code>
+     * <code>optional uint32 skin_id = 7;</code>
      * @return this
      */
     public ChallengePeakRecordAvatar clearSkinId() {
@@ -5471,7 +5471,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 skin_id = 13;</code>
+     * <code>optional uint32 skin_id = 7;</code>
      * @return the skinId
      */
     public int getSkinId() {
@@ -5479,7 +5479,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 skin_id = 13;</code>
+     * <code>optional uint32 skin_id = 7;</code>
      * @param value the skinId to set
      * @return this
      */
@@ -5558,7 +5558,7 @@ public final class PeakProtocol4752 {
         output.writeUInt32NoTag(avatarId);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        output.writeRawByte((byte) 104);
+        output.writeRawByte((byte) 56);
         output.writeUInt32NoTag(skinId);
       }
     }
@@ -5587,11 +5587,11 @@ public final class PeakProtocol4752 {
             avatarId = input.readUInt32();
             bitField0_ |= 0x00000001;
             tag = input.readTag();
-            if (tag != 104) {
+            if (tag != 56) {
               break;
             }
           }
-          case 104: {
+          case 56: {
             // skinId
             skinId = input.readUInt32();
             bitField0_ |= 0x00000002;
@@ -5723,12 +5723,12 @@ public final class PeakProtocol4752 {
     private static final long serialVersionUID = 0L;
 
     /**
-     * <code>optional uint32 reward_id = 4;</code>
+     * <code>optional uint32 reward_id = 7;</code>
      */
     private int rewardId;
 
     /**
-     * <code>optional .lunar.peak4752.ItemList reward = 7;</code>
+     * <code>optional .lunar.peak4752.ItemList reward = 10;</code>
      */
     private final ItemList reward = ItemList.newInstance();
 
@@ -5743,7 +5743,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 reward_id = 4;</code>
+     * <code>optional uint32 reward_id = 7;</code>
      * @return whether the rewardId field is set
      */
     public boolean hasRewardId() {
@@ -5751,7 +5751,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 reward_id = 4;</code>
+     * <code>optional uint32 reward_id = 7;</code>
      * @return this
      */
     public ChallengePeakRewardGroup clearRewardId() {
@@ -5761,7 +5761,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 reward_id = 4;</code>
+     * <code>optional uint32 reward_id = 7;</code>
      * @return the rewardId
      */
     public int getRewardId() {
@@ -5769,7 +5769,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 reward_id = 4;</code>
+     * <code>optional uint32 reward_id = 7;</code>
      * @param value the rewardId to set
      * @return this
      */
@@ -5780,7 +5780,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional .lunar.peak4752.ItemList reward = 7;</code>
+     * <code>optional .lunar.peak4752.ItemList reward = 10;</code>
      * @return whether the reward field is set
      */
     public boolean hasReward() {
@@ -5788,7 +5788,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional .lunar.peak4752.ItemList reward = 7;</code>
+     * <code>optional .lunar.peak4752.ItemList reward = 10;</code>
      * @return this
      */
     public ChallengePeakRewardGroup clearReward() {
@@ -5798,7 +5798,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional .lunar.peak4752.ItemList reward = 7;</code>
+     * <code>optional .lunar.peak4752.ItemList reward = 10;</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -5812,7 +5812,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional .lunar.peak4752.ItemList reward = 7;</code>
+     * <code>optional .lunar.peak4752.ItemList reward = 10;</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -5826,7 +5826,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional .lunar.peak4752.ItemList reward = 7;</code>
+     * <code>optional .lunar.peak4752.ItemList reward = 10;</code>
      * @param value the reward to set
      * @return this
      */
@@ -5902,11 +5902,11 @@ public final class PeakProtocol4752 {
     @Override
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeRawByte((byte) 32);
+        output.writeRawByte((byte) 56);
         output.writeUInt32NoTag(rewardId);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        output.writeRawByte((byte) 58);
+        output.writeRawByte((byte) 82);
         output.writeMessageNoTag(reward);
       }
     }
@@ -5930,16 +5930,16 @@ public final class PeakProtocol4752 {
       int tag = input.readTag();
       while (true) {
         switch (tag) {
-          case 32: {
+          case 56: {
             // rewardId
             rewardId = input.readUInt32();
             bitField0_ |= 0x00000001;
             tag = input.readTag();
-            if (tag != 58) {
+            if (tag != 82) {
               break;
             }
           }
-          case 58: {
+          case 82: {
             // reward
             input.readMessage(reward);
             bitField0_ |= 0x00000002;
@@ -6070,44 +6070,44 @@ public final class PeakProtocol4752 {
     private static final long serialVersionUID = 0L;
 
     /**
-     * <code>optional uint32 peak_id = 8;</code>
-     */
-    private int peakId;
-
-    /**
-     * <code>optional uint32 turn_left = 9;</code>
-     */
-    private int turnLeft;
-
-    /**
-     * <code>optional uint32 cycles_used = 11;</code>
+     * <code>optional uint32 cycles_used = 3;</code>
      */
     private int cyclesUsed;
 
     /**
-     * <code>optional bool is_first_pass = 2;</code>
+     * <code>optional uint32 peak_id = 6;</code>
      */
-    private boolean isFirstPass;
+    private int peakId;
 
     /**
-     * <code>optional bool is_boss_target_better = 3;</code>
+     * <code>optional uint32 turn_left = 10;</code>
+     */
+    private int turnLeft;
+
+    /**
+     * <code>optional bool is_wait_confirm = 1;</code>
+     */
+    private boolean isWaitConfirm;
+
+    /**
+     * <code>optional bool is_boss_target_better = 7;</code>
      */
     private boolean isBossTargetBetter;
 
     /**
-     * <code>optional bool is_unlock_easy_boss = 5;</code>
+     * <code>optional bool is_first_pass = 8;</code>
+     */
+    private boolean isFirstPass;
+
+    /**
+     * <code>optional bool is_unlock_easy_boss = 9;</code>
      */
     private boolean isUnlockEasyBoss;
 
     /**
-     * <code>optional bool hard_mode_has_passed = 10;</code>
+     * <code>optional bool hard_mode_has_passed = 12;</code>
      */
     private boolean hardModeHasPassed;
-
-    /**
-     * <code>optional bool is_wait_confirm = 12;</code>
-     */
-    private boolean isWaitConfirm;
 
     /**
      * <code>optional bool is_win = 15;</code>
@@ -6115,12 +6115,12 @@ public final class PeakProtocol4752 {
     private boolean isWin;
 
     /**
-     * <code>repeated uint32 finished_target_list = 4;</code>
+     * <code>repeated uint32 finished_target_list = 13;</code>
      */
     private final RepeatedInt finishedTargetList = RepeatedInt.newEmptyInstance();
 
     /**
-     * <code>repeated .lunar.peak4752.ChallengePeakRewardGroup peak_reward_group_list = 1;</code>
+     * <code>repeated .lunar.peak4752.ChallengePeakRewardGroup peak_reward_group_list = 4;</code>
      */
     private final RepeatedMessage<ChallengePeakRewardGroup> peakRewardGroupList = RepeatedMessage.newEmptyInstance(ChallengePeakRewardGroup.getFactory());
 
@@ -6135,99 +6135,25 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 peak_id = 8;</code>
-     * @return whether the peakId field is set
+     * <code>optional uint32 cycles_used = 3;</code>
+     * @return whether the cyclesUsed field is set
      */
-    public boolean hasPeakId() {
+    public boolean hasCyclesUsed() {
       return (bitField0_ & 0x00000001) != 0;
     }
 
     /**
-     * <code>optional uint32 peak_id = 8;</code>
-     * @return this
-     */
-    public ChallengePeakSettleScNotify clearPeakId() {
-      bitField0_ &= ~0x00000001;
-      peakId = 0;
-      return this;
-    }
-
-    /**
-     * <code>optional uint32 peak_id = 8;</code>
-     * @return the peakId
-     */
-    public int getPeakId() {
-      return peakId;
-    }
-
-    /**
-     * <code>optional uint32 peak_id = 8;</code>
-     * @param value the peakId to set
-     * @return this
-     */
-    public ChallengePeakSettleScNotify setPeakId(final int value) {
-      bitField0_ |= 0x00000001;
-      peakId = value;
-      return this;
-    }
-
-    /**
-     * <code>optional uint32 turn_left = 9;</code>
-     * @return whether the turnLeft field is set
-     */
-    public boolean hasTurnLeft() {
-      return (bitField0_ & 0x00000002) != 0;
-    }
-
-    /**
-     * <code>optional uint32 turn_left = 9;</code>
-     * @return this
-     */
-    public ChallengePeakSettleScNotify clearTurnLeft() {
-      bitField0_ &= ~0x00000002;
-      turnLeft = 0;
-      return this;
-    }
-
-    /**
-     * <code>optional uint32 turn_left = 9;</code>
-     * @return the turnLeft
-     */
-    public int getTurnLeft() {
-      return turnLeft;
-    }
-
-    /**
-     * <code>optional uint32 turn_left = 9;</code>
-     * @param value the turnLeft to set
-     * @return this
-     */
-    public ChallengePeakSettleScNotify setTurnLeft(final int value) {
-      bitField0_ |= 0x00000002;
-      turnLeft = value;
-      return this;
-    }
-
-    /**
-     * <code>optional uint32 cycles_used = 11;</code>
-     * @return whether the cyclesUsed field is set
-     */
-    public boolean hasCyclesUsed() {
-      return (bitField0_ & 0x00000004) != 0;
-    }
-
-    /**
-     * <code>optional uint32 cycles_used = 11;</code>
+     * <code>optional uint32 cycles_used = 3;</code>
      * @return this
      */
     public ChallengePeakSettleScNotify clearCyclesUsed() {
-      bitField0_ &= ~0x00000004;
+      bitField0_ &= ~0x00000001;
       cyclesUsed = 0;
       return this;
     }
 
     /**
-     * <code>optional uint32 cycles_used = 11;</code>
+     * <code>optional uint32 cycles_used = 3;</code>
      * @return the cyclesUsed
      */
     public int getCyclesUsed() {
@@ -6235,55 +6161,129 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 cycles_used = 11;</code>
+     * <code>optional uint32 cycles_used = 3;</code>
      * @param value the cyclesUsed to set
      * @return this
      */
     public ChallengePeakSettleScNotify setCyclesUsed(final int value) {
-      bitField0_ |= 0x00000004;
+      bitField0_ |= 0x00000001;
       cyclesUsed = value;
       return this;
     }
 
     /**
-     * <code>optional bool is_first_pass = 2;</code>
-     * @return whether the isFirstPass field is set
+     * <code>optional uint32 peak_id = 6;</code>
+     * @return whether the peakId field is set
      */
-    public boolean hasIsFirstPass() {
+    public boolean hasPeakId() {
+      return (bitField0_ & 0x00000002) != 0;
+    }
+
+    /**
+     * <code>optional uint32 peak_id = 6;</code>
+     * @return this
+     */
+    public ChallengePeakSettleScNotify clearPeakId() {
+      bitField0_ &= ~0x00000002;
+      peakId = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 peak_id = 6;</code>
+     * @return the peakId
+     */
+    public int getPeakId() {
+      return peakId;
+    }
+
+    /**
+     * <code>optional uint32 peak_id = 6;</code>
+     * @param value the peakId to set
+     * @return this
+     */
+    public ChallengePeakSettleScNotify setPeakId(final int value) {
+      bitField0_ |= 0x00000002;
+      peakId = value;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 turn_left = 10;</code>
+     * @return whether the turnLeft field is set
+     */
+    public boolean hasTurnLeft() {
+      return (bitField0_ & 0x00000004) != 0;
+    }
+
+    /**
+     * <code>optional uint32 turn_left = 10;</code>
+     * @return this
+     */
+    public ChallengePeakSettleScNotify clearTurnLeft() {
+      bitField0_ &= ~0x00000004;
+      turnLeft = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 turn_left = 10;</code>
+     * @return the turnLeft
+     */
+    public int getTurnLeft() {
+      return turnLeft;
+    }
+
+    /**
+     * <code>optional uint32 turn_left = 10;</code>
+     * @param value the turnLeft to set
+     * @return this
+     */
+    public ChallengePeakSettleScNotify setTurnLeft(final int value) {
+      bitField0_ |= 0x00000004;
+      turnLeft = value;
+      return this;
+    }
+
+    /**
+     * <code>optional bool is_wait_confirm = 1;</code>
+     * @return whether the isWaitConfirm field is set
+     */
+    public boolean hasIsWaitConfirm() {
       return (bitField0_ & 0x00000008) != 0;
     }
 
     /**
-     * <code>optional bool is_first_pass = 2;</code>
+     * <code>optional bool is_wait_confirm = 1;</code>
      * @return this
      */
-    public ChallengePeakSettleScNotify clearIsFirstPass() {
+    public ChallengePeakSettleScNotify clearIsWaitConfirm() {
       bitField0_ &= ~0x00000008;
-      isFirstPass = false;
+      isWaitConfirm = false;
       return this;
     }
 
     /**
-     * <code>optional bool is_first_pass = 2;</code>
-     * @return the isFirstPass
+     * <code>optional bool is_wait_confirm = 1;</code>
+     * @return the isWaitConfirm
      */
-    public boolean getIsFirstPass() {
-      return isFirstPass;
+    public boolean getIsWaitConfirm() {
+      return isWaitConfirm;
     }
 
     /**
-     * <code>optional bool is_first_pass = 2;</code>
-     * @param value the isFirstPass to set
+     * <code>optional bool is_wait_confirm = 1;</code>
+     * @param value the isWaitConfirm to set
      * @return this
      */
-    public ChallengePeakSettleScNotify setIsFirstPass(final boolean value) {
+    public ChallengePeakSettleScNotify setIsWaitConfirm(final boolean value) {
       bitField0_ |= 0x00000008;
-      isFirstPass = value;
+      isWaitConfirm = value;
       return this;
     }
 
     /**
-     * <code>optional bool is_boss_target_better = 3;</code>
+     * <code>optional bool is_boss_target_better = 7;</code>
      * @return whether the isBossTargetBetter field is set
      */
     public boolean hasIsBossTargetBetter() {
@@ -6291,7 +6291,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional bool is_boss_target_better = 3;</code>
+     * <code>optional bool is_boss_target_better = 7;</code>
      * @return this
      */
     public ChallengePeakSettleScNotify clearIsBossTargetBetter() {
@@ -6301,7 +6301,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional bool is_boss_target_better = 3;</code>
+     * <code>optional bool is_boss_target_better = 7;</code>
      * @return the isBossTargetBetter
      */
     public boolean getIsBossTargetBetter() {
@@ -6309,7 +6309,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional bool is_boss_target_better = 3;</code>
+     * <code>optional bool is_boss_target_better = 7;</code>
      * @param value the isBossTargetBetter to set
      * @return this
      */
@@ -6320,25 +6320,62 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional bool is_unlock_easy_boss = 5;</code>
-     * @return whether the isUnlockEasyBoss field is set
+     * <code>optional bool is_first_pass = 8;</code>
+     * @return whether the isFirstPass field is set
      */
-    public boolean hasIsUnlockEasyBoss() {
+    public boolean hasIsFirstPass() {
       return (bitField0_ & 0x00000020) != 0;
     }
 
     /**
-     * <code>optional bool is_unlock_easy_boss = 5;</code>
+     * <code>optional bool is_first_pass = 8;</code>
+     * @return this
+     */
+    public ChallengePeakSettleScNotify clearIsFirstPass() {
+      bitField0_ &= ~0x00000020;
+      isFirstPass = false;
+      return this;
+    }
+
+    /**
+     * <code>optional bool is_first_pass = 8;</code>
+     * @return the isFirstPass
+     */
+    public boolean getIsFirstPass() {
+      return isFirstPass;
+    }
+
+    /**
+     * <code>optional bool is_first_pass = 8;</code>
+     * @param value the isFirstPass to set
+     * @return this
+     */
+    public ChallengePeakSettleScNotify setIsFirstPass(final boolean value) {
+      bitField0_ |= 0x00000020;
+      isFirstPass = value;
+      return this;
+    }
+
+    /**
+     * <code>optional bool is_unlock_easy_boss = 9;</code>
+     * @return whether the isUnlockEasyBoss field is set
+     */
+    public boolean hasIsUnlockEasyBoss() {
+      return (bitField0_ & 0x00000040) != 0;
+    }
+
+    /**
+     * <code>optional bool is_unlock_easy_boss = 9;</code>
      * @return this
      */
     public ChallengePeakSettleScNotify clearIsUnlockEasyBoss() {
-      bitField0_ &= ~0x00000020;
+      bitField0_ &= ~0x00000040;
       isUnlockEasyBoss = false;
       return this;
     }
 
     /**
-     * <code>optional bool is_unlock_easy_boss = 5;</code>
+     * <code>optional bool is_unlock_easy_boss = 9;</code>
      * @return the isUnlockEasyBoss
      */
     public boolean getIsUnlockEasyBoss() {
@@ -6346,36 +6383,36 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional bool is_unlock_easy_boss = 5;</code>
+     * <code>optional bool is_unlock_easy_boss = 9;</code>
      * @param value the isUnlockEasyBoss to set
      * @return this
      */
     public ChallengePeakSettleScNotify setIsUnlockEasyBoss(final boolean value) {
-      bitField0_ |= 0x00000020;
+      bitField0_ |= 0x00000040;
       isUnlockEasyBoss = value;
       return this;
     }
 
     /**
-     * <code>optional bool hard_mode_has_passed = 10;</code>
+     * <code>optional bool hard_mode_has_passed = 12;</code>
      * @return whether the hardModeHasPassed field is set
      */
     public boolean hasHardModeHasPassed() {
-      return (bitField0_ & 0x00000040) != 0;
+      return (bitField0_ & 0x00000080) != 0;
     }
 
     /**
-     * <code>optional bool hard_mode_has_passed = 10;</code>
+     * <code>optional bool hard_mode_has_passed = 12;</code>
      * @return this
      */
     public ChallengePeakSettleScNotify clearHardModeHasPassed() {
-      bitField0_ &= ~0x00000040;
+      bitField0_ &= ~0x00000080;
       hardModeHasPassed = false;
       return this;
     }
 
     /**
-     * <code>optional bool hard_mode_has_passed = 10;</code>
+     * <code>optional bool hard_mode_has_passed = 12;</code>
      * @return the hardModeHasPassed
      */
     public boolean getHardModeHasPassed() {
@@ -6383,50 +6420,13 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional bool hard_mode_has_passed = 10;</code>
+     * <code>optional bool hard_mode_has_passed = 12;</code>
      * @param value the hardModeHasPassed to set
      * @return this
      */
     public ChallengePeakSettleScNotify setHardModeHasPassed(final boolean value) {
-      bitField0_ |= 0x00000040;
-      hardModeHasPassed = value;
-      return this;
-    }
-
-    /**
-     * <code>optional bool is_wait_confirm = 12;</code>
-     * @return whether the isWaitConfirm field is set
-     */
-    public boolean hasIsWaitConfirm() {
-      return (bitField0_ & 0x00000080) != 0;
-    }
-
-    /**
-     * <code>optional bool is_wait_confirm = 12;</code>
-     * @return this
-     */
-    public ChallengePeakSettleScNotify clearIsWaitConfirm() {
-      bitField0_ &= ~0x00000080;
-      isWaitConfirm = false;
-      return this;
-    }
-
-    /**
-     * <code>optional bool is_wait_confirm = 12;</code>
-     * @return the isWaitConfirm
-     */
-    public boolean getIsWaitConfirm() {
-      return isWaitConfirm;
-    }
-
-    /**
-     * <code>optional bool is_wait_confirm = 12;</code>
-     * @param value the isWaitConfirm to set
-     * @return this
-     */
-    public ChallengePeakSettleScNotify setIsWaitConfirm(final boolean value) {
       bitField0_ |= 0x00000080;
-      isWaitConfirm = value;
+      hardModeHasPassed = value;
       return this;
     }
 
@@ -6468,7 +6468,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated uint32 finished_target_list = 4;</code>
+     * <code>repeated uint32 finished_target_list = 13;</code>
      * @return whether the finishedTargetList field is set
      */
     public boolean hasFinishedTargetList() {
@@ -6476,7 +6476,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated uint32 finished_target_list = 4;</code>
+     * <code>repeated uint32 finished_target_list = 13;</code>
      * @return this
      */
     public ChallengePeakSettleScNotify clearFinishedTargetList() {
@@ -6486,7 +6486,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated uint32 finished_target_list = 4;</code>
+     * <code>repeated uint32 finished_target_list = 13;</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -6500,7 +6500,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated uint32 finished_target_list = 4;</code>
+     * <code>repeated uint32 finished_target_list = 13;</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -6514,7 +6514,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated uint32 finished_target_list = 4;</code>
+     * <code>repeated uint32 finished_target_list = 13;</code>
      * @param value the finishedTargetList to add
      * @return this
      */
@@ -6525,7 +6525,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated uint32 finished_target_list = 4;</code>
+     * <code>repeated uint32 finished_target_list = 13;</code>
      * @param values the finishedTargetList to add
      * @return this
      */
@@ -6536,7 +6536,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated .lunar.peak4752.ChallengePeakRewardGroup peak_reward_group_list = 1;</code>
+     * <code>repeated .lunar.peak4752.ChallengePeakRewardGroup peak_reward_group_list = 4;</code>
      * @return whether the peakRewardGroupList field is set
      */
     public boolean hasPeakRewardGroupList() {
@@ -6544,7 +6544,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated .lunar.peak4752.ChallengePeakRewardGroup peak_reward_group_list = 1;</code>
+     * <code>repeated .lunar.peak4752.ChallengePeakRewardGroup peak_reward_group_list = 4;</code>
      * @return this
      */
     public ChallengePeakSettleScNotify clearPeakRewardGroupList() {
@@ -6554,7 +6554,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated .lunar.peak4752.ChallengePeakRewardGroup peak_reward_group_list = 1;</code>
+     * <code>repeated .lunar.peak4752.ChallengePeakRewardGroup peak_reward_group_list = 4;</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -6568,7 +6568,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated .lunar.peak4752.ChallengePeakRewardGroup peak_reward_group_list = 1;</code>
+     * <code>repeated .lunar.peak4752.ChallengePeakRewardGroup peak_reward_group_list = 4;</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -6582,7 +6582,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated .lunar.peak4752.ChallengePeakRewardGroup peak_reward_group_list = 1;</code>
+     * <code>repeated .lunar.peak4752.ChallengePeakRewardGroup peak_reward_group_list = 4;</code>
      * @param value the peakRewardGroupList to add
      * @return this
      */
@@ -6594,7 +6594,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated .lunar.peak4752.ChallengePeakRewardGroup peak_reward_group_list = 1;</code>
+     * <code>repeated .lunar.peak4752.ChallengePeakRewardGroup peak_reward_group_list = 4;</code>
      * @param values the peakRewardGroupList to add
      * @return this
      */
@@ -6610,14 +6610,14 @@ public final class PeakProtocol4752 {
       cachedSize = other.cachedSize;
       if ((bitField0_ | other.bitField0_) != 0) {
         bitField0_ = other.bitField0_;
+        cyclesUsed = other.cyclesUsed;
         peakId = other.peakId;
         turnLeft = other.turnLeft;
-        cyclesUsed = other.cyclesUsed;
-        isFirstPass = other.isFirstPass;
+        isWaitConfirm = other.isWaitConfirm;
         isBossTargetBetter = other.isBossTargetBetter;
+        isFirstPass = other.isFirstPass;
         isUnlockEasyBoss = other.isUnlockEasyBoss;
         hardModeHasPassed = other.hardModeHasPassed;
-        isWaitConfirm = other.isWaitConfirm;
         isWin = other.isWin;
         finishedTargetList.copyFrom(other.finishedTargetList);
         peakRewardGroupList.copyFrom(other.peakRewardGroupList);
@@ -6631,29 +6631,29 @@ public final class PeakProtocol4752 {
         return this;
       }
       cachedSize = -1;
+      if (other.hasCyclesUsed()) {
+        setCyclesUsed(other.cyclesUsed);
+      }
       if (other.hasPeakId()) {
         setPeakId(other.peakId);
       }
       if (other.hasTurnLeft()) {
         setTurnLeft(other.turnLeft);
       }
-      if (other.hasCyclesUsed()) {
-        setCyclesUsed(other.cyclesUsed);
-      }
-      if (other.hasIsFirstPass()) {
-        setIsFirstPass(other.isFirstPass);
+      if (other.hasIsWaitConfirm()) {
+        setIsWaitConfirm(other.isWaitConfirm);
       }
       if (other.hasIsBossTargetBetter()) {
         setIsBossTargetBetter(other.isBossTargetBetter);
+      }
+      if (other.hasIsFirstPass()) {
+        setIsFirstPass(other.isFirstPass);
       }
       if (other.hasIsUnlockEasyBoss()) {
         setIsUnlockEasyBoss(other.isUnlockEasyBoss);
       }
       if (other.hasHardModeHasPassed()) {
         setHardModeHasPassed(other.hardModeHasPassed);
-      }
-      if (other.hasIsWaitConfirm()) {
-        setIsWaitConfirm(other.isWaitConfirm);
       }
       if (other.hasIsWin()) {
         setIsWin(other.isWin);
@@ -6674,14 +6674,14 @@ public final class PeakProtocol4752 {
       }
       cachedSize = -1;
       bitField0_ = 0;
+      cyclesUsed = 0;
       peakId = 0;
       turnLeft = 0;
-      cyclesUsed = 0;
-      isFirstPass = false;
+      isWaitConfirm = false;
       isBossTargetBetter = false;
+      isFirstPass = false;
       isUnlockEasyBoss = false;
       hardModeHasPassed = false;
-      isWaitConfirm = false;
       isWin = false;
       finishedTargetList.clear();
       peakRewardGroupList.clear();
@@ -6710,14 +6710,14 @@ public final class PeakProtocol4752 {
       }
       ChallengePeakSettleScNotify other = (ChallengePeakSettleScNotify) o;
       return bitField0_ == other.bitField0_
+        && (!hasCyclesUsed() || cyclesUsed == other.cyclesUsed)
         && (!hasPeakId() || peakId == other.peakId)
         && (!hasTurnLeft() || turnLeft == other.turnLeft)
-        && (!hasCyclesUsed() || cyclesUsed == other.cyclesUsed)
-        && (!hasIsFirstPass() || isFirstPass == other.isFirstPass)
+        && (!hasIsWaitConfirm() || isWaitConfirm == other.isWaitConfirm)
         && (!hasIsBossTargetBetter() || isBossTargetBetter == other.isBossTargetBetter)
+        && (!hasIsFirstPass() || isFirstPass == other.isFirstPass)
         && (!hasIsUnlockEasyBoss() || isUnlockEasyBoss == other.isUnlockEasyBoss)
         && (!hasHardModeHasPassed() || hardModeHasPassed == other.hardModeHasPassed)
-        && (!hasIsWaitConfirm() || isWaitConfirm == other.isWaitConfirm)
         && (!hasIsWin() || isWin == other.isWin)
         && (!hasFinishedTargetList() || finishedTargetList.equals(other.finishedTargetList))
         && (!hasPeakRewardGroupList() || peakRewardGroupList.equals(other.peakRewardGroupList));
@@ -6726,36 +6726,36 @@ public final class PeakProtocol4752 {
     @Override
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeRawByte((byte) 64);
-        output.writeUInt32NoTag(peakId);
-      }
-      if ((bitField0_ & 0x00000002) != 0) {
-        output.writeRawByte((byte) 72);
-        output.writeUInt32NoTag(turnLeft);
-      }
-      if ((bitField0_ & 0x00000004) != 0) {
-        output.writeRawByte((byte) 88);
+        output.writeRawByte((byte) 24);
         output.writeUInt32NoTag(cyclesUsed);
       }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeRawByte((byte) 48);
+        output.writeUInt32NoTag(peakId);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        output.writeRawByte((byte) 80);
+        output.writeUInt32NoTag(turnLeft);
+      }
       if ((bitField0_ & 0x00000008) != 0) {
-        output.writeRawByte((byte) 16);
-        output.writeBoolNoTag(isFirstPass);
+        output.writeRawByte((byte) 8);
+        output.writeBoolNoTag(isWaitConfirm);
       }
       if ((bitField0_ & 0x00000010) != 0) {
-        output.writeRawByte((byte) 24);
+        output.writeRawByte((byte) 56);
         output.writeBoolNoTag(isBossTargetBetter);
       }
       if ((bitField0_ & 0x00000020) != 0) {
-        output.writeRawByte((byte) 40);
-        output.writeBoolNoTag(isUnlockEasyBoss);
+        output.writeRawByte((byte) 64);
+        output.writeBoolNoTag(isFirstPass);
       }
       if ((bitField0_ & 0x00000040) != 0) {
-        output.writeRawByte((byte) 80);
-        output.writeBoolNoTag(hardModeHasPassed);
+        output.writeRawByte((byte) 72);
+        output.writeBoolNoTag(isUnlockEasyBoss);
       }
       if ((bitField0_ & 0x00000080) != 0) {
         output.writeRawByte((byte) 96);
-        output.writeBoolNoTag(isWaitConfirm);
+        output.writeBoolNoTag(hardModeHasPassed);
       }
       if ((bitField0_ & 0x00000100) != 0) {
         output.writeRawByte((byte) 120);
@@ -6763,13 +6763,13 @@ public final class PeakProtocol4752 {
       }
       if ((bitField0_ & 0x00000200) != 0) {
         for (int i = 0; i < finishedTargetList.length(); i++) {
-          output.writeRawByte((byte) 32);
+          output.writeRawByte((byte) 104);
           output.writeUInt32NoTag(finishedTargetList.array()[i]);
         }
       }
       if ((bitField0_ & 0x00000400) != 0) {
         for (int i = 0; i < peakRewardGroupList.length(); i++) {
-          output.writeRawByte((byte) 10);
+          output.writeRawByte((byte) 34);
           output.writeMessageNoTag(peakRewardGroupList.get(i));
         }
       }
@@ -6779,13 +6779,13 @@ public final class PeakProtocol4752 {
     protected int computeSerializedSize() {
       int size = 0;
       if ((bitField0_ & 0x00000001) != 0) {
-        size += 1 + ProtoSink.computeUInt32SizeNoTag(peakId);
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(cyclesUsed);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        size += 1 + ProtoSink.computeUInt32SizeNoTag(turnLeft);
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(peakId);
       }
       if ((bitField0_ & 0x00000004) != 0) {
-        size += 1 + ProtoSink.computeUInt32SizeNoTag(cyclesUsed);
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(turnLeft);
       }
       if ((bitField0_ & 0x00000008) != 0) {
         size += 2;
@@ -6821,63 +6821,63 @@ public final class PeakProtocol4752 {
       int tag = input.readTag();
       while (true) {
         switch (tag) {
-          case 64: {
-            // peakId
-            peakId = input.readUInt32();
-            bitField0_ |= 0x00000001;
-            tag = input.readTag();
-            if (tag != 72) {
-              break;
-            }
-          }
-          case 72: {
-            // turnLeft
-            turnLeft = input.readUInt32();
-            bitField0_ |= 0x00000002;
-            tag = input.readTag();
-            if (tag != 88) {
-              break;
-            }
-          }
-          case 88: {
+          case 24: {
             // cyclesUsed
             cyclesUsed = input.readUInt32();
-            bitField0_ |= 0x00000004;
+            bitField0_ |= 0x00000001;
             tag = input.readTag();
-            if (tag != 16) {
+            if (tag != 48) {
               break;
             }
           }
-          case 16: {
-            // isFirstPass
-            isFirstPass = input.readBool();
-            bitField0_ |= 0x00000008;
-            tag = input.readTag();
-            if (tag != 24) {
-              break;
-            }
-          }
-          case 24: {
-            // isBossTargetBetter
-            isBossTargetBetter = input.readBool();
-            bitField0_ |= 0x00000010;
-            tag = input.readTag();
-            if (tag != 40) {
-              break;
-            }
-          }
-          case 40: {
-            // isUnlockEasyBoss
-            isUnlockEasyBoss = input.readBool();
-            bitField0_ |= 0x00000020;
+          case 48: {
+            // peakId
+            peakId = input.readUInt32();
+            bitField0_ |= 0x00000002;
             tag = input.readTag();
             if (tag != 80) {
               break;
             }
           }
           case 80: {
-            // hardModeHasPassed
-            hardModeHasPassed = input.readBool();
+            // turnLeft
+            turnLeft = input.readUInt32();
+            bitField0_ |= 0x00000004;
+            tag = input.readTag();
+            if (tag != 8) {
+              break;
+            }
+          }
+          case 8: {
+            // isWaitConfirm
+            isWaitConfirm = input.readBool();
+            bitField0_ |= 0x00000008;
+            tag = input.readTag();
+            if (tag != 56) {
+              break;
+            }
+          }
+          case 56: {
+            // isBossTargetBetter
+            isBossTargetBetter = input.readBool();
+            bitField0_ |= 0x00000010;
+            tag = input.readTag();
+            if (tag != 64) {
+              break;
+            }
+          }
+          case 64: {
+            // isFirstPass
+            isFirstPass = input.readBool();
+            bitField0_ |= 0x00000020;
+            tag = input.readTag();
+            if (tag != 72) {
+              break;
+            }
+          }
+          case 72: {
+            // isUnlockEasyBoss
+            isUnlockEasyBoss = input.readBool();
             bitField0_ |= 0x00000040;
             tag = input.readTag();
             if (tag != 96) {
@@ -6885,8 +6885,8 @@ public final class PeakProtocol4752 {
             }
           }
           case 96: {
-            // isWaitConfirm
-            isWaitConfirm = input.readBool();
+            // hardModeHasPassed
+            hardModeHasPassed = input.readBool();
             bitField0_ |= 0x00000080;
             tag = input.readTag();
             if (tag != 120) {
@@ -6898,20 +6898,20 @@ public final class PeakProtocol4752 {
             isWin = input.readBool();
             bitField0_ |= 0x00000100;
             tag = input.readTag();
+            if (tag != 106) {
+              break;
+            }
+          }
+          case 106: {
+            // finishedTargetList [packed=true]
+            input.readPackedUInt32(finishedTargetList, tag);
+            bitField0_ |= 0x00000200;
+            tag = input.readTag();
             if (tag != 34) {
               break;
             }
           }
           case 34: {
-            // finishedTargetList [packed=true]
-            input.readPackedUInt32(finishedTargetList, tag);
-            bitField0_ |= 0x00000200;
-            tag = input.readTag();
-            if (tag != 10) {
-              break;
-            }
-          }
-          case 10: {
             // peakRewardGroupList
             tag = input.readRepeatedMessage(peakRewardGroupList, tag);
             bitField0_ |= 0x00000400;
@@ -6929,7 +6929,7 @@ public final class PeakProtocol4752 {
             tag = input.readTag();
             break;
           }
-          case 32: {
+          case 104: {
             // finishedTargetList [packed=false]
             tag = input.readRepeatedUInt32(finishedTargetList, tag);
             bitField0_ |= 0x00000200;
@@ -6943,28 +6943,28 @@ public final class PeakProtocol4752 {
     public void writeTo(final JsonSink output) throws IOException {
       output.beginObject();
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeUInt32(FieldNames.peakId, peakId);
-      }
-      if ((bitField0_ & 0x00000002) != 0) {
-        output.writeUInt32(FieldNames.turnLeft, turnLeft);
-      }
-      if ((bitField0_ & 0x00000004) != 0) {
         output.writeUInt32(FieldNames.cyclesUsed, cyclesUsed);
       }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeUInt32(FieldNames.peakId, peakId);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        output.writeUInt32(FieldNames.turnLeft, turnLeft);
+      }
       if ((bitField0_ & 0x00000008) != 0) {
-        output.writeBool(FieldNames.isFirstPass, isFirstPass);
+        output.writeBool(FieldNames.isWaitConfirm, isWaitConfirm);
       }
       if ((bitField0_ & 0x00000010) != 0) {
         output.writeBool(FieldNames.isBossTargetBetter, isBossTargetBetter);
       }
       if ((bitField0_ & 0x00000020) != 0) {
-        output.writeBool(FieldNames.isUnlockEasyBoss, isUnlockEasyBoss);
+        output.writeBool(FieldNames.isFirstPass, isFirstPass);
       }
       if ((bitField0_ & 0x00000040) != 0) {
-        output.writeBool(FieldNames.hardModeHasPassed, hardModeHasPassed);
+        output.writeBool(FieldNames.isUnlockEasyBoss, isUnlockEasyBoss);
       }
       if ((bitField0_ & 0x00000080) != 0) {
-        output.writeBool(FieldNames.isWaitConfirm, isWaitConfirm);
+        output.writeBool(FieldNames.hardModeHasPassed, hardModeHasPassed);
       }
       if ((bitField0_ & 0x00000100) != 0) {
         output.writeBool(FieldNames.isWin, isWin);
@@ -6985,12 +6985,24 @@ public final class PeakProtocol4752 {
       }
       while (!input.isAtEnd()) {
         switch (input.readFieldHash()) {
+          case -1127549526:
+          case -584988561: {
+            if (input.isAtField(FieldNames.cyclesUsed)) {
+              if (!input.trySkipNullValue()) {
+                cyclesUsed = input.readUInt32();
+                bitField0_ |= 0x00000001;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
           case -992231846:
           case -694394757: {
             if (input.isAtField(FieldNames.peakId)) {
               if (!input.trySkipNullValue()) {
                 peakId = input.readUInt32();
-                bitField0_ |= 0x00000001;
+                bitField0_ |= 0x00000002;
               }
             } else {
               input.skipUnknownField();
@@ -7002,18 +7014,6 @@ public final class PeakProtocol4752 {
             if (input.isAtField(FieldNames.turnLeft)) {
               if (!input.trySkipNullValue()) {
                 turnLeft = input.readUInt32();
-                bitField0_ |= 0x00000002;
-              }
-            } else {
-              input.skipUnknownField();
-            }
-            break;
-          }
-          case -1127549526:
-          case -584988561: {
-            if (input.isAtField(FieldNames.cyclesUsed)) {
-              if (!input.trySkipNullValue()) {
-                cyclesUsed = input.readUInt32();
                 bitField0_ |= 0x00000004;
               }
             } else {
@@ -7021,11 +7021,11 @@ public final class PeakProtocol4752 {
             }
             break;
           }
-          case 1311315159:
-          case 2144453237: {
-            if (input.isAtField(FieldNames.isFirstPass)) {
+          case -266671103:
+          case -119706901: {
+            if (input.isAtField(FieldNames.isWaitConfirm)) {
               if (!input.trySkipNullValue()) {
-                isFirstPass = input.readBool();
+                isWaitConfirm = input.readBool();
                 bitField0_ |= 0x00000008;
               }
             } else {
@@ -7045,12 +7045,24 @@ public final class PeakProtocol4752 {
             }
             break;
           }
+          case 1311315159:
+          case 2144453237: {
+            if (input.isAtField(FieldNames.isFirstPass)) {
+              if (!input.trySkipNullValue()) {
+                isFirstPass = input.readBool();
+                bitField0_ |= 0x00000020;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
           case 1919257021:
           case 1324573892: {
             if (input.isAtField(FieldNames.isUnlockEasyBoss)) {
               if (!input.trySkipNullValue()) {
                 isUnlockEasyBoss = input.readBool();
-                bitField0_ |= 0x00000020;
+                bitField0_ |= 0x00000040;
               }
             } else {
               input.skipUnknownField();
@@ -7062,18 +7074,6 @@ public final class PeakProtocol4752 {
             if (input.isAtField(FieldNames.hardModeHasPassed)) {
               if (!input.trySkipNullValue()) {
                 hardModeHasPassed = input.readBool();
-                bitField0_ |= 0x00000040;
-              }
-            } else {
-              input.skipUnknownField();
-            }
-            break;
-          }
-          case -266671103:
-          case -119706901: {
-            if (input.isAtField(FieldNames.isWaitConfirm)) {
-              if (!input.trySkipNullValue()) {
-                isWaitConfirm = input.readBool();
                 bitField0_ |= 0x00000080;
               }
             } else {
@@ -7171,21 +7171,21 @@ public final class PeakProtocol4752 {
      * Contains name constants used for serializing JSON
      */
     static class FieldNames {
+      static final FieldName cyclesUsed = FieldName.forField("cyclesUsed", "cycles_used");
+
       static final FieldName peakId = FieldName.forField("peakId", "peak_id");
 
       static final FieldName turnLeft = FieldName.forField("turnLeft", "turn_left");
 
-      static final FieldName cyclesUsed = FieldName.forField("cyclesUsed", "cycles_used");
-
-      static final FieldName isFirstPass = FieldName.forField("isFirstPass", "is_first_pass");
+      static final FieldName isWaitConfirm = FieldName.forField("isWaitConfirm", "is_wait_confirm");
 
       static final FieldName isBossTargetBetter = FieldName.forField("isBossTargetBetter", "is_boss_target_better");
+
+      static final FieldName isFirstPass = FieldName.forField("isFirstPass", "is_first_pass");
 
       static final FieldName isUnlockEasyBoss = FieldName.forField("isUnlockEasyBoss", "is_unlock_easy_boss");
 
       static final FieldName hardModeHasPassed = FieldName.forField("hardModeHasPassed", "hard_mode_has_passed");
-
-      static final FieldName isWaitConfirm = FieldName.forField("isWaitConfirm", "is_wait_confirm");
 
       static final FieldName isWin = FieldName.forField("isWin", "is_win");
 
@@ -7202,12 +7202,12 @@ public final class PeakProtocol4752 {
     private static final long serialVersionUID = 0L;
 
     /**
-     * <code>optional uint32 peak_id = 2;</code>
+     * <code>optional uint32 peak_id = 6;</code>
      */
     private int peakId;
 
     /**
-     * <code>optional bool IOBCIMIPEOM = 4;</code>
+     * <code>optional bool IOBCIMIPEOM = 10;</code>
      */
     private boolean iOBCIMIPEOM;
 
@@ -7222,7 +7222,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 peak_id = 2;</code>
+     * <code>optional uint32 peak_id = 6;</code>
      * @return whether the peakId field is set
      */
     public boolean hasPeakId() {
@@ -7230,7 +7230,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 peak_id = 2;</code>
+     * <code>optional uint32 peak_id = 6;</code>
      * @return this
      */
     public ConfirmChallengePeakSettleCsReq clearPeakId() {
@@ -7240,7 +7240,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 peak_id = 2;</code>
+     * <code>optional uint32 peak_id = 6;</code>
      * @return the peakId
      */
     public int getPeakId() {
@@ -7248,7 +7248,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 peak_id = 2;</code>
+     * <code>optional uint32 peak_id = 6;</code>
      * @param value the peakId to set
      * @return this
      */
@@ -7259,7 +7259,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional bool IOBCIMIPEOM = 4;</code>
+     * <code>optional bool IOBCIMIPEOM = 10;</code>
      * @return whether the iOBCIMIPEOM field is set
      */
     public boolean hasIOBCIMIPEOM() {
@@ -7267,7 +7267,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional bool IOBCIMIPEOM = 4;</code>
+     * <code>optional bool IOBCIMIPEOM = 10;</code>
      * @return this
      */
     public ConfirmChallengePeakSettleCsReq clearIOBCIMIPEOM() {
@@ -7277,7 +7277,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional bool IOBCIMIPEOM = 4;</code>
+     * <code>optional bool IOBCIMIPEOM = 10;</code>
      * @return the iOBCIMIPEOM
      */
     public boolean getIOBCIMIPEOM() {
@@ -7285,7 +7285,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional bool IOBCIMIPEOM = 4;</code>
+     * <code>optional bool IOBCIMIPEOM = 10;</code>
      * @param value the iOBCIMIPEOM to set
      * @return this
      */
@@ -7360,11 +7360,11 @@ public final class PeakProtocol4752 {
     @Override
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeRawByte((byte) 16);
+        output.writeRawByte((byte) 48);
         output.writeUInt32NoTag(peakId);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        output.writeRawByte((byte) 32);
+        output.writeRawByte((byte) 80);
         output.writeBoolNoTag(iOBCIMIPEOM);
       }
     }
@@ -7388,16 +7388,16 @@ public final class PeakProtocol4752 {
       int tag = input.readTag();
       while (true) {
         switch (tag) {
-          case 16: {
+          case 48: {
             // peakId
             peakId = input.readUInt32();
             bitField0_ |= 0x00000001;
             tag = input.readTag();
-            if (tag != 32) {
+            if (tag != 80) {
               break;
             }
           }
-          case 32: {
+          case 80: {
             // iOBCIMIPEOM
             iOBCIMIPEOM = input.readBool();
             bitField0_ |= 0x00000002;
@@ -7530,17 +7530,17 @@ public final class PeakProtocol4752 {
     private static final long serialVersionUID = 0L;
 
     /**
-     * <code>optional uint32 retcode = 8;</code>
-     */
-    private int retcode;
-
-    /**
-     * <code>optional uint32 peak_id = 11;</code>
+     * <code>optional uint32 peak_id = 9;</code>
      */
     private int peakId;
 
     /**
-     * <code>optional bool IOBCIMIPEOM = 1;</code>
+     * <code>optional uint32 retcode = 11;</code>
+     */
+    private int retcode;
+
+    /**
+     * <code>optional bool IOBCIMIPEOM = 3;</code>
      */
     private boolean iOBCIMIPEOM;
 
@@ -7555,62 +7555,25 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 retcode = 8;</code>
-     * @return whether the retcode field is set
+     * <code>optional uint32 peak_id = 9;</code>
+     * @return whether the peakId field is set
      */
-    public boolean hasRetcode() {
+    public boolean hasPeakId() {
       return (bitField0_ & 0x00000001) != 0;
     }
 
     /**
-     * <code>optional uint32 retcode = 8;</code>
-     * @return this
-     */
-    public ConfirmChallengePeakSettleScRsp clearRetcode() {
-      bitField0_ &= ~0x00000001;
-      retcode = 0;
-      return this;
-    }
-
-    /**
-     * <code>optional uint32 retcode = 8;</code>
-     * @return the retcode
-     */
-    public int getRetcode() {
-      return retcode;
-    }
-
-    /**
-     * <code>optional uint32 retcode = 8;</code>
-     * @param value the retcode to set
-     * @return this
-     */
-    public ConfirmChallengePeakSettleScRsp setRetcode(final int value) {
-      bitField0_ |= 0x00000001;
-      retcode = value;
-      return this;
-    }
-
-    /**
-     * <code>optional uint32 peak_id = 11;</code>
-     * @return whether the peakId field is set
-     */
-    public boolean hasPeakId() {
-      return (bitField0_ & 0x00000002) != 0;
-    }
-
-    /**
-     * <code>optional uint32 peak_id = 11;</code>
+     * <code>optional uint32 peak_id = 9;</code>
      * @return this
      */
     public ConfirmChallengePeakSettleScRsp clearPeakId() {
-      bitField0_ &= ~0x00000002;
+      bitField0_ &= ~0x00000001;
       peakId = 0;
       return this;
     }
 
     /**
-     * <code>optional uint32 peak_id = 11;</code>
+     * <code>optional uint32 peak_id = 9;</code>
      * @return the peakId
      */
     public int getPeakId() {
@@ -7618,18 +7581,55 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 peak_id = 11;</code>
+     * <code>optional uint32 peak_id = 9;</code>
      * @param value the peakId to set
      * @return this
      */
     public ConfirmChallengePeakSettleScRsp setPeakId(final int value) {
-      bitField0_ |= 0x00000002;
+      bitField0_ |= 0x00000001;
       peakId = value;
       return this;
     }
 
     /**
-     * <code>optional bool IOBCIMIPEOM = 1;</code>
+     * <code>optional uint32 retcode = 11;</code>
+     * @return whether the retcode field is set
+     */
+    public boolean hasRetcode() {
+      return (bitField0_ & 0x00000002) != 0;
+    }
+
+    /**
+     * <code>optional uint32 retcode = 11;</code>
+     * @return this
+     */
+    public ConfirmChallengePeakSettleScRsp clearRetcode() {
+      bitField0_ &= ~0x00000002;
+      retcode = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 retcode = 11;</code>
+     * @return the retcode
+     */
+    public int getRetcode() {
+      return retcode;
+    }
+
+    /**
+     * <code>optional uint32 retcode = 11;</code>
+     * @param value the retcode to set
+     * @return this
+     */
+    public ConfirmChallengePeakSettleScRsp setRetcode(final int value) {
+      bitField0_ |= 0x00000002;
+      retcode = value;
+      return this;
+    }
+
+    /**
+     * <code>optional bool IOBCIMIPEOM = 3;</code>
      * @return whether the iOBCIMIPEOM field is set
      */
     public boolean hasIOBCIMIPEOM() {
@@ -7637,7 +7637,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional bool IOBCIMIPEOM = 1;</code>
+     * <code>optional bool IOBCIMIPEOM = 3;</code>
      * @return this
      */
     public ConfirmChallengePeakSettleScRsp clearIOBCIMIPEOM() {
@@ -7647,7 +7647,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional bool IOBCIMIPEOM = 1;</code>
+     * <code>optional bool IOBCIMIPEOM = 3;</code>
      * @return the iOBCIMIPEOM
      */
     public boolean getIOBCIMIPEOM() {
@@ -7655,7 +7655,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional bool IOBCIMIPEOM = 1;</code>
+     * <code>optional bool IOBCIMIPEOM = 3;</code>
      * @param value the iOBCIMIPEOM to set
      * @return this
      */
@@ -7670,8 +7670,8 @@ public final class PeakProtocol4752 {
       cachedSize = other.cachedSize;
       if ((bitField0_ | other.bitField0_) != 0) {
         bitField0_ = other.bitField0_;
-        retcode = other.retcode;
         peakId = other.peakId;
+        retcode = other.retcode;
         iOBCIMIPEOM = other.iOBCIMIPEOM;
       }
       return this;
@@ -7683,11 +7683,11 @@ public final class PeakProtocol4752 {
         return this;
       }
       cachedSize = -1;
-      if (other.hasRetcode()) {
-        setRetcode(other.retcode);
-      }
       if (other.hasPeakId()) {
         setPeakId(other.peakId);
+      }
+      if (other.hasRetcode()) {
+        setRetcode(other.retcode);
       }
       if (other.hasIOBCIMIPEOM()) {
         setIOBCIMIPEOM(other.iOBCIMIPEOM);
@@ -7702,8 +7702,8 @@ public final class PeakProtocol4752 {
       }
       cachedSize = -1;
       bitField0_ = 0;
-      retcode = 0;
       peakId = 0;
+      retcode = 0;
       iOBCIMIPEOM = false;
       return this;
     }
@@ -7728,23 +7728,23 @@ public final class PeakProtocol4752 {
       }
       ConfirmChallengePeakSettleScRsp other = (ConfirmChallengePeakSettleScRsp) o;
       return bitField0_ == other.bitField0_
-        && (!hasRetcode() || retcode == other.retcode)
         && (!hasPeakId() || peakId == other.peakId)
+        && (!hasRetcode() || retcode == other.retcode)
         && (!hasIOBCIMIPEOM() || iOBCIMIPEOM == other.iOBCIMIPEOM);
     }
 
     @Override
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeRawByte((byte) 64);
-        output.writeUInt32NoTag(retcode);
+        output.writeRawByte((byte) 72);
+        output.writeUInt32NoTag(peakId);
       }
       if ((bitField0_ & 0x00000002) != 0) {
         output.writeRawByte((byte) 88);
-        output.writeUInt32NoTag(peakId);
+        output.writeUInt32NoTag(retcode);
       }
       if ((bitField0_ & 0x00000004) != 0) {
-        output.writeRawByte((byte) 8);
+        output.writeRawByte((byte) 24);
         output.writeBoolNoTag(iOBCIMIPEOM);
       }
     }
@@ -7753,10 +7753,10 @@ public final class PeakProtocol4752 {
     protected int computeSerializedSize() {
       int size = 0;
       if ((bitField0_ & 0x00000001) != 0) {
-        size += 1 + ProtoSink.computeUInt32SizeNoTag(retcode);
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(peakId);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        size += 1 + ProtoSink.computeUInt32SizeNoTag(peakId);
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(retcode);
       }
       if ((bitField0_ & 0x00000004) != 0) {
         size += 2;
@@ -7771,9 +7771,9 @@ public final class PeakProtocol4752 {
       int tag = input.readTag();
       while (true) {
         switch (tag) {
-          case 64: {
-            // retcode
-            retcode = input.readUInt32();
+          case 72: {
+            // peakId
+            peakId = input.readUInt32();
             bitField0_ |= 0x00000001;
             tag = input.readTag();
             if (tag != 88) {
@@ -7781,15 +7781,15 @@ public final class PeakProtocol4752 {
             }
           }
           case 88: {
-            // peakId
-            peakId = input.readUInt32();
+            // retcode
+            retcode = input.readUInt32();
             bitField0_ |= 0x00000002;
             tag = input.readTag();
-            if (tag != 8) {
+            if (tag != 24) {
               break;
             }
           }
-          case 8: {
+          case 24: {
             // iOBCIMIPEOM
             iOBCIMIPEOM = input.readBool();
             bitField0_ |= 0x00000004;
@@ -7816,10 +7816,10 @@ public final class PeakProtocol4752 {
     public void writeTo(final JsonSink output) throws IOException {
       output.beginObject();
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeUInt32(FieldNames.retcode, retcode);
+        output.writeUInt32(FieldNames.peakId, peakId);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        output.writeUInt32(FieldNames.peakId, peakId);
+        output.writeUInt32(FieldNames.retcode, retcode);
       }
       if ((bitField0_ & 0x00000004) != 0) {
         output.writeBool(FieldNames.iOBCIMIPEOM, iOBCIMIPEOM);
@@ -7834,10 +7834,11 @@ public final class PeakProtocol4752 {
       }
       while (!input.isAtEnd()) {
         switch (input.readFieldHash()) {
-          case 1097936398: {
-            if (input.isAtField(FieldNames.retcode)) {
+          case -992231846:
+          case -694394757: {
+            if (input.isAtField(FieldNames.peakId)) {
               if (!input.trySkipNullValue()) {
-                retcode = input.readUInt32();
+                peakId = input.readUInt32();
                 bitField0_ |= 0x00000001;
               }
             } else {
@@ -7845,11 +7846,10 @@ public final class PeakProtocol4752 {
             }
             break;
           }
-          case -992231846:
-          case -694394757: {
-            if (input.isAtField(FieldNames.peakId)) {
+          case 1097936398: {
+            if (input.isAtField(FieldNames.retcode)) {
               if (!input.trySkipNullValue()) {
-                peakId = input.readUInt32();
+                retcode = input.readUInt32();
                 bitField0_ |= 0x00000002;
               }
             } else {
@@ -7923,9 +7923,9 @@ public final class PeakProtocol4752 {
      * Contains name constants used for serializing JSON
      */
     static class FieldNames {
-      static final FieldName retcode = FieldName.forField("retcode");
-
       static final FieldName peakId = FieldName.forField("peakId", "peak_id");
+
+      static final FieldName retcode = FieldName.forField("retcode");
 
       static final FieldName iOBCIMIPEOM = FieldName.forField("IOBCIMIPEOM");
     }
@@ -7938,12 +7938,12 @@ public final class PeakProtocol4752 {
     private static final long serialVersionUID = 0L;
 
     /**
-     * <code>optional uint32 relic_unique_id = 5;</code>
+     * <code>optional uint32 relic_unique_id = 2;</code>
      */
     private int relicUniqueId;
 
     /**
-     * <code>optional uint32 type = 6;</code>
+     * <code>optional uint32 type = 8;</code>
      */
     private int type;
 
@@ -7958,7 +7958,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 relic_unique_id = 5;</code>
+     * <code>optional uint32 relic_unique_id = 2;</code>
      * @return whether the relicUniqueId field is set
      */
     public boolean hasRelicUniqueId() {
@@ -7966,7 +7966,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 relic_unique_id = 5;</code>
+     * <code>optional uint32 relic_unique_id = 2;</code>
      * @return this
      */
     public EquipRelic clearRelicUniqueId() {
@@ -7976,7 +7976,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 relic_unique_id = 5;</code>
+     * <code>optional uint32 relic_unique_id = 2;</code>
      * @return the relicUniqueId
      */
     public int getRelicUniqueId() {
@@ -7984,7 +7984,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 relic_unique_id = 5;</code>
+     * <code>optional uint32 relic_unique_id = 2;</code>
      * @param value the relicUniqueId to set
      * @return this
      */
@@ -7995,7 +7995,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 type = 6;</code>
+     * <code>optional uint32 type = 8;</code>
      * @return whether the type field is set
      */
     public boolean hasType() {
@@ -8003,7 +8003,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 type = 6;</code>
+     * <code>optional uint32 type = 8;</code>
      * @return this
      */
     public EquipRelic clearType() {
@@ -8013,7 +8013,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 type = 6;</code>
+     * <code>optional uint32 type = 8;</code>
      * @return the type
      */
     public int getType() {
@@ -8021,7 +8021,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 type = 6;</code>
+     * <code>optional uint32 type = 8;</code>
      * @param value the type to set
      * @return this
      */
@@ -8096,11 +8096,11 @@ public final class PeakProtocol4752 {
     @Override
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeRawByte((byte) 40);
+        output.writeRawByte((byte) 16);
         output.writeUInt32NoTag(relicUniqueId);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        output.writeRawByte((byte) 48);
+        output.writeRawByte((byte) 64);
         output.writeUInt32NoTag(type);
       }
     }
@@ -8124,16 +8124,16 @@ public final class PeakProtocol4752 {
       int tag = input.readTag();
       while (true) {
         switch (tag) {
-          case 40: {
+          case 16: {
             // relicUniqueId
             relicUniqueId = input.readUInt32();
             bitField0_ |= 0x00000001;
             tag = input.readTag();
-            if (tag != 48) {
+            if (tag != 64) {
               break;
             }
           }
-          case 48: {
+          case 64: {
             // type
             type = input.readUInt32();
             bitField0_ |= 0x00000002;
@@ -8424,17 +8424,17 @@ public final class PeakProtocol4752 {
     private static final long serialVersionUID = 0L;
 
     /**
-     * <code>optional uint32 retcode = 8;</code>
+     * <code>optional uint32 retcode = 2;</code>
      */
     private int retcode;
 
     /**
-     * <code>optional uint32 current_peak_group_id = 13;</code>
+     * <code>optional uint32 current_peak_group_id = 8;</code>
      */
     private int currentPeakGroupId;
 
     /**
-     * <code>repeated .lunar.peak4752.ChallengePeakGroup challenge_peak_groups = 12;</code>
+     * <code>repeated .lunar.peak4752.ChallengePeakGroup challenge_peak_groups = 6;</code>
      */
     private final RepeatedMessage<ChallengePeakGroup> challengePeakGroups = RepeatedMessage.newEmptyInstance(ChallengePeakGroup.getFactory());
 
@@ -8449,7 +8449,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 retcode = 8;</code>
+     * <code>optional uint32 retcode = 2;</code>
      * @return whether the retcode field is set
      */
     public boolean hasRetcode() {
@@ -8457,7 +8457,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 retcode = 8;</code>
+     * <code>optional uint32 retcode = 2;</code>
      * @return this
      */
     public GetChallengePeakDataScRsp clearRetcode() {
@@ -8467,7 +8467,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 retcode = 8;</code>
+     * <code>optional uint32 retcode = 2;</code>
      * @return the retcode
      */
     public int getRetcode() {
@@ -8475,7 +8475,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 retcode = 8;</code>
+     * <code>optional uint32 retcode = 2;</code>
      * @param value the retcode to set
      * @return this
      */
@@ -8486,7 +8486,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 current_peak_group_id = 13;</code>
+     * <code>optional uint32 current_peak_group_id = 8;</code>
      * @return whether the currentPeakGroupId field is set
      */
     public boolean hasCurrentPeakGroupId() {
@@ -8494,7 +8494,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 current_peak_group_id = 13;</code>
+     * <code>optional uint32 current_peak_group_id = 8;</code>
      * @return this
      */
     public GetChallengePeakDataScRsp clearCurrentPeakGroupId() {
@@ -8504,7 +8504,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 current_peak_group_id = 13;</code>
+     * <code>optional uint32 current_peak_group_id = 8;</code>
      * @return the currentPeakGroupId
      */
     public int getCurrentPeakGroupId() {
@@ -8512,7 +8512,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 current_peak_group_id = 13;</code>
+     * <code>optional uint32 current_peak_group_id = 8;</code>
      * @param value the currentPeakGroupId to set
      * @return this
      */
@@ -8523,7 +8523,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated .lunar.peak4752.ChallengePeakGroup challenge_peak_groups = 12;</code>
+     * <code>repeated .lunar.peak4752.ChallengePeakGroup challenge_peak_groups = 6;</code>
      * @return whether the challengePeakGroups field is set
      */
     public boolean hasChallengePeakGroups() {
@@ -8531,7 +8531,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated .lunar.peak4752.ChallengePeakGroup challenge_peak_groups = 12;</code>
+     * <code>repeated .lunar.peak4752.ChallengePeakGroup challenge_peak_groups = 6;</code>
      * @return this
      */
     public GetChallengePeakDataScRsp clearChallengePeakGroups() {
@@ -8541,7 +8541,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated .lunar.peak4752.ChallengePeakGroup challenge_peak_groups = 12;</code>
+     * <code>repeated .lunar.peak4752.ChallengePeakGroup challenge_peak_groups = 6;</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -8555,7 +8555,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated .lunar.peak4752.ChallengePeakGroup challenge_peak_groups = 12;</code>
+     * <code>repeated .lunar.peak4752.ChallengePeakGroup challenge_peak_groups = 6;</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -8569,7 +8569,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated .lunar.peak4752.ChallengePeakGroup challenge_peak_groups = 12;</code>
+     * <code>repeated .lunar.peak4752.ChallengePeakGroup challenge_peak_groups = 6;</code>
      * @param value the challengePeakGroups to add
      * @return this
      */
@@ -8580,7 +8580,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated .lunar.peak4752.ChallengePeakGroup challenge_peak_groups = 12;</code>
+     * <code>repeated .lunar.peak4752.ChallengePeakGroup challenge_peak_groups = 6;</code>
      * @param values the challengePeakGroups to add
      * @return this
      */
@@ -8662,16 +8662,16 @@ public final class PeakProtocol4752 {
     @Override
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeRawByte((byte) 64);
+        output.writeRawByte((byte) 16);
         output.writeUInt32NoTag(retcode);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        output.writeRawByte((byte) 104);
+        output.writeRawByte((byte) 64);
         output.writeUInt32NoTag(currentPeakGroupId);
       }
       if ((bitField0_ & 0x00000004) != 0) {
         for (int i = 0; i < challengePeakGroups.length(); i++) {
-          output.writeRawByte((byte) 98);
+          output.writeRawByte((byte) 50);
           output.writeMessageNoTag(challengePeakGroups.get(i));
         }
       }
@@ -8699,25 +8699,25 @@ public final class PeakProtocol4752 {
       int tag = input.readTag();
       while (true) {
         switch (tag) {
-          case 64: {
+          case 16: {
             // retcode
             retcode = input.readUInt32();
             bitField0_ |= 0x00000001;
             tag = input.readTag();
-            if (tag != 104) {
+            if (tag != 64) {
               break;
             }
           }
-          case 104: {
+          case 64: {
             // currentPeakGroupId
             currentPeakGroupId = input.readUInt32();
             bitField0_ |= 0x00000002;
             tag = input.readTag();
-            if (tag != 98) {
+            if (tag != 50) {
               break;
             }
           }
-          case 98: {
+          case 50: {
             // challengePeakGroups
             tag = input.readRepeatedMessage(challengePeakGroups, tag);
             bitField0_ |= 0x00000004;
@@ -9025,22 +9025,22 @@ public final class PeakProtocol4752 {
     private static final long serialVersionUID = 0L;
 
     /**
-     * <code>optional uint32 boss_buff_id = 1;</code>
+     * <code>optional uint32 boss_buff_id = 6;</code>
      */
     private int bossBuffId;
 
     /**
-     * <code>optional uint32 peak_id = 3;</code>
+     * <code>optional uint32 peak_id = 12;</code>
      */
     private int peakId;
 
     /**
-     * <code>optional uint32 retcode = 10;</code>
+     * <code>optional uint32 retcode = 13;</code>
      */
     private int retcode;
 
     /**
-     * <code>optional bool has_passed = 9;</code>
+     * <code>optional bool has_passed = 7;</code>
      */
     private boolean hasPassed;
 
@@ -9055,7 +9055,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 boss_buff_id = 1;</code>
+     * <code>optional uint32 boss_buff_id = 6;</code>
      * @return whether the bossBuffId field is set
      */
     public boolean hasBossBuffId() {
@@ -9063,7 +9063,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 boss_buff_id = 1;</code>
+     * <code>optional uint32 boss_buff_id = 6;</code>
      * @return this
      */
     public GetCurChallengePeakScRsp clearBossBuffId() {
@@ -9073,7 +9073,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 boss_buff_id = 1;</code>
+     * <code>optional uint32 boss_buff_id = 6;</code>
      * @return the bossBuffId
      */
     public int getBossBuffId() {
@@ -9081,7 +9081,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 boss_buff_id = 1;</code>
+     * <code>optional uint32 boss_buff_id = 6;</code>
      * @param value the bossBuffId to set
      * @return this
      */
@@ -9092,7 +9092,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 peak_id = 3;</code>
+     * <code>optional uint32 peak_id = 12;</code>
      * @return whether the peakId field is set
      */
     public boolean hasPeakId() {
@@ -9100,7 +9100,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 peak_id = 3;</code>
+     * <code>optional uint32 peak_id = 12;</code>
      * @return this
      */
     public GetCurChallengePeakScRsp clearPeakId() {
@@ -9110,7 +9110,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 peak_id = 3;</code>
+     * <code>optional uint32 peak_id = 12;</code>
      * @return the peakId
      */
     public int getPeakId() {
@@ -9118,7 +9118,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 peak_id = 3;</code>
+     * <code>optional uint32 peak_id = 12;</code>
      * @param value the peakId to set
      * @return this
      */
@@ -9129,7 +9129,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 retcode = 10;</code>
+     * <code>optional uint32 retcode = 13;</code>
      * @return whether the retcode field is set
      */
     public boolean hasRetcode() {
@@ -9137,7 +9137,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 retcode = 10;</code>
+     * <code>optional uint32 retcode = 13;</code>
      * @return this
      */
     public GetCurChallengePeakScRsp clearRetcode() {
@@ -9147,7 +9147,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 retcode = 10;</code>
+     * <code>optional uint32 retcode = 13;</code>
      * @return the retcode
      */
     public int getRetcode() {
@@ -9155,7 +9155,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 retcode = 10;</code>
+     * <code>optional uint32 retcode = 13;</code>
      * @param value the retcode to set
      * @return this
      */
@@ -9166,7 +9166,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional bool has_passed = 9;</code>
+     * <code>optional bool has_passed = 7;</code>
      * @return whether the hasPassed field is set
      */
     public boolean hasHasPassed() {
@@ -9174,7 +9174,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional bool has_passed = 9;</code>
+     * <code>optional bool has_passed = 7;</code>
      * @return this
      */
     public GetCurChallengePeakScRsp clearHasPassed() {
@@ -9184,7 +9184,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional bool has_passed = 9;</code>
+     * <code>optional bool has_passed = 7;</code>
      * @return the hasPassed
      */
     public boolean getHasPassed() {
@@ -9192,7 +9192,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional bool has_passed = 9;</code>
+     * <code>optional bool has_passed = 7;</code>
      * @param value the hasPassed to set
      * @return this
      */
@@ -9279,19 +9279,19 @@ public final class PeakProtocol4752 {
     @Override
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeRawByte((byte) 8);
+        output.writeRawByte((byte) 48);
         output.writeUInt32NoTag(bossBuffId);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        output.writeRawByte((byte) 24);
+        output.writeRawByte((byte) 96);
         output.writeUInt32NoTag(peakId);
       }
       if ((bitField0_ & 0x00000004) != 0) {
-        output.writeRawByte((byte) 80);
+        output.writeRawByte((byte) 104);
         output.writeUInt32NoTag(retcode);
       }
       if ((bitField0_ & 0x00000008) != 0) {
-        output.writeRawByte((byte) 72);
+        output.writeRawByte((byte) 56);
         output.writeBoolNoTag(hasPassed);
       }
     }
@@ -9321,34 +9321,34 @@ public final class PeakProtocol4752 {
       int tag = input.readTag();
       while (true) {
         switch (tag) {
-          case 8: {
+          case 48: {
             // bossBuffId
             bossBuffId = input.readUInt32();
             bitField0_ |= 0x00000001;
             tag = input.readTag();
-            if (tag != 24) {
+            if (tag != 96) {
               break;
             }
           }
-          case 24: {
+          case 96: {
             // peakId
             peakId = input.readUInt32();
             bitField0_ |= 0x00000002;
             tag = input.readTag();
-            if (tag != 80) {
+            if (tag != 104) {
               break;
             }
           }
-          case 80: {
+          case 104: {
             // retcode
             retcode = input.readUInt32();
             bitField0_ |= 0x00000004;
             tag = input.readTag();
-            if (tag != 72) {
+            if (tag != 56) {
               break;
             }
           }
-          case 72: {
+          case 56: {
             // hasPassed
             hasPassed = input.readBool();
             bitField0_ |= 0x00000008;
@@ -9513,42 +9513,42 @@ public final class PeakProtocol4752 {
     private static final long serialVersionUID = 0L;
 
     /**
-     * <code>optional uint32 unique_id = 4;</code>
-     */
-    private int uniqueId;
-
-    /**
-     * <code>optional uint32 num = 5;</code>
-     */
-    private int num;
-
-    /**
-     * <code>optional uint32 promotion = 10;</code>
-     */
-    private int promotion;
-
-    /**
-     * <code>optional uint32 rank = 11;</code>
-     */
-    private int rank;
-
-    /**
-     * <code>optional uint32 main_affix_id = 13;</code>
+     * <code>optional uint32 main_affix_id = 1;</code>
      */
     private int mainAffixId;
 
     /**
-     * <code>optional uint32 level = 14;</code>
+     * <code>optional uint32 level = 3;</code>
      */
     private int level;
 
     /**
-     * <code>optional uint32 item_id = 15;</code>
+     * <code>optional uint32 item_id = 6;</code>
      */
     private int itemId;
 
     /**
-     * <code>optional .lunar.peak4752.LHCBKDNHGCG blind_box_pet_extra_info = 1715;</code>
+     * <code>optional uint32 num = 7;</code>
+     */
+    private int num;
+
+    /**
+     * <code>optional uint32 promotion = 9;</code>
+     */
+    private int promotion;
+
+    /**
+     * <code>optional uint32 unique_id = 11;</code>
+     */
+    private int uniqueId;
+
+    /**
+     * <code>optional uint32 rank = 13;</code>
+     */
+    private int rank;
+
+    /**
+     * <code>optional .lunar.peak4752.LHCBKDNHGCG blind_box_pet_extra_info = 104;</code>
      */
     private final LHCBKDNHGCG blindBoxPetExtraInfo = LHCBKDNHGCG.newInstance();
 
@@ -9574,173 +9574,25 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 unique_id = 4;</code>
-     * @return whether the uniqueId field is set
+     * <code>optional uint32 main_affix_id = 1;</code>
+     * @return whether the mainAffixId field is set
      */
-    public boolean hasUniqueId() {
+    public boolean hasMainAffixId() {
       return (bitField0_ & 0x00000002) != 0;
     }
 
     /**
-     * <code>optional uint32 unique_id = 4;</code>
-     * @return this
-     */
-    public Item clearUniqueId() {
-      bitField0_ &= ~0x00000002;
-      uniqueId = 0;
-      return this;
-    }
-
-    /**
-     * <code>optional uint32 unique_id = 4;</code>
-     * @return the uniqueId
-     */
-    public int getUniqueId() {
-      return uniqueId;
-    }
-
-    /**
-     * <code>optional uint32 unique_id = 4;</code>
-     * @param value the uniqueId to set
-     * @return this
-     */
-    public Item setUniqueId(final int value) {
-      bitField0_ |= 0x00000002;
-      uniqueId = value;
-      return this;
-    }
-
-    /**
-     * <code>optional uint32 num = 5;</code>
-     * @return whether the num field is set
-     */
-    public boolean hasNum() {
-      return (bitField0_ & 0x00000004) != 0;
-    }
-
-    /**
-     * <code>optional uint32 num = 5;</code>
-     * @return this
-     */
-    public Item clearNum() {
-      bitField0_ &= ~0x00000004;
-      num = 0;
-      return this;
-    }
-
-    /**
-     * <code>optional uint32 num = 5;</code>
-     * @return the num
-     */
-    public int getNum() {
-      return num;
-    }
-
-    /**
-     * <code>optional uint32 num = 5;</code>
-     * @param value the num to set
-     * @return this
-     */
-    public Item setNum(final int value) {
-      bitField0_ |= 0x00000004;
-      num = value;
-      return this;
-    }
-
-    /**
-     * <code>optional uint32 promotion = 10;</code>
-     * @return whether the promotion field is set
-     */
-    public boolean hasPromotion() {
-      return (bitField0_ & 0x00000008) != 0;
-    }
-
-    /**
-     * <code>optional uint32 promotion = 10;</code>
-     * @return this
-     */
-    public Item clearPromotion() {
-      bitField0_ &= ~0x00000008;
-      promotion = 0;
-      return this;
-    }
-
-    /**
-     * <code>optional uint32 promotion = 10;</code>
-     * @return the promotion
-     */
-    public int getPromotion() {
-      return promotion;
-    }
-
-    /**
-     * <code>optional uint32 promotion = 10;</code>
-     * @param value the promotion to set
-     * @return this
-     */
-    public Item setPromotion(final int value) {
-      bitField0_ |= 0x00000008;
-      promotion = value;
-      return this;
-    }
-
-    /**
-     * <code>optional uint32 rank = 11;</code>
-     * @return whether the rank field is set
-     */
-    public boolean hasRank() {
-      return (bitField0_ & 0x00000010) != 0;
-    }
-
-    /**
-     * <code>optional uint32 rank = 11;</code>
-     * @return this
-     */
-    public Item clearRank() {
-      bitField0_ &= ~0x00000010;
-      rank = 0;
-      return this;
-    }
-
-    /**
-     * <code>optional uint32 rank = 11;</code>
-     * @return the rank
-     */
-    public int getRank() {
-      return rank;
-    }
-
-    /**
-     * <code>optional uint32 rank = 11;</code>
-     * @param value the rank to set
-     * @return this
-     */
-    public Item setRank(final int value) {
-      bitField0_ |= 0x00000010;
-      rank = value;
-      return this;
-    }
-
-    /**
-     * <code>optional uint32 main_affix_id = 13;</code>
-     * @return whether the mainAffixId field is set
-     */
-    public boolean hasMainAffixId() {
-      return (bitField0_ & 0x00000020) != 0;
-    }
-
-    /**
-     * <code>optional uint32 main_affix_id = 13;</code>
+     * <code>optional uint32 main_affix_id = 1;</code>
      * @return this
      */
     public Item clearMainAffixId() {
-      bitField0_ &= ~0x00000020;
+      bitField0_ &= ~0x00000002;
       mainAffixId = 0;
       return this;
     }
 
     /**
-     * <code>optional uint32 main_affix_id = 13;</code>
+     * <code>optional uint32 main_affix_id = 1;</code>
      * @return the mainAffixId
      */
     public int getMainAffixId() {
@@ -9748,36 +9600,36 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 main_affix_id = 13;</code>
+     * <code>optional uint32 main_affix_id = 1;</code>
      * @param value the mainAffixId to set
      * @return this
      */
     public Item setMainAffixId(final int value) {
-      bitField0_ |= 0x00000020;
+      bitField0_ |= 0x00000002;
       mainAffixId = value;
       return this;
     }
 
     /**
-     * <code>optional uint32 level = 14;</code>
+     * <code>optional uint32 level = 3;</code>
      * @return whether the level field is set
      */
     public boolean hasLevel() {
-      return (bitField0_ & 0x00000040) != 0;
+      return (bitField0_ & 0x00000004) != 0;
     }
 
     /**
-     * <code>optional uint32 level = 14;</code>
+     * <code>optional uint32 level = 3;</code>
      * @return this
      */
     public Item clearLevel() {
-      bitField0_ &= ~0x00000040;
+      bitField0_ &= ~0x00000004;
       level = 0;
       return this;
     }
 
     /**
-     * <code>optional uint32 level = 14;</code>
+     * <code>optional uint32 level = 3;</code>
      * @return the level
      */
     public int getLevel() {
@@ -9785,36 +9637,36 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 level = 14;</code>
+     * <code>optional uint32 level = 3;</code>
      * @param value the level to set
      * @return this
      */
     public Item setLevel(final int value) {
-      bitField0_ |= 0x00000040;
+      bitField0_ |= 0x00000004;
       level = value;
       return this;
     }
 
     /**
-     * <code>optional uint32 item_id = 15;</code>
+     * <code>optional uint32 item_id = 6;</code>
      * @return whether the itemId field is set
      */
     public boolean hasItemId() {
-      return (bitField0_ & 0x00000080) != 0;
+      return (bitField0_ & 0x00000008) != 0;
     }
 
     /**
-     * <code>optional uint32 item_id = 15;</code>
+     * <code>optional uint32 item_id = 6;</code>
      * @return this
      */
     public Item clearItemId() {
-      bitField0_ &= ~0x00000080;
+      bitField0_ &= ~0x00000008;
       itemId = 0;
       return this;
     }
 
     /**
-     * <code>optional uint32 item_id = 15;</code>
+     * <code>optional uint32 item_id = 6;</code>
      * @return the itemId
      */
     public int getItemId() {
@@ -9822,18 +9674,166 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 item_id = 15;</code>
+     * <code>optional uint32 item_id = 6;</code>
      * @param value the itemId to set
      * @return this
      */
     public Item setItemId(final int value) {
-      bitField0_ |= 0x00000080;
+      bitField0_ |= 0x00000008;
       itemId = value;
       return this;
     }
 
     /**
-     * <code>optional .lunar.peak4752.LHCBKDNHGCG blind_box_pet_extra_info = 1715;</code>
+     * <code>optional uint32 num = 7;</code>
+     * @return whether the num field is set
+     */
+    public boolean hasNum() {
+      return (bitField0_ & 0x00000010) != 0;
+    }
+
+    /**
+     * <code>optional uint32 num = 7;</code>
+     * @return this
+     */
+    public Item clearNum() {
+      bitField0_ &= ~0x00000010;
+      num = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 num = 7;</code>
+     * @return the num
+     */
+    public int getNum() {
+      return num;
+    }
+
+    /**
+     * <code>optional uint32 num = 7;</code>
+     * @param value the num to set
+     * @return this
+     */
+    public Item setNum(final int value) {
+      bitField0_ |= 0x00000010;
+      num = value;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 promotion = 9;</code>
+     * @return whether the promotion field is set
+     */
+    public boolean hasPromotion() {
+      return (bitField0_ & 0x00000020) != 0;
+    }
+
+    /**
+     * <code>optional uint32 promotion = 9;</code>
+     * @return this
+     */
+    public Item clearPromotion() {
+      bitField0_ &= ~0x00000020;
+      promotion = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 promotion = 9;</code>
+     * @return the promotion
+     */
+    public int getPromotion() {
+      return promotion;
+    }
+
+    /**
+     * <code>optional uint32 promotion = 9;</code>
+     * @param value the promotion to set
+     * @return this
+     */
+    public Item setPromotion(final int value) {
+      bitField0_ |= 0x00000020;
+      promotion = value;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 unique_id = 11;</code>
+     * @return whether the uniqueId field is set
+     */
+    public boolean hasUniqueId() {
+      return (bitField0_ & 0x00000040) != 0;
+    }
+
+    /**
+     * <code>optional uint32 unique_id = 11;</code>
+     * @return this
+     */
+    public Item clearUniqueId() {
+      bitField0_ &= ~0x00000040;
+      uniqueId = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 unique_id = 11;</code>
+     * @return the uniqueId
+     */
+    public int getUniqueId() {
+      return uniqueId;
+    }
+
+    /**
+     * <code>optional uint32 unique_id = 11;</code>
+     * @param value the uniqueId to set
+     * @return this
+     */
+    public Item setUniqueId(final int value) {
+      bitField0_ |= 0x00000040;
+      uniqueId = value;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 rank = 13;</code>
+     * @return whether the rank field is set
+     */
+    public boolean hasRank() {
+      return (bitField0_ & 0x00000080) != 0;
+    }
+
+    /**
+     * <code>optional uint32 rank = 13;</code>
+     * @return this
+     */
+    public Item clearRank() {
+      bitField0_ &= ~0x00000080;
+      rank = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 rank = 13;</code>
+     * @return the rank
+     */
+    public int getRank() {
+      return rank;
+    }
+
+    /**
+     * <code>optional uint32 rank = 13;</code>
+     * @param value the rank to set
+     * @return this
+     */
+    public Item setRank(final int value) {
+      bitField0_ |= 0x00000080;
+      rank = value;
+      return this;
+    }
+
+    /**
+     * <code>optional .lunar.peak4752.LHCBKDNHGCG blind_box_pet_extra_info = 104;</code>
      * @return whether the blindBoxPetExtraInfo field is set
      */
     public boolean hasBlindBoxPetExtraInfo() {
@@ -9841,7 +9841,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional .lunar.peak4752.LHCBKDNHGCG blind_box_pet_extra_info = 1715;</code>
+     * <code>optional .lunar.peak4752.LHCBKDNHGCG blind_box_pet_extra_info = 104;</code>
      * @return this
      */
     public Item clearBlindBoxPetExtraInfo() {
@@ -9851,7 +9851,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional .lunar.peak4752.LHCBKDNHGCG blind_box_pet_extra_info = 1715;</code>
+     * <code>optional .lunar.peak4752.LHCBKDNHGCG blind_box_pet_extra_info = 104;</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -9865,7 +9865,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional .lunar.peak4752.LHCBKDNHGCG blind_box_pet_extra_info = 1715;</code>
+     * <code>optional .lunar.peak4752.LHCBKDNHGCG blind_box_pet_extra_info = 104;</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -9879,7 +9879,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional .lunar.peak4752.LHCBKDNHGCG blind_box_pet_extra_info = 1715;</code>
+     * <code>optional .lunar.peak4752.LHCBKDNHGCG blind_box_pet_extra_info = 104;</code>
      * @param value the blindBoxPetExtraInfo to set
      * @return this
      */
@@ -9894,13 +9894,13 @@ public final class PeakProtocol4752 {
       cachedSize = other.cachedSize;
       if ((bitField0_ | other.bitField0_) != 0) {
         bitField0_ = other.bitField0_;
-        uniqueId = other.uniqueId;
-        num = other.num;
-        promotion = other.promotion;
-        rank = other.rank;
         mainAffixId = other.mainAffixId;
         level = other.level;
         itemId = other.itemId;
+        num = other.num;
+        promotion = other.promotion;
+        uniqueId = other.uniqueId;
+        rank = other.rank;
         blindBoxPetExtraInfo.copyFrom(other.blindBoxPetExtraInfo);
       }
       return this;
@@ -9912,18 +9912,6 @@ public final class PeakProtocol4752 {
         return this;
       }
       cachedSize = -1;
-      if (other.hasUniqueId()) {
-        setUniqueId(other.uniqueId);
-      }
-      if (other.hasNum()) {
-        setNum(other.num);
-      }
-      if (other.hasPromotion()) {
-        setPromotion(other.promotion);
-      }
-      if (other.hasRank()) {
-        setRank(other.rank);
-      }
       if (other.hasMainAffixId()) {
         setMainAffixId(other.mainAffixId);
       }
@@ -9932,6 +9920,18 @@ public final class PeakProtocol4752 {
       }
       if (other.hasItemId()) {
         setItemId(other.itemId);
+      }
+      if (other.hasNum()) {
+        setNum(other.num);
+      }
+      if (other.hasPromotion()) {
+        setPromotion(other.promotion);
+      }
+      if (other.hasUniqueId()) {
+        setUniqueId(other.uniqueId);
+      }
+      if (other.hasRank()) {
+        setRank(other.rank);
       }
       if (other.hasBlindBoxPetExtraInfo()) {
         getMutableBlindBoxPetExtraInfo().mergeFrom(other.blindBoxPetExtraInfo);
@@ -9946,13 +9946,13 @@ public final class PeakProtocol4752 {
       }
       cachedSize = -1;
       bitField0_ = 0;
-      uniqueId = 0;
-      num = 0;
-      promotion = 0;
-      rank = 0;
       mainAffixId = 0;
       level = 0;
       itemId = 0;
+      num = 0;
+      promotion = 0;
+      uniqueId = 0;
+      rank = 0;
       blindBoxPetExtraInfo.clear();
       return this;
     }
@@ -9978,48 +9978,48 @@ public final class PeakProtocol4752 {
       }
       Item other = (Item) o;
       return bitField0_ == other.bitField0_
-        && (!hasUniqueId() || uniqueId == other.uniqueId)
-        && (!hasNum() || num == other.num)
-        && (!hasPromotion() || promotion == other.promotion)
-        && (!hasRank() || rank == other.rank)
         && (!hasMainAffixId() || mainAffixId == other.mainAffixId)
         && (!hasLevel() || level == other.level)
         && (!hasItemId() || itemId == other.itemId)
+        && (!hasNum() || num == other.num)
+        && (!hasPromotion() || promotion == other.promotion)
+        && (!hasUniqueId() || uniqueId == other.uniqueId)
+        && (!hasRank() || rank == other.rank)
         && (!hasBlindBoxPetExtraInfo() || blindBoxPetExtraInfo.equals(other.blindBoxPetExtraInfo));
     }
 
     @Override
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000002) != 0) {
-        output.writeRawByte((byte) 32);
-        output.writeUInt32NoTag(uniqueId);
-      }
-      if ((bitField0_ & 0x00000004) != 0) {
-        output.writeRawByte((byte) 40);
-        output.writeUInt32NoTag(num);
-      }
-      if ((bitField0_ & 0x00000008) != 0) {
-        output.writeRawByte((byte) 80);
-        output.writeUInt32NoTag(promotion);
-      }
-      if ((bitField0_ & 0x00000010) != 0) {
-        output.writeRawByte((byte) 88);
-        output.writeUInt32NoTag(rank);
-      }
-      if ((bitField0_ & 0x00000020) != 0) {
-        output.writeRawByte((byte) 104);
+        output.writeRawByte((byte) 8);
         output.writeUInt32NoTag(mainAffixId);
       }
-      if ((bitField0_ & 0x00000040) != 0) {
-        output.writeRawByte((byte) 112);
+      if ((bitField0_ & 0x00000004) != 0) {
+        output.writeRawByte((byte) 24);
         output.writeUInt32NoTag(level);
       }
-      if ((bitField0_ & 0x00000080) != 0) {
-        output.writeRawByte((byte) 120);
+      if ((bitField0_ & 0x00000008) != 0) {
+        output.writeRawByte((byte) 48);
         output.writeUInt32NoTag(itemId);
       }
+      if ((bitField0_ & 0x00000010) != 0) {
+        output.writeRawByte((byte) 56);
+        output.writeUInt32NoTag(num);
+      }
+      if ((bitField0_ & 0x00000020) != 0) {
+        output.writeRawByte((byte) 72);
+        output.writeUInt32NoTag(promotion);
+      }
+      if ((bitField0_ & 0x00000040) != 0) {
+        output.writeRawByte((byte) 88);
+        output.writeUInt32NoTag(uniqueId);
+      }
+      if ((bitField0_ & 0x00000080) != 0) {
+        output.writeRawByte((byte) 104);
+        output.writeUInt32NoTag(rank);
+      }
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeRawLittleEndian16((short) 27546);
+        output.writeRawLittleEndian16((short) 1730);
         output.writeMessageNoTag(blindBoxPetExtraInfo);
       }
     }
@@ -10028,25 +10028,25 @@ public final class PeakProtocol4752 {
     protected int computeSerializedSize() {
       int size = 0;
       if ((bitField0_ & 0x00000002) != 0) {
-        size += 1 + ProtoSink.computeUInt32SizeNoTag(uniqueId);
-      }
-      if ((bitField0_ & 0x00000004) != 0) {
-        size += 1 + ProtoSink.computeUInt32SizeNoTag(num);
-      }
-      if ((bitField0_ & 0x00000008) != 0) {
-        size += 1 + ProtoSink.computeUInt32SizeNoTag(promotion);
-      }
-      if ((bitField0_ & 0x00000010) != 0) {
-        size += 1 + ProtoSink.computeUInt32SizeNoTag(rank);
-      }
-      if ((bitField0_ & 0x00000020) != 0) {
         size += 1 + ProtoSink.computeUInt32SizeNoTag(mainAffixId);
       }
-      if ((bitField0_ & 0x00000040) != 0) {
+      if ((bitField0_ & 0x00000004) != 0) {
         size += 1 + ProtoSink.computeUInt32SizeNoTag(level);
       }
-      if ((bitField0_ & 0x00000080) != 0) {
+      if ((bitField0_ & 0x00000008) != 0) {
         size += 1 + ProtoSink.computeUInt32SizeNoTag(itemId);
+      }
+      if ((bitField0_ & 0x00000010) != 0) {
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(num);
+      }
+      if ((bitField0_ & 0x00000020) != 0) {
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(promotion);
+      }
+      if ((bitField0_ & 0x00000040) != 0) {
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(uniqueId);
+      }
+      if ((bitField0_ & 0x00000080) != 0) {
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(rank);
       }
       if ((bitField0_ & 0x00000001) != 0) {
         size += 2 + ProtoSink.computeMessageSizeNoTag(blindBoxPetExtraInfo);
@@ -10061,70 +10061,70 @@ public final class PeakProtocol4752 {
       int tag = input.readTag();
       while (true) {
         switch (tag) {
-          case 32: {
-            // uniqueId
-            uniqueId = input.readUInt32();
+          case 8: {
+            // mainAffixId
+            mainAffixId = input.readUInt32();
             bitField0_ |= 0x00000002;
             tag = input.readTag();
-            if (tag != 40) {
+            if (tag != 24) {
               break;
             }
           }
-          case 40: {
-            // num
-            num = input.readUInt32();
+          case 24: {
+            // level
+            level = input.readUInt32();
             bitField0_ |= 0x00000004;
             tag = input.readTag();
-            if (tag != 80) {
+            if (tag != 48) {
               break;
             }
           }
-          case 80: {
+          case 48: {
+            // itemId
+            itemId = input.readUInt32();
+            bitField0_ |= 0x00000008;
+            tag = input.readTag();
+            if (tag != 56) {
+              break;
+            }
+          }
+          case 56: {
+            // num
+            num = input.readUInt32();
+            bitField0_ |= 0x00000010;
+            tag = input.readTag();
+            if (tag != 72) {
+              break;
+            }
+          }
+          case 72: {
             // promotion
             promotion = input.readUInt32();
-            bitField0_ |= 0x00000008;
+            bitField0_ |= 0x00000020;
             tag = input.readTag();
             if (tag != 88) {
               break;
             }
           }
           case 88: {
-            // rank
-            rank = input.readUInt32();
-            bitField0_ |= 0x00000010;
+            // uniqueId
+            uniqueId = input.readUInt32();
+            bitField0_ |= 0x00000040;
             tag = input.readTag();
             if (tag != 104) {
               break;
             }
           }
           case 104: {
-            // mainAffixId
-            mainAffixId = input.readUInt32();
-            bitField0_ |= 0x00000020;
-            tag = input.readTag();
-            if (tag != 112) {
-              break;
-            }
-          }
-          case 112: {
-            // level
-            level = input.readUInt32();
-            bitField0_ |= 0x00000040;
-            tag = input.readTag();
-            if (tag != 120) {
-              break;
-            }
-          }
-          case 120: {
-            // itemId
-            itemId = input.readUInt32();
+            // rank
+            rank = input.readUInt32();
             bitField0_ |= 0x00000080;
             tag = input.readTag();
-            if (tag != 13722) {
+            if (tag != 834) {
               break;
             }
           }
-          case 13722: {
+          case 834: {
             // blindBoxPetExtraInfo
             input.readMessage(blindBoxPetExtraInfo);
             bitField0_ |= 0x00000001;
@@ -10151,25 +10151,25 @@ public final class PeakProtocol4752 {
     public void writeTo(final JsonSink output) throws IOException {
       output.beginObject();
       if ((bitField0_ & 0x00000002) != 0) {
-        output.writeUInt32(FieldNames.uniqueId, uniqueId);
-      }
-      if ((bitField0_ & 0x00000004) != 0) {
-        output.writeUInt32(FieldNames.num, num);
-      }
-      if ((bitField0_ & 0x00000008) != 0) {
-        output.writeUInt32(FieldNames.promotion, promotion);
-      }
-      if ((bitField0_ & 0x00000010) != 0) {
-        output.writeUInt32(FieldNames.rank, rank);
-      }
-      if ((bitField0_ & 0x00000020) != 0) {
         output.writeUInt32(FieldNames.mainAffixId, mainAffixId);
       }
-      if ((bitField0_ & 0x00000040) != 0) {
+      if ((bitField0_ & 0x00000004) != 0) {
         output.writeUInt32(FieldNames.level, level);
       }
-      if ((bitField0_ & 0x00000080) != 0) {
+      if ((bitField0_ & 0x00000008) != 0) {
         output.writeUInt32(FieldNames.itemId, itemId);
+      }
+      if ((bitField0_ & 0x00000010) != 0) {
+        output.writeUInt32(FieldNames.num, num);
+      }
+      if ((bitField0_ & 0x00000020) != 0) {
+        output.writeUInt32(FieldNames.promotion, promotion);
+      }
+      if ((bitField0_ & 0x00000040) != 0) {
+        output.writeUInt32(FieldNames.uniqueId, uniqueId);
+      }
+      if ((bitField0_ & 0x00000080) != 0) {
+        output.writeUInt32(FieldNames.rank, rank);
       }
       if ((bitField0_ & 0x00000001) != 0) {
         output.writeMessage(FieldNames.blindBoxPetExtraInfo, blindBoxPetExtraInfo);
@@ -10184,57 +10184,12 @@ public final class PeakProtocol4752 {
       }
       while (!input.isAtEnd()) {
         switch (input.readFieldHash()) {
-          case -294460212:
-          case -538310583: {
-            if (input.isAtField(FieldNames.uniqueId)) {
-              if (!input.trySkipNullValue()) {
-                uniqueId = input.readUInt32();
-                bitField0_ |= 0x00000002;
-              }
-            } else {
-              input.skipUnknownField();
-            }
-            break;
-          }
-          case 109446: {
-            if (input.isAtField(FieldNames.num)) {
-              if (!input.trySkipNullValue()) {
-                num = input.readUInt32();
-                bitField0_ |= 0x00000004;
-              }
-            } else {
-              input.skipUnknownField();
-            }
-            break;
-          }
-          case -799212381: {
-            if (input.isAtField(FieldNames.promotion)) {
-              if (!input.trySkipNullValue()) {
-                promotion = input.readUInt32();
-                bitField0_ |= 0x00000008;
-              }
-            } else {
-              input.skipUnknownField();
-            }
-            break;
-          }
-          case 3492908: {
-            if (input.isAtField(FieldNames.rank)) {
-              if (!input.trySkipNullValue()) {
-                rank = input.readUInt32();
-                bitField0_ |= 0x00000010;
-              }
-            } else {
-              input.skipUnknownField();
-            }
-            break;
-          }
           case -1973876974:
           case -1426712144: {
             if (input.isAtField(FieldNames.mainAffixId)) {
               if (!input.trySkipNullValue()) {
                 mainAffixId = input.readUInt32();
-                bitField0_ |= 0x00000020;
+                bitField0_ |= 0x00000002;
               }
             } else {
               input.skipUnknownField();
@@ -10245,7 +10200,7 @@ public final class PeakProtocol4752 {
             if (input.isAtField(FieldNames.level)) {
               if (!input.trySkipNullValue()) {
                 level = input.readUInt32();
-                bitField0_ |= 0x00000040;
+                bitField0_ |= 0x00000004;
               }
             } else {
               input.skipUnknownField();
@@ -10257,6 +10212,51 @@ public final class PeakProtocol4752 {
             if (input.isAtField(FieldNames.itemId)) {
               if (!input.trySkipNullValue()) {
                 itemId = input.readUInt32();
+                bitField0_ |= 0x00000008;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case 109446: {
+            if (input.isAtField(FieldNames.num)) {
+              if (!input.trySkipNullValue()) {
+                num = input.readUInt32();
+                bitField0_ |= 0x00000010;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case -799212381: {
+            if (input.isAtField(FieldNames.promotion)) {
+              if (!input.trySkipNullValue()) {
+                promotion = input.readUInt32();
+                bitField0_ |= 0x00000020;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case -294460212:
+          case -538310583: {
+            if (input.isAtField(FieldNames.uniqueId)) {
+              if (!input.trySkipNullValue()) {
+                uniqueId = input.readUInt32();
+                bitField0_ |= 0x00000040;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case 3492908: {
+            if (input.isAtField(FieldNames.rank)) {
+              if (!input.trySkipNullValue()) {
+                rank = input.readUInt32();
                 bitField0_ |= 0x00000080;
               }
             } else {
@@ -10328,19 +10328,19 @@ public final class PeakProtocol4752 {
      * Contains name constants used for serializing JSON
      */
     static class FieldNames {
-      static final FieldName uniqueId = FieldName.forField("uniqueId", "unique_id");
-
-      static final FieldName num = FieldName.forField("num");
-
-      static final FieldName promotion = FieldName.forField("promotion");
-
-      static final FieldName rank = FieldName.forField("rank");
-
       static final FieldName mainAffixId = FieldName.forField("mainAffixId", "main_affix_id");
 
       static final FieldName level = FieldName.forField("level");
 
       static final FieldName itemId = FieldName.forField("itemId", "item_id");
+
+      static final FieldName num = FieldName.forField("num");
+
+      static final FieldName promotion = FieldName.forField("promotion");
+
+      static final FieldName uniqueId = FieldName.forField("uniqueId", "unique_id");
+
+      static final FieldName rank = FieldName.forField("rank");
 
       static final FieldName blindBoxPetExtraInfo = FieldName.forField("blindBoxPetExtraInfo", "blind_box_pet_extra_info");
     }
@@ -10353,7 +10353,7 @@ public final class PeakProtocol4752 {
     private static final long serialVersionUID = 0L;
 
     /**
-     * <code>repeated .lunar.peak4752.Item ItemList_ = 10;</code>
+     * <code>repeated .lunar.peak4752.Item ItemList_ = 8;</code>
      */
     private final RepeatedMessage<Item> itemList = RepeatedMessage.newEmptyInstance(Item.getFactory());
 
@@ -10368,7 +10368,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated .lunar.peak4752.Item ItemList_ = 10;</code>
+     * <code>repeated .lunar.peak4752.Item ItemList_ = 8;</code>
      * @return whether the itemList field is set
      */
     public boolean hasItemList() {
@@ -10376,7 +10376,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated .lunar.peak4752.Item ItemList_ = 10;</code>
+     * <code>repeated .lunar.peak4752.Item ItemList_ = 8;</code>
      * @return this
      */
     public ItemList clearItemList() {
@@ -10386,7 +10386,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated .lunar.peak4752.Item ItemList_ = 10;</code>
+     * <code>repeated .lunar.peak4752.Item ItemList_ = 8;</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -10400,7 +10400,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated .lunar.peak4752.Item ItemList_ = 10;</code>
+     * <code>repeated .lunar.peak4752.Item ItemList_ = 8;</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -10414,7 +10414,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated .lunar.peak4752.Item ItemList_ = 10;</code>
+     * <code>repeated .lunar.peak4752.Item ItemList_ = 8;</code>
      * @param value the itemList to add
      * @return this
      */
@@ -10425,7 +10425,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated .lunar.peak4752.Item ItemList_ = 10;</code>
+     * <code>repeated .lunar.peak4752.Item ItemList_ = 8;</code>
      * @param values the itemList to add
      * @return this
      */
@@ -10496,7 +10496,7 @@ public final class PeakProtocol4752 {
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
         for (int i = 0; i < itemList.length(); i++) {
-          output.writeRawByte((byte) 82);
+          output.writeRawByte((byte) 66);
           output.writeMessageNoTag(itemList.get(i));
         }
       }
@@ -10518,7 +10518,7 @@ public final class PeakProtocol4752 {
       int tag = input.readTag();
       while (true) {
         switch (tag) {
-          case 82: {
+          case 66: {
             // itemList
             tag = input.readRepeatedMessage(itemList, tag);
             bitField0_ |= 0x00000001;
@@ -11036,7 +11036,7 @@ public final class PeakProtocol4752 {
     private static final long serialVersionUID = 0L;
 
     /**
-     * <code>optional uint32 retcode = 13;</code>
+     * <code>optional uint32 retcode = 2;</code>
      */
     private int retcode;
 
@@ -11051,7 +11051,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 retcode = 13;</code>
+     * <code>optional uint32 retcode = 2;</code>
      * @return whether the retcode field is set
      */
     public boolean hasRetcode() {
@@ -11059,7 +11059,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 retcode = 13;</code>
+     * <code>optional uint32 retcode = 2;</code>
      * @return this
      */
     public LeaveChallengePeakScRsp clearRetcode() {
@@ -11069,7 +11069,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 retcode = 13;</code>
+     * <code>optional uint32 retcode = 2;</code>
      * @return the retcode
      */
     public int getRetcode() {
@@ -11077,7 +11077,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 retcode = 13;</code>
+     * <code>optional uint32 retcode = 2;</code>
      * @param value the retcode to set
      * @return this
      */
@@ -11146,7 +11146,7 @@ public final class PeakProtocol4752 {
     @Override
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeRawByte((byte) 104);
+        output.writeRawByte((byte) 16);
         output.writeUInt32NoTag(retcode);
       }
     }
@@ -11167,7 +11167,7 @@ public final class PeakProtocol4752 {
       int tag = input.readTag();
       while (true) {
         switch (tag) {
-          case 104: {
+          case 16: {
             // retcode
             retcode = input.readUInt32();
             bitField0_ |= 0x00000001;
@@ -11442,7 +11442,7 @@ public final class PeakProtocol4752 {
     private static final long serialVersionUID = 0L;
 
     /**
-     * <code>optional uint32 retcode = 5;</code>
+     * <code>optional uint32 retcode = 4;</code>
      */
     private int retcode;
 
@@ -11457,7 +11457,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 retcode = 5;</code>
+     * <code>optional uint32 retcode = 4;</code>
      * @return whether the retcode field is set
      */
     public boolean hasRetcode() {
@@ -11465,7 +11465,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 retcode = 5;</code>
+     * <code>optional uint32 retcode = 4;</code>
      * @return this
      */
     public ReStartChallengePeakScRsp clearRetcode() {
@@ -11475,7 +11475,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 retcode = 5;</code>
+     * <code>optional uint32 retcode = 4;</code>
      * @return the retcode
      */
     public int getRetcode() {
@@ -11483,7 +11483,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 retcode = 5;</code>
+     * <code>optional uint32 retcode = 4;</code>
      * @param value the retcode to set
      * @return this
      */
@@ -11552,7 +11552,7 @@ public final class PeakProtocol4752 {
     @Override
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeRawByte((byte) 40);
+        output.writeRawByte((byte) 32);
         output.writeUInt32NoTag(retcode);
       }
     }
@@ -11573,7 +11573,7 @@ public final class PeakProtocol4752 {
       int tag = input.readTag();
       while (true) {
         switch (tag) {
-          case 40: {
+          case 32: {
             // retcode
             retcode = input.readUInt32();
             bitField0_ |= 0x00000001;
@@ -11687,12 +11687,12 @@ public final class PeakProtocol4752 {
     private static final long serialVersionUID = 0L;
 
     /**
-     * <code>optional uint32 peak_group_id = 8;</code>
+     * <code>optional uint32 peak_group_id = 7;</code>
      */
     private int peakGroupId;
 
     /**
-     * <code>optional bool is_hard_mode = 11;</code>
+     * <code>optional bool is_hard_mode = 10;</code>
      */
     private boolean isHardMode;
 
@@ -11707,7 +11707,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 peak_group_id = 8;</code>
+     * <code>optional uint32 peak_group_id = 7;</code>
      * @return whether the peakGroupId field is set
      */
     public boolean hasPeakGroupId() {
@@ -11715,7 +11715,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 peak_group_id = 8;</code>
+     * <code>optional uint32 peak_group_id = 7;</code>
      * @return this
      */
     public SetChallengePeakBossHardModeCsReq clearPeakGroupId() {
@@ -11725,7 +11725,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 peak_group_id = 8;</code>
+     * <code>optional uint32 peak_group_id = 7;</code>
      * @return the peakGroupId
      */
     public int getPeakGroupId() {
@@ -11733,7 +11733,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 peak_group_id = 8;</code>
+     * <code>optional uint32 peak_group_id = 7;</code>
      * @param value the peakGroupId to set
      * @return this
      */
@@ -11744,7 +11744,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional bool is_hard_mode = 11;</code>
+     * <code>optional bool is_hard_mode = 10;</code>
      * @return whether the isHardMode field is set
      */
     public boolean hasIsHardMode() {
@@ -11752,7 +11752,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional bool is_hard_mode = 11;</code>
+     * <code>optional bool is_hard_mode = 10;</code>
      * @return this
      */
     public SetChallengePeakBossHardModeCsReq clearIsHardMode() {
@@ -11762,7 +11762,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional bool is_hard_mode = 11;</code>
+     * <code>optional bool is_hard_mode = 10;</code>
      * @return the isHardMode
      */
     public boolean getIsHardMode() {
@@ -11770,7 +11770,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional bool is_hard_mode = 11;</code>
+     * <code>optional bool is_hard_mode = 10;</code>
      * @param value the isHardMode to set
      * @return this
      */
@@ -11847,11 +11847,11 @@ public final class PeakProtocol4752 {
     @Override
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeRawByte((byte) 64);
+        output.writeRawByte((byte) 56);
         output.writeUInt32NoTag(peakGroupId);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        output.writeRawByte((byte) 88);
+        output.writeRawByte((byte) 80);
         output.writeBoolNoTag(isHardMode);
       }
     }
@@ -11875,16 +11875,16 @@ public final class PeakProtocol4752 {
       int tag = input.readTag();
       while (true) {
         switch (tag) {
-          case 64: {
+          case 56: {
             // peakGroupId
             peakGroupId = input.readUInt32();
             bitField0_ |= 0x00000001;
             tag = input.readTag();
-            if (tag != 88) {
+            if (tag != 80) {
               break;
             }
           }
-          case 88: {
+          case 80: {
             // isHardMode
             isHardMode = input.readBool();
             bitField0_ |= 0x00000002;
@@ -12018,17 +12018,17 @@ public final class PeakProtocol4752 {
     private static final long serialVersionUID = 0L;
 
     /**
-     * <code>optional uint32 peak_group_id = 2;</code>
+     * <code>optional uint32 peak_group_id = 4;</code>
      */
     private int peakGroupId;
 
     /**
-     * <code>optional uint32 retcode = 8;</code>
+     * <code>optional uint32 retcode = 15;</code>
      */
     private int retcode;
 
     /**
-     * <code>optional bool is_hard_mode = 4;</code>
+     * <code>optional bool is_hard_mode = 2;</code>
      */
     private boolean isHardMode;
 
@@ -12043,7 +12043,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 peak_group_id = 2;</code>
+     * <code>optional uint32 peak_group_id = 4;</code>
      * @return whether the peakGroupId field is set
      */
     public boolean hasPeakGroupId() {
@@ -12051,7 +12051,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 peak_group_id = 2;</code>
+     * <code>optional uint32 peak_group_id = 4;</code>
      * @return this
      */
     public SetChallengePeakBossHardModeScRsp clearPeakGroupId() {
@@ -12061,7 +12061,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 peak_group_id = 2;</code>
+     * <code>optional uint32 peak_group_id = 4;</code>
      * @return the peakGroupId
      */
     public int getPeakGroupId() {
@@ -12069,7 +12069,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 peak_group_id = 2;</code>
+     * <code>optional uint32 peak_group_id = 4;</code>
      * @param value the peakGroupId to set
      * @return this
      */
@@ -12080,7 +12080,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 retcode = 8;</code>
+     * <code>optional uint32 retcode = 15;</code>
      * @return whether the retcode field is set
      */
     public boolean hasRetcode() {
@@ -12088,7 +12088,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 retcode = 8;</code>
+     * <code>optional uint32 retcode = 15;</code>
      * @return this
      */
     public SetChallengePeakBossHardModeScRsp clearRetcode() {
@@ -12098,7 +12098,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 retcode = 8;</code>
+     * <code>optional uint32 retcode = 15;</code>
      * @return the retcode
      */
     public int getRetcode() {
@@ -12106,7 +12106,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 retcode = 8;</code>
+     * <code>optional uint32 retcode = 15;</code>
      * @param value the retcode to set
      * @return this
      */
@@ -12117,7 +12117,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional bool is_hard_mode = 4;</code>
+     * <code>optional bool is_hard_mode = 2;</code>
      * @return whether the isHardMode field is set
      */
     public boolean hasIsHardMode() {
@@ -12125,7 +12125,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional bool is_hard_mode = 4;</code>
+     * <code>optional bool is_hard_mode = 2;</code>
      * @return this
      */
     public SetChallengePeakBossHardModeScRsp clearIsHardMode() {
@@ -12135,7 +12135,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional bool is_hard_mode = 4;</code>
+     * <code>optional bool is_hard_mode = 2;</code>
      * @return the isHardMode
      */
     public boolean getIsHardMode() {
@@ -12143,7 +12143,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional bool is_hard_mode = 4;</code>
+     * <code>optional bool is_hard_mode = 2;</code>
      * @param value the isHardMode to set
      * @return this
      */
@@ -12226,15 +12226,15 @@ public final class PeakProtocol4752 {
     @Override
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeRawByte((byte) 16);
+        output.writeRawByte((byte) 32);
         output.writeUInt32NoTag(peakGroupId);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        output.writeRawByte((byte) 64);
+        output.writeRawByte((byte) 120);
         output.writeUInt32NoTag(retcode);
       }
       if ((bitField0_ & 0x00000004) != 0) {
-        output.writeRawByte((byte) 32);
+        output.writeRawByte((byte) 16);
         output.writeBoolNoTag(isHardMode);
       }
     }
@@ -12261,25 +12261,25 @@ public final class PeakProtocol4752 {
       int tag = input.readTag();
       while (true) {
         switch (tag) {
-          case 16: {
+          case 32: {
             // peakGroupId
             peakGroupId = input.readUInt32();
             bitField0_ |= 0x00000001;
             tag = input.readTag();
-            if (tag != 64) {
+            if (tag != 120) {
               break;
             }
           }
-          case 64: {
+          case 120: {
             // retcode
             retcode = input.readUInt32();
             bitField0_ |= 0x00000002;
             tag = input.readTag();
-            if (tag != 32) {
+            if (tag != 16) {
               break;
             }
           }
-          case 32: {
+          case 16: {
             // isHardMode
             isHardMode = input.readBool();
             bitField0_ |= 0x00000004;
@@ -12429,12 +12429,12 @@ public final class PeakProtocol4752 {
     private static final long serialVersionUID = 0L;
 
     /**
-     * <code>optional uint32 peak_group_id = 5;</code>
+     * <code>optional uint32 peak_group_id = 11;</code>
      */
     private int peakGroupId;
 
     /**
-     * <code>repeated .lunar.peak4752.ChallengePeakLineup lineup_list = 12;</code>
+     * <code>repeated .lunar.peak4752.ChallengePeakLineup lineup_list = 15;</code>
      */
     private final RepeatedMessage<ChallengePeakLineup> lineupList = RepeatedMessage.newEmptyInstance(ChallengePeakLineup.getFactory());
 
@@ -12449,7 +12449,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 peak_group_id = 5;</code>
+     * <code>optional uint32 peak_group_id = 11;</code>
      * @return whether the peakGroupId field is set
      */
     public boolean hasPeakGroupId() {
@@ -12457,7 +12457,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 peak_group_id = 5;</code>
+     * <code>optional uint32 peak_group_id = 11;</code>
      * @return this
      */
     public SetChallengePeakMobLineupAvatarCsReq clearPeakGroupId() {
@@ -12467,7 +12467,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 peak_group_id = 5;</code>
+     * <code>optional uint32 peak_group_id = 11;</code>
      * @return the peakGroupId
      */
     public int getPeakGroupId() {
@@ -12475,7 +12475,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 peak_group_id = 5;</code>
+     * <code>optional uint32 peak_group_id = 11;</code>
      * @param value the peakGroupId to set
      * @return this
      */
@@ -12486,7 +12486,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated .lunar.peak4752.ChallengePeakLineup lineup_list = 12;</code>
+     * <code>repeated .lunar.peak4752.ChallengePeakLineup lineup_list = 15;</code>
      * @return whether the lineupList field is set
      */
     public boolean hasLineupList() {
@@ -12494,7 +12494,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated .lunar.peak4752.ChallengePeakLineup lineup_list = 12;</code>
+     * <code>repeated .lunar.peak4752.ChallengePeakLineup lineup_list = 15;</code>
      * @return this
      */
     public SetChallengePeakMobLineupAvatarCsReq clearLineupList() {
@@ -12504,7 +12504,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated .lunar.peak4752.ChallengePeakLineup lineup_list = 12;</code>
+     * <code>repeated .lunar.peak4752.ChallengePeakLineup lineup_list = 15;</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -12518,7 +12518,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated .lunar.peak4752.ChallengePeakLineup lineup_list = 12;</code>
+     * <code>repeated .lunar.peak4752.ChallengePeakLineup lineup_list = 15;</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -12532,7 +12532,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated .lunar.peak4752.ChallengePeakLineup lineup_list = 12;</code>
+     * <code>repeated .lunar.peak4752.ChallengePeakLineup lineup_list = 15;</code>
      * @param value the lineupList to add
      * @return this
      */
@@ -12543,7 +12543,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated .lunar.peak4752.ChallengePeakLineup lineup_list = 12;</code>
+     * <code>repeated .lunar.peak4752.ChallengePeakLineup lineup_list = 15;</code>
      * @param values the lineupList to add
      * @return this
      */
@@ -12622,12 +12622,12 @@ public final class PeakProtocol4752 {
     @Override
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeRawByte((byte) 40);
+        output.writeRawByte((byte) 88);
         output.writeUInt32NoTag(peakGroupId);
       }
       if ((bitField0_ & 0x00000002) != 0) {
         for (int i = 0; i < lineupList.length(); i++) {
-          output.writeRawByte((byte) 98);
+          output.writeRawByte((byte) 122);
           output.writeMessageNoTag(lineupList.get(i));
         }
       }
@@ -12653,16 +12653,16 @@ public final class PeakProtocol4752 {
       int tag = input.readTag();
       while (true) {
         switch (tag) {
-          case 40: {
+          case 88: {
             // peakGroupId
             peakGroupId = input.readUInt32();
             bitField0_ |= 0x00000001;
             tag = input.readTag();
-            if (tag != 98) {
+            if (tag != 122) {
               break;
             }
           }
-          case 98: {
+          case 122: {
             // lineupList
             tag = input.readRepeatedMessage(lineupList, tag);
             bitField0_ |= 0x00000002;
@@ -12796,7 +12796,7 @@ public final class PeakProtocol4752 {
     private static final long serialVersionUID = 0L;
 
     /**
-     * <code>optional uint32 retcode = 6;</code>
+     * <code>optional uint32 retcode = 11;</code>
      */
     private int retcode;
 
@@ -12811,7 +12811,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 retcode = 6;</code>
+     * <code>optional uint32 retcode = 11;</code>
      * @return whether the retcode field is set
      */
     public boolean hasRetcode() {
@@ -12819,7 +12819,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 retcode = 6;</code>
+     * <code>optional uint32 retcode = 11;</code>
      * @return this
      */
     public SetChallengePeakMobLineupAvatarScRsp clearRetcode() {
@@ -12829,7 +12829,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 retcode = 6;</code>
+     * <code>optional uint32 retcode = 11;</code>
      * @return the retcode
      */
     public int getRetcode() {
@@ -12837,7 +12837,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 retcode = 6;</code>
+     * <code>optional uint32 retcode = 11;</code>
      * @param value the retcode to set
      * @return this
      */
@@ -12908,7 +12908,7 @@ public final class PeakProtocol4752 {
     @Override
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeRawByte((byte) 48);
+        output.writeRawByte((byte) 88);
         output.writeUInt32NoTag(retcode);
       }
     }
@@ -12930,7 +12930,7 @@ public final class PeakProtocol4752 {
       int tag = input.readTag();
       while (true) {
         switch (tag) {
-          case 48: {
+          case 88: {
             // retcode
             retcode = input.readUInt32();
             bitField0_ |= 0x00000001;
@@ -13047,17 +13047,17 @@ public final class PeakProtocol4752 {
     private static final long serialVersionUID = 0L;
 
     /**
-     * <code>optional uint32 boss_buff_id = 12;</code>
+     * <code>optional uint32 boss_buff_id = 14;</code>
      */
     private int bossBuffId;
 
     /**
-     * <code>optional uint32 peak_id = 13;</code>
+     * <code>optional uint32 peak_id = 15;</code>
      */
     private int peakId;
 
     /**
-     * <code>repeated uint32 peak_avatar_id_list = 14;</code>
+     * <code>repeated uint32 peak_avatar_id_list = 7;</code>
      */
     private final RepeatedInt peakAvatarIdList = RepeatedInt.newEmptyInstance();
 
@@ -13072,7 +13072,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 boss_buff_id = 12;</code>
+     * <code>optional uint32 boss_buff_id = 14;</code>
      * @return whether the bossBuffId field is set
      */
     public boolean hasBossBuffId() {
@@ -13080,7 +13080,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 boss_buff_id = 12;</code>
+     * <code>optional uint32 boss_buff_id = 14;</code>
      * @return this
      */
     public StartChallengePeakCsReq clearBossBuffId() {
@@ -13090,7 +13090,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 boss_buff_id = 12;</code>
+     * <code>optional uint32 boss_buff_id = 14;</code>
      * @return the bossBuffId
      */
     public int getBossBuffId() {
@@ -13098,7 +13098,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 boss_buff_id = 12;</code>
+     * <code>optional uint32 boss_buff_id = 14;</code>
      * @param value the bossBuffId to set
      * @return this
      */
@@ -13109,7 +13109,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 peak_id = 13;</code>
+     * <code>optional uint32 peak_id = 15;</code>
      * @return whether the peakId field is set
      */
     public boolean hasPeakId() {
@@ -13117,7 +13117,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 peak_id = 13;</code>
+     * <code>optional uint32 peak_id = 15;</code>
      * @return this
      */
     public StartChallengePeakCsReq clearPeakId() {
@@ -13127,7 +13127,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 peak_id = 13;</code>
+     * <code>optional uint32 peak_id = 15;</code>
      * @return the peakId
      */
     public int getPeakId() {
@@ -13135,7 +13135,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 peak_id = 13;</code>
+     * <code>optional uint32 peak_id = 15;</code>
      * @param value the peakId to set
      * @return this
      */
@@ -13146,7 +13146,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated uint32 peak_avatar_id_list = 14;</code>
+     * <code>repeated uint32 peak_avatar_id_list = 7;</code>
      * @return whether the peakAvatarIdList field is set
      */
     public boolean hasPeakAvatarIdList() {
@@ -13154,7 +13154,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated uint32 peak_avatar_id_list = 14;</code>
+     * <code>repeated uint32 peak_avatar_id_list = 7;</code>
      * @return this
      */
     public StartChallengePeakCsReq clearPeakAvatarIdList() {
@@ -13164,7 +13164,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated uint32 peak_avatar_id_list = 14;</code>
+     * <code>repeated uint32 peak_avatar_id_list = 7;</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -13178,7 +13178,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated uint32 peak_avatar_id_list = 14;</code>
+     * <code>repeated uint32 peak_avatar_id_list = 7;</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -13192,7 +13192,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated uint32 peak_avatar_id_list = 14;</code>
+     * <code>repeated uint32 peak_avatar_id_list = 7;</code>
      * @param value the peakAvatarIdList to add
      * @return this
      */
@@ -13203,7 +13203,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated uint32 peak_avatar_id_list = 14;</code>
+     * <code>repeated uint32 peak_avatar_id_list = 7;</code>
      * @param values the peakAvatarIdList to add
      * @return this
      */
@@ -13285,16 +13285,16 @@ public final class PeakProtocol4752 {
     @Override
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeRawByte((byte) 96);
+        output.writeRawByte((byte) 112);
         output.writeUInt32NoTag(bossBuffId);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        output.writeRawByte((byte) 104);
+        output.writeRawByte((byte) 120);
         output.writeUInt32NoTag(peakId);
       }
       if ((bitField0_ & 0x00000004) != 0) {
         for (int i = 0; i < peakAvatarIdList.length(); i++) {
-          output.writeRawByte((byte) 112);
+          output.writeRawByte((byte) 56);
           output.writeUInt32NoTag(peakAvatarIdList.array()[i]);
         }
       }
@@ -13322,25 +13322,25 @@ public final class PeakProtocol4752 {
       int tag = input.readTag();
       while (true) {
         switch (tag) {
-          case 96: {
+          case 112: {
             // bossBuffId
             bossBuffId = input.readUInt32();
             bitField0_ |= 0x00000001;
             tag = input.readTag();
-            if (tag != 104) {
+            if (tag != 120) {
               break;
             }
           }
-          case 104: {
+          case 120: {
             // peakId
             peakId = input.readUInt32();
             bitField0_ |= 0x00000002;
             tag = input.readTag();
-            if (tag != 114) {
+            if (tag != 58) {
               break;
             }
           }
-          case 114: {
+          case 58: {
             // peakAvatarIdList [packed=true]
             input.readPackedUInt32(peakAvatarIdList, tag);
             bitField0_ |= 0x00000004;
@@ -13359,7 +13359,7 @@ public final class PeakProtocol4752 {
             tag = input.readTag();
             break;
           }
-          case 112: {
+          case 56: {
             // peakAvatarIdList [packed=false]
             tag = input.readRepeatedUInt32(peakAvatarIdList, tag);
             bitField0_ |= 0x00000004;
@@ -13495,7 +13495,7 @@ public final class PeakProtocol4752 {
     private static final long serialVersionUID = 0L;
 
     /**
-     * <code>optional uint32 retcode = 11;</code>
+     * <code>optional uint32 retcode = 1;</code>
      */
     private int retcode;
 
@@ -13510,7 +13510,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 retcode = 11;</code>
+     * <code>optional uint32 retcode = 1;</code>
      * @return whether the retcode field is set
      */
     public boolean hasRetcode() {
@@ -13518,7 +13518,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 retcode = 11;</code>
+     * <code>optional uint32 retcode = 1;</code>
      * @return this
      */
     public StartChallengePeakScRsp clearRetcode() {
@@ -13528,7 +13528,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 retcode = 11;</code>
+     * <code>optional uint32 retcode = 1;</code>
      * @return the retcode
      */
     public int getRetcode() {
@@ -13536,7 +13536,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 retcode = 11;</code>
+     * <code>optional uint32 retcode = 1;</code>
      * @param value the retcode to set
      * @return this
      */
@@ -13605,7 +13605,7 @@ public final class PeakProtocol4752 {
     @Override
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeRawByte((byte) 88);
+        output.writeRawByte((byte) 8);
         output.writeUInt32NoTag(retcode);
       }
     }
@@ -13626,7 +13626,7 @@ public final class PeakProtocol4752 {
       int tag = input.readTag();
       while (true) {
         switch (tag) {
-          case 88: {
+          case 8: {
             // retcode
             retcode = input.readUInt32();
             bitField0_ |= 0x00000001;
@@ -13740,12 +13740,12 @@ public final class PeakProtocol4752 {
     private static final long serialVersionUID = 0L;
 
     /**
-     * <code>optional uint32 peak_group_id = 4;</code>
+     * <code>optional uint32 peak_group_id = 8;</code>
      */
     private int peakGroupId;
 
     /**
-     * <code>repeated uint32 normal_reward_id_list = 11;</code>
+     * <code>repeated uint32 normal_reward_id_list = 2;</code>
      */
     private final RepeatedInt normalRewardIdList = RepeatedInt.newEmptyInstance();
 
@@ -13760,7 +13760,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 peak_group_id = 4;</code>
+     * <code>optional uint32 peak_group_id = 8;</code>
      * @return whether the peakGroupId field is set
      */
     public boolean hasPeakGroupId() {
@@ -13768,7 +13768,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 peak_group_id = 4;</code>
+     * <code>optional uint32 peak_group_id = 8;</code>
      * @return this
      */
     public TakeChallengePeakRewardCsReq clearPeakGroupId() {
@@ -13778,7 +13778,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 peak_group_id = 4;</code>
+     * <code>optional uint32 peak_group_id = 8;</code>
      * @return the peakGroupId
      */
     public int getPeakGroupId() {
@@ -13786,7 +13786,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 peak_group_id = 4;</code>
+     * <code>optional uint32 peak_group_id = 8;</code>
      * @param value the peakGroupId to set
      * @return this
      */
@@ -13797,7 +13797,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated uint32 normal_reward_id_list = 11;</code>
+     * <code>repeated uint32 normal_reward_id_list = 2;</code>
      * @return whether the normalRewardIdList field is set
      */
     public boolean hasNormalRewardIdList() {
@@ -13805,7 +13805,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated uint32 normal_reward_id_list = 11;</code>
+     * <code>repeated uint32 normal_reward_id_list = 2;</code>
      * @return this
      */
     public TakeChallengePeakRewardCsReq clearNormalRewardIdList() {
@@ -13815,7 +13815,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated uint32 normal_reward_id_list = 11;</code>
+     * <code>repeated uint32 normal_reward_id_list = 2;</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -13829,7 +13829,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated uint32 normal_reward_id_list = 11;</code>
+     * <code>repeated uint32 normal_reward_id_list = 2;</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -13843,7 +13843,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated uint32 normal_reward_id_list = 11;</code>
+     * <code>repeated uint32 normal_reward_id_list = 2;</code>
      * @param value the normalRewardIdList to add
      * @return this
      */
@@ -13854,7 +13854,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated uint32 normal_reward_id_list = 11;</code>
+     * <code>repeated uint32 normal_reward_id_list = 2;</code>
      * @param values the normalRewardIdList to add
      * @return this
      */
@@ -13930,12 +13930,12 @@ public final class PeakProtocol4752 {
     @Override
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeRawByte((byte) 32);
+        output.writeRawByte((byte) 64);
         output.writeUInt32NoTag(peakGroupId);
       }
       if ((bitField0_ & 0x00000002) != 0) {
         for (int i = 0; i < normalRewardIdList.length(); i++) {
-          output.writeRawByte((byte) 88);
+          output.writeRawByte((byte) 16);
           output.writeUInt32NoTag(normalRewardIdList.array()[i]);
         }
       }
@@ -13960,16 +13960,16 @@ public final class PeakProtocol4752 {
       int tag = input.readTag();
       while (true) {
         switch (tag) {
-          case 32: {
+          case 64: {
             // peakGroupId
             peakGroupId = input.readUInt32();
             bitField0_ |= 0x00000001;
             tag = input.readTag();
-            if (tag != 90) {
+            if (tag != 18) {
               break;
             }
           }
-          case 90: {
+          case 18: {
             // normalRewardIdList [packed=true]
             input.readPackedUInt32(normalRewardIdList, tag);
             bitField0_ |= 0x00000002;
@@ -13988,7 +13988,7 @@ public final class PeakProtocol4752 {
             tag = input.readTag();
             break;
           }
-          case 88: {
+          case 16: {
             // normalRewardIdList [packed=false]
             tag = input.readRepeatedUInt32(normalRewardIdList, tag);
             bitField0_ |= 0x00000002;
@@ -14109,17 +14109,17 @@ public final class PeakProtocol4752 {
     private static final long serialVersionUID = 0L;
 
     /**
-     * <code>optional uint32 peak_group_id = 6;</code>
+     * <code>optional uint32 peak_group_id = 9;</code>
      */
     private int peakGroupId;
 
     /**
-     * <code>optional uint32 retcode = 11;</code>
+     * <code>optional uint32 retcode = 10;</code>
      */
     private int retcode;
 
     /**
-     * <code>repeated .lunar.peak4752.ChallengePeakRewardGroup peak_reward_group_list = 13;</code>
+     * <code>repeated .lunar.peak4752.ChallengePeakRewardGroup peak_reward_group_list = 1;</code>
      */
     private final RepeatedMessage<ChallengePeakRewardGroup> peakRewardGroupList = RepeatedMessage.newEmptyInstance(ChallengePeakRewardGroup.getFactory());
 
@@ -14134,7 +14134,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 peak_group_id = 6;</code>
+     * <code>optional uint32 peak_group_id = 9;</code>
      * @return whether the peakGroupId field is set
      */
     public boolean hasPeakGroupId() {
@@ -14142,7 +14142,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 peak_group_id = 6;</code>
+     * <code>optional uint32 peak_group_id = 9;</code>
      * @return this
      */
     public TakeChallengePeakRewardScRsp clearPeakGroupId() {
@@ -14152,7 +14152,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 peak_group_id = 6;</code>
+     * <code>optional uint32 peak_group_id = 9;</code>
      * @return the peakGroupId
      */
     public int getPeakGroupId() {
@@ -14160,7 +14160,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 peak_group_id = 6;</code>
+     * <code>optional uint32 peak_group_id = 9;</code>
      * @param value the peakGroupId to set
      * @return this
      */
@@ -14171,7 +14171,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 retcode = 11;</code>
+     * <code>optional uint32 retcode = 10;</code>
      * @return whether the retcode field is set
      */
     public boolean hasRetcode() {
@@ -14179,7 +14179,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 retcode = 11;</code>
+     * <code>optional uint32 retcode = 10;</code>
      * @return this
      */
     public TakeChallengePeakRewardScRsp clearRetcode() {
@@ -14189,7 +14189,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 retcode = 11;</code>
+     * <code>optional uint32 retcode = 10;</code>
      * @return the retcode
      */
     public int getRetcode() {
@@ -14197,7 +14197,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 retcode = 11;</code>
+     * <code>optional uint32 retcode = 10;</code>
      * @param value the retcode to set
      * @return this
      */
@@ -14208,7 +14208,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated .lunar.peak4752.ChallengePeakRewardGroup peak_reward_group_list = 13;</code>
+     * <code>repeated .lunar.peak4752.ChallengePeakRewardGroup peak_reward_group_list = 1;</code>
      * @return whether the peakRewardGroupList field is set
      */
     public boolean hasPeakRewardGroupList() {
@@ -14216,7 +14216,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated .lunar.peak4752.ChallengePeakRewardGroup peak_reward_group_list = 13;</code>
+     * <code>repeated .lunar.peak4752.ChallengePeakRewardGroup peak_reward_group_list = 1;</code>
      * @return this
      */
     public TakeChallengePeakRewardScRsp clearPeakRewardGroupList() {
@@ -14226,7 +14226,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated .lunar.peak4752.ChallengePeakRewardGroup peak_reward_group_list = 13;</code>
+     * <code>repeated .lunar.peak4752.ChallengePeakRewardGroup peak_reward_group_list = 1;</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -14240,7 +14240,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated .lunar.peak4752.ChallengePeakRewardGroup peak_reward_group_list = 13;</code>
+     * <code>repeated .lunar.peak4752.ChallengePeakRewardGroup peak_reward_group_list = 1;</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -14254,7 +14254,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated .lunar.peak4752.ChallengePeakRewardGroup peak_reward_group_list = 13;</code>
+     * <code>repeated .lunar.peak4752.ChallengePeakRewardGroup peak_reward_group_list = 1;</code>
      * @param value the peakRewardGroupList to add
      * @return this
      */
@@ -14266,7 +14266,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated .lunar.peak4752.ChallengePeakRewardGroup peak_reward_group_list = 13;</code>
+     * <code>repeated .lunar.peak4752.ChallengePeakRewardGroup peak_reward_group_list = 1;</code>
      * @param values the peakRewardGroupList to add
      * @return this
      */
@@ -14349,16 +14349,16 @@ public final class PeakProtocol4752 {
     @Override
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeRawByte((byte) 48);
+        output.writeRawByte((byte) 72);
         output.writeUInt32NoTag(peakGroupId);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        output.writeRawByte((byte) 88);
+        output.writeRawByte((byte) 80);
         output.writeUInt32NoTag(retcode);
       }
       if ((bitField0_ & 0x00000004) != 0) {
         for (int i = 0; i < peakRewardGroupList.length(); i++) {
-          output.writeRawByte((byte) 106);
+          output.writeRawByte((byte) 10);
           output.writeMessageNoTag(peakRewardGroupList.get(i));
         }
       }
@@ -14386,25 +14386,25 @@ public final class PeakProtocol4752 {
       int tag = input.readTag();
       while (true) {
         switch (tag) {
-          case 48: {
+          case 72: {
             // peakGroupId
             peakGroupId = input.readUInt32();
             bitField0_ |= 0x00000001;
             tag = input.readTag();
-            if (tag != 88) {
+            if (tag != 80) {
               break;
             }
           }
-          case 88: {
+          case 80: {
             // retcode
             retcode = input.readUInt32();
             bitField0_ |= 0x00000002;
             tag = input.readTag();
-            if (tag != 106) {
+            if (tag != 10) {
               break;
             }
           }
-          case 106: {
+          case 10: {
             // peakRewardGroupList
             tag = input.readRepeatedMessage(peakRewardGroupList, tag);
             bitField0_ |= 0x00000004;
@@ -14553,22 +14553,22 @@ public final class PeakProtocol4752 {
     private static final long serialVersionUID = 0L;
 
     /**
-     * <code>optional uint32 cycles_used = 6;</code>
-     */
-    private int cyclesUsed;
-
-    /**
-     * <code>optional uint32 peak_id = 14;</code>
+     * <code>optional uint32 peak_id = 2;</code>
      */
     private int peakId;
 
     /**
-     * <code>optional bool is_wait_confirm = 5;</code>
+     * <code>optional uint32 cycles_used = 11;</code>
+     */
+    private int cyclesUsed;
+
+    /**
+     * <code>optional bool is_wait_confirm = 15;</code>
      */
     private boolean isWaitConfirm;
 
     /**
-     * <code>repeated uint32 finished_target_list = 10;</code>
+     * <code>repeated uint32 finished_target_list = 7;</code>
      */
     private final RepeatedInt finishedTargetList = RepeatedInt.newEmptyInstance();
 
@@ -14583,62 +14583,25 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 cycles_used = 6;</code>
-     * @return whether the cyclesUsed field is set
+     * <code>optional uint32 peak_id = 2;</code>
+     * @return whether the peakId field is set
      */
-    public boolean hasCyclesUsed() {
+    public boolean hasPeakId() {
       return (bitField0_ & 0x00000001) != 0;
     }
 
     /**
-     * <code>optional uint32 cycles_used = 6;</code>
-     * @return this
-     */
-    public WaitConfirmData clearCyclesUsed() {
-      bitField0_ &= ~0x00000001;
-      cyclesUsed = 0;
-      return this;
-    }
-
-    /**
-     * <code>optional uint32 cycles_used = 6;</code>
-     * @return the cyclesUsed
-     */
-    public int getCyclesUsed() {
-      return cyclesUsed;
-    }
-
-    /**
-     * <code>optional uint32 cycles_used = 6;</code>
-     * @param value the cyclesUsed to set
-     * @return this
-     */
-    public WaitConfirmData setCyclesUsed(final int value) {
-      bitField0_ |= 0x00000001;
-      cyclesUsed = value;
-      return this;
-    }
-
-    /**
-     * <code>optional uint32 peak_id = 14;</code>
-     * @return whether the peakId field is set
-     */
-    public boolean hasPeakId() {
-      return (bitField0_ & 0x00000002) != 0;
-    }
-
-    /**
-     * <code>optional uint32 peak_id = 14;</code>
+     * <code>optional uint32 peak_id = 2;</code>
      * @return this
      */
     public WaitConfirmData clearPeakId() {
-      bitField0_ &= ~0x00000002;
+      bitField0_ &= ~0x00000001;
       peakId = 0;
       return this;
     }
 
     /**
-     * <code>optional uint32 peak_id = 14;</code>
+     * <code>optional uint32 peak_id = 2;</code>
      * @return the peakId
      */
     public int getPeakId() {
@@ -14646,18 +14609,55 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional uint32 peak_id = 14;</code>
+     * <code>optional uint32 peak_id = 2;</code>
      * @param value the peakId to set
      * @return this
      */
     public WaitConfirmData setPeakId(final int value) {
-      bitField0_ |= 0x00000002;
+      bitField0_ |= 0x00000001;
       peakId = value;
       return this;
     }
 
     /**
-     * <code>optional bool is_wait_confirm = 5;</code>
+     * <code>optional uint32 cycles_used = 11;</code>
+     * @return whether the cyclesUsed field is set
+     */
+    public boolean hasCyclesUsed() {
+      return (bitField0_ & 0x00000002) != 0;
+    }
+
+    /**
+     * <code>optional uint32 cycles_used = 11;</code>
+     * @return this
+     */
+    public WaitConfirmData clearCyclesUsed() {
+      bitField0_ &= ~0x00000002;
+      cyclesUsed = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 cycles_used = 11;</code>
+     * @return the cyclesUsed
+     */
+    public int getCyclesUsed() {
+      return cyclesUsed;
+    }
+
+    /**
+     * <code>optional uint32 cycles_used = 11;</code>
+     * @param value the cyclesUsed to set
+     * @return this
+     */
+    public WaitConfirmData setCyclesUsed(final int value) {
+      bitField0_ |= 0x00000002;
+      cyclesUsed = value;
+      return this;
+    }
+
+    /**
+     * <code>optional bool is_wait_confirm = 15;</code>
      * @return whether the isWaitConfirm field is set
      */
     public boolean hasIsWaitConfirm() {
@@ -14665,7 +14665,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional bool is_wait_confirm = 5;</code>
+     * <code>optional bool is_wait_confirm = 15;</code>
      * @return this
      */
     public WaitConfirmData clearIsWaitConfirm() {
@@ -14675,7 +14675,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional bool is_wait_confirm = 5;</code>
+     * <code>optional bool is_wait_confirm = 15;</code>
      * @return the isWaitConfirm
      */
     public boolean getIsWaitConfirm() {
@@ -14683,7 +14683,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>optional bool is_wait_confirm = 5;</code>
+     * <code>optional bool is_wait_confirm = 15;</code>
      * @param value the isWaitConfirm to set
      * @return this
      */
@@ -14694,7 +14694,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated uint32 finished_target_list = 10;</code>
+     * <code>repeated uint32 finished_target_list = 7;</code>
      * @return whether the finishedTargetList field is set
      */
     public boolean hasFinishedTargetList() {
@@ -14702,7 +14702,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated uint32 finished_target_list = 10;</code>
+     * <code>repeated uint32 finished_target_list = 7;</code>
      * @return this
      */
     public WaitConfirmData clearFinishedTargetList() {
@@ -14712,7 +14712,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated uint32 finished_target_list = 10;</code>
+     * <code>repeated uint32 finished_target_list = 7;</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -14726,7 +14726,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated uint32 finished_target_list = 10;</code>
+     * <code>repeated uint32 finished_target_list = 7;</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -14740,7 +14740,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated uint32 finished_target_list = 10;</code>
+     * <code>repeated uint32 finished_target_list = 7;</code>
      * @param value the finishedTargetList to add
      * @return this
      */
@@ -14751,7 +14751,7 @@ public final class PeakProtocol4752 {
     }
 
     /**
-     * <code>repeated uint32 finished_target_list = 10;</code>
+     * <code>repeated uint32 finished_target_list = 7;</code>
      * @param values the finishedTargetList to add
      * @return this
      */
@@ -14766,8 +14766,8 @@ public final class PeakProtocol4752 {
       cachedSize = other.cachedSize;
       if ((bitField0_ | other.bitField0_) != 0) {
         bitField0_ = other.bitField0_;
-        cyclesUsed = other.cyclesUsed;
         peakId = other.peakId;
+        cyclesUsed = other.cyclesUsed;
         isWaitConfirm = other.isWaitConfirm;
         finishedTargetList.copyFrom(other.finishedTargetList);
       }
@@ -14780,11 +14780,11 @@ public final class PeakProtocol4752 {
         return this;
       }
       cachedSize = -1;
-      if (other.hasCyclesUsed()) {
-        setCyclesUsed(other.cyclesUsed);
-      }
       if (other.hasPeakId()) {
         setPeakId(other.peakId);
+      }
+      if (other.hasCyclesUsed()) {
+        setCyclesUsed(other.cyclesUsed);
       }
       if (other.hasIsWaitConfirm()) {
         setIsWaitConfirm(other.isWaitConfirm);
@@ -14802,8 +14802,8 @@ public final class PeakProtocol4752 {
       }
       cachedSize = -1;
       bitField0_ = 0;
-      cyclesUsed = 0;
       peakId = 0;
+      cyclesUsed = 0;
       isWaitConfirm = false;
       finishedTargetList.clear();
       return this;
@@ -14830,8 +14830,8 @@ public final class PeakProtocol4752 {
       }
       WaitConfirmData other = (WaitConfirmData) o;
       return bitField0_ == other.bitField0_
-        && (!hasCyclesUsed() || cyclesUsed == other.cyclesUsed)
         && (!hasPeakId() || peakId == other.peakId)
+        && (!hasCyclesUsed() || cyclesUsed == other.cyclesUsed)
         && (!hasIsWaitConfirm() || isWaitConfirm == other.isWaitConfirm)
         && (!hasFinishedTargetList() || finishedTargetList.equals(other.finishedTargetList));
     }
@@ -14839,20 +14839,20 @@ public final class PeakProtocol4752 {
     @Override
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeRawByte((byte) 48);
-        output.writeUInt32NoTag(cyclesUsed);
-      }
-      if ((bitField0_ & 0x00000002) != 0) {
-        output.writeRawByte((byte) 112);
+        output.writeRawByte((byte) 16);
         output.writeUInt32NoTag(peakId);
       }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeRawByte((byte) 88);
+        output.writeUInt32NoTag(cyclesUsed);
+      }
       if ((bitField0_ & 0x00000004) != 0) {
-        output.writeRawByte((byte) 40);
+        output.writeRawByte((byte) 120);
         output.writeBoolNoTag(isWaitConfirm);
       }
       if ((bitField0_ & 0x00000008) != 0) {
         for (int i = 0; i < finishedTargetList.length(); i++) {
-          output.writeRawByte((byte) 80);
+          output.writeRawByte((byte) 56);
           output.writeUInt32NoTag(finishedTargetList.array()[i]);
         }
       }
@@ -14862,10 +14862,10 @@ public final class PeakProtocol4752 {
     protected int computeSerializedSize() {
       int size = 0;
       if ((bitField0_ & 0x00000001) != 0) {
-        size += 1 + ProtoSink.computeUInt32SizeNoTag(cyclesUsed);
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(peakId);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        size += 1 + ProtoSink.computeUInt32SizeNoTag(peakId);
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(cyclesUsed);
       }
       if ((bitField0_ & 0x00000004) != 0) {
         size += 2;
@@ -14883,34 +14883,34 @@ public final class PeakProtocol4752 {
       int tag = input.readTag();
       while (true) {
         switch (tag) {
-          case 48: {
-            // cyclesUsed
-            cyclesUsed = input.readUInt32();
-            bitField0_ |= 0x00000001;
-            tag = input.readTag();
-            if (tag != 112) {
-              break;
-            }
-          }
-          case 112: {
+          case 16: {
             // peakId
             peakId = input.readUInt32();
-            bitField0_ |= 0x00000002;
+            bitField0_ |= 0x00000001;
             tag = input.readTag();
-            if (tag != 40) {
+            if (tag != 88) {
               break;
             }
           }
-          case 40: {
+          case 88: {
+            // cyclesUsed
+            cyclesUsed = input.readUInt32();
+            bitField0_ |= 0x00000002;
+            tag = input.readTag();
+            if (tag != 120) {
+              break;
+            }
+          }
+          case 120: {
             // isWaitConfirm
             isWaitConfirm = input.readBool();
             bitField0_ |= 0x00000004;
             tag = input.readTag();
-            if (tag != 82) {
+            if (tag != 58) {
               break;
             }
           }
-          case 82: {
+          case 58: {
             // finishedTargetList [packed=true]
             input.readPackedUInt32(finishedTargetList, tag);
             bitField0_ |= 0x00000008;
@@ -14929,7 +14929,7 @@ public final class PeakProtocol4752 {
             tag = input.readTag();
             break;
           }
-          case 80: {
+          case 56: {
             // finishedTargetList [packed=false]
             tag = input.readRepeatedUInt32(finishedTargetList, tag);
             bitField0_ |= 0x00000008;
@@ -14943,10 +14943,10 @@ public final class PeakProtocol4752 {
     public void writeTo(final JsonSink output) throws IOException {
       output.beginObject();
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeUInt32(FieldNames.cyclesUsed, cyclesUsed);
+        output.writeUInt32(FieldNames.peakId, peakId);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        output.writeUInt32(FieldNames.peakId, peakId);
+        output.writeUInt32(FieldNames.cyclesUsed, cyclesUsed);
       }
       if ((bitField0_ & 0x00000004) != 0) {
         output.writeBool(FieldNames.isWaitConfirm, isWaitConfirm);
@@ -14964,11 +14964,11 @@ public final class PeakProtocol4752 {
       }
       while (!input.isAtEnd()) {
         switch (input.readFieldHash()) {
-          case -1127549526:
-          case -584988561: {
-            if (input.isAtField(FieldNames.cyclesUsed)) {
+          case -992231846:
+          case -694394757: {
+            if (input.isAtField(FieldNames.peakId)) {
               if (!input.trySkipNullValue()) {
-                cyclesUsed = input.readUInt32();
+                peakId = input.readUInt32();
                 bitField0_ |= 0x00000001;
               }
             } else {
@@ -14976,11 +14976,11 @@ public final class PeakProtocol4752 {
             }
             break;
           }
-          case -992231846:
-          case -694394757: {
-            if (input.isAtField(FieldNames.peakId)) {
+          case -1127549526:
+          case -584988561: {
+            if (input.isAtField(FieldNames.cyclesUsed)) {
               if (!input.trySkipNullValue()) {
-                peakId = input.readUInt32();
+                cyclesUsed = input.readUInt32();
                 bitField0_ |= 0x00000002;
               }
             } else {
@@ -15065,9 +15065,9 @@ public final class PeakProtocol4752 {
      * Contains name constants used for serializing JSON
      */
     static class FieldNames {
-      static final FieldName cyclesUsed = FieldName.forField("cyclesUsed", "cycles_used");
-
       static final FieldName peakId = FieldName.forField("peakId", "peak_id");
+
+      static final FieldName cyclesUsed = FieldName.forField("cyclesUsed", "cycles_used");
 
       static final FieldName isWaitConfirm = FieldName.forField("isWaitConfirm", "is_wait_confirm");
 

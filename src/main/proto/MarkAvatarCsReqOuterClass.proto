@@ -6,6 +6,6 @@ option java_outer_classname = "MarkAvatarCsReqOuterClass";
 option java_multiple_files = false;
 
 message MarkAvatarCsReq {
-  optional bool is_marked = 1;
-  optional uint32 avatar_id = 2;
+  optional bool is_marked = 6;
+  optional uint32 avatar_id = 7;
 }

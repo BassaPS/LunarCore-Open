@@ -6,11 +6,11 @@ option java_outer_classname = "GetPhoneDataScRspOuterClass";
 option java_multiple_files = false;
 
 message GetPhoneDataScRsp {
-  optional uint32 retcode = 1;
-  optional uint32 cur_chat_bubble = 2;
-  optional uint32 cur_phone_theme = 5;
-  repeated uint32 owned_phone_cases = 6 [packed = true];
-  repeated uint32 owned_phone_themes = 7 [packed = true];
-  optional uint32 cur_phone_case = 9;
-  repeated uint32 owned_chat_bubbles = 15 [packed = true];
+  optional uint32 retcode = 10;
+  optional uint32 cur_chat_bubble = 1;
+  optional uint32 cur_phone_theme = 12;
+  repeated uint32 owned_phone_cases = 7 [packed = true];
+  repeated uint32 owned_phone_themes = 11 [packed = true];
+  optional uint32 cur_phone_case = 8;
+  repeated uint32 owned_chat_bubbles = 14 [packed = true];
 }

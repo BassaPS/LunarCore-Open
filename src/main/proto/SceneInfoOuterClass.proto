@@ -10,17 +10,17 @@ import "SceneEntityInfoOuterClass.proto";
 import "SceneIdentifierInfoOuterClass.proto";
 
 message SceneInfo {
-  optional uint32 world_id = 1;
-  optional uint32 entry_id = 3;
-  optional uint32 plane_id = 6;
-  optional uint32 leader_entity_id = 7;
-  optional uint32 floor_id = 8;
-  optional uint32 client_pos_version = 11;
-  optional uint32 game_mode_type = 12;
-  repeated .SceneEntityInfo entity_list = 15;
-  optional uint32 content_id = 466;
-  repeated .SceneEntityGroupInfo entity_group_list = 914;
-  optional .SceneIdentifierInfo scene_identifier = 1481;
-  map<string, int32> floor_saved_value_map = 1616;
+  optional uint32 world_id = 10;
+  optional uint32 entry_id = 13;
+  optional uint32 plane_id = 2;
+  optional uint32 leader_entity_id = 12;
+  optional uint32 floor_id = 3;
+  optional uint32 client_pos_version = 15;
+  optional uint32 game_mode_type = 6;
+  repeated .SceneEntityInfo entity_list = 8;
+  optional uint32 content_id = 1107;
+  repeated .SceneEntityGroupInfo entity_group_list = 1852;
+  optional .SceneIdentifierInfo scene_identifier = 1550;
+  map<string, int32> floor_saved_value_map = 531;
 
 }

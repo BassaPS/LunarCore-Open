@@ -76,8 +76,14 @@ public class GachaService extends BaseGameService {
     private static final Map<String, BannerPreset> LIMITED_PRESETS;
     static {
         Map<String, BannerPreset> presets = new LinkedHashMap<>();
+        presets.put("4.8", new BannerPreset(
+                "4.8", "Ver.4.8 最新 (ホタル・燐光 / ナクシビト)",
+                new int[] {1601}, new int[] {23068},
+                new int[] {1602}, new int[] {23069},
+                new int[] {1223, 1301, 1312}, new int[] {21063, 21067, 21020},
+                new int[] {1214, 1215, 1207}, new int[] {21015, 21016, 21017}));
         presets.put("4.7", new BannerPreset(
-                "4.7", "Ver.4.7 最新 (アストラ・ヤオ / エレン)",
+                "4.7", "Ver.4.7 (アストラ・ヤオ / エレン)",
                 new int[] {1515}, new int[] {23067},
                 new int[] {1514}, new int[] {23066},
                 new int[] {1223, 1301, 1312}, new int[] {21018, 21019, 21020},
@@ -121,7 +127,7 @@ public class GachaService extends BaseGameService {
         LIMITED_PRESETS = Collections.unmodifiableMap(presets);
     }
 
-    private volatile String activePresetKey = "4.7";
+    private volatile String activePresetKey = "4.8";
 
     public GachaService(GameServer server) {
         super(server);

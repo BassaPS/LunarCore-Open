@@ -41,12 +41,13 @@ public final class BattleStatisticsExtractor {
     ) {}
 
     public static ExtractedBattleStats extractFromPveBattleResult(byte[] rawPveBattleResult) {
-        return extractFromPacketField(rawPveBattleResult, 3, 11);
+        // 4.8.51 PVEBattleResultCsReq (108): cost_time=3, stt=10
+        return extractFromPacketField(rawPveBattleResult, 10, 3);
     }
 
-    /** Extracts BattleStatistics from QuitBattleCsReq (field 13 = stt) so retreating from Infinite-HP tests still records full stats. */
+    /** Extracts BattleStatistics from QuitBattleCsReq (4.8.51 field 14 = stt) so retreating from Infinite-HP tests still records full stats. */
     public static ExtractedBattleStats extractFromQuitBattle(byte[] rawQuitBattleReq) {
-        return extractFromPacketField(rawQuitBattleReq, 13, -1);
+        return extractFromPacketField(rawQuitBattleReq, 14, -1);
     }
 
     private static ExtractedBattleStats extractFromPacketField(byte[] rawBytes, int sttField, int costTimeField) {

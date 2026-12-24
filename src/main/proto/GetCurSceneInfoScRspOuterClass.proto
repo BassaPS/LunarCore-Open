@@ -8,6 +8,6 @@ option java_multiple_files = false;
 import "SceneInfoOuterClass.proto";
 
 message GetCurSceneInfoScRsp {
-  optional .SceneInfo scene = 11;
-  optional uint32 retcode = 12;
+  optional .SceneInfo scene = 7;
+  optional uint32 retcode = 1;
 }

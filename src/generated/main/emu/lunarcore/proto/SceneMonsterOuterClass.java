@@ -19,9 +19,9 @@ public final class SceneMonsterOuterClass {
     private static final long serialVersionUID = 0L;
 
     /**
-     * <code>optional uint32 cur_hp = 3;</code>
+     * <code>optional uint32 monster_id = 1;</code>
      */
-    private int curHp;
+    private int monsterId;
 
     /**
      * <code>optional uint32 max_hp = 8;</code>
@@ -29,12 +29,12 @@ public final class SceneMonsterOuterClass {
     private int maxHp;
 
     /**
-     * <code>optional uint32 monster_id = 14;</code>
+     * <code>optional uint32 cur_hp = 9;</code>
      */
-    private int monsterId;
+    private int curHp;
 
     /**
-     * <code>optional .SceneMonsterExtraInfo extra_info = 10;</code>
+     * <code>optional .SceneMonsterExtraInfo extra_info = 12;</code>
      */
     private final SceneMonsterExtraInfoOuterClass.SceneMonsterExtraInfo extraInfo = SceneMonsterExtraInfoOuterClass.SceneMonsterExtraInfo.newInstance();
 
@@ -49,39 +49,39 @@ public final class SceneMonsterOuterClass {
     }
 
     /**
-     * <code>optional uint32 cur_hp = 3;</code>
-     * @return whether the curHp field is set
+     * <code>optional uint32 monster_id = 1;</code>
+     * @return whether the monsterId field is set
      */
-    public boolean hasCurHp() {
+    public boolean hasMonsterId() {
       return (bitField0_ & 0x00000001) != 0;
     }
 
     /**
-     * <code>optional uint32 cur_hp = 3;</code>
+     * <code>optional uint32 monster_id = 1;</code>
      * @return this
      */
-    public SceneMonster clearCurHp() {
+    public SceneMonster clearMonsterId() {
       bitField0_ &= ~0x00000001;
-      curHp = 0;
+      monsterId = 0;
       return this;
     }
 
     /**
-     * <code>optional uint32 cur_hp = 3;</code>
-     * @return the curHp
+     * <code>optional uint32 monster_id = 1;</code>
+     * @return the monsterId
      */
-    public int getCurHp() {
-      return curHp;
+    public int getMonsterId() {
+      return monsterId;
     }
 
     /**
-     * <code>optional uint32 cur_hp = 3;</code>
-     * @param value the curHp to set
+     * <code>optional uint32 monster_id = 1;</code>
+     * @param value the monsterId to set
      * @return this
      */
-    public SceneMonster setCurHp(final int value) {
+    public SceneMonster setMonsterId(final int value) {
       bitField0_ |= 0x00000001;
-      curHp = value;
+      monsterId = value;
       return this;
     }
 
@@ -123,44 +123,44 @@ public final class SceneMonsterOuterClass {
     }
 
     /**
-     * <code>optional uint32 monster_id = 14;</code>
-     * @return whether the monsterId field is set
+     * <code>optional uint32 cur_hp = 9;</code>
+     * @return whether the curHp field is set
      */
-    public boolean hasMonsterId() {
+    public boolean hasCurHp() {
       return (bitField0_ & 0x00000004) != 0;
     }
 
     /**
-     * <code>optional uint32 monster_id = 14;</code>
+     * <code>optional uint32 cur_hp = 9;</code>
      * @return this
      */
-    public SceneMonster clearMonsterId() {
+    public SceneMonster clearCurHp() {
       bitField0_ &= ~0x00000004;
-      monsterId = 0;
+      curHp = 0;
       return this;
     }
 
     /**
-     * <code>optional uint32 monster_id = 14;</code>
-     * @return the monsterId
+     * <code>optional uint32 cur_hp = 9;</code>
+     * @return the curHp
      */
-    public int getMonsterId() {
-      return monsterId;
+    public int getCurHp() {
+      return curHp;
     }
 
     /**
-     * <code>optional uint32 monster_id = 14;</code>
-     * @param value the monsterId to set
+     * <code>optional uint32 cur_hp = 9;</code>
+     * @param value the curHp to set
      * @return this
      */
-    public SceneMonster setMonsterId(final int value) {
+    public SceneMonster setCurHp(final int value) {
       bitField0_ |= 0x00000004;
-      monsterId = value;
+      curHp = value;
       return this;
     }
 
     /**
-     * <code>optional .SceneMonsterExtraInfo extra_info = 10;</code>
+     * <code>optional .SceneMonsterExtraInfo extra_info = 12;</code>
      * @return whether the extraInfo field is set
      */
     public boolean hasExtraInfo() {
@@ -168,7 +168,7 @@ public final class SceneMonsterOuterClass {
     }
 
     /**
-     * <code>optional .SceneMonsterExtraInfo extra_info = 10;</code>
+     * <code>optional .SceneMonsterExtraInfo extra_info = 12;</code>
      * @return this
      */
     public SceneMonster clearExtraInfo() {
@@ -178,7 +178,7 @@ public final class SceneMonsterOuterClass {
     }
 
     /**
-     * <code>optional .SceneMonsterExtraInfo extra_info = 10;</code>
+     * <code>optional .SceneMonsterExtraInfo extra_info = 12;</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -192,7 +192,7 @@ public final class SceneMonsterOuterClass {
     }
 
     /**
-     * <code>optional .SceneMonsterExtraInfo extra_info = 10;</code>
+     * <code>optional .SceneMonsterExtraInfo extra_info = 12;</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -206,7 +206,7 @@ public final class SceneMonsterOuterClass {
     }
 
     /**
-     * <code>optional .SceneMonsterExtraInfo extra_info = 10;</code>
+     * <code>optional .SceneMonsterExtraInfo extra_info = 12;</code>
      * @param value the extraInfo to set
      * @return this
      */
@@ -222,9 +222,9 @@ public final class SceneMonsterOuterClass {
       cachedSize = other.cachedSize;
       if ((bitField0_ | other.bitField0_) != 0) {
         bitField0_ = other.bitField0_;
-        curHp = other.curHp;
-        maxHp = other.maxHp;
         monsterId = other.monsterId;
+        maxHp = other.maxHp;
+        curHp = other.curHp;
         extraInfo.copyFrom(other.extraInfo);
       }
       return this;
@@ -236,14 +236,14 @@ public final class SceneMonsterOuterClass {
         return this;
       }
       cachedSize = -1;
-      if (other.hasCurHp()) {
-        setCurHp(other.curHp);
+      if (other.hasMonsterId()) {
+        setMonsterId(other.monsterId);
       }
       if (other.hasMaxHp()) {
         setMaxHp(other.maxHp);
       }
-      if (other.hasMonsterId()) {
-        setMonsterId(other.monsterId);
+      if (other.hasCurHp()) {
+        setCurHp(other.curHp);
       }
       if (other.hasExtraInfo()) {
         getMutableExtraInfo().mergeFrom(other.extraInfo);
@@ -258,9 +258,9 @@ public final class SceneMonsterOuterClass {
       }
       cachedSize = -1;
       bitField0_ = 0;
-      curHp = 0;
-      maxHp = 0;
       monsterId = 0;
+      maxHp = 0;
+      curHp = 0;
       extraInfo.clear();
       return this;
     }
@@ -286,28 +286,28 @@ public final class SceneMonsterOuterClass {
       }
       SceneMonster other = (SceneMonster) o;
       return bitField0_ == other.bitField0_
-        && (!hasCurHp() || curHp == other.curHp)
-        && (!hasMaxHp() || maxHp == other.maxHp)
         && (!hasMonsterId() || monsterId == other.monsterId)
+        && (!hasMaxHp() || maxHp == other.maxHp)
+        && (!hasCurHp() || curHp == other.curHp)
         && (!hasExtraInfo() || extraInfo.equals(other.extraInfo));
     }
 
     @Override
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeRawByte((byte) 24);
-        output.writeUInt32NoTag(curHp);
+        output.writeRawByte((byte) 8);
+        output.writeUInt32NoTag(monsterId);
       }
       if ((bitField0_ & 0x00000002) != 0) {
         output.writeRawByte((byte) 64);
         output.writeUInt32NoTag(maxHp);
       }
       if ((bitField0_ & 0x00000004) != 0) {
-        output.writeRawByte((byte) 112);
-        output.writeUInt32NoTag(monsterId);
+        output.writeRawByte((byte) 72);
+        output.writeUInt32NoTag(curHp);
       }
       if ((bitField0_ & 0x00000008) != 0) {
-        output.writeRawByte((byte) 82);
+        output.writeRawByte((byte) 98);
         output.writeMessageNoTag(extraInfo);
       }
     }
@@ -316,13 +316,13 @@ public final class SceneMonsterOuterClass {
     protected int computeSerializedSize() {
       int size = 0;
       if ((bitField0_ & 0x00000001) != 0) {
-        size += 1 + ProtoSink.computeUInt32SizeNoTag(curHp);
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(monsterId);
       }
       if ((bitField0_ & 0x00000002) != 0) {
         size += 1 + ProtoSink.computeUInt32SizeNoTag(maxHp);
       }
       if ((bitField0_ & 0x00000004) != 0) {
-        size += 1 + ProtoSink.computeUInt32SizeNoTag(monsterId);
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(curHp);
       }
       if ((bitField0_ & 0x00000008) != 0) {
         size += 1 + ProtoSink.computeMessageSizeNoTag(extraInfo);
@@ -337,9 +337,9 @@ public final class SceneMonsterOuterClass {
       int tag = input.readTag();
       while (true) {
         switch (tag) {
-          case 24: {
-            // curHp
-            curHp = input.readUInt32();
+          case 8: {
+            // monsterId
+            monsterId = input.readUInt32();
             bitField0_ |= 0x00000001;
             tag = input.readTag();
             if (tag != 64) {
@@ -351,20 +351,20 @@ public final class SceneMonsterOuterClass {
             maxHp = input.readUInt32();
             bitField0_ |= 0x00000002;
             tag = input.readTag();
-            if (tag != 112) {
+            if (tag != 72) {
               break;
             }
           }
-          case 112: {
-            // monsterId
-            monsterId = input.readUInt32();
+          case 72: {
+            // curHp
+            curHp = input.readUInt32();
             bitField0_ |= 0x00000004;
             tag = input.readTag();
-            if (tag != 82) {
+            if (tag != 98) {
               break;
             }
           }
-          case 82: {
+          case 98: {
             // extraInfo
             input.readMessage(extraInfo);
             bitField0_ |= 0x00000008;
@@ -391,13 +391,13 @@ public final class SceneMonsterOuterClass {
     public void writeTo(final JsonSink output) throws IOException {
       output.beginObject();
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeUInt32(FieldNames.curHp, curHp);
+        output.writeUInt32(FieldNames.monsterId, monsterId);
       }
       if ((bitField0_ & 0x00000002) != 0) {
         output.writeUInt32(FieldNames.maxHp, maxHp);
       }
       if ((bitField0_ & 0x00000004) != 0) {
-        output.writeUInt32(FieldNames.monsterId, monsterId);
+        output.writeUInt32(FieldNames.curHp, curHp);
       }
       if ((bitField0_ & 0x00000008) != 0) {
         output.writeMessage(FieldNames.extraInfo, extraInfo);
@@ -412,11 +412,11 @@ public final class SceneMonsterOuterClass {
       }
       while (!input.isAtEnd()) {
         switch (input.readFieldHash()) {
-          case 95026024:
-          case -1349138585: {
-            if (input.isAtField(FieldNames.curHp)) {
+          case -1316830571:
+          case 2127946656: {
+            if (input.isAtField(FieldNames.monsterId)) {
               if (!input.trySkipNullValue()) {
-                curHp = input.readUInt32();
+                monsterId = input.readUInt32();
                 bitField0_ |= 0x00000001;
               }
             } else {
@@ -436,11 +436,11 @@ public final class SceneMonsterOuterClass {
             }
             break;
           }
-          case -1316830571:
-          case 2127946656: {
-            if (input.isAtField(FieldNames.monsterId)) {
+          case 95026024:
+          case -1349138585: {
+            if (input.isAtField(FieldNames.curHp)) {
               if (!input.trySkipNullValue()) {
-                monsterId = input.readUInt32();
+                curHp = input.readUInt32();
                 bitField0_ |= 0x00000004;
               }
             } else {
@@ -512,11 +512,11 @@ public final class SceneMonsterOuterClass {
      * Contains name constants used for serializing JSON
      */
     static class FieldNames {
-      static final FieldName curHp = FieldName.forField("curHp", "cur_hp");
+      static final FieldName monsterId = FieldName.forField("monsterId", "monster_id");
 
       static final FieldName maxHp = FieldName.forField("maxHp", "max_hp");
 
-      static final FieldName monsterId = FieldName.forField("monsterId", "monster_id");
+      static final FieldName curHp = FieldName.forField("curHp", "cur_hp");
 
       static final FieldName extraInfo = FieldName.forField("extraInfo", "extra_info");
     }

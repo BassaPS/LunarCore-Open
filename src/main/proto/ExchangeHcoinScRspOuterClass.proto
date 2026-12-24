@@ -6,6 +6,6 @@ option java_outer_classname = "ExchangeHcoinScRspOuterClass";
 option java_multiple_files = false;
 
 message ExchangeHcoinScRsp {
-  optional uint32 retcode = 4;
-  optional uint32 num = 9;
+  optional uint32 retcode = 12;
+  optional uint32 num = 11;
 }

@@ -9,5 +9,5 @@ import "ItemCostListOuterClass.proto";
 
 message ExpUpEquipmentCsReq {
   optional uint32 equipment_unique_id = 2;
-  optional .ItemCostList item_cost_list = 3;
+  optional .ItemCostList item_cost_list = 8;
 }

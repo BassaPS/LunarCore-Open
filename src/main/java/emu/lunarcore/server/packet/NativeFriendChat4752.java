@@ -173,10 +173,10 @@ public final class NativeFriendChat4752 {
     }
 
     /**
-     * GetFriendListInfoScRsp (2954):
-     *   3 = repeated FriendSimpleInfo(2=playing_state, 4=create_time, 7=remark_name, 10=is_marked, 13=PlayerSimpleInfo)
-     *   4 = repeated PlayerSimpleInfo (black_list)
-     *   7 = retcode
+     * GetFriendListInfoScRsp (4.8.51 cmd=2901):
+     *   6  = repeated PlayerSimpleInfo (apply/black_list)
+     *   8  = retcode
+     *   12 = repeated FriendSimpleInfo(3=playing_state, 6=create_time, 9=PlayerSimpleInfo, 12=is_marked, 14=remark_name)
      */
     public static byte[] encodeGetFriendListInfoScRsp(FriendList friendList) {
         Player owner = friendList != null ? friendList.getPlayer() : null;
@@ -185,15 +185,15 @@ public final class NativeFriendChat4752 {
         long nowSec = System.currentTimeMillis() / 1000L;
 
         return encode(out -> {
-            // 1. Always inject basaps command bot as permanent online friend
-            child(out, 3, encode(f -> {
-                f.writeInt64(4, nowSec);
+            // 1. Always inject bassaps command bot as permanent online friend
+            child(out, 12, encode(f -> {
+                f.writeInt64(6, nowSec);
                 String remark = pa != null ? pa.getFriendRemarks().getOrDefault(GameConstants.SERVER_CONSOLE_UID, "") : "";
-                if (!remark.isEmpty()) f.writeString(7, remark);
+                if (!remark.isEmpty()) f.writeString(14, remark);
                 if (pa != null && pa.getMarkedFriendUids().contains(GameConstants.SERVER_CONSOLE_UID)) {
-                    f.writeBool(10, true);
+                    f.writeBool(12, true);
                 }
-                child(f, 13, encodeBotPlayerSimpleInfo());
+                child(f, 9, encodeBotPlayerSimpleInfo());
             }));
 
             // 2. Real friends
@@ -213,13 +213,13 @@ public final class NativeFriendChat4752 {
                         }
                     }
                     int ps = playingState;
-                    child(out, 3, encode(f -> {
-                        if (ps > 0) f.writeEnum(2, ps);
-                        f.writeInt64(4, nowSec);
+                    child(out, 12, encode(f -> {
+                        if (ps > 0) f.writeEnum(3, ps);
+                        f.writeInt64(6, nowSec);
                         String remark = pa != null ? pa.getFriendRemarks().getOrDefault(friend.getUid(), "") : "";
-                        if (!remark.isEmpty()) f.writeString(7, remark);
-                        if (pa != null && pa.getMarkedFriendUids().contains(friend.getUid())) f.writeBool(10, true);
-                        child(f, 13, encodeRealPlayerSimpleInfo(friend));
+                        if (!remark.isEmpty()) f.writeString(14, remark);
+                        if (pa != null && pa.getMarkedFriendUids().contains(friend.getUid())) f.writeBool(12, true);
+                        child(f, 9, encodeRealPlayerSimpleInfo(friend));
                     }));
                 }
 
@@ -228,7 +228,7 @@ public final class NativeFriendChat4752 {
                     for (int blackUid : pa.getBlacklistUids()) {
                         if (blackUid == GameConstants.SERVER_CONSOLE_UID) continue;
                         var bp = friendList.getServer().getPlayerByUid(blackUid, true);
-                        if (bp != null) child(out, 4, encodeRealPlayerSimpleInfo(bp));
+                        if (bp != null) child(out, 6, encodeRealPlayerSimpleInfo(bp));
                     }
                 }
             }
@@ -236,8 +236,8 @@ public final class NativeFriendChat4752 {
     }
 
     /**
-     * GetFriendLoginInfoScRsp (2998):
-     *   6=retcode, 8=show_red_dot_flag, 9=black_uid_list, 10=is_allow_other_apply, 12=friend_uid_list.
+     * GetFriendLoginInfoScRsp (4.8.51 cmd=2922):
+     *   1=is_allow_other_apply, 3=black_uid_list, 4=friend_uid_list, 7=show_red_dot_flag, 15=retcode.
      */
     public static byte[] encodeGetFriendLoginInfoScRsp(Player player) {
         var pa = player.getPriorityAManager().getProgress();
@@ -248,9 +248,9 @@ public final class NativeFriendChat4752 {
             for (int uid : player.getFriendList().toFriendUidArray()) friendUids.add(uid);
         }
         return encode(out -> {
-            for (int buid : pa.getBlacklistUids()) out.writeUInt32(9, buid);
-            if (!pa.isForbidOtherApplyFriend()) out.writeBool(10, true);
-            for (int fuid : friendUids) out.writeUInt32(12, fuid);
+            if (!pa.isForbidOtherApplyFriend()) out.writeBool(1, true);
+            for (int buid : pa.getBlacklistUids()) out.writeUInt32(3, buid);
+            for (int fuid : friendUids) out.writeUInt32(4, fuid);
         });
     }
 
@@ -259,9 +259,9 @@ public final class NativeFriendChat4752 {
     public record SendMsgRequest(List<Integer> targetUids, int chatType, int msgType, String text, int emojiId) {}
 
     /**
-     * SendMsgCsReq (3983):
-     *   3 = repeated uint32 target_list, 11 = chat_type,
-     *   15 = MessageChatData(1 = msg_type (1=CUSTOM_TEXT, 2=EMOJI), 2 = ChatData(103 = chat_msg, 104 = emoji_id)).
+     * SendMsgCsReq (4.8.51 cmd=3908):
+     *   3 = repeated uint32 target_list, 5 = MessageChatData(1=msg_type, 2=ChatData(103=chat_msg, 104=emoji_id)),
+     *   6 = chat_type.
      */
     public static SendMsgRequest parseSendMsgCsReq(byte[] data) throws IOException {
         List<Integer> targets = new ArrayList<>();
@@ -273,9 +273,9 @@ public final class NativeFriendChat4752 {
                 int f = tag >>> 3, wt = tag & 7;
                 if (f == 3) {
                     readUIntList(in, wt, targets);
-                } else if (f == 11 && wt == 0) {
+                } else if (f == 6 && wt == 0) {
                     chatType = in.readUInt32();
-                } else if (f == 15 && wt == 2) {
+                } else if (f == 5 && wt == 2) {
                     int lim = in.pushLimit(in.readLength());
                     for (int t2; (t2 = in.readTag()) != 0;) {
                         int f2 = t2 >>> 3, wt2 = t2 & 7;
@@ -304,10 +304,10 @@ public final class NativeFriendChat4752 {
         return new SendMsgRequest(targets, chatType, msgType, text == null ? "" : text, emojiId);
     }
 
-    /** SendMsgScRsp (3954): 4 = retcode, 12 = end_time. */
+    /** SendMsgScRsp (4.8.51 cmd=3901): 11 = end_time, 14 = retcode. */
     public static byte[] encodeSendMsgScRsp(int retcode) {
         return encode(out -> {
-            if (retcode != 0) out.writeUInt32(4, retcode);
+            if (retcode != 0) out.writeUInt32(14, retcode);
         });
     }
 
@@ -338,29 +338,29 @@ public final class NativeFriendChat4752 {
     }
 
     /**
-     * RevcMsgScNotify (3996):
-     *   6 = source_uid (conversation partner UID),
-     *   8 = ChatMessageData (LEBJPFBMOJM),
-     *   9 = chat_type (1 = CHAT_TYPE_PRIVATE).
+     * RevcMsgScNotify (4.8.51 cmd=3916):
+     *   7 = chat_type (1 = CHAT_TYPE_PRIVATE),
+     *   8 = source_uid (conversation partner UID),
+     *   13 = ChatMessageData (LEBJPFBMOJM).
      */
     public static byte[] encodeRevcMsgScNotify(int sourceUid, ChatMessage message) {
         return encode(out -> {
-            out.writeUInt32(6, sourceUid);
-            child(out, 8, encodeChatMessageData(message.getFromUid(), message.getText(), message.getEmote(), message.getTime()));
-            out.writeEnum(9, 1); // CHAT_TYPE_PRIVATE
+            out.writeEnum(7, 1); // CHAT_TYPE_PRIVATE
+            out.writeUInt32(8, sourceUid);
+            child(out, 13, encodeChatMessageData(message.getFromUid(), message.getText(), message.getEmote(), message.getTime()));
         });
     }
 
     public record PrivateChatHistoryReq(int targetSide, int contactSide) {}
 
-    /** GetPrivateChatHistoryCsReq (3973): 1 = target_side, 9 = contact_side. */
+    /** GetPrivateChatHistoryCsReq (4.8.51 cmd=3960): 6 = contact_side, 15 = target_side. */
     public static PrivateChatHistoryReq parseGetPrivateChatHistoryCsReq(byte[] data) throws IOException {
         int target = 0, contact = 0;
         if (data != null && data.length > 0) {
             var in = ProtoSource.newInstance(data);
             for (int tag; (tag = in.readTag()) != 0;) {
-                if (tag == (1 << 3)) target = in.readUInt32();
-                else if (tag == (9 << 3)) contact = in.readUInt32();
+                if (tag == (15 << 3)) target = in.readUInt32();
+                else if (tag == (6 << 3)) contact = in.readUInt32();
                 else if (!in.skipField(tag)) break;
             }
         }
@@ -368,21 +368,21 @@ public final class NativeFriendChat4752 {
     }
 
     /**
-     * GetPrivateChatHistoryScRsp (3933):
-     *   6 = retcode, 11 = repeated ChatMessageData, 12 = contact_side, 14 = target_side.
+     * GetPrivateChatHistoryScRsp (4.8.51 cmd=3904):
+     *   3 = repeated ChatMessageData, 5 = target_side, 10 = contact_side, 13 = retcode.
      */
     public static byte[] encodeGetPrivateChatHistoryScRsp(int contactSide, int targetSide, Collection<ChatMessage> messages) {
         long nowSec = System.currentTimeMillis() / 1000L;
         return encode(out -> {
             if (messages != null && !messages.isEmpty()) {
                 for (var m : messages) {
-                    child(out, 11, encodeChatMessageData(m.getFromUid(), m.getText(), m.getEmote(), m.getTime()));
+                    child(out, 3, encodeChatMessageData(m.getFromUid(), m.getText(), m.getEmote(), m.getTime()));
                 }
             } else if (targetSide == GameConstants.SERVER_CONSOLE_UID) {
-                child(out, 11, encodeChatMessageData(GameConstants.SERVER_CONSOLE_UID, BOT_WELCOME_MESSAGE, 0, nowSec));
+                child(out, 3, encodeChatMessageData(GameConstants.SERVER_CONSOLE_UID, BOT_WELCOME_MESSAGE, 0, nowSec));
             }
-            if (contactSide > 0) out.writeUInt32(12, contactSide);
-            if (targetSide > 0) out.writeUInt32(14, targetSide);
+            if (targetSide > 0) out.writeUInt32(5, targetSide);
+            if (contactSide > 0) out.writeUInt32(10, contactSide);
         });
     }
 }

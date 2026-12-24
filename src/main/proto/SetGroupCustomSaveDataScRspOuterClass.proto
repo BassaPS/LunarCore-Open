@@ -6,7 +6,7 @@ option java_outer_classname = "SetGroupCustomSaveDataScRspOuterClass";
 option java_multiple_files = false;
 
 message SetGroupCustomSaveDataScRsp {
-  optional uint32 retcode = 3;
-  optional uint32 group_id = 5;
-  optional uint32 entry_id = 9;
+  optional uint32 retcode = 12;
+  optional uint32 group_id = 11;
+  optional uint32 entry_id = 4;
 }

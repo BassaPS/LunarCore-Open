@@ -7,7 +7,7 @@ import emu.lunarcore.server.packet.*;
 @Opcodes(CmdId.GetRogueTalentInfoCsReq)
 public final class HandlerGetRogueTalentInfoCsReq extends PacketHandler {
     @Override public void handle(GameSession session, byte[] data) {
-        var packet = new BasePacket(1835);
+        var packet = new BasePacket(CmdId.GetRogueTalentInfoScRsp);
         packet.setData(RogueSystemsService.getTalentInfo(session.getPlayer()));
         session.send(packet);
     }

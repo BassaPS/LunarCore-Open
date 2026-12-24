@@ -110,8 +110,9 @@ public class GiveAllCommand implements CommandHandler {
                 // Eidolon items
                 List<GameItem> items = new ArrayList<>();
                 
-                // All avatars and their eidolons
+                // All playable avatars and their eidolons (exclude 60xx/7xxx/89xx NPC/story clones)
                 for (var excel : GameData.getAvatarExcelMap().values()) {
+                    if (!excel.isPlayableAvatar()) continue;
                     // Get avatar id
                     GameAvatar avatar = target.getAvatarById(excel.getAvatarID());
                     

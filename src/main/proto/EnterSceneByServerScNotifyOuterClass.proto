@@ -10,7 +10,7 @@ import "LineupInfoOuterClass.proto";
 import "SceneInfoOuterClass.proto";
 
 message EnterSceneByServerScNotify {
-  optional .EnterSceneReason reason = 8;
-  optional .LineupInfo lineup = 13;
-  optional .SceneInfo scene = 15;
+  optional .EnterSceneReason reason = 13;
+  optional .LineupInfo lineup = 1;
+  optional .SceneInfo scene = 7;
 }

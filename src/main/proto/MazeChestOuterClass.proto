@@ -8,7 +8,7 @@ option java_multiple_files = false;
 import "MapInfoChestTypeOuterClass.proto";
 
 message MazeChest {
-  optional uint32 unlocked_amount_list = 2;
-  optional .MapInfoChestType map_info_chest_type = 4;
-  optional uint32 total_amount_list = 8;
+  optional uint32 unlocked_amount_list = 3;
+  optional .MapInfoChestType map_info_chest_type = 5;
+  optional uint32 total_amount_list = 10;
 }

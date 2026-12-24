@@ -6,7 +6,7 @@ option java_outer_classname = "StaminaInfoScNotifyOuterClass";
 option java_multiple_files = false;
 
 message StaminaInfoScNotify {
-  optional uint32 stamina = 10;
-  optional uint32 reserve_stamina = 11;
-  optional int64 next_recover_time = 15;
+  optional uint32 stamina = 2;
+  optional uint32 reserve_stamina = 6;
+  optional int64 next_recover_time = 7;
 }

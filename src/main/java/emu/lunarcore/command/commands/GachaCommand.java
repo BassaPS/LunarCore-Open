@@ -29,7 +29,7 @@ import emu.lunarcore.util.JsonUtils;
         aliases = {"warp", "pickup", "banner"},
         permission = "player.gacha",
         requireTarget = true,
-        desc = "/gacha [info | pickup <ID|名前> | rate <1-100> | clear | limited <on|off> | preset <一覧|4.7|4.7b|4.6|fate|4.5|3.7|classic> | reset] - ガチャ設定・カスタムPU・限定バナー切替"
+        desc = "/gacha [info | pickup <ID|名前> | rate <1-100> | clear | limited <on|off> | preset <一覧|4.8|4.7|4.7b|4.6|fate|4.5|3.7|classic> | reset] - ガチャ設定・カスタムPU・限定バナー切替"
 )
 public class GachaCommand implements CommandHandler {
     private static volatile Map<String, String> jpTextMapCache;

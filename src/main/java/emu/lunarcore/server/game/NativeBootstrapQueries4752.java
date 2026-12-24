@@ -43,8 +43,9 @@ public final class NativeBootstrapQueries4752 {
             if (stream == null) throw new IllegalStateException("Missing 4.7.52 bootstrap catalog");
             JsonObject catalog = JsonParser.parseReader(new InputStreamReader(stream,
                     StandardCharsets.UTF_8)).getAsJsonObject();
-            if (!"OSBETAWin4.7.52".equals(catalog.get("game_version").getAsString())) {
-                throw new IllegalStateException("Wrong bootstrap protocol version");
+            String gameVersion = catalog.get("game_version").getAsString();
+            if (!"OSBETAWin4.8.51".equals(gameVersion) && !"OSBETAWin4.7.52".equals(gameVersion)) {
+                throw new IllegalStateException("Wrong bootstrap protocol version: " + gameVersion);
             }
             JsonArray entries = catalog.getAsJsonArray("queries");
             if (entries.size() > 1024) throw new IllegalStateException("Bootstrap catalog too large");

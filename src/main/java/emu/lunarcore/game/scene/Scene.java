@@ -504,11 +504,13 @@ public class Scene implements Tickable {
                 .setEntryId(this.getEntryId());
                 //.setSceneMissionInfo(this.getSceneMissionInfos());
         
+        boolean useDefaultSavedValues = this.getExcel().getPlaneType() == PlaneType.Challenge
+                || this.getExcel().getPlaneType() == PlaneType.TrialActivity;
         for (var extradata : this.getFloorInfo().getExtraDatas()) {
-            // Maximizing this developer flag activates client-only test groups whose
-            // DesignerBackup graphs are absent from the 4.7.52 client assets.
-            // Keep the resource default without changing other legacy unlock values.
-            int value = "Utility_IsDebug".equals(extradata.getName())
+            // Maximizing developer or multi-phase region flags on challenge/trial arenas
+            // (e.g. P30150_F30150003 FSV_C002FM / FSV_C002BattlePhase) shifts FloorRegion
+            // streaming out of the default arena state where challenge monster groups spawn.
+            int value = (useDefaultSavedValues || "Utility_IsDebug".equals(extradata.getName()))
                     ? extradata.getDefaultValue() : extradata.getMaxValue();
             this.enableExtraData(proto, extradata.getName(), value);
         }

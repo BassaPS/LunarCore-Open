@@ -8,8 +8,8 @@ option java_multiple_files = false;
 import "DailyActivityInfoOuterClass.proto";
 
 message GetDailyActiveInfoScRsp {
-  optional uint32 daily_active_point = 3;
-  repeated .DailyActivityInfo daily_active_level_list = 5;
-  repeated uint32 daily_active_quest_id_list = 10 [packed = true];
-  optional uint32 retcode = 12;
+  optional uint32 daily_active_point = 13;
+  repeated .DailyActivityInfo daily_active_level_list = 10;
+  repeated uint32 daily_active_quest_id_list = 15 [packed = true];
+  optional uint32 retcode = 2;
 }

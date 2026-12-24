@@ -19,49 +19,49 @@ public final class NativeActivity4752 {
 
     public record FinishQuestRequest(int propId, int questId, int groupId) {}
 
-    /** GetDailyActiveInfoScRsp: 3=daily_active_point, 5=repeated DailyActivityInfo(3=point,5=level,8=world_level,14=is_has_taken), 10=packed quest_ids, 12=retcode. */
+    /** 4.8.51 GetDailyActiveInfoScRsp (3301): 2=retcode, 10=repeated DailyActivityInfo(4=world_level,7=point,11=level,14=is_has_taken), 13=daily_active_point, 15=packed quest_ids. */
     public static byte[] encodeDailyActiveInfoScRsp(Player player) {
         ActivityManager mgr = player.getActivityManager();
         int point = mgr.getDailyActivePoint();
         var bytes = new ByteArrayOutputStream();
         var out = ProtoSink.newInstance(bytes);
         try {
-            if (point > 0) out.writeUInt32(3, point);
             for (int level = 1; level <= 5; level++) {
                 var cfg = ActivityManager.findDailyConfig(player.getWorldLevel(), level);
                 int reqPoint = cfg != null ? cfg.DailyActivePoint : level * 100;
                 byte[] entry = encodeDailyLevel(level, reqPoint, player.getWorldLevel(), mgr.isDailyLevelClaimed(level));
-                writeLengthDelimited(out, 5, entry);
+                writeLengthDelimited(out, 10, entry);
             }
-            writePackedUInt32(out, 10, ActivityManager.DAILY_QUEST_IDS);
+            if (point > 0) out.writeUInt32(13, point);
+            writePackedUInt32(out, 15, ActivityManager.DAILY_QUEST_IDS);
         } catch (IOException e) {
             throw new IllegalStateException("Could not encode native GetDailyActiveInfoScRsp", e);
         }
         return bytes.toByteArray();
     }
 
-    /** DailyActiveInfoNotify: 6=packed quest_ids, 7=repeated DailyActivityInfo, 12=daily_active_point. */
+    /** 4.8.51 DailyActiveInfoNotify: 9=daily_active_point, 10=repeated DailyActivityInfo, 13=packed quest_ids. */
     public static byte[] encodeDailyActiveInfoNotify(Player player) {
         ActivityManager mgr = player.getActivityManager();
         int point = mgr.getDailyActivePoint();
         var bytes = new ByteArrayOutputStream();
         var out = ProtoSink.newInstance(bytes);
         try {
-            writePackedUInt32(out, 6, ActivityManager.DAILY_QUEST_IDS);
+            if (point > 0) out.writeUInt32(9, point);
             for (int level = 1; level <= 5; level++) {
                 var cfg = ActivityManager.findDailyConfig(player.getWorldLevel(), level);
                 int reqPoint = cfg != null ? cfg.DailyActivePoint : level * 100;
                 byte[] entry = encodeDailyLevel(level, reqPoint, player.getWorldLevel(), mgr.isDailyLevelClaimed(level));
-                writeLengthDelimited(out, 7, entry);
+                writeLengthDelimited(out, 10, entry);
             }
-            if (point > 0) out.writeUInt32(12, point);
+            writePackedUInt32(out, 13, ActivityManager.DAILY_QUEST_IDS);
         } catch (IOException e) {
             throw new IllegalStateException("Could not encode native DailyActiveInfoNotify", e);
         }
         return bytes.toByteArray();
     }
 
-    /** TakeApRewardCsReq: 7=level. */
+    /** 4.8.51 TakeApRewardCsReq: 10=level. */
     public static int decodeTakeApRewardCsReq(byte[] data) {
         if (data == null || data.length == 0) return 0;
         var source = ProtoSource.newInstance(data);
@@ -69,7 +69,7 @@ public final class NativeActivity4752 {
         try {
             int tag;
             while ((tag = source.readTag()) != 0) {
-                if (tag == (7 << 3)) level = source.readUInt32();
+                if (tag == (10 << 3)) level = source.readUInt32();
                 else source.skipField(tag);
             }
         } catch (IOException e) {
@@ -78,14 +78,14 @@ public final class NativeActivity4752 {
         return level;
     }
 
-    /** TakeApRewardScRsp: 7=retcode, 12=ItemList, 15=level. */
+    /** 4.8.51 TakeApRewardScRsp: 4=level, 11=ItemList, 15=retcode. */
     public static byte[] encodeTakeApRewardScRsp(int level, Collection<GameItem> rewards, int retcode) {
         var bytes = new ByteArrayOutputStream();
         var out = ProtoSink.newInstance(bytes);
         try {
-            if (retcode != 0) out.writeUInt32(7, retcode);
-            NativeItemList4752.writeField(out, 12, rewards);
-            if (level > 0) out.writeUInt32(15, level);
+            if (level > 0) out.writeUInt32(4, level);
+            NativeItemList4752.writeField(out, 11, rewards);
+            if (retcode != 0) out.writeUInt32(15, retcode);
         } catch (IOException e) {
             throw new IllegalStateException("Could not encode native TakeApRewardScRsp", e);
         }
@@ -125,7 +125,7 @@ public final class NativeActivity4752 {
         return bytes.toByteArray();
     }
 
-    /** TakeQuestRewardCsReq: 5=repeated/packed quest_id_list. */
+    /** 4.8.51 TakeQuestRewardCsReq: 15=repeated/packed quest_id_list. */
     public static List<Integer> decodeTakeQuestRewardCsReq(byte[] data) {
         var result = new ArrayList<Integer>();
         if (data == null || data.length == 0) return result;
@@ -133,9 +133,9 @@ public final class NativeActivity4752 {
         try {
             int tag;
             while ((tag = source.readTag()) != 0) {
-                if (tag == (5 << 3)) {
+                if (tag == (15 << 3)) {
                     result.add(source.readUInt32());
-                } else if (tag == ((5 << 3) | 2)) {
+                } else if (tag == ((15 << 3) | 2)) {
                     int len = source.readRawVarint32();
                     int limit = source.pushLimit(len);
                     while (!source.isAtEnd()) result.add(source.readUInt32());
@@ -150,14 +150,14 @@ public final class NativeActivity4752 {
         return result;
     }
 
-    /** TakeQuestRewardScRsp: 2=succ_quest_id_list, 11=ItemList, 12=retcode, 13=quest_id_list. */
+    /** 4.8.51 TakeQuestRewardScRsp: 2=retcode, 11=succ_quest_id_list, 12=ItemList, 13=quest_id_list. */
     public static byte[] encodeTakeQuestRewardScRsp(List<Integer> succIds, List<Integer> reqIds, Collection<GameItem> rewards, int retcode) {
         var bytes = new ByteArrayOutputStream();
         var out = ProtoSink.newInstance(bytes);
         try {
-            writePackedUInt32(out, 2, succIds);
-            NativeItemList4752.writeField(out, 11, rewards);
-            if (retcode != 0) out.writeUInt32(12, retcode);
+            if (retcode != 0) out.writeUInt32(2, retcode);
+            writePackedUInt32(out, 11, succIds);
+            NativeItemList4752.writeField(out, 12, rewards);
             writePackedUInt32(out, 13, reqIds);
         } catch (IOException e) {
             throw new IllegalStateException("Could not encode native TakeQuestRewardScRsp", e);
@@ -165,7 +165,7 @@ public final class NativeActivity4752 {
         return bytes.toByteArray();
     }
 
-    /** GetTrialActivityDataScRsp: 8=TrialActivityInfo(4=taken_reward,13=stage_id), 9=PAALDKHKOLE(2=avatar_id,7=enhanced_id), 12=retcode, 13=activity_stage_id. */
+    /** 4.8.51 GetTrialActivityDataScRsp: 6=PAALDKHKOLE(3=enhanced_id,15=avatar_id), 7=activity_stage_id, 8=retcode, 14=TrialActivityInfo(1=stage_id,13=taken_reward). */
     public static byte[] encodeTrialActivityDataScRsp(Player player) {
         var progress = player.getActivityManager().getProgress();
         var bytes = new ByteArrayOutputStream();
@@ -176,15 +176,15 @@ public final class NativeActivity4752 {
             var seenAvatars = new HashSet<Integer>();
             for (int stageId : stageIds) {
                 boolean taken = progress.claimedTrialRewardStageIds.contains(stageId);
-                writeLengthDelimited(out, 8, encodeTrialInfo(stageId, taken));
+                writeLengthDelimited(out, 14, encodeTrialInfo(stageId, taken));
                 AvatarDemoExcel demo = GameData.getAvatarDemoExcelMap().get(stageId);
                 if (demo != null && demo.getAvatarID() > 0 && seenAvatars.add(demo.getAvatarID())) {
-                    writeLengthDelimited(out, 9, encodeTrialAvatarEntry(demo.getAvatarID(), 0));
+                    writeLengthDelimited(out, 6, encodeTrialAvatarEntry(demo.getAvatarID(), 0));
                 }
             }
             var trial = player.getInstance(TrialInstance.class);
             if (trial != null && trial.getStageId() > 0) {
-                out.writeUInt32(13, trial.getStageId());
+                out.writeUInt32(7, trial.getStageId());
             }
         } catch (IOException e) {
             throw new IllegalStateException("Could not encode native GetTrialActivityDataScRsp", e);
@@ -192,7 +192,7 @@ public final class NativeActivity4752 {
         return bytes.toByteArray();
     }
 
-    /** TakeTrialActivityRewardCsReq: 12=stage_id. */
+    /** 4.8.51 TakeTrialActivityRewardCsReq: 6=stage_id. */
     public static int decodeTakeTrialActivityRewardCsReq(byte[] data) {
         if (data == null || data.length == 0) return 0;
         var source = ProtoSource.newInstance(data);
@@ -200,7 +200,7 @@ public final class NativeActivity4752 {
         try {
             int tag;
             while ((tag = source.readTag()) != 0) {
-                if (tag == (12 << 3)) stageId = source.readUInt32();
+                if (tag == (6 << 3)) stageId = source.readUInt32();
                 else source.skipField(tag);
             }
         } catch (IOException e) {
@@ -209,14 +209,14 @@ public final class NativeActivity4752 {
         return stageId;
     }
 
-    /** TakeTrialActivityRewardScRsp: 2=ItemList, 9=stage_id, 12=retcode. */
+    /** 4.8.51 TakeTrialActivityRewardScRsp: 9=stage_id, 11=ItemList, 15=retcode. */
     public static byte[] encodeTakeTrialActivityRewardScRsp(int stageId, Collection<GameItem> rewards, int retcode) {
         var bytes = new ByteArrayOutputStream();
         var out = ProtoSink.newInstance(bytes);
         try {
-            NativeItemList4752.writeField(out, 2, rewards);
             if (stageId > 0) out.writeUInt32(9, stageId);
-            if (retcode != 0) out.writeUInt32(12, retcode);
+            NativeItemList4752.writeField(out, 11, rewards);
+            if (retcode != 0) out.writeUInt32(15, retcode);
         } catch (IOException e) {
             throw new IllegalStateException("Could not encode native TakeTrialActivityRewardScRsp", e);
         }
@@ -224,28 +224,31 @@ public final class NativeActivity4752 {
     }
 
     private static byte[] encodeDailyLevel(int level, int point, int worldLevel, boolean taken) throws IOException {
+        // 4.8.51 DailyActivityInfo: 4=world_level, 7=point, 11=level, 14=is_has_taken
         var bytes = new ByteArrayOutputStream();
         var out = ProtoSink.newInstance(bytes);
-        if (point > 0) out.writeUInt32(3, point);
-        if (level > 0) out.writeUInt32(5, level);
-        if (worldLevel > 0) out.writeUInt32(8, worldLevel);
+        if (worldLevel > 0) out.writeUInt32(4, worldLevel);
+        if (point > 0) out.writeUInt32(7, point);
+        if (level > 0) out.writeUInt32(11, level);
         if (taken) out.writeBool(14, true);
         return bytes.toByteArray();
     }
 
     private static byte[] encodeTrialInfo(int stageId, boolean takenReward) throws IOException {
+        // 4.8.51 TrialActivityInfo: 1=stage_id, 13=taken_reward
         var bytes = new ByteArrayOutputStream();
         var out = ProtoSink.newInstance(bytes);
-        if (takenReward) out.writeBool(4, true);
-        if (stageId > 0) out.writeUInt32(13, stageId);
+        if (stageId > 0) out.writeUInt32(1, stageId);
+        if (takenReward) out.writeBool(13, true);
         return bytes.toByteArray();
     }
 
     private static byte[] encodeTrialAvatarEntry(int avatarId, int enhancedId) throws IOException {
+        // 4.8.51 PAALDKHKOLE: 3=enhanced_id, 15=avatar_id
         var bytes = new ByteArrayOutputStream();
         var out = ProtoSink.newInstance(bytes);
-        if (avatarId > 0) out.writeUInt32(2, avatarId);
-        if (enhancedId > 0) out.writeUInt32(7, enhancedId);
+        if (enhancedId > 0) out.writeUInt32(3, enhancedId);
+        if (avatarId > 0) out.writeUInt32(15, avatarId);
         return bytes.toByteArray();
     }
 

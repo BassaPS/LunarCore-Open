@@ -8,8 +8,8 @@ option java_multiple_files = false;
 import "BlackInfoOuterClass.proto";
 
 message PlayerGetTokenScRsp {
-  optional uint32 uid = 1;
-  optional uint32 retcode = 5;
-  optional .BlackInfo black_info = 8;
-  optional uint64 secret_key_seed = 14;
+  optional uint32 uid = 8;
+  optional uint32 retcode = 12;
+  optional .BlackInfo black_info = 1;
+  optional uint64 secret_key_seed = 13;
 }

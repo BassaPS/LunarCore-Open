@@ -8,8 +8,8 @@ option java_multiple_files = false;
 import "ItemListOuterClass.proto";
 
 message ComposeItemScRsp {
-  optional uint32 compose_id = 2;
-  optional uint32 count = 10;
-  optional uint32 retcode = 11;
-  optional .ItemList return_item_list = 13;
+  optional uint32 compose_id = 12;
+  optional uint32 count = 8;
+  optional uint32 retcode = 4;
+  optional .ItemList return_item_list = 11;
 }

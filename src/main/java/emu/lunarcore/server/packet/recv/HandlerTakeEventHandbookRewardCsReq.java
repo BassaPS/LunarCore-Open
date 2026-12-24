@@ -5,7 +5,7 @@ import emu.lunarcore.game.rogue.RogueSystemsService;
 import emu.lunarcore.server.game.GameSession;
 import emu.lunarcore.server.packet.*;
 
-@Opcodes(5664)
+@Opcodes(CmdId.NONE)
 public final class HandlerTakeEventHandbookRewardCsReq extends PacketHandler {
     @Override public void handle(GameSession session, byte[] data) throws Exception {
         var ids = NativeRogueSystems4752.decodeRepeatedUint32(data, 13); byte[] out = RogueSystemsService.takeEventHandbookReward(session.getPlayer(), ids);

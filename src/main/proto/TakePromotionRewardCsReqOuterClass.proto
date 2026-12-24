@@ -6,6 +6,6 @@ option java_outer_classname = "TakePromotionRewardCsReqOuterClass";
 option java_multiple_files = false;
 
 message TakePromotionRewardCsReq {
-  optional uint32 base_avatar_id = 2;
-  optional uint32 promotion = 3;
+  optional uint32 base_avatar_id = 5;
+  optional uint32 promotion = 11;
 }

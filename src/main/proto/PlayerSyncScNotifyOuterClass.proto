@@ -15,14 +15,14 @@ import "PlayerOutfitInfoOuterClass.proto";
 import "RelicOuterClass.proto";
 
 message PlayerSyncScNotify {
-  repeated .Relic relic_list = 2;
-  optional .MissionSync mission_sync = 6;
-  optional .AvatarSync avatar_sync = 7;
-  repeated uint32 del_equipment_list = 8 [packed = true];
-  optional .PlayerBasicInfo basic_info = 9;
-  repeated .Equipment equipment_list = 12;
-  repeated .Material material_list = 13;
-  repeated uint32 del_relic_list = 15 [packed = true];
-  optional .PlayerOutfitInfo player_outfit_data = 1330;
-  optional .BoardDataSync board_data_sync = 1880;
+  repeated .Relic relic_list = 3;
+  optional .MissionSync mission_sync = 4;
+  optional .AvatarSync avatar_sync = 13;
+  repeated uint32 del_equipment_list = 12 [packed = true];
+  optional .PlayerBasicInfo basic_info = 15;
+  repeated .Equipment equipment_list = 5;
+  repeated .Material material_list = 11;
+  repeated uint32 del_relic_list = 10 [packed = true];
+  optional .PlayerOutfitInfo player_outfit_data = 1538;
+  optional .BoardDataSync board_data_sync = 158;
 }

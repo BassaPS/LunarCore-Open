@@ -6,6 +6,6 @@ option java_outer_classname = "ChangePropTimelineInfoScRspOuterClass";
 option java_multiple_files = false;
 
 message ChangePropTimelineInfoScRsp {
-  optional uint32 retcode = 3;
-  optional uint32 prop_entity_id = 6;
+  optional uint32 retcode = 12;
+  optional uint32 prop_entity_id = 5;
 }

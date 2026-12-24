@@ -8,8 +8,8 @@ option java_multiple_files = false;
 import "SceneMonsterExtraInfoOuterClass.proto";
 
 message SceneMonster {
-  optional uint32 cur_hp = 3;
+  optional uint32 cur_hp = 9;
   optional uint32 max_hp = 8;
-  optional .SceneMonsterExtraInfo extra_info = 10;
-  optional uint32 monster_id = 14;
+  optional .SceneMonsterExtraInfo extra_info = 12;
+  optional uint32 monster_id = 1;
 }

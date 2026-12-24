@@ -20,7 +20,7 @@ public final class DelMailCsReqOuterClass {
     private static final long serialVersionUID = 0L;
 
     /**
-     * <code>repeated uint32 id_list = 13 [packed = true];</code>
+     * <code>repeated uint32 id_list = 5 [packed = true];</code>
      */
     private final RepeatedInt idList = RepeatedInt.newEmptyInstance();
 
@@ -35,7 +35,7 @@ public final class DelMailCsReqOuterClass {
     }
 
     /**
-     * <code>repeated uint32 id_list = 13 [packed = true];</code>
+     * <code>repeated uint32 id_list = 5 [packed = true];</code>
      * @return whether the idList field is set
      */
     public boolean hasIdList() {
@@ -43,7 +43,7 @@ public final class DelMailCsReqOuterClass {
     }
 
     /**
-     * <code>repeated uint32 id_list = 13 [packed = true];</code>
+     * <code>repeated uint32 id_list = 5 [packed = true];</code>
      * @return this
      */
     public DelMailCsReq clearIdList() {
@@ -53,7 +53,7 @@ public final class DelMailCsReqOuterClass {
     }
 
     /**
-     * <code>repeated uint32 id_list = 13 [packed = true];</code>
+     * <code>repeated uint32 id_list = 5 [packed = true];</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -67,7 +67,7 @@ public final class DelMailCsReqOuterClass {
     }
 
     /**
-     * <code>repeated uint32 id_list = 13 [packed = true];</code>
+     * <code>repeated uint32 id_list = 5 [packed = true];</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -81,7 +81,7 @@ public final class DelMailCsReqOuterClass {
     }
 
     /**
-     * <code>repeated uint32 id_list = 13 [packed = true];</code>
+     * <code>repeated uint32 id_list = 5 [packed = true];</code>
      * @param value the idList to add
      * @return this
      */
@@ -92,7 +92,7 @@ public final class DelMailCsReqOuterClass {
     }
 
     /**
-     * <code>repeated uint32 id_list = 13 [packed = true];</code>
+     * <code>repeated uint32 id_list = 5 [packed = true];</code>
      * @param values the idList to add
      * @return this
      */
@@ -162,7 +162,7 @@ public final class DelMailCsReqOuterClass {
     @Override
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeRawByte((byte) 106);
+        output.writeRawByte((byte) 42);
         output.writePackedUInt32NoTag(idList);
       }
     }
@@ -184,7 +184,7 @@ public final class DelMailCsReqOuterClass {
       int tag = input.readTag();
       while (true) {
         switch (tag) {
-          case 106: {
+          case 42: {
             // idList [packed=true]
             input.readPackedUInt32(idList, tag);
             bitField0_ |= 0x00000001;
@@ -203,7 +203,7 @@ public final class DelMailCsReqOuterClass {
             tag = input.readTag();
             break;
           }
-          case 104: {
+          case 40: {
             // idList [packed=false]
             tag = input.readRepeatedUInt32(idList, tag);
             bitField0_ |= 0x00000001;

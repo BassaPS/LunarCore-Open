@@ -6,8 +6,8 @@ option java_outer_classname = "DoGachaCsReqOuterClass";
 option java_multiple_files = false;
 
 message DoGachaCsReq {
-  optional uint32 simulate_magic = 2;
-  optional uint32 gacha_random = 6;
-  optional uint32 gacha_num = 7;
-  optional uint32 gacha_id = 13;
+  optional uint32 simulate_magic = 4;
+  optional uint32 gacha_random = 11;
+  optional uint32 gacha_num = 13;
+  optional uint32 gacha_id = 15;
 }

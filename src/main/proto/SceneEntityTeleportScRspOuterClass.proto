@@ -8,7 +8,7 @@ option java_multiple_files = false;
 import "EntityMotionOuterClass.proto";
 
 message SceneEntityTeleportScRsp {
-  optional uint32 client_pos_version = 2;
-  optional .EntityMotion entity_motion = 3;
-  optional uint32 retcode = 4;
+  optional uint32 client_pos_version = 5;
+  optional .EntityMotion entity_motion = 12;
+  optional uint32 retcode = 10;
 }

@@ -22,27 +22,27 @@ public final class MapInfoGroupOuterClass {
     private static final long serialVersionUID = 0L;
 
     /**
-     * <code>optional int64 modify_time = 8;</code>
+     * <code>optional int64 modify_time = 2;</code>
      */
     private long modifyTime;
 
     /**
-     * <code>optional uint32 group_id = 7;</code>
+     * <code>optional uint32 group_id = 1;</code>
      */
     private int groupId;
 
     /**
-     * <code>optional bool is_need_refresh = 15;</code>
+     * <code>optional bool is_need_refresh = 3;</code>
      */
     private boolean isNeedRefresh;
 
     /**
-     * <code>repeated uint32 destory_monster_config_id_list = 14 [packed = true];</code>
+     * <code>repeated uint32 destory_monster_config_id_list = 6 [packed = true];</code>
      */
     private final RepeatedInt destoryMonsterConfigIdList = RepeatedInt.newEmptyInstance();
 
     /**
-     * <code>repeated .MapInfoGroup.PropertyMapEntry property_map = 2;</code>
+     * <code>repeated .MapInfoGroup.PropertyMapEntry property_map = 9;</code>
      */
     private final RepeatedMessage<PropertyMapEntry> propertyMap = RepeatedMessage.newEmptyInstance(PropertyMapEntry.getFactory());
 
@@ -57,7 +57,7 @@ public final class MapInfoGroupOuterClass {
     }
 
     /**
-     * <code>optional int64 modify_time = 8;</code>
+     * <code>optional int64 modify_time = 2;</code>
      * @return whether the modifyTime field is set
      */
     public boolean hasModifyTime() {
@@ -65,7 +65,7 @@ public final class MapInfoGroupOuterClass {
     }
 
     /**
-     * <code>optional int64 modify_time = 8;</code>
+     * <code>optional int64 modify_time = 2;</code>
      * @return this
      */
     public MapInfoGroup clearModifyTime() {
@@ -75,7 +75,7 @@ public final class MapInfoGroupOuterClass {
     }
 
     /**
-     * <code>optional int64 modify_time = 8;</code>
+     * <code>optional int64 modify_time = 2;</code>
      * @return the modifyTime
      */
     public long getModifyTime() {
@@ -83,7 +83,7 @@ public final class MapInfoGroupOuterClass {
     }
 
     /**
-     * <code>optional int64 modify_time = 8;</code>
+     * <code>optional int64 modify_time = 2;</code>
      * @param value the modifyTime to set
      * @return this
      */
@@ -94,7 +94,7 @@ public final class MapInfoGroupOuterClass {
     }
 
     /**
-     * <code>optional uint32 group_id = 7;</code>
+     * <code>optional uint32 group_id = 1;</code>
      * @return whether the groupId field is set
      */
     public boolean hasGroupId() {
@@ -102,7 +102,7 @@ public final class MapInfoGroupOuterClass {
     }
 
     /**
-     * <code>optional uint32 group_id = 7;</code>
+     * <code>optional uint32 group_id = 1;</code>
      * @return this
      */
     public MapInfoGroup clearGroupId() {
@@ -112,7 +112,7 @@ public final class MapInfoGroupOuterClass {
     }
 
     /**
-     * <code>optional uint32 group_id = 7;</code>
+     * <code>optional uint32 group_id = 1;</code>
      * @return the groupId
      */
     public int getGroupId() {
@@ -120,7 +120,7 @@ public final class MapInfoGroupOuterClass {
     }
 
     /**
-     * <code>optional uint32 group_id = 7;</code>
+     * <code>optional uint32 group_id = 1;</code>
      * @param value the groupId to set
      * @return this
      */
@@ -131,7 +131,7 @@ public final class MapInfoGroupOuterClass {
     }
 
     /**
-     * <code>optional bool is_need_refresh = 15;</code>
+     * <code>optional bool is_need_refresh = 3;</code>
      * @return whether the isNeedRefresh field is set
      */
     public boolean hasIsNeedRefresh() {
@@ -139,7 +139,7 @@ public final class MapInfoGroupOuterClass {
     }
 
     /**
-     * <code>optional bool is_need_refresh = 15;</code>
+     * <code>optional bool is_need_refresh = 3;</code>
      * @return this
      */
     public MapInfoGroup clearIsNeedRefresh() {
@@ -149,7 +149,7 @@ public final class MapInfoGroupOuterClass {
     }
 
     /**
-     * <code>optional bool is_need_refresh = 15;</code>
+     * <code>optional bool is_need_refresh = 3;</code>
      * @return the isNeedRefresh
      */
     public boolean getIsNeedRefresh() {
@@ -157,7 +157,7 @@ public final class MapInfoGroupOuterClass {
     }
 
     /**
-     * <code>optional bool is_need_refresh = 15;</code>
+     * <code>optional bool is_need_refresh = 3;</code>
      * @param value the isNeedRefresh to set
      * @return this
      */
@@ -168,7 +168,7 @@ public final class MapInfoGroupOuterClass {
     }
 
     /**
-     * <code>repeated uint32 destory_monster_config_id_list = 14 [packed = true];</code>
+     * <code>repeated uint32 destory_monster_config_id_list = 6 [packed = true];</code>
      * @return whether the destoryMonsterConfigIdList field is set
      */
     public boolean hasDestoryMonsterConfigIdList() {
@@ -176,7 +176,7 @@ public final class MapInfoGroupOuterClass {
     }
 
     /**
-     * <code>repeated uint32 destory_monster_config_id_list = 14 [packed = true];</code>
+     * <code>repeated uint32 destory_monster_config_id_list = 6 [packed = true];</code>
      * @return this
      */
     public MapInfoGroup clearDestoryMonsterConfigIdList() {
@@ -186,7 +186,7 @@ public final class MapInfoGroupOuterClass {
     }
 
     /**
-     * <code>repeated uint32 destory_monster_config_id_list = 14 [packed = true];</code>
+     * <code>repeated uint32 destory_monster_config_id_list = 6 [packed = true];</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -200,7 +200,7 @@ public final class MapInfoGroupOuterClass {
     }
 
     /**
-     * <code>repeated uint32 destory_monster_config_id_list = 14 [packed = true];</code>
+     * <code>repeated uint32 destory_monster_config_id_list = 6 [packed = true];</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -214,7 +214,7 @@ public final class MapInfoGroupOuterClass {
     }
 
     /**
-     * <code>repeated uint32 destory_monster_config_id_list = 14 [packed = true];</code>
+     * <code>repeated uint32 destory_monster_config_id_list = 6 [packed = true];</code>
      * @param value the destoryMonsterConfigIdList to add
      * @return this
      */
@@ -225,7 +225,7 @@ public final class MapInfoGroupOuterClass {
     }
 
     /**
-     * <code>repeated uint32 destory_monster_config_id_list = 14 [packed = true];</code>
+     * <code>repeated uint32 destory_monster_config_id_list = 6 [packed = true];</code>
      * @param values the destoryMonsterConfigIdList to add
      * @return this
      */
@@ -236,7 +236,7 @@ public final class MapInfoGroupOuterClass {
     }
 
     /**
-     * <code>repeated .MapInfoGroup.PropertyMapEntry property_map = 2;</code>
+     * <code>repeated .MapInfoGroup.PropertyMapEntry property_map = 9;</code>
      * @return whether the propertyMap field is set
      */
     public boolean hasPropertyMap() {
@@ -244,7 +244,7 @@ public final class MapInfoGroupOuterClass {
     }
 
     /**
-     * <code>repeated .MapInfoGroup.PropertyMapEntry property_map = 2;</code>
+     * <code>repeated .MapInfoGroup.PropertyMapEntry property_map = 9;</code>
      * @return this
      */
     public MapInfoGroup clearPropertyMap() {
@@ -254,7 +254,7 @@ public final class MapInfoGroupOuterClass {
     }
 
     /**
-     * <code>repeated .MapInfoGroup.PropertyMapEntry property_map = 2;</code>
+     * <code>repeated .MapInfoGroup.PropertyMapEntry property_map = 9;</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -268,7 +268,7 @@ public final class MapInfoGroupOuterClass {
     }
 
     /**
-     * <code>repeated .MapInfoGroup.PropertyMapEntry property_map = 2;</code>
+     * <code>repeated .MapInfoGroup.PropertyMapEntry property_map = 9;</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -282,7 +282,7 @@ public final class MapInfoGroupOuterClass {
     }
 
     /**
-     * <code>repeated .MapInfoGroup.PropertyMapEntry property_map = 2;</code>
+     * <code>repeated .MapInfoGroup.PropertyMapEntry property_map = 9;</code>
      * @param value the propertyMap to add
      * @return this
      */
@@ -293,7 +293,7 @@ public final class MapInfoGroupOuterClass {
     }
 
     /**
-     * <code>repeated .MapInfoGroup.PropertyMapEntry property_map = 2;</code>
+     * <code>repeated .MapInfoGroup.PropertyMapEntry property_map = 9;</code>
      * @param values the propertyMap to add
      * @return this
      */
@@ -388,24 +388,24 @@ public final class MapInfoGroupOuterClass {
     @Override
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeRawByte((byte) 64);
+        output.writeRawByte((byte) 16);
         output.writeInt64NoTag(modifyTime);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        output.writeRawByte((byte) 56);
+        output.writeRawByte((byte) 8);
         output.writeUInt32NoTag(groupId);
       }
       if ((bitField0_ & 0x00000004) != 0) {
-        output.writeRawByte((byte) 120);
+        output.writeRawByte((byte) 24);
         output.writeBoolNoTag(isNeedRefresh);
       }
       if ((bitField0_ & 0x00000008) != 0) {
-        output.writeRawByte((byte) 114);
+        output.writeRawByte((byte) 50);
         output.writePackedUInt32NoTag(destoryMonsterConfigIdList);
       }
       if ((bitField0_ & 0x00000010) != 0) {
         for (int i = 0; i < propertyMap.length(); i++) {
-          output.writeRawByte((byte) 18);
+          output.writeRawByte((byte) 74);
           output.writeMessageNoTag(propertyMap.get(i));
         }
       }
@@ -440,43 +440,43 @@ public final class MapInfoGroupOuterClass {
       int tag = input.readTag();
       while (true) {
         switch (tag) {
-          case 64: {
+          case 16: {
             // modifyTime
             modifyTime = input.readInt64();
             bitField0_ |= 0x00000001;
             tag = input.readTag();
-            if (tag != 56) {
+            if (tag != 8) {
               break;
             }
           }
-          case 56: {
+          case 8: {
             // groupId
             groupId = input.readUInt32();
             bitField0_ |= 0x00000002;
             tag = input.readTag();
-            if (tag != 120) {
+            if (tag != 24) {
               break;
             }
           }
-          case 120: {
+          case 24: {
             // isNeedRefresh
             isNeedRefresh = input.readBool();
             bitField0_ |= 0x00000004;
             tag = input.readTag();
-            if (tag != 114) {
+            if (tag != 50) {
               break;
             }
           }
-          case 114: {
+          case 50: {
             // destoryMonsterConfigIdList [packed=true]
             input.readPackedUInt32(destoryMonsterConfigIdList, tag);
             bitField0_ |= 0x00000008;
             tag = input.readTag();
-            if (tag != 18) {
+            if (tag != 74) {
               break;
             }
           }
-          case 18: {
+          case 74: {
             // propertyMap
             tag = input.readRepeatedMessage(propertyMap, tag);
             bitField0_ |= 0x00000010;
@@ -494,7 +494,7 @@ public final class MapInfoGroupOuterClass {
             tag = input.readTag();
             break;
           }
-          case 112: {
+          case 48: {
             // destoryMonsterConfigIdList [packed=false]
             tag = input.readRepeatedUInt32(destoryMonsterConfigIdList, tag);
             bitField0_ |= 0x00000008;

@@ -8,7 +8,7 @@ option java_multiple_files = false;
 import "ItemCostListOuterClass.proto";
 
 message ComposeItemCsReq {
-  optional uint32 count = 9;
-  optional uint32 compose_id = 11;
-  optional .ItemCostList compose_item_list = 12;
+  optional uint32 count = 15;
+  optional uint32 compose_id = 7;
+  optional .ItemCostList compose_item_list = 1;
 }

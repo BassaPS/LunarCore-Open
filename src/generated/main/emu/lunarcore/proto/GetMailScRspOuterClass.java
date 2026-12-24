@@ -20,32 +20,32 @@ public final class GetMailScRspOuterClass {
     private static final long serialVersionUID = 0L;
 
     /**
-     * <code>optional uint32 start = 1;</code>
-     */
-    private int start;
-
-    /**
-     * <code>optional uint32 total_num = 3;</code>
-     */
-    private int totalNum;
-
-    /**
-     * <code>optional uint32 retcode = 10;</code>
+     * <code>optional uint32 retcode = 5;</code>
      */
     private int retcode;
 
     /**
-     * <code>optional bool is_end = 4;</code>
+     * <code>optional uint32 start = 12;</code>
+     */
+    private int start;
+
+    /**
+     * <code>optional uint32 total_num = 15;</code>
+     */
+    private int totalNum;
+
+    /**
+     * <code>optional bool is_end = 7;</code>
      */
     private boolean isEnd;
 
     /**
-     * <code>repeated .ClientMail notice_mail_list = 8;</code>
+     * <code>repeated .ClientMail notice_mail_list = 2;</code>
      */
     private final RepeatedMessage<ClientMailOuterClass.ClientMail> noticeMailList = RepeatedMessage.newEmptyInstance(ClientMailOuterClass.ClientMail.getFactory());
 
     /**
-     * <code>repeated .ClientMail mail_list = 12;</code>
+     * <code>repeated .ClientMail mail_list = 14;</code>
      */
     private final RepeatedMessage<ClientMailOuterClass.ClientMail> mailList = RepeatedMessage.newEmptyInstance(ClientMailOuterClass.ClientMail.getFactory());
 
@@ -60,99 +60,25 @@ public final class GetMailScRspOuterClass {
     }
 
     /**
-     * <code>optional uint32 start = 1;</code>
-     * @return whether the start field is set
+     * <code>optional uint32 retcode = 5;</code>
+     * @return whether the retcode field is set
      */
-    public boolean hasStart() {
+    public boolean hasRetcode() {
       return (bitField0_ & 0x00000001) != 0;
     }
 
     /**
-     * <code>optional uint32 start = 1;</code>
-     * @return this
-     */
-    public GetMailScRsp clearStart() {
-      bitField0_ &= ~0x00000001;
-      start = 0;
-      return this;
-    }
-
-    /**
-     * <code>optional uint32 start = 1;</code>
-     * @return the start
-     */
-    public int getStart() {
-      return start;
-    }
-
-    /**
-     * <code>optional uint32 start = 1;</code>
-     * @param value the start to set
-     * @return this
-     */
-    public GetMailScRsp setStart(final int value) {
-      bitField0_ |= 0x00000001;
-      start = value;
-      return this;
-    }
-
-    /**
-     * <code>optional uint32 total_num = 3;</code>
-     * @return whether the totalNum field is set
-     */
-    public boolean hasTotalNum() {
-      return (bitField0_ & 0x00000002) != 0;
-    }
-
-    /**
-     * <code>optional uint32 total_num = 3;</code>
-     * @return this
-     */
-    public GetMailScRsp clearTotalNum() {
-      bitField0_ &= ~0x00000002;
-      totalNum = 0;
-      return this;
-    }
-
-    /**
-     * <code>optional uint32 total_num = 3;</code>
-     * @return the totalNum
-     */
-    public int getTotalNum() {
-      return totalNum;
-    }
-
-    /**
-     * <code>optional uint32 total_num = 3;</code>
-     * @param value the totalNum to set
-     * @return this
-     */
-    public GetMailScRsp setTotalNum(final int value) {
-      bitField0_ |= 0x00000002;
-      totalNum = value;
-      return this;
-    }
-
-    /**
-     * <code>optional uint32 retcode = 10;</code>
-     * @return whether the retcode field is set
-     */
-    public boolean hasRetcode() {
-      return (bitField0_ & 0x00000004) != 0;
-    }
-
-    /**
-     * <code>optional uint32 retcode = 10;</code>
+     * <code>optional uint32 retcode = 5;</code>
      * @return this
      */
     public GetMailScRsp clearRetcode() {
-      bitField0_ &= ~0x00000004;
+      bitField0_ &= ~0x00000001;
       retcode = 0;
       return this;
     }
 
     /**
-     * <code>optional uint32 retcode = 10;</code>
+     * <code>optional uint32 retcode = 5;</code>
      * @return the retcode
      */
     public int getRetcode() {
@@ -160,18 +86,92 @@ public final class GetMailScRspOuterClass {
     }
 
     /**
-     * <code>optional uint32 retcode = 10;</code>
+     * <code>optional uint32 retcode = 5;</code>
      * @param value the retcode to set
      * @return this
      */
     public GetMailScRsp setRetcode(final int value) {
-      bitField0_ |= 0x00000004;
+      bitField0_ |= 0x00000001;
       retcode = value;
       return this;
     }
 
     /**
-     * <code>optional bool is_end = 4;</code>
+     * <code>optional uint32 start = 12;</code>
+     * @return whether the start field is set
+     */
+    public boolean hasStart() {
+      return (bitField0_ & 0x00000002) != 0;
+    }
+
+    /**
+     * <code>optional uint32 start = 12;</code>
+     * @return this
+     */
+    public GetMailScRsp clearStart() {
+      bitField0_ &= ~0x00000002;
+      start = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 start = 12;</code>
+     * @return the start
+     */
+    public int getStart() {
+      return start;
+    }
+
+    /**
+     * <code>optional uint32 start = 12;</code>
+     * @param value the start to set
+     * @return this
+     */
+    public GetMailScRsp setStart(final int value) {
+      bitField0_ |= 0x00000002;
+      start = value;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 total_num = 15;</code>
+     * @return whether the totalNum field is set
+     */
+    public boolean hasTotalNum() {
+      return (bitField0_ & 0x00000004) != 0;
+    }
+
+    /**
+     * <code>optional uint32 total_num = 15;</code>
+     * @return this
+     */
+    public GetMailScRsp clearTotalNum() {
+      bitField0_ &= ~0x00000004;
+      totalNum = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 total_num = 15;</code>
+     * @return the totalNum
+     */
+    public int getTotalNum() {
+      return totalNum;
+    }
+
+    /**
+     * <code>optional uint32 total_num = 15;</code>
+     * @param value the totalNum to set
+     * @return this
+     */
+    public GetMailScRsp setTotalNum(final int value) {
+      bitField0_ |= 0x00000004;
+      totalNum = value;
+      return this;
+    }
+
+    /**
+     * <code>optional bool is_end = 7;</code>
      * @return whether the isEnd field is set
      */
     public boolean hasIsEnd() {
@@ -179,7 +179,7 @@ public final class GetMailScRspOuterClass {
     }
 
     /**
-     * <code>optional bool is_end = 4;</code>
+     * <code>optional bool is_end = 7;</code>
      * @return this
      */
     public GetMailScRsp clearIsEnd() {
@@ -189,7 +189,7 @@ public final class GetMailScRspOuterClass {
     }
 
     /**
-     * <code>optional bool is_end = 4;</code>
+     * <code>optional bool is_end = 7;</code>
      * @return the isEnd
      */
     public boolean getIsEnd() {
@@ -197,7 +197,7 @@ public final class GetMailScRspOuterClass {
     }
 
     /**
-     * <code>optional bool is_end = 4;</code>
+     * <code>optional bool is_end = 7;</code>
      * @param value the isEnd to set
      * @return this
      */
@@ -208,7 +208,7 @@ public final class GetMailScRspOuterClass {
     }
 
     /**
-     * <code>repeated .ClientMail notice_mail_list = 8;</code>
+     * <code>repeated .ClientMail notice_mail_list = 2;</code>
      * @return whether the noticeMailList field is set
      */
     public boolean hasNoticeMailList() {
@@ -216,7 +216,7 @@ public final class GetMailScRspOuterClass {
     }
 
     /**
-     * <code>repeated .ClientMail notice_mail_list = 8;</code>
+     * <code>repeated .ClientMail notice_mail_list = 2;</code>
      * @return this
      */
     public GetMailScRsp clearNoticeMailList() {
@@ -226,7 +226,7 @@ public final class GetMailScRspOuterClass {
     }
 
     /**
-     * <code>repeated .ClientMail notice_mail_list = 8;</code>
+     * <code>repeated .ClientMail notice_mail_list = 2;</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -240,7 +240,7 @@ public final class GetMailScRspOuterClass {
     }
 
     /**
-     * <code>repeated .ClientMail notice_mail_list = 8;</code>
+     * <code>repeated .ClientMail notice_mail_list = 2;</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -254,7 +254,7 @@ public final class GetMailScRspOuterClass {
     }
 
     /**
-     * <code>repeated .ClientMail notice_mail_list = 8;</code>
+     * <code>repeated .ClientMail notice_mail_list = 2;</code>
      * @param value the noticeMailList to add
      * @return this
      */
@@ -265,7 +265,7 @@ public final class GetMailScRspOuterClass {
     }
 
     /**
-     * <code>repeated .ClientMail notice_mail_list = 8;</code>
+     * <code>repeated .ClientMail notice_mail_list = 2;</code>
      * @param values the noticeMailList to add
      * @return this
      */
@@ -276,7 +276,7 @@ public final class GetMailScRspOuterClass {
     }
 
     /**
-     * <code>repeated .ClientMail mail_list = 12;</code>
+     * <code>repeated .ClientMail mail_list = 14;</code>
      * @return whether the mailList field is set
      */
     public boolean hasMailList() {
@@ -284,7 +284,7 @@ public final class GetMailScRspOuterClass {
     }
 
     /**
-     * <code>repeated .ClientMail mail_list = 12;</code>
+     * <code>repeated .ClientMail mail_list = 14;</code>
      * @return this
      */
     public GetMailScRsp clearMailList() {
@@ -294,7 +294,7 @@ public final class GetMailScRspOuterClass {
     }
 
     /**
-     * <code>repeated .ClientMail mail_list = 12;</code>
+     * <code>repeated .ClientMail mail_list = 14;</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -308,7 +308,7 @@ public final class GetMailScRspOuterClass {
     }
 
     /**
-     * <code>repeated .ClientMail mail_list = 12;</code>
+     * <code>repeated .ClientMail mail_list = 14;</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -322,7 +322,7 @@ public final class GetMailScRspOuterClass {
     }
 
     /**
-     * <code>repeated .ClientMail mail_list = 12;</code>
+     * <code>repeated .ClientMail mail_list = 14;</code>
      * @param value the mailList to add
      * @return this
      */
@@ -333,7 +333,7 @@ public final class GetMailScRspOuterClass {
     }
 
     /**
-     * <code>repeated .ClientMail mail_list = 12;</code>
+     * <code>repeated .ClientMail mail_list = 14;</code>
      * @param values the mailList to add
      * @return this
      */
@@ -348,9 +348,9 @@ public final class GetMailScRspOuterClass {
       cachedSize = other.cachedSize;
       if ((bitField0_ | other.bitField0_) != 0) {
         bitField0_ = other.bitField0_;
+        retcode = other.retcode;
         start = other.start;
         totalNum = other.totalNum;
-        retcode = other.retcode;
         isEnd = other.isEnd;
         noticeMailList.copyFrom(other.noticeMailList);
         mailList.copyFrom(other.mailList);
@@ -364,14 +364,14 @@ public final class GetMailScRspOuterClass {
         return this;
       }
       cachedSize = -1;
+      if (other.hasRetcode()) {
+        setRetcode(other.retcode);
+      }
       if (other.hasStart()) {
         setStart(other.start);
       }
       if (other.hasTotalNum()) {
         setTotalNum(other.totalNum);
-      }
-      if (other.hasRetcode()) {
-        setRetcode(other.retcode);
       }
       if (other.hasIsEnd()) {
         setIsEnd(other.isEnd);
@@ -392,9 +392,9 @@ public final class GetMailScRspOuterClass {
       }
       cachedSize = -1;
       bitField0_ = 0;
+      retcode = 0;
       start = 0;
       totalNum = 0;
-      retcode = 0;
       isEnd = false;
       noticeMailList.clear();
       mailList.clear();
@@ -423,9 +423,9 @@ public final class GetMailScRspOuterClass {
       }
       GetMailScRsp other = (GetMailScRsp) o;
       return bitField0_ == other.bitField0_
+        && (!hasRetcode() || retcode == other.retcode)
         && (!hasStart() || start == other.start)
         && (!hasTotalNum() || totalNum == other.totalNum)
-        && (!hasRetcode() || retcode == other.retcode)
         && (!hasIsEnd() || isEnd == other.isEnd)
         && (!hasNoticeMailList() || noticeMailList.equals(other.noticeMailList))
         && (!hasMailList() || mailList.equals(other.mailList));
@@ -434,30 +434,30 @@ public final class GetMailScRspOuterClass {
     @Override
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeRawByte((byte) 8);
-        output.writeUInt32NoTag(start);
-      }
-      if ((bitField0_ & 0x00000002) != 0) {
-        output.writeRawByte((byte) 24);
-        output.writeUInt32NoTag(totalNum);
-      }
-      if ((bitField0_ & 0x00000004) != 0) {
-        output.writeRawByte((byte) 80);
+        output.writeRawByte((byte) 40);
         output.writeUInt32NoTag(retcode);
       }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeRawByte((byte) 96);
+        output.writeUInt32NoTag(start);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        output.writeRawByte((byte) 120);
+        output.writeUInt32NoTag(totalNum);
+      }
       if ((bitField0_ & 0x00000008) != 0) {
-        output.writeRawByte((byte) 32);
+        output.writeRawByte((byte) 56);
         output.writeBoolNoTag(isEnd);
       }
       if ((bitField0_ & 0x00000010) != 0) {
         for (int i = 0; i < noticeMailList.length(); i++) {
-          output.writeRawByte((byte) 66);
+          output.writeRawByte((byte) 18);
           output.writeMessageNoTag(noticeMailList.get(i));
         }
       }
       if ((bitField0_ & 0x00000020) != 0) {
         for (int i = 0; i < mailList.length(); i++) {
-          output.writeRawByte((byte) 98);
+          output.writeRawByte((byte) 114);
           output.writeMessageNoTag(mailList.get(i));
         }
       }
@@ -467,13 +467,13 @@ public final class GetMailScRspOuterClass {
     protected int computeSerializedSize() {
       int size = 0;
       if ((bitField0_ & 0x00000001) != 0) {
-        size += 1 + ProtoSink.computeUInt32SizeNoTag(start);
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(retcode);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        size += 1 + ProtoSink.computeUInt32SizeNoTag(totalNum);
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(start);
       }
       if ((bitField0_ & 0x00000004) != 0) {
-        size += 1 + ProtoSink.computeUInt32SizeNoTag(retcode);
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(totalNum);
       }
       if ((bitField0_ & 0x00000008) != 0) {
         size += 2;
@@ -494,51 +494,51 @@ public final class GetMailScRspOuterClass {
       int tag = input.readTag();
       while (true) {
         switch (tag) {
-          case 8: {
-            // start
-            start = input.readUInt32();
-            bitField0_ |= 0x00000001;
-            tag = input.readTag();
-            if (tag != 24) {
-              break;
-            }
-          }
-          case 24: {
-            // totalNum
-            totalNum = input.readUInt32();
-            bitField0_ |= 0x00000002;
-            tag = input.readTag();
-            if (tag != 80) {
-              break;
-            }
-          }
-          case 80: {
+          case 40: {
             // retcode
             retcode = input.readUInt32();
-            bitField0_ |= 0x00000004;
+            bitField0_ |= 0x00000001;
             tag = input.readTag();
-            if (tag != 32) {
+            if (tag != 96) {
               break;
             }
           }
-          case 32: {
+          case 96: {
+            // start
+            start = input.readUInt32();
+            bitField0_ |= 0x00000002;
+            tag = input.readTag();
+            if (tag != 120) {
+              break;
+            }
+          }
+          case 120: {
+            // totalNum
+            totalNum = input.readUInt32();
+            bitField0_ |= 0x00000004;
+            tag = input.readTag();
+            if (tag != 56) {
+              break;
+            }
+          }
+          case 56: {
             // isEnd
             isEnd = input.readBool();
             bitField0_ |= 0x00000008;
             tag = input.readTag();
-            if (tag != 66) {
+            if (tag != 18) {
               break;
             }
           }
-          case 66: {
+          case 18: {
             // noticeMailList
             tag = input.readRepeatedMessage(noticeMailList, tag);
             bitField0_ |= 0x00000010;
-            if (tag != 98) {
+            if (tag != 114) {
               break;
             }
           }
-          case 98: {
+          case 114: {
             // mailList
             tag = input.readRepeatedMessage(mailList, tag);
             bitField0_ |= 0x00000020;
@@ -564,13 +564,13 @@ public final class GetMailScRspOuterClass {
     public void writeTo(final JsonSink output) throws IOException {
       output.beginObject();
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeUInt32(FieldNames.start, start);
+        output.writeUInt32(FieldNames.retcode, retcode);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        output.writeUInt32(FieldNames.totalNum, totalNum);
+        output.writeUInt32(FieldNames.start, start);
       }
       if ((bitField0_ & 0x00000004) != 0) {
-        output.writeUInt32(FieldNames.retcode, retcode);
+        output.writeUInt32(FieldNames.totalNum, totalNum);
       }
       if ((bitField0_ & 0x00000008) != 0) {
         output.writeBool(FieldNames.isEnd, isEnd);
@@ -591,11 +591,22 @@ public final class GetMailScRspOuterClass {
       }
       while (!input.isAtEnd()) {
         switch (input.readFieldHash()) {
+          case 1097936398: {
+            if (input.isAtField(FieldNames.retcode)) {
+              if (!input.trySkipNullValue()) {
+                retcode = input.readUInt32();
+                bitField0_ |= 0x00000001;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
           case 109757538: {
             if (input.isAtField(FieldNames.start)) {
               if (!input.trySkipNullValue()) {
                 start = input.readUInt32();
-                bitField0_ |= 0x00000001;
+                bitField0_ |= 0x00000002;
               }
             } else {
               input.skipUnknownField();
@@ -607,17 +618,6 @@ public final class GetMailScRspOuterClass {
             if (input.isAtField(FieldNames.totalNum)) {
               if (!input.trySkipNullValue()) {
                 totalNum = input.readUInt32();
-                bitField0_ |= 0x00000002;
-              }
-            } else {
-              input.skipUnknownField();
-            }
-            break;
-          }
-          case 1097936398: {
-            if (input.isAtField(FieldNames.retcode)) {
-              if (!input.trySkipNullValue()) {
-                retcode = input.readUInt32();
                 bitField0_ |= 0x00000004;
               }
             } else {
@@ -713,11 +713,11 @@ public final class GetMailScRspOuterClass {
      * Contains name constants used for serializing JSON
      */
     static class FieldNames {
+      static final FieldName retcode = FieldName.forField("retcode");
+
       static final FieldName start = FieldName.forField("start");
 
       static final FieldName totalNum = FieldName.forField("totalNum", "total_num");
-
-      static final FieldName retcode = FieldName.forField("retcode");
 
       static final FieldName isEnd = FieldName.forField("isEnd", "is_end");
 

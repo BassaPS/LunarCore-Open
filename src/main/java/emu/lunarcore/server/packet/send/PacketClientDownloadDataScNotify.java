@@ -10,8 +10,8 @@ import emu.lunarcore.server.packet.CmdId;
 import us.hebi.quickbuf.ProtoSink;
 
 /**
- * 4.7.54 native wire format for ClientDownloadDataScNotify (CmdId 97 / NPGNDMDNPEM):
- *   NPGNDMDNPEM { LOKBAGIKJHB data = 1; }
+ * 4.8.51 native wire format for ClientDownloadDataScNotify (CmdId 82 / NPGNDMDNPEM):
+ *   NPGNDMDNPEM { LOKBAGIKJHB CLEHCIAALEB = 12; }
  *   LOKBAGIKJHB { uint32 version = 1; int64 time = 2; bytes data = 3; uint32 channel_id = 4; }
  */
 public class PacketClientDownloadDataScNotify extends BasePacket {
@@ -62,13 +62,13 @@ public class PacketClientDownloadDataScNotify extends BasePacket {
                     + payload.length;
         }
 
-        int outerSize = ProtoSink.computeUInt32SizeNoTag((1 << 3) | 2)
+        int outerSize = ProtoSink.computeUInt32SizeNoTag((12 << 3) | 2)
                 + ProtoSink.computeUInt32SizeNoTag(innerSize)
                 + innerSize;
 
         byte[] out = new byte[outerSize];
         ProtoSink sink = ProtoSink.newInstance(out, 0, out.length);
-        sink.writeUInt32NoTag((1 << 3) | 2);
+        sink.writeUInt32NoTag((12 << 3) | 2);
         sink.writeUInt32NoTag(innerSize);
         if (version != 0) {
             sink.writeUInt32NoTag(1 << 3);

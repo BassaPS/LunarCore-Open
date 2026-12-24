@@ -2,7 +2,9 @@ package emu.lunarcore.server.packet.recv;
 
 import emu.lunarcore.game.avatar.GameAvatar;
 import emu.lunarcore.game.battle.skills.MazeSkill;
+import emu.lunarcore.game.challenge.peak.ChallengePeakInstance;
 import emu.lunarcore.game.player.Player;
+import emu.lunarcore.game.scene.entity.EntityMonster;
 import emu.lunarcore.LunarCore;
 import emu.lunarcore.proto.SceneCastSkillCsReqOuterClass.SceneCastSkillCsReq;
 import emu.lunarcore.server.game.GameSession;
@@ -68,6 +70,30 @@ public class HandlerSceneCastSkillCsReq extends PacketHandler {
         LunarCore.getLogger().debug("Scene cast source={} cast={} skill={} targets={} assists={}",
                 req.getCasterId(), req.getAttackedGroupId(), req.getSkillIndex(),
                 hitTargets.size(), assistMonsters.size());
+
+        // Giant ChallengePeak beta bosses (e.g. W5_Gluttony 5035010 / W6_Opal 8034020) can have offset
+        // adventure colliders that miss melee raycasts; if the player swings normal attack within 12m,
+        // engage the living arena monster cleanly instead of softlocking battle entry.
+        if (hitTargets.isEmpty() && req.getSkillIndex() == 0
+                && player.getScene() != null
+                && player.getScene().getAvatarEntityIds().contains(req.getCasterId())
+                && player.getInstance(ChallengePeakInstance.class) != null) {
+            EntityMonster nearest = null;
+            long bestDistSq = 12_000L * 12_000L;
+            for (EntityMonster m : player.getScene().getEntities(EntityMonster.class)) {
+                if (m == null || !m.isAlive()) continue;
+                long d = player.getPos().getFast2dDist(m.getPos());
+                if (d <= bestDistSq) {
+                    bestDistSq = d;
+                    nearest = m;
+                }
+            }
+            if (nearest != null) {
+                hitTargets.add(nearest.getEntityId());
+                LunarCore.getLogger().info("[ChallengePeak] Proximity fallback engaged boss entity={} npc={} distSq={}",
+                        nearest.getEntityId(), nearest.getExcel().getId(), bestDistSq);
+            }
+        }
 
         if (!hitTargets.isEmpty()) {
 

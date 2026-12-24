@@ -8,5 +8,5 @@ option java_multiple_files = false;
 import "MissionOuterClass.proto";
 
 message MissionSync {
-  repeated .Mission mission_list = 2;
+  repeated .Mission mission_list = 12;
 }

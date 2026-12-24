@@ -6,6 +6,6 @@ option java_outer_classname = "GetUnlockTeleportScRspOuterClass";
 option java_multiple_files = false;
 
 message GetUnlockTeleportScRsp {
-  optional uint32 retcode = 9;
-  repeated uint32 unlocked_teleport_list = 15 [packed = true];
+  optional uint32 retcode = 6;
+  repeated uint32 unlocked_teleport_list = 8 [packed = true];
 }

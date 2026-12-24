@@ -20,25 +20,27 @@ public final class NativeLineup4752 {
         int index = 0, extra = 0, leader = 0;
         boolean virtual = false;
         List<Slot> slots = new ArrayList<>(4);
+        // 4.8.51 ReplaceLineupCsReq (711): extra=1, leader=6, index=9, virtual=12, slots=15
         for (int tag; (tag = input.readTag()) != 0;) {
             switch (tag) {
-                case 24 -> leader = input.readUInt32();
-                case 72 -> index = input.readUInt32();
-                case 80 -> extra = input.readEnum();
-                case 104 -> virtual = input.readBool();
-                case 58 -> {
+                case (1 << 3) -> extra = input.readEnum();
+                case (6 << 3) -> leader = input.readUInt32();
+                case (9 << 3) -> index = input.readUInt32();
+                case (12 << 3) -> virtual = input.readBool();
+                case ((15 << 3) | 2) -> {
                     if (slots.size() == 4) throw new IOException("Lineup contains more than four slots");
                     int length = input.readLength();
                     if (length > 65536) throw new IOException("Lineup slot exceeds size limit");
                     int oldLimit = input.pushLimit(length);
                     try {
                         int slot = 0, id = 0, type = 0, assist = 0;
+                        // 4.8.51 DBMILNKFCJP: avatar_type=1, id=4, slot=9, assist_uid=12
                         for (int child; (child = input.readTag()) != 0;) {
                             switch (child) {
-                                case 8 -> assist = input.readUInt32();
-                                case 80 -> type = input.readEnum();
-                                case 104 -> slot = input.readUInt32();
-                                case 120 -> id = input.readUInt32();
+                                case (1 << 3) -> type = input.readEnum();
+                                case (4 << 3) -> id = input.readUInt32();
+                                case (9 << 3) -> slot = input.readUInt32();
+                                case (12 << 3) -> assist = input.readUInt32();
                                 default -> skip(input, child);
                             }
                         }
@@ -56,15 +58,16 @@ public final class NativeLineup4752 {
     }
 
     public static byte[] encode(GetLineupAvatarDataScRsp data) {
+        // 4.8.51 GetLineupAvatarDataScRsp (735): retcode=7, avatar_list=10 (PDJFHJFADOI: avatar_type=4, hp=7, id=14)
         return message(out -> {
-            if (data.hasRetcode()) out.writeUInt32(9, data.getRetcode());
+            if (data.hasRetcode()) out.writeUInt32(7, data.getRetcode());
             for (var avatar : data.getLineupAvatarDataList()) {
                 byte[] bytes = message(child -> {
-                    if (avatar.hasHp()) child.writeUInt32(6, avatar.getHp());
-                    if (avatar.hasId()) child.writeUInt32(12, avatar.getId());
-                    if (avatar.hasAvatarType()) child.writeEnum(14, avatar.getAvatarTypeValue());
+                    if (avatar.hasAvatarType()) child.writeEnum(4, avatar.getAvatarTypeValue());
+                    if (avatar.hasHp()) child.writeUInt32(7, avatar.getHp());
+                    if (avatar.hasId()) child.writeUInt32(14, avatar.getId());
                 });
-                out.writeUInt32NoTag(106);
+                out.writeUInt32NoTag((10 << 3) | 2);
                 out.writeUInt32NoTag(bytes.length);
                 out.writeRawBytes(bytes);
             }

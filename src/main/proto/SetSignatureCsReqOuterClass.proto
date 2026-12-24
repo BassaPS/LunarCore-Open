@@ -6,5 +6,5 @@ option java_outer_classname = "SetSignatureCsReqOuterClass";
 option java_multiple_files = false;
 
 message SetSignatureCsReq {
-  optional string signature = 3;
+  optional string signature = 1;
 }

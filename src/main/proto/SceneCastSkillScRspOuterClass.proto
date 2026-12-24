@@ -8,7 +8,7 @@ option java_multiple_files = false;
 import "SceneBattleInfoOuterClass.proto";
 
 message SceneCastSkillScRsp {
-  optional uint32 attacked_group_id = 3;
-  optional uint32 retcode = 12;
-  optional .SceneBattleInfo battle_info = 14;
+  optional uint32 attacked_group_id = 12;
+  optional uint32 retcode = 13;
+  optional .SceneBattleInfo battle_info = 8;
 }

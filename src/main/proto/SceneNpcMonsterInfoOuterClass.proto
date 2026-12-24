@@ -8,8 +8,8 @@ option java_multiple_files = false;
 import "NpcMonsterExtraInfoOuterClass.proto";
 
 message SceneNpcMonsterInfo {
-  optional .NpcMonsterExtraInfo extra_info = 7;
-  optional uint32 monster_id = 4;
-  optional uint32 world_level = 8;
+  optional .NpcMonsterExtraInfo extra_info = 2;
+  optional uint32 monster_id = 7;
+  optional uint32 world_level = 13;
   optional uint32 event_id = 12;
 }

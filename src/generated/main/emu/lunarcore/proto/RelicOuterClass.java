@@ -20,39 +20,39 @@ public final class RelicOuterClass {
     private static final long serialVersionUID = 0L;
 
     /**
-     * <code>optional uint32 reforge_block_sub_affix_id = 1;</code>
+     * <code>optional uint32 reforge_block_sub_affix_id = 2;</code>
      */
     private int reforgeBlockSubAffixId;
 
     /**
-     * <code>optional uint32 equip_avatar_id = 4;</code>
-     */
-    private int equipAvatarId;
-
-    /**
-     * <code>optional uint32 exp = 8;</code>
+     * <code>optional uint32 exp = 3;</code>
      */
     private int exp;
 
     /**
-     * <code>optional uint32 tid = 10;</code>
-     */
-    private int tid;
-
-    /**
-     * <code>optional uint32 main_affix_id = 11;</code>
-     */
-    private int mainAffixId;
-
-    /**
-     * <code>optional uint32 level = 12;</code>
+     * <code>optional uint32 level = 7;</code>
      */
     private int level;
 
     /**
-     * <code>optional uint32 unique_id = 13;</code>
+     * <code>optional uint32 unique_id = 10;</code>
      */
     private int uniqueId;
+
+    /**
+     * <code>optional uint32 tid = 11;</code>
+     */
+    private int tid;
+
+    /**
+     * <code>optional uint32 main_affix_id = 13;</code>
+     */
+    private int mainAffixId;
+
+    /**
+     * <code>optional uint32 equip_avatar_id = 15;</code>
+     */
+    private int equipAvatarId;
 
     /**
      * <code>optional bool is_discarded = 5;</code>
@@ -60,24 +60,24 @@ public final class RelicOuterClass {
     private boolean isDiscarded;
 
     /**
-     * <code>optional bool is_protected = 6;</code>
+     * <code>optional bool is_protected = 14;</code>
      */
     private boolean isProtected;
 
     /**
-     * <code>repeated .RelicAffix reforge_sub_affix_list = 9;</code>
+     * <code>repeated .RelicAffix preview_sub_affix_list = 1;</code>
      */
-    private final RepeatedMessage<RelicAffixOuterClass.RelicAffix> reforgeSubAffixList = RepeatedMessage.newEmptyInstance(RelicAffixOuterClass.RelicAffix.getFactory());
+    private final RepeatedMessage<RelicAffixOuterClass.RelicAffix> previewSubAffixList = RepeatedMessage.newEmptyInstance(RelicAffixOuterClass.RelicAffix.getFactory());
 
     /**
-     * <code>repeated .RelicAffix sub_affix_list = 14;</code>
+     * <code>repeated .RelicAffix sub_affix_list = 9;</code>
      */
     private final RepeatedMessage<RelicAffixOuterClass.RelicAffix> subAffixList = RepeatedMessage.newEmptyInstance(RelicAffixOuterClass.RelicAffix.getFactory());
 
     /**
-     * <code>repeated .RelicAffix preview_sub_affix_list = 15;</code>
+     * <code>repeated .RelicAffix reforge_sub_affix_list = 12;</code>
      */
-    private final RepeatedMessage<RelicAffixOuterClass.RelicAffix> previewSubAffixList = RepeatedMessage.newEmptyInstance(RelicAffixOuterClass.RelicAffix.getFactory());
+    private final RepeatedMessage<RelicAffixOuterClass.RelicAffix> reforgeSubAffixList = RepeatedMessage.newEmptyInstance(RelicAffixOuterClass.RelicAffix.getFactory());
 
     private Relic() {
     }
@@ -90,7 +90,7 @@ public final class RelicOuterClass {
     }
 
     /**
-     * <code>optional uint32 reforge_block_sub_affix_id = 1;</code>
+     * <code>optional uint32 reforge_block_sub_affix_id = 2;</code>
      * @return whether the reforgeBlockSubAffixId field is set
      */
     public boolean hasReforgeBlockSubAffixId() {
@@ -98,7 +98,7 @@ public final class RelicOuterClass {
     }
 
     /**
-     * <code>optional uint32 reforge_block_sub_affix_id = 1;</code>
+     * <code>optional uint32 reforge_block_sub_affix_id = 2;</code>
      * @return this
      */
     public Relic clearReforgeBlockSubAffixId() {
@@ -108,7 +108,7 @@ public final class RelicOuterClass {
     }
 
     /**
-     * <code>optional uint32 reforge_block_sub_affix_id = 1;</code>
+     * <code>optional uint32 reforge_block_sub_affix_id = 2;</code>
      * @return the reforgeBlockSubAffixId
      */
     public int getReforgeBlockSubAffixId() {
@@ -116,7 +116,7 @@ public final class RelicOuterClass {
     }
 
     /**
-     * <code>optional uint32 reforge_block_sub_affix_id = 1;</code>
+     * <code>optional uint32 reforge_block_sub_affix_id = 2;</code>
      * @param value the reforgeBlockSubAffixId to set
      * @return this
      */
@@ -127,62 +127,25 @@ public final class RelicOuterClass {
     }
 
     /**
-     * <code>optional uint32 equip_avatar_id = 4;</code>
-     * @return whether the equipAvatarId field is set
+     * <code>optional uint32 exp = 3;</code>
+     * @return whether the exp field is set
      */
-    public boolean hasEquipAvatarId() {
+    public boolean hasExp() {
       return (bitField0_ & 0x00000002) != 0;
     }
 
     /**
-     * <code>optional uint32 equip_avatar_id = 4;</code>
-     * @return this
-     */
-    public Relic clearEquipAvatarId() {
-      bitField0_ &= ~0x00000002;
-      equipAvatarId = 0;
-      return this;
-    }
-
-    /**
-     * <code>optional uint32 equip_avatar_id = 4;</code>
-     * @return the equipAvatarId
-     */
-    public int getEquipAvatarId() {
-      return equipAvatarId;
-    }
-
-    /**
-     * <code>optional uint32 equip_avatar_id = 4;</code>
-     * @param value the equipAvatarId to set
-     * @return this
-     */
-    public Relic setEquipAvatarId(final int value) {
-      bitField0_ |= 0x00000002;
-      equipAvatarId = value;
-      return this;
-    }
-
-    /**
-     * <code>optional uint32 exp = 8;</code>
-     * @return whether the exp field is set
-     */
-    public boolean hasExp() {
-      return (bitField0_ & 0x00000004) != 0;
-    }
-
-    /**
-     * <code>optional uint32 exp = 8;</code>
+     * <code>optional uint32 exp = 3;</code>
      * @return this
      */
     public Relic clearExp() {
-      bitField0_ &= ~0x00000004;
+      bitField0_ &= ~0x00000002;
       exp = 0;
       return this;
     }
 
     /**
-     * <code>optional uint32 exp = 8;</code>
+     * <code>optional uint32 exp = 3;</code>
      * @return the exp
      */
     public int getExp() {
@@ -190,110 +153,36 @@ public final class RelicOuterClass {
     }
 
     /**
-     * <code>optional uint32 exp = 8;</code>
+     * <code>optional uint32 exp = 3;</code>
      * @param value the exp to set
      * @return this
      */
     public Relic setExp(final int value) {
-      bitField0_ |= 0x00000004;
+      bitField0_ |= 0x00000002;
       exp = value;
       return this;
     }
 
     /**
-     * <code>optional uint32 tid = 10;</code>
-     * @return whether the tid field is set
-     */
-    public boolean hasTid() {
-      return (bitField0_ & 0x00000008) != 0;
-    }
-
-    /**
-     * <code>optional uint32 tid = 10;</code>
-     * @return this
-     */
-    public Relic clearTid() {
-      bitField0_ &= ~0x00000008;
-      tid = 0;
-      return this;
-    }
-
-    /**
-     * <code>optional uint32 tid = 10;</code>
-     * @return the tid
-     */
-    public int getTid() {
-      return tid;
-    }
-
-    /**
-     * <code>optional uint32 tid = 10;</code>
-     * @param value the tid to set
-     * @return this
-     */
-    public Relic setTid(final int value) {
-      bitField0_ |= 0x00000008;
-      tid = value;
-      return this;
-    }
-
-    /**
-     * <code>optional uint32 main_affix_id = 11;</code>
-     * @return whether the mainAffixId field is set
-     */
-    public boolean hasMainAffixId() {
-      return (bitField0_ & 0x00000010) != 0;
-    }
-
-    /**
-     * <code>optional uint32 main_affix_id = 11;</code>
-     * @return this
-     */
-    public Relic clearMainAffixId() {
-      bitField0_ &= ~0x00000010;
-      mainAffixId = 0;
-      return this;
-    }
-
-    /**
-     * <code>optional uint32 main_affix_id = 11;</code>
-     * @return the mainAffixId
-     */
-    public int getMainAffixId() {
-      return mainAffixId;
-    }
-
-    /**
-     * <code>optional uint32 main_affix_id = 11;</code>
-     * @param value the mainAffixId to set
-     * @return this
-     */
-    public Relic setMainAffixId(final int value) {
-      bitField0_ |= 0x00000010;
-      mainAffixId = value;
-      return this;
-    }
-
-    /**
-     * <code>optional uint32 level = 12;</code>
+     * <code>optional uint32 level = 7;</code>
      * @return whether the level field is set
      */
     public boolean hasLevel() {
-      return (bitField0_ & 0x00000020) != 0;
+      return (bitField0_ & 0x00000004) != 0;
     }
 
     /**
-     * <code>optional uint32 level = 12;</code>
+     * <code>optional uint32 level = 7;</code>
      * @return this
      */
     public Relic clearLevel() {
-      bitField0_ &= ~0x00000020;
+      bitField0_ &= ~0x00000004;
       level = 0;
       return this;
     }
 
     /**
-     * <code>optional uint32 level = 12;</code>
+     * <code>optional uint32 level = 7;</code>
      * @return the level
      */
     public int getLevel() {
@@ -301,36 +190,36 @@ public final class RelicOuterClass {
     }
 
     /**
-     * <code>optional uint32 level = 12;</code>
+     * <code>optional uint32 level = 7;</code>
      * @param value the level to set
      * @return this
      */
     public Relic setLevel(final int value) {
-      bitField0_ |= 0x00000020;
+      bitField0_ |= 0x00000004;
       level = value;
       return this;
     }
 
     /**
-     * <code>optional uint32 unique_id = 13;</code>
+     * <code>optional uint32 unique_id = 10;</code>
      * @return whether the uniqueId field is set
      */
     public boolean hasUniqueId() {
-      return (bitField0_ & 0x00000040) != 0;
+      return (bitField0_ & 0x00000008) != 0;
     }
 
     /**
-     * <code>optional uint32 unique_id = 13;</code>
+     * <code>optional uint32 unique_id = 10;</code>
      * @return this
      */
     public Relic clearUniqueId() {
-      bitField0_ &= ~0x00000040;
+      bitField0_ &= ~0x00000008;
       uniqueId = 0;
       return this;
     }
 
     /**
-     * <code>optional uint32 unique_id = 13;</code>
+     * <code>optional uint32 unique_id = 10;</code>
      * @return the uniqueId
      */
     public int getUniqueId() {
@@ -338,13 +227,124 @@ public final class RelicOuterClass {
     }
 
     /**
-     * <code>optional uint32 unique_id = 13;</code>
+     * <code>optional uint32 unique_id = 10;</code>
      * @param value the uniqueId to set
      * @return this
      */
     public Relic setUniqueId(final int value) {
-      bitField0_ |= 0x00000040;
+      bitField0_ |= 0x00000008;
       uniqueId = value;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 tid = 11;</code>
+     * @return whether the tid field is set
+     */
+    public boolean hasTid() {
+      return (bitField0_ & 0x00000010) != 0;
+    }
+
+    /**
+     * <code>optional uint32 tid = 11;</code>
+     * @return this
+     */
+    public Relic clearTid() {
+      bitField0_ &= ~0x00000010;
+      tid = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 tid = 11;</code>
+     * @return the tid
+     */
+    public int getTid() {
+      return tid;
+    }
+
+    /**
+     * <code>optional uint32 tid = 11;</code>
+     * @param value the tid to set
+     * @return this
+     */
+    public Relic setTid(final int value) {
+      bitField0_ |= 0x00000010;
+      tid = value;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 main_affix_id = 13;</code>
+     * @return whether the mainAffixId field is set
+     */
+    public boolean hasMainAffixId() {
+      return (bitField0_ & 0x00000020) != 0;
+    }
+
+    /**
+     * <code>optional uint32 main_affix_id = 13;</code>
+     * @return this
+     */
+    public Relic clearMainAffixId() {
+      bitField0_ &= ~0x00000020;
+      mainAffixId = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 main_affix_id = 13;</code>
+     * @return the mainAffixId
+     */
+    public int getMainAffixId() {
+      return mainAffixId;
+    }
+
+    /**
+     * <code>optional uint32 main_affix_id = 13;</code>
+     * @param value the mainAffixId to set
+     * @return this
+     */
+    public Relic setMainAffixId(final int value) {
+      bitField0_ |= 0x00000020;
+      mainAffixId = value;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 equip_avatar_id = 15;</code>
+     * @return whether the equipAvatarId field is set
+     */
+    public boolean hasEquipAvatarId() {
+      return (bitField0_ & 0x00000040) != 0;
+    }
+
+    /**
+     * <code>optional uint32 equip_avatar_id = 15;</code>
+     * @return this
+     */
+    public Relic clearEquipAvatarId() {
+      bitField0_ &= ~0x00000040;
+      equipAvatarId = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 equip_avatar_id = 15;</code>
+     * @return the equipAvatarId
+     */
+    public int getEquipAvatarId() {
+      return equipAvatarId;
+    }
+
+    /**
+     * <code>optional uint32 equip_avatar_id = 15;</code>
+     * @param value the equipAvatarId to set
+     * @return this
+     */
+    public Relic setEquipAvatarId(final int value) {
+      bitField0_ |= 0x00000040;
+      equipAvatarId = value;
       return this;
     }
 
@@ -386,7 +386,7 @@ public final class RelicOuterClass {
     }
 
     /**
-     * <code>optional bool is_protected = 6;</code>
+     * <code>optional bool is_protected = 14;</code>
      * @return whether the isProtected field is set
      */
     public boolean hasIsProtected() {
@@ -394,7 +394,7 @@ public final class RelicOuterClass {
     }
 
     /**
-     * <code>optional bool is_protected = 6;</code>
+     * <code>optional bool is_protected = 14;</code>
      * @return this
      */
     public Relic clearIsProtected() {
@@ -404,7 +404,7 @@ public final class RelicOuterClass {
     }
 
     /**
-     * <code>optional bool is_protected = 6;</code>
+     * <code>optional bool is_protected = 14;</code>
      * @return the isProtected
      */
     public boolean getIsProtected() {
@@ -412,7 +412,7 @@ public final class RelicOuterClass {
     }
 
     /**
-     * <code>optional bool is_protected = 6;</code>
+     * <code>optional bool is_protected = 14;</code>
      * @param value the isProtected to set
      * @return this
      */
@@ -423,161 +423,25 @@ public final class RelicOuterClass {
     }
 
     /**
-     * <code>repeated .RelicAffix reforge_sub_affix_list = 9;</code>
-     * @return whether the reforgeSubAffixList field is set
+     * <code>repeated .RelicAffix preview_sub_affix_list = 1;</code>
+     * @return whether the previewSubAffixList field is set
      */
-    public boolean hasReforgeSubAffixList() {
+    public boolean hasPreviewSubAffixList() {
       return (bitField0_ & 0x00000200) != 0;
     }
 
     /**
-     * <code>repeated .RelicAffix reforge_sub_affix_list = 9;</code>
-     * @return this
-     */
-    public Relic clearReforgeSubAffixList() {
-      bitField0_ &= ~0x00000200;
-      reforgeSubAffixList.clear();
-      return this;
-    }
-
-    /**
-     * <code>repeated .RelicAffix reforge_sub_affix_list = 9;</code>
-     *
-     * This method returns the internal storage object without modifying any has state.
-     * The returned object should not be modified and be treated as read-only.
-     *
-     * Use {@link #getMutableReforgeSubAffixList()} if you want to modify it.
-     *
-     * @return internal storage object for reading
-     */
-    public RepeatedMessage<RelicAffixOuterClass.RelicAffix> getReforgeSubAffixList() {
-      return reforgeSubAffixList;
-    }
-
-    /**
-     * <code>repeated .RelicAffix reforge_sub_affix_list = 9;</code>
-     *
-     * This method returns the internal storage object and sets the corresponding
-     * has state. The returned object will become part of this message and its
-     * contents may be modified as long as the has state is not cleared.
-     *
-     * @return internal storage object for modifications
-     */
-    public RepeatedMessage<RelicAffixOuterClass.RelicAffix> getMutableReforgeSubAffixList() {
-      bitField0_ |= 0x00000200;
-      return reforgeSubAffixList;
-    }
-
-    /**
-     * <code>repeated .RelicAffix reforge_sub_affix_list = 9;</code>
-     * @param value the reforgeSubAffixList to add
-     * @return this
-     */
-    public Relic addReforgeSubAffixList(final RelicAffixOuterClass.RelicAffix value) {
-      bitField0_ |= 0x00000200;
-      reforgeSubAffixList.add(value);
-      return this;
-    }
-
-    /**
-     * <code>repeated .RelicAffix reforge_sub_affix_list = 9;</code>
-     * @param values the reforgeSubAffixList to add
-     * @return this
-     */
-    public Relic addAllReforgeSubAffixList(final RelicAffixOuterClass.RelicAffix... values) {
-      bitField0_ |= 0x00000200;
-      reforgeSubAffixList.addAll(values);
-      return this;
-    }
-
-    /**
-     * <code>repeated .RelicAffix sub_affix_list = 14;</code>
-     * @return whether the subAffixList field is set
-     */
-    public boolean hasSubAffixList() {
-      return (bitField0_ & 0x00000400) != 0;
-    }
-
-    /**
-     * <code>repeated .RelicAffix sub_affix_list = 14;</code>
-     * @return this
-     */
-    public Relic clearSubAffixList() {
-      bitField0_ &= ~0x00000400;
-      subAffixList.clear();
-      return this;
-    }
-
-    /**
-     * <code>repeated .RelicAffix sub_affix_list = 14;</code>
-     *
-     * This method returns the internal storage object without modifying any has state.
-     * The returned object should not be modified and be treated as read-only.
-     *
-     * Use {@link #getMutableSubAffixList()} if you want to modify it.
-     *
-     * @return internal storage object for reading
-     */
-    public RepeatedMessage<RelicAffixOuterClass.RelicAffix> getSubAffixList() {
-      return subAffixList;
-    }
-
-    /**
-     * <code>repeated .RelicAffix sub_affix_list = 14;</code>
-     *
-     * This method returns the internal storage object and sets the corresponding
-     * has state. The returned object will become part of this message and its
-     * contents may be modified as long as the has state is not cleared.
-     *
-     * @return internal storage object for modifications
-     */
-    public RepeatedMessage<RelicAffixOuterClass.RelicAffix> getMutableSubAffixList() {
-      bitField0_ |= 0x00000400;
-      return subAffixList;
-    }
-
-    /**
-     * <code>repeated .RelicAffix sub_affix_list = 14;</code>
-     * @param value the subAffixList to add
-     * @return this
-     */
-    public Relic addSubAffixList(final RelicAffixOuterClass.RelicAffix value) {
-      bitField0_ |= 0x00000400;
-      subAffixList.add(value);
-      return this;
-    }
-
-    /**
-     * <code>repeated .RelicAffix sub_affix_list = 14;</code>
-     * @param values the subAffixList to add
-     * @return this
-     */
-    public Relic addAllSubAffixList(final RelicAffixOuterClass.RelicAffix... values) {
-      bitField0_ |= 0x00000400;
-      subAffixList.addAll(values);
-      return this;
-    }
-
-    /**
-     * <code>repeated .RelicAffix preview_sub_affix_list = 15;</code>
-     * @return whether the previewSubAffixList field is set
-     */
-    public boolean hasPreviewSubAffixList() {
-      return (bitField0_ & 0x00000800) != 0;
-    }
-
-    /**
-     * <code>repeated .RelicAffix preview_sub_affix_list = 15;</code>
+     * <code>repeated .RelicAffix preview_sub_affix_list = 1;</code>
      * @return this
      */
     public Relic clearPreviewSubAffixList() {
-      bitField0_ &= ~0x00000800;
+      bitField0_ &= ~0x00000200;
       previewSubAffixList.clear();
       return this;
     }
 
     /**
-     * <code>repeated .RelicAffix preview_sub_affix_list = 15;</code>
+     * <code>repeated .RelicAffix preview_sub_affix_list = 1;</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -591,7 +455,7 @@ public final class RelicOuterClass {
     }
 
     /**
-     * <code>repeated .RelicAffix preview_sub_affix_list = 15;</code>
+     * <code>repeated .RelicAffix preview_sub_affix_list = 1;</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -600,29 +464,165 @@ public final class RelicOuterClass {
      * @return internal storage object for modifications
      */
     public RepeatedMessage<RelicAffixOuterClass.RelicAffix> getMutablePreviewSubAffixList() {
-      bitField0_ |= 0x00000800;
+      bitField0_ |= 0x00000200;
       return previewSubAffixList;
     }
 
     /**
-     * <code>repeated .RelicAffix preview_sub_affix_list = 15;</code>
+     * <code>repeated .RelicAffix preview_sub_affix_list = 1;</code>
      * @param value the previewSubAffixList to add
      * @return this
      */
     public Relic addPreviewSubAffixList(final RelicAffixOuterClass.RelicAffix value) {
-      bitField0_ |= 0x00000800;
+      bitField0_ |= 0x00000200;
       previewSubAffixList.add(value);
       return this;
     }
 
     /**
-     * <code>repeated .RelicAffix preview_sub_affix_list = 15;</code>
+     * <code>repeated .RelicAffix preview_sub_affix_list = 1;</code>
      * @param values the previewSubAffixList to add
      * @return this
      */
     public Relic addAllPreviewSubAffixList(final RelicAffixOuterClass.RelicAffix... values) {
-      bitField0_ |= 0x00000800;
+      bitField0_ |= 0x00000200;
       previewSubAffixList.addAll(values);
+      return this;
+    }
+
+    /**
+     * <code>repeated .RelicAffix sub_affix_list = 9;</code>
+     * @return whether the subAffixList field is set
+     */
+    public boolean hasSubAffixList() {
+      return (bitField0_ & 0x00000400) != 0;
+    }
+
+    /**
+     * <code>repeated .RelicAffix sub_affix_list = 9;</code>
+     * @return this
+     */
+    public Relic clearSubAffixList() {
+      bitField0_ &= ~0x00000400;
+      subAffixList.clear();
+      return this;
+    }
+
+    /**
+     * <code>repeated .RelicAffix sub_affix_list = 9;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableSubAffixList()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedMessage<RelicAffixOuterClass.RelicAffix> getSubAffixList() {
+      return subAffixList;
+    }
+
+    /**
+     * <code>repeated .RelicAffix sub_affix_list = 9;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedMessage<RelicAffixOuterClass.RelicAffix> getMutableSubAffixList() {
+      bitField0_ |= 0x00000400;
+      return subAffixList;
+    }
+
+    /**
+     * <code>repeated .RelicAffix sub_affix_list = 9;</code>
+     * @param value the subAffixList to add
+     * @return this
+     */
+    public Relic addSubAffixList(final RelicAffixOuterClass.RelicAffix value) {
+      bitField0_ |= 0x00000400;
+      subAffixList.add(value);
+      return this;
+    }
+
+    /**
+     * <code>repeated .RelicAffix sub_affix_list = 9;</code>
+     * @param values the subAffixList to add
+     * @return this
+     */
+    public Relic addAllSubAffixList(final RelicAffixOuterClass.RelicAffix... values) {
+      bitField0_ |= 0x00000400;
+      subAffixList.addAll(values);
+      return this;
+    }
+
+    /**
+     * <code>repeated .RelicAffix reforge_sub_affix_list = 12;</code>
+     * @return whether the reforgeSubAffixList field is set
+     */
+    public boolean hasReforgeSubAffixList() {
+      return (bitField0_ & 0x00000800) != 0;
+    }
+
+    /**
+     * <code>repeated .RelicAffix reforge_sub_affix_list = 12;</code>
+     * @return this
+     */
+    public Relic clearReforgeSubAffixList() {
+      bitField0_ &= ~0x00000800;
+      reforgeSubAffixList.clear();
+      return this;
+    }
+
+    /**
+     * <code>repeated .RelicAffix reforge_sub_affix_list = 12;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableReforgeSubAffixList()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedMessage<RelicAffixOuterClass.RelicAffix> getReforgeSubAffixList() {
+      return reforgeSubAffixList;
+    }
+
+    /**
+     * <code>repeated .RelicAffix reforge_sub_affix_list = 12;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedMessage<RelicAffixOuterClass.RelicAffix> getMutableReforgeSubAffixList() {
+      bitField0_ |= 0x00000800;
+      return reforgeSubAffixList;
+    }
+
+    /**
+     * <code>repeated .RelicAffix reforge_sub_affix_list = 12;</code>
+     * @param value the reforgeSubAffixList to add
+     * @return this
+     */
+    public Relic addReforgeSubAffixList(final RelicAffixOuterClass.RelicAffix value) {
+      bitField0_ |= 0x00000800;
+      reforgeSubAffixList.add(value);
+      return this;
+    }
+
+    /**
+     * <code>repeated .RelicAffix reforge_sub_affix_list = 12;</code>
+     * @param values the reforgeSubAffixList to add
+     * @return this
+     */
+    public Relic addAllReforgeSubAffixList(final RelicAffixOuterClass.RelicAffix... values) {
+      bitField0_ |= 0x00000800;
+      reforgeSubAffixList.addAll(values);
       return this;
     }
 
@@ -632,17 +632,17 @@ public final class RelicOuterClass {
       if ((bitField0_ | other.bitField0_) != 0) {
         bitField0_ = other.bitField0_;
         reforgeBlockSubAffixId = other.reforgeBlockSubAffixId;
-        equipAvatarId = other.equipAvatarId;
         exp = other.exp;
-        tid = other.tid;
-        mainAffixId = other.mainAffixId;
         level = other.level;
         uniqueId = other.uniqueId;
+        tid = other.tid;
+        mainAffixId = other.mainAffixId;
+        equipAvatarId = other.equipAvatarId;
         isDiscarded = other.isDiscarded;
         isProtected = other.isProtected;
-        reforgeSubAffixList.copyFrom(other.reforgeSubAffixList);
-        subAffixList.copyFrom(other.subAffixList);
         previewSubAffixList.copyFrom(other.previewSubAffixList);
+        subAffixList.copyFrom(other.subAffixList);
+        reforgeSubAffixList.copyFrom(other.reforgeSubAffixList);
       }
       return this;
     }
@@ -656,17 +656,8 @@ public final class RelicOuterClass {
       if (other.hasReforgeBlockSubAffixId()) {
         setReforgeBlockSubAffixId(other.reforgeBlockSubAffixId);
       }
-      if (other.hasEquipAvatarId()) {
-        setEquipAvatarId(other.equipAvatarId);
-      }
       if (other.hasExp()) {
         setExp(other.exp);
-      }
-      if (other.hasTid()) {
-        setTid(other.tid);
-      }
-      if (other.hasMainAffixId()) {
-        setMainAffixId(other.mainAffixId);
       }
       if (other.hasLevel()) {
         setLevel(other.level);
@@ -674,20 +665,29 @@ public final class RelicOuterClass {
       if (other.hasUniqueId()) {
         setUniqueId(other.uniqueId);
       }
+      if (other.hasTid()) {
+        setTid(other.tid);
+      }
+      if (other.hasMainAffixId()) {
+        setMainAffixId(other.mainAffixId);
+      }
+      if (other.hasEquipAvatarId()) {
+        setEquipAvatarId(other.equipAvatarId);
+      }
       if (other.hasIsDiscarded()) {
         setIsDiscarded(other.isDiscarded);
       }
       if (other.hasIsProtected()) {
         setIsProtected(other.isProtected);
       }
-      if (other.hasReforgeSubAffixList()) {
-        getMutableReforgeSubAffixList().addAll(other.reforgeSubAffixList);
+      if (other.hasPreviewSubAffixList()) {
+        getMutablePreviewSubAffixList().addAll(other.previewSubAffixList);
       }
       if (other.hasSubAffixList()) {
         getMutableSubAffixList().addAll(other.subAffixList);
       }
-      if (other.hasPreviewSubAffixList()) {
-        getMutablePreviewSubAffixList().addAll(other.previewSubAffixList);
+      if (other.hasReforgeSubAffixList()) {
+        getMutableReforgeSubAffixList().addAll(other.reforgeSubAffixList);
       }
       return this;
     }
@@ -700,17 +700,17 @@ public final class RelicOuterClass {
       cachedSize = -1;
       bitField0_ = 0;
       reforgeBlockSubAffixId = 0;
-      equipAvatarId = 0;
       exp = 0;
-      tid = 0;
-      mainAffixId = 0;
       level = 0;
       uniqueId = 0;
+      tid = 0;
+      mainAffixId = 0;
+      equipAvatarId = 0;
       isDiscarded = false;
       isProtected = false;
-      reforgeSubAffixList.clear();
-      subAffixList.clear();
       previewSubAffixList.clear();
+      subAffixList.clear();
+      reforgeSubAffixList.clear();
       return this;
     }
 
@@ -721,9 +721,9 @@ public final class RelicOuterClass {
       }
       cachedSize = -1;
       bitField0_ = 0;
-      reforgeSubAffixList.clearQuick();
-      subAffixList.clearQuick();
       previewSubAffixList.clearQuick();
+      subAffixList.clearQuick();
+      reforgeSubAffixList.clearQuick();
       return this;
     }
 
@@ -738,73 +738,73 @@ public final class RelicOuterClass {
       Relic other = (Relic) o;
       return bitField0_ == other.bitField0_
         && (!hasReforgeBlockSubAffixId() || reforgeBlockSubAffixId == other.reforgeBlockSubAffixId)
-        && (!hasEquipAvatarId() || equipAvatarId == other.equipAvatarId)
         && (!hasExp() || exp == other.exp)
-        && (!hasTid() || tid == other.tid)
-        && (!hasMainAffixId() || mainAffixId == other.mainAffixId)
         && (!hasLevel() || level == other.level)
         && (!hasUniqueId() || uniqueId == other.uniqueId)
+        && (!hasTid() || tid == other.tid)
+        && (!hasMainAffixId() || mainAffixId == other.mainAffixId)
+        && (!hasEquipAvatarId() || equipAvatarId == other.equipAvatarId)
         && (!hasIsDiscarded() || isDiscarded == other.isDiscarded)
         && (!hasIsProtected() || isProtected == other.isProtected)
-        && (!hasReforgeSubAffixList() || reforgeSubAffixList.equals(other.reforgeSubAffixList))
+        && (!hasPreviewSubAffixList() || previewSubAffixList.equals(other.previewSubAffixList))
         && (!hasSubAffixList() || subAffixList.equals(other.subAffixList))
-        && (!hasPreviewSubAffixList() || previewSubAffixList.equals(other.previewSubAffixList));
+        && (!hasReforgeSubAffixList() || reforgeSubAffixList.equals(other.reforgeSubAffixList));
     }
 
     @Override
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeRawByte((byte) 8);
+        output.writeRawByte((byte) 16);
         output.writeUInt32NoTag(reforgeBlockSubAffixId);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        output.writeRawByte((byte) 32);
-        output.writeUInt32NoTag(equipAvatarId);
+        output.writeRawByte((byte) 24);
+        output.writeUInt32NoTag(exp);
       }
       if ((bitField0_ & 0x00000004) != 0) {
-        output.writeRawByte((byte) 64);
-        output.writeUInt32NoTag(exp);
+        output.writeRawByte((byte) 56);
+        output.writeUInt32NoTag(level);
       }
       if ((bitField0_ & 0x00000008) != 0) {
         output.writeRawByte((byte) 80);
-        output.writeUInt32NoTag(tid);
+        output.writeUInt32NoTag(uniqueId);
       }
       if ((bitField0_ & 0x00000010) != 0) {
         output.writeRawByte((byte) 88);
-        output.writeUInt32NoTag(mainAffixId);
+        output.writeUInt32NoTag(tid);
       }
       if ((bitField0_ & 0x00000020) != 0) {
-        output.writeRawByte((byte) 96);
-        output.writeUInt32NoTag(level);
+        output.writeRawByte((byte) 104);
+        output.writeUInt32NoTag(mainAffixId);
       }
       if ((bitField0_ & 0x00000040) != 0) {
-        output.writeRawByte((byte) 104);
-        output.writeUInt32NoTag(uniqueId);
+        output.writeRawByte((byte) 120);
+        output.writeUInt32NoTag(equipAvatarId);
       }
       if ((bitField0_ & 0x00000080) != 0) {
         output.writeRawByte((byte) 40);
         output.writeBoolNoTag(isDiscarded);
       }
       if ((bitField0_ & 0x00000100) != 0) {
-        output.writeRawByte((byte) 48);
+        output.writeRawByte((byte) 112);
         output.writeBoolNoTag(isProtected);
       }
       if ((bitField0_ & 0x00000200) != 0) {
-        for (int i = 0; i < reforgeSubAffixList.length(); i++) {
-          output.writeRawByte((byte) 74);
-          output.writeMessageNoTag(reforgeSubAffixList.get(i));
+        for (int i = 0; i < previewSubAffixList.length(); i++) {
+          output.writeRawByte((byte) 10);
+          output.writeMessageNoTag(previewSubAffixList.get(i));
         }
       }
       if ((bitField0_ & 0x00000400) != 0) {
         for (int i = 0; i < subAffixList.length(); i++) {
-          output.writeRawByte((byte) 114);
+          output.writeRawByte((byte) 74);
           output.writeMessageNoTag(subAffixList.get(i));
         }
       }
       if ((bitField0_ & 0x00000800) != 0) {
-        for (int i = 0; i < previewSubAffixList.length(); i++) {
-          output.writeRawByte((byte) 122);
-          output.writeMessageNoTag(previewSubAffixList.get(i));
+        for (int i = 0; i < reforgeSubAffixList.length(); i++) {
+          output.writeRawByte((byte) 98);
+          output.writeMessageNoTag(reforgeSubAffixList.get(i));
         }
       }
     }
@@ -816,22 +816,22 @@ public final class RelicOuterClass {
         size += 1 + ProtoSink.computeUInt32SizeNoTag(reforgeBlockSubAffixId);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        size += 1 + ProtoSink.computeUInt32SizeNoTag(equipAvatarId);
-      }
-      if ((bitField0_ & 0x00000004) != 0) {
         size += 1 + ProtoSink.computeUInt32SizeNoTag(exp);
       }
-      if ((bitField0_ & 0x00000008) != 0) {
-        size += 1 + ProtoSink.computeUInt32SizeNoTag(tid);
-      }
-      if ((bitField0_ & 0x00000010) != 0) {
-        size += 1 + ProtoSink.computeUInt32SizeNoTag(mainAffixId);
-      }
-      if ((bitField0_ & 0x00000020) != 0) {
+      if ((bitField0_ & 0x00000004) != 0) {
         size += 1 + ProtoSink.computeUInt32SizeNoTag(level);
       }
-      if ((bitField0_ & 0x00000040) != 0) {
+      if ((bitField0_ & 0x00000008) != 0) {
         size += 1 + ProtoSink.computeUInt32SizeNoTag(uniqueId);
+      }
+      if ((bitField0_ & 0x00000010) != 0) {
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(tid);
+      }
+      if ((bitField0_ & 0x00000020) != 0) {
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(mainAffixId);
+      }
+      if ((bitField0_ & 0x00000040) != 0) {
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(equipAvatarId);
       }
       if ((bitField0_ & 0x00000080) != 0) {
         size += 2;
@@ -840,13 +840,13 @@ public final class RelicOuterClass {
         size += 2;
       }
       if ((bitField0_ & 0x00000200) != 0) {
-        size += (1 * reforgeSubAffixList.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(reforgeSubAffixList);
+        size += (1 * previewSubAffixList.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(previewSubAffixList);
       }
       if ((bitField0_ & 0x00000400) != 0) {
         size += (1 * subAffixList.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(subAffixList);
       }
       if ((bitField0_ & 0x00000800) != 0) {
-        size += (1 * previewSubAffixList.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(previewSubAffixList);
+        size += (1 * reforgeSubAffixList.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(reforgeSubAffixList);
       }
       return size;
     }
@@ -858,27 +858,27 @@ public final class RelicOuterClass {
       int tag = input.readTag();
       while (true) {
         switch (tag) {
-          case 8: {
+          case 16: {
             // reforgeBlockSubAffixId
             reforgeBlockSubAffixId = input.readUInt32();
             bitField0_ |= 0x00000001;
             tag = input.readTag();
-            if (tag != 32) {
+            if (tag != 24) {
               break;
             }
           }
-          case 32: {
-            // equipAvatarId
-            equipAvatarId = input.readUInt32();
-            bitField0_ |= 0x00000002;
-            tag = input.readTag();
-            if (tag != 64) {
-              break;
-            }
-          }
-          case 64: {
+          case 24: {
             // exp
             exp = input.readUInt32();
+            bitField0_ |= 0x00000002;
+            tag = input.readTag();
+            if (tag != 56) {
+              break;
+            }
+          }
+          case 56: {
+            // level
+            level = input.readUInt32();
             bitField0_ |= 0x00000004;
             tag = input.readTag();
             if (tag != 80) {
@@ -886,8 +886,8 @@ public final class RelicOuterClass {
             }
           }
           case 80: {
-            // tid
-            tid = input.readUInt32();
+            // uniqueId
+            uniqueId = input.readUInt32();
             bitField0_ |= 0x00000008;
             tag = input.readTag();
             if (tag != 88) {
@@ -895,26 +895,26 @@ public final class RelicOuterClass {
             }
           }
           case 88: {
-            // mainAffixId
-            mainAffixId = input.readUInt32();
+            // tid
+            tid = input.readUInt32();
             bitField0_ |= 0x00000010;
-            tag = input.readTag();
-            if (tag != 96) {
-              break;
-            }
-          }
-          case 96: {
-            // level
-            level = input.readUInt32();
-            bitField0_ |= 0x00000020;
             tag = input.readTag();
             if (tag != 104) {
               break;
             }
           }
           case 104: {
-            // uniqueId
-            uniqueId = input.readUInt32();
+            // mainAffixId
+            mainAffixId = input.readUInt32();
+            bitField0_ |= 0x00000020;
+            tag = input.readTag();
+            if (tag != 120) {
+              break;
+            }
+          }
+          case 120: {
+            // equipAvatarId
+            equipAvatarId = input.readUInt32();
             bitField0_ |= 0x00000040;
             tag = input.readTag();
             if (tag != 40) {
@@ -926,38 +926,38 @@ public final class RelicOuterClass {
             isDiscarded = input.readBool();
             bitField0_ |= 0x00000080;
             tag = input.readTag();
-            if (tag != 48) {
+            if (tag != 112) {
               break;
             }
           }
-          case 48: {
+          case 112: {
             // isProtected
             isProtected = input.readBool();
             bitField0_ |= 0x00000100;
             tag = input.readTag();
+            if (tag != 10) {
+              break;
+            }
+          }
+          case 10: {
+            // previewSubAffixList
+            tag = input.readRepeatedMessage(previewSubAffixList, tag);
+            bitField0_ |= 0x00000200;
             if (tag != 74) {
               break;
             }
           }
           case 74: {
-            // reforgeSubAffixList
-            tag = input.readRepeatedMessage(reforgeSubAffixList, tag);
-            bitField0_ |= 0x00000200;
-            if (tag != 114) {
-              break;
-            }
-          }
-          case 114: {
             // subAffixList
             tag = input.readRepeatedMessage(subAffixList, tag);
             bitField0_ |= 0x00000400;
-            if (tag != 122) {
+            if (tag != 98) {
               break;
             }
           }
-          case 122: {
-            // previewSubAffixList
-            tag = input.readRepeatedMessage(previewSubAffixList, tag);
+          case 98: {
+            // reforgeSubAffixList
+            tag = input.readRepeatedMessage(reforgeSubAffixList, tag);
             bitField0_ |= 0x00000800;
             if (tag != 0) {
               break;
@@ -984,22 +984,22 @@ public final class RelicOuterClass {
         output.writeUInt32(FieldNames.reforgeBlockSubAffixId, reforgeBlockSubAffixId);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        output.writeUInt32(FieldNames.equipAvatarId, equipAvatarId);
-      }
-      if ((bitField0_ & 0x00000004) != 0) {
         output.writeUInt32(FieldNames.exp, exp);
       }
-      if ((bitField0_ & 0x00000008) != 0) {
-        output.writeUInt32(FieldNames.tid, tid);
-      }
-      if ((bitField0_ & 0x00000010) != 0) {
-        output.writeUInt32(FieldNames.mainAffixId, mainAffixId);
-      }
-      if ((bitField0_ & 0x00000020) != 0) {
+      if ((bitField0_ & 0x00000004) != 0) {
         output.writeUInt32(FieldNames.level, level);
       }
-      if ((bitField0_ & 0x00000040) != 0) {
+      if ((bitField0_ & 0x00000008) != 0) {
         output.writeUInt32(FieldNames.uniqueId, uniqueId);
+      }
+      if ((bitField0_ & 0x00000010) != 0) {
+        output.writeUInt32(FieldNames.tid, tid);
+      }
+      if ((bitField0_ & 0x00000020) != 0) {
+        output.writeUInt32(FieldNames.mainAffixId, mainAffixId);
+      }
+      if ((bitField0_ & 0x00000040) != 0) {
+        output.writeUInt32(FieldNames.equipAvatarId, equipAvatarId);
       }
       if ((bitField0_ & 0x00000080) != 0) {
         output.writeBool(FieldNames.isDiscarded, isDiscarded);
@@ -1008,13 +1008,13 @@ public final class RelicOuterClass {
         output.writeBool(FieldNames.isProtected, isProtected);
       }
       if ((bitField0_ & 0x00000200) != 0) {
-        output.writeRepeatedMessage(FieldNames.reforgeSubAffixList, reforgeSubAffixList);
+        output.writeRepeatedMessage(FieldNames.previewSubAffixList, previewSubAffixList);
       }
       if ((bitField0_ & 0x00000400) != 0) {
         output.writeRepeatedMessage(FieldNames.subAffixList, subAffixList);
       }
       if ((bitField0_ & 0x00000800) != 0) {
-        output.writeRepeatedMessage(FieldNames.previewSubAffixList, previewSubAffixList);
+        output.writeRepeatedMessage(FieldNames.reforgeSubAffixList, reforgeSubAffixList);
       }
       output.endObject();
     }
@@ -1038,46 +1038,11 @@ public final class RelicOuterClass {
             }
             break;
           }
-          case 169047204:
-          case 33057906: {
-            if (input.isAtField(FieldNames.equipAvatarId)) {
-              if (!input.trySkipNullValue()) {
-                equipAvatarId = input.readUInt32();
-                bitField0_ |= 0x00000002;
-              }
-            } else {
-              input.skipUnknownField();
-            }
-            break;
-          }
           case 100893: {
             if (input.isAtField(FieldNames.exp)) {
               if (!input.trySkipNullValue()) {
                 exp = input.readUInt32();
-                bitField0_ |= 0x00000004;
-              }
-            } else {
-              input.skipUnknownField();
-            }
-            break;
-          }
-          case 114831: {
-            if (input.isAtField(FieldNames.tid)) {
-              if (!input.trySkipNullValue()) {
-                tid = input.readUInt32();
-                bitField0_ |= 0x00000008;
-              }
-            } else {
-              input.skipUnknownField();
-            }
-            break;
-          }
-          case -1973876974:
-          case -1426712144: {
-            if (input.isAtField(FieldNames.mainAffixId)) {
-              if (!input.trySkipNullValue()) {
-                mainAffixId = input.readUInt32();
-                bitField0_ |= 0x00000010;
+                bitField0_ |= 0x00000002;
               }
             } else {
               input.skipUnknownField();
@@ -1088,7 +1053,7 @@ public final class RelicOuterClass {
             if (input.isAtField(FieldNames.level)) {
               if (!input.trySkipNullValue()) {
                 level = input.readUInt32();
-                bitField0_ |= 0x00000020;
+                bitField0_ |= 0x00000004;
               }
             } else {
               input.skipUnknownField();
@@ -1100,6 +1065,41 @@ public final class RelicOuterClass {
             if (input.isAtField(FieldNames.uniqueId)) {
               if (!input.trySkipNullValue()) {
                 uniqueId = input.readUInt32();
+                bitField0_ |= 0x00000008;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case 114831: {
+            if (input.isAtField(FieldNames.tid)) {
+              if (!input.trySkipNullValue()) {
+                tid = input.readUInt32();
+                bitField0_ |= 0x00000010;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case -1973876974:
+          case -1426712144: {
+            if (input.isAtField(FieldNames.mainAffixId)) {
+              if (!input.trySkipNullValue()) {
+                mainAffixId = input.readUInt32();
+                bitField0_ |= 0x00000020;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case 169047204:
+          case 33057906: {
+            if (input.isAtField(FieldNames.equipAvatarId)) {
+              if (!input.trySkipNullValue()) {
+                equipAvatarId = input.readUInt32();
                 bitField0_ |= 0x00000040;
               }
             } else {
@@ -1131,11 +1131,11 @@ public final class RelicOuterClass {
             }
             break;
           }
-          case -117853342:
-          case -497145961: {
-            if (input.isAtField(FieldNames.reforgeSubAffixList)) {
+          case 203736086:
+          case -2098533789: {
+            if (input.isAtField(FieldNames.previewSubAffixList)) {
               if (!input.trySkipNullValue()) {
-                input.readRepeatedMessage(reforgeSubAffixList);
+                input.readRepeatedMessage(previewSubAffixList);
                 bitField0_ |= 0x00000200;
               }
             } else {
@@ -1155,11 +1155,11 @@ public final class RelicOuterClass {
             }
             break;
           }
-          case 203736086:
-          case -2098533789: {
-            if (input.isAtField(FieldNames.previewSubAffixList)) {
+          case -117853342:
+          case -497145961: {
+            if (input.isAtField(FieldNames.reforgeSubAffixList)) {
               if (!input.trySkipNullValue()) {
-                input.readRepeatedMessage(previewSubAffixList);
+                input.readRepeatedMessage(reforgeSubAffixList);
                 bitField0_ |= 0x00000800;
               }
             } else {
@@ -1221,27 +1221,27 @@ public final class RelicOuterClass {
     static class FieldNames {
       static final FieldName reforgeBlockSubAffixId = FieldName.forField("reforgeBlockSubAffixId", "reforge_block_sub_affix_id");
 
-      static final FieldName equipAvatarId = FieldName.forField("equipAvatarId", "equip_avatar_id");
-
       static final FieldName exp = FieldName.forField("exp");
-
-      static final FieldName tid = FieldName.forField("tid");
-
-      static final FieldName mainAffixId = FieldName.forField("mainAffixId", "main_affix_id");
 
       static final FieldName level = FieldName.forField("level");
 
       static final FieldName uniqueId = FieldName.forField("uniqueId", "unique_id");
 
+      static final FieldName tid = FieldName.forField("tid");
+
+      static final FieldName mainAffixId = FieldName.forField("mainAffixId", "main_affix_id");
+
+      static final FieldName equipAvatarId = FieldName.forField("equipAvatarId", "equip_avatar_id");
+
       static final FieldName isDiscarded = FieldName.forField("isDiscarded", "is_discarded");
 
       static final FieldName isProtected = FieldName.forField("isProtected", "is_protected");
 
-      static final FieldName reforgeSubAffixList = FieldName.forField("reforgeSubAffixList", "reforge_sub_affix_list");
+      static final FieldName previewSubAffixList = FieldName.forField("previewSubAffixList", "preview_sub_affix_list");
 
       static final FieldName subAffixList = FieldName.forField("subAffixList", "sub_affix_list");
 
-      static final FieldName previewSubAffixList = FieldName.forField("previewSubAffixList", "preview_sub_affix_list");
+      static final FieldName reforgeSubAffixList = FieldName.forField("reforgeSubAffixList", "reforge_sub_affix_list");
     }
   }
 }

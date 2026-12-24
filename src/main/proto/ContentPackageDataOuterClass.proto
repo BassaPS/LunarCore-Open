@@ -8,6 +8,6 @@ option java_multiple_files = false;
 import "ContentPackageInfoOuterClass.proto";
 
 message ContentPackageData {
-  optional uint32 cur_content_id = 1;
-  repeated .ContentPackageInfo content_package_list = 3;
+  optional uint32 cur_content_id = 6;
+  repeated .ContentPackageInfo content_package_list = 7;
 }

@@ -9,9 +9,9 @@ import "PileItemOuterClass.proto";
 
 message ItemCost {
   oneof item {
-    uint32 relic_unique_id = 2;
-    uint32 equipment_unique_id = 3;
-    uint64 blind_box_pet_uid = 7;
-    .PileItem pile_item = 12;
+    uint32 relic_unique_id = 7;
+    uint32 equipment_unique_id = 15;
+    uint64 blind_box_pet_uid = 11;
+    .PileItem pile_item = 6;
   }
 }

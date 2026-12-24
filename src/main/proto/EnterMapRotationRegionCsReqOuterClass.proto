@@ -8,5 +8,5 @@ option java_multiple_files = false;
 import "MotionInfoOuterClass.proto";
 
 message EnterMapRotationRegionCsReq {
-  optional .MotionInfo motion = 10;
+  optional .MotionInfo motion = 9;
 }

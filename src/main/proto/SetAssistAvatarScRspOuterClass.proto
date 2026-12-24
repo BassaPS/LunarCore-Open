@@ -6,7 +6,7 @@ option java_outer_classname = "SetAssistAvatarScRspOuterClass";
 option java_multiple_files = false;
 
 message SetAssistAvatarScRsp {
-  optional uint32 retcode = 3;
-  optional uint32 avatar_id = 6;
-  repeated uint32 avatar_id_list = 9 [packed = true];
+  optional uint32 retcode = 5;
+  optional uint32 avatar_id = 8;
+  repeated uint32 avatar_id_list = 15 [packed = true];
 }

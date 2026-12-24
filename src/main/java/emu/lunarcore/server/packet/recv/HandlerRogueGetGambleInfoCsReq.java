@@ -5,10 +5,10 @@ import emu.lunarcore.game.rogue.RogueSystemsService;
 import emu.lunarcore.server.game.GameSession;
 import emu.lunarcore.server.packet.*;
 
-@Opcodes(5640)
+@Opcodes(CmdId.RogueGetGambleInfoCsReq)
 public final class HandlerRogueGetGambleInfoCsReq extends PacketHandler {
     @Override public void handle(GameSession session, byte[] data) throws Exception {
-        var packet = new BasePacket(5649);
+        var packet = new BasePacket(CmdId.RogueGetGambleInfoScRsp);
         packet.setData(RogueSystemsService.getGambleInfo(session.getPlayer()));
         session.send(packet);
     }

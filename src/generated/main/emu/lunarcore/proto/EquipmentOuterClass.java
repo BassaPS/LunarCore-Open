@@ -19,42 +19,42 @@ public final class EquipmentOuterClass {
     private static final long serialVersionUID = 0L;
 
     /**
-     * <code>optional uint32 unique_id = 1;</code>
-     */
-    private int uniqueId;
-
-    /**
-     * <code>optional uint32 equip_avatar_id = 3;</code>
-     */
-    private int equipAvatarId;
-
-    /**
-     * <code>optional uint32 promotion = 6;</code>
-     */
-    private int promotion;
-
-    /**
-     * <code>optional uint32 tid = 7;</code>
+     * <code>optional uint32 tid = 1;</code>
      */
     private int tid;
 
     /**
-     * <code>optional uint32 rank = 8;</code>
-     */
-    private int rank;
-
-    /**
-     * <code>optional uint32 exp = 9;</code>
+     * <code>optional uint32 exp = 3;</code>
      */
     private int exp;
 
     /**
-     * <code>optional uint32 level = 13;</code>
+     * <code>optional uint32 rank = 5;</code>
+     */
+    private int rank;
+
+    /**
+     * <code>optional uint32 promotion = 7;</code>
+     */
+    private int promotion;
+
+    /**
+     * <code>optional uint32 level = 10;</code>
      */
     private int level;
 
     /**
-     * <code>optional bool is_protected = 10;</code>
+     * <code>optional uint32 unique_id = 12;</code>
+     */
+    private int uniqueId;
+
+    /**
+     * <code>optional uint32 equip_avatar_id = 14;</code>
+     */
+    private int equipAvatarId;
+
+    /**
+     * <code>optional bool is_protected = 13;</code>
      */
     private boolean isProtected;
 
@@ -69,136 +69,25 @@ public final class EquipmentOuterClass {
     }
 
     /**
-     * <code>optional uint32 unique_id = 1;</code>
-     * @return whether the uniqueId field is set
+     * <code>optional uint32 tid = 1;</code>
+     * @return whether the tid field is set
      */
-    public boolean hasUniqueId() {
+    public boolean hasTid() {
       return (bitField0_ & 0x00000001) != 0;
     }
 
     /**
-     * <code>optional uint32 unique_id = 1;</code>
-     * @return this
-     */
-    public Equipment clearUniqueId() {
-      bitField0_ &= ~0x00000001;
-      uniqueId = 0;
-      return this;
-    }
-
-    /**
-     * <code>optional uint32 unique_id = 1;</code>
-     * @return the uniqueId
-     */
-    public int getUniqueId() {
-      return uniqueId;
-    }
-
-    /**
-     * <code>optional uint32 unique_id = 1;</code>
-     * @param value the uniqueId to set
-     * @return this
-     */
-    public Equipment setUniqueId(final int value) {
-      bitField0_ |= 0x00000001;
-      uniqueId = value;
-      return this;
-    }
-
-    /**
-     * <code>optional uint32 equip_avatar_id = 3;</code>
-     * @return whether the equipAvatarId field is set
-     */
-    public boolean hasEquipAvatarId() {
-      return (bitField0_ & 0x00000002) != 0;
-    }
-
-    /**
-     * <code>optional uint32 equip_avatar_id = 3;</code>
-     * @return this
-     */
-    public Equipment clearEquipAvatarId() {
-      bitField0_ &= ~0x00000002;
-      equipAvatarId = 0;
-      return this;
-    }
-
-    /**
-     * <code>optional uint32 equip_avatar_id = 3;</code>
-     * @return the equipAvatarId
-     */
-    public int getEquipAvatarId() {
-      return equipAvatarId;
-    }
-
-    /**
-     * <code>optional uint32 equip_avatar_id = 3;</code>
-     * @param value the equipAvatarId to set
-     * @return this
-     */
-    public Equipment setEquipAvatarId(final int value) {
-      bitField0_ |= 0x00000002;
-      equipAvatarId = value;
-      return this;
-    }
-
-    /**
-     * <code>optional uint32 promotion = 6;</code>
-     * @return whether the promotion field is set
-     */
-    public boolean hasPromotion() {
-      return (bitField0_ & 0x00000004) != 0;
-    }
-
-    /**
-     * <code>optional uint32 promotion = 6;</code>
-     * @return this
-     */
-    public Equipment clearPromotion() {
-      bitField0_ &= ~0x00000004;
-      promotion = 0;
-      return this;
-    }
-
-    /**
-     * <code>optional uint32 promotion = 6;</code>
-     * @return the promotion
-     */
-    public int getPromotion() {
-      return promotion;
-    }
-
-    /**
-     * <code>optional uint32 promotion = 6;</code>
-     * @param value the promotion to set
-     * @return this
-     */
-    public Equipment setPromotion(final int value) {
-      bitField0_ |= 0x00000004;
-      promotion = value;
-      return this;
-    }
-
-    /**
-     * <code>optional uint32 tid = 7;</code>
-     * @return whether the tid field is set
-     */
-    public boolean hasTid() {
-      return (bitField0_ & 0x00000008) != 0;
-    }
-
-    /**
-     * <code>optional uint32 tid = 7;</code>
+     * <code>optional uint32 tid = 1;</code>
      * @return this
      */
     public Equipment clearTid() {
-      bitField0_ &= ~0x00000008;
+      bitField0_ &= ~0x00000001;
       tid = 0;
       return this;
     }
 
     /**
-     * <code>optional uint32 tid = 7;</code>
+     * <code>optional uint32 tid = 1;</code>
      * @return the tid
      */
     public int getTid() {
@@ -206,73 +95,36 @@ public final class EquipmentOuterClass {
     }
 
     /**
-     * <code>optional uint32 tid = 7;</code>
+     * <code>optional uint32 tid = 1;</code>
      * @param value the tid to set
      * @return this
      */
     public Equipment setTid(final int value) {
-      bitField0_ |= 0x00000008;
+      bitField0_ |= 0x00000001;
       tid = value;
       return this;
     }
 
     /**
-     * <code>optional uint32 rank = 8;</code>
-     * @return whether the rank field is set
-     */
-    public boolean hasRank() {
-      return (bitField0_ & 0x00000010) != 0;
-    }
-
-    /**
-     * <code>optional uint32 rank = 8;</code>
-     * @return this
-     */
-    public Equipment clearRank() {
-      bitField0_ &= ~0x00000010;
-      rank = 0;
-      return this;
-    }
-
-    /**
-     * <code>optional uint32 rank = 8;</code>
-     * @return the rank
-     */
-    public int getRank() {
-      return rank;
-    }
-
-    /**
-     * <code>optional uint32 rank = 8;</code>
-     * @param value the rank to set
-     * @return this
-     */
-    public Equipment setRank(final int value) {
-      bitField0_ |= 0x00000010;
-      rank = value;
-      return this;
-    }
-
-    /**
-     * <code>optional uint32 exp = 9;</code>
+     * <code>optional uint32 exp = 3;</code>
      * @return whether the exp field is set
      */
     public boolean hasExp() {
-      return (bitField0_ & 0x00000020) != 0;
+      return (bitField0_ & 0x00000002) != 0;
     }
 
     /**
-     * <code>optional uint32 exp = 9;</code>
+     * <code>optional uint32 exp = 3;</code>
      * @return this
      */
     public Equipment clearExp() {
-      bitField0_ &= ~0x00000020;
+      bitField0_ &= ~0x00000002;
       exp = 0;
       return this;
     }
 
     /**
-     * <code>optional uint32 exp = 9;</code>
+     * <code>optional uint32 exp = 3;</code>
      * @return the exp
      */
     public int getExp() {
@@ -280,36 +132,110 @@ public final class EquipmentOuterClass {
     }
 
     /**
-     * <code>optional uint32 exp = 9;</code>
+     * <code>optional uint32 exp = 3;</code>
      * @param value the exp to set
      * @return this
      */
     public Equipment setExp(final int value) {
-      bitField0_ |= 0x00000020;
+      bitField0_ |= 0x00000002;
       exp = value;
       return this;
     }
 
     /**
-     * <code>optional uint32 level = 13;</code>
-     * @return whether the level field is set
+     * <code>optional uint32 rank = 5;</code>
+     * @return whether the rank field is set
      */
-    public boolean hasLevel() {
-      return (bitField0_ & 0x00000040) != 0;
+    public boolean hasRank() {
+      return (bitField0_ & 0x00000004) != 0;
     }
 
     /**
-     * <code>optional uint32 level = 13;</code>
+     * <code>optional uint32 rank = 5;</code>
+     * @return this
+     */
+    public Equipment clearRank() {
+      bitField0_ &= ~0x00000004;
+      rank = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 rank = 5;</code>
+     * @return the rank
+     */
+    public int getRank() {
+      return rank;
+    }
+
+    /**
+     * <code>optional uint32 rank = 5;</code>
+     * @param value the rank to set
+     * @return this
+     */
+    public Equipment setRank(final int value) {
+      bitField0_ |= 0x00000004;
+      rank = value;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 promotion = 7;</code>
+     * @return whether the promotion field is set
+     */
+    public boolean hasPromotion() {
+      return (bitField0_ & 0x00000008) != 0;
+    }
+
+    /**
+     * <code>optional uint32 promotion = 7;</code>
+     * @return this
+     */
+    public Equipment clearPromotion() {
+      bitField0_ &= ~0x00000008;
+      promotion = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 promotion = 7;</code>
+     * @return the promotion
+     */
+    public int getPromotion() {
+      return promotion;
+    }
+
+    /**
+     * <code>optional uint32 promotion = 7;</code>
+     * @param value the promotion to set
+     * @return this
+     */
+    public Equipment setPromotion(final int value) {
+      bitField0_ |= 0x00000008;
+      promotion = value;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 level = 10;</code>
+     * @return whether the level field is set
+     */
+    public boolean hasLevel() {
+      return (bitField0_ & 0x00000010) != 0;
+    }
+
+    /**
+     * <code>optional uint32 level = 10;</code>
      * @return this
      */
     public Equipment clearLevel() {
-      bitField0_ &= ~0x00000040;
+      bitField0_ &= ~0x00000010;
       level = 0;
       return this;
     }
 
     /**
-     * <code>optional uint32 level = 13;</code>
+     * <code>optional uint32 level = 10;</code>
      * @return the level
      */
     public int getLevel() {
@@ -317,18 +243,92 @@ public final class EquipmentOuterClass {
     }
 
     /**
-     * <code>optional uint32 level = 13;</code>
+     * <code>optional uint32 level = 10;</code>
      * @param value the level to set
      * @return this
      */
     public Equipment setLevel(final int value) {
-      bitField0_ |= 0x00000040;
+      bitField0_ |= 0x00000010;
       level = value;
       return this;
     }
 
     /**
-     * <code>optional bool is_protected = 10;</code>
+     * <code>optional uint32 unique_id = 12;</code>
+     * @return whether the uniqueId field is set
+     */
+    public boolean hasUniqueId() {
+      return (bitField0_ & 0x00000020) != 0;
+    }
+
+    /**
+     * <code>optional uint32 unique_id = 12;</code>
+     * @return this
+     */
+    public Equipment clearUniqueId() {
+      bitField0_ &= ~0x00000020;
+      uniqueId = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 unique_id = 12;</code>
+     * @return the uniqueId
+     */
+    public int getUniqueId() {
+      return uniqueId;
+    }
+
+    /**
+     * <code>optional uint32 unique_id = 12;</code>
+     * @param value the uniqueId to set
+     * @return this
+     */
+    public Equipment setUniqueId(final int value) {
+      bitField0_ |= 0x00000020;
+      uniqueId = value;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 equip_avatar_id = 14;</code>
+     * @return whether the equipAvatarId field is set
+     */
+    public boolean hasEquipAvatarId() {
+      return (bitField0_ & 0x00000040) != 0;
+    }
+
+    /**
+     * <code>optional uint32 equip_avatar_id = 14;</code>
+     * @return this
+     */
+    public Equipment clearEquipAvatarId() {
+      bitField0_ &= ~0x00000040;
+      equipAvatarId = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 equip_avatar_id = 14;</code>
+     * @return the equipAvatarId
+     */
+    public int getEquipAvatarId() {
+      return equipAvatarId;
+    }
+
+    /**
+     * <code>optional uint32 equip_avatar_id = 14;</code>
+     * @param value the equipAvatarId to set
+     * @return this
+     */
+    public Equipment setEquipAvatarId(final int value) {
+      bitField0_ |= 0x00000040;
+      equipAvatarId = value;
+      return this;
+    }
+
+    /**
+     * <code>optional bool is_protected = 13;</code>
      * @return whether the isProtected field is set
      */
     public boolean hasIsProtected() {
@@ -336,7 +336,7 @@ public final class EquipmentOuterClass {
     }
 
     /**
-     * <code>optional bool is_protected = 10;</code>
+     * <code>optional bool is_protected = 13;</code>
      * @return this
      */
     public Equipment clearIsProtected() {
@@ -346,7 +346,7 @@ public final class EquipmentOuterClass {
     }
 
     /**
-     * <code>optional bool is_protected = 10;</code>
+     * <code>optional bool is_protected = 13;</code>
      * @return the isProtected
      */
     public boolean getIsProtected() {
@@ -354,7 +354,7 @@ public final class EquipmentOuterClass {
     }
 
     /**
-     * <code>optional bool is_protected = 10;</code>
+     * <code>optional bool is_protected = 13;</code>
      * @param value the isProtected to set
      * @return this
      */
@@ -369,13 +369,13 @@ public final class EquipmentOuterClass {
       cachedSize = other.cachedSize;
       if ((bitField0_ | other.bitField0_) != 0) {
         bitField0_ = other.bitField0_;
+        tid = other.tid;
+        exp = other.exp;
+        rank = other.rank;
+        promotion = other.promotion;
+        level = other.level;
         uniqueId = other.uniqueId;
         equipAvatarId = other.equipAvatarId;
-        promotion = other.promotion;
-        tid = other.tid;
-        rank = other.rank;
-        exp = other.exp;
-        level = other.level;
         isProtected = other.isProtected;
       }
       return this;
@@ -387,26 +387,26 @@ public final class EquipmentOuterClass {
         return this;
       }
       cachedSize = -1;
+      if (other.hasTid()) {
+        setTid(other.tid);
+      }
+      if (other.hasExp()) {
+        setExp(other.exp);
+      }
+      if (other.hasRank()) {
+        setRank(other.rank);
+      }
+      if (other.hasPromotion()) {
+        setPromotion(other.promotion);
+      }
+      if (other.hasLevel()) {
+        setLevel(other.level);
+      }
       if (other.hasUniqueId()) {
         setUniqueId(other.uniqueId);
       }
       if (other.hasEquipAvatarId()) {
         setEquipAvatarId(other.equipAvatarId);
-      }
-      if (other.hasPromotion()) {
-        setPromotion(other.promotion);
-      }
-      if (other.hasTid()) {
-        setTid(other.tid);
-      }
-      if (other.hasRank()) {
-        setRank(other.rank);
-      }
-      if (other.hasExp()) {
-        setExp(other.exp);
-      }
-      if (other.hasLevel()) {
-        setLevel(other.level);
       }
       if (other.hasIsProtected()) {
         setIsProtected(other.isProtected);
@@ -421,13 +421,13 @@ public final class EquipmentOuterClass {
       }
       cachedSize = -1;
       bitField0_ = 0;
+      tid = 0;
+      exp = 0;
+      rank = 0;
+      promotion = 0;
+      level = 0;
       uniqueId = 0;
       equipAvatarId = 0;
-      promotion = 0;
-      tid = 0;
-      rank = 0;
-      exp = 0;
-      level = 0;
       isProtected = false;
       return this;
     }
@@ -452,13 +452,13 @@ public final class EquipmentOuterClass {
       }
       Equipment other = (Equipment) o;
       return bitField0_ == other.bitField0_
+        && (!hasTid() || tid == other.tid)
+        && (!hasExp() || exp == other.exp)
+        && (!hasRank() || rank == other.rank)
+        && (!hasPromotion() || promotion == other.promotion)
+        && (!hasLevel() || level == other.level)
         && (!hasUniqueId() || uniqueId == other.uniqueId)
         && (!hasEquipAvatarId() || equipAvatarId == other.equipAvatarId)
-        && (!hasPromotion() || promotion == other.promotion)
-        && (!hasTid() || tid == other.tid)
-        && (!hasRank() || rank == other.rank)
-        && (!hasExp() || exp == other.exp)
-        && (!hasLevel() || level == other.level)
         && (!hasIsProtected() || isProtected == other.isProtected);
     }
 
@@ -466,34 +466,34 @@ public final class EquipmentOuterClass {
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
         output.writeRawByte((byte) 8);
-        output.writeUInt32NoTag(uniqueId);
+        output.writeUInt32NoTag(tid);
       }
       if ((bitField0_ & 0x00000002) != 0) {
         output.writeRawByte((byte) 24);
-        output.writeUInt32NoTag(equipAvatarId);
+        output.writeUInt32NoTag(exp);
       }
       if ((bitField0_ & 0x00000004) != 0) {
-        output.writeRawByte((byte) 48);
-        output.writeUInt32NoTag(promotion);
+        output.writeRawByte((byte) 40);
+        output.writeUInt32NoTag(rank);
       }
       if ((bitField0_ & 0x00000008) != 0) {
         output.writeRawByte((byte) 56);
-        output.writeUInt32NoTag(tid);
+        output.writeUInt32NoTag(promotion);
       }
       if ((bitField0_ & 0x00000010) != 0) {
-        output.writeRawByte((byte) 64);
-        output.writeUInt32NoTag(rank);
-      }
-      if ((bitField0_ & 0x00000020) != 0) {
-        output.writeRawByte((byte) 72);
-        output.writeUInt32NoTag(exp);
-      }
-      if ((bitField0_ & 0x00000040) != 0) {
-        output.writeRawByte((byte) 104);
+        output.writeRawByte((byte) 80);
         output.writeUInt32NoTag(level);
       }
+      if ((bitField0_ & 0x00000020) != 0) {
+        output.writeRawByte((byte) 96);
+        output.writeUInt32NoTag(uniqueId);
+      }
+      if ((bitField0_ & 0x00000040) != 0) {
+        output.writeRawByte((byte) 112);
+        output.writeUInt32NoTag(equipAvatarId);
+      }
       if ((bitField0_ & 0x00000080) != 0) {
-        output.writeRawByte((byte) 80);
+        output.writeRawByte((byte) 104);
         output.writeBoolNoTag(isProtected);
       }
     }
@@ -502,25 +502,25 @@ public final class EquipmentOuterClass {
     protected int computeSerializedSize() {
       int size = 0;
       if ((bitField0_ & 0x00000001) != 0) {
-        size += 1 + ProtoSink.computeUInt32SizeNoTag(uniqueId);
-      }
-      if ((bitField0_ & 0x00000002) != 0) {
-        size += 1 + ProtoSink.computeUInt32SizeNoTag(equipAvatarId);
-      }
-      if ((bitField0_ & 0x00000004) != 0) {
-        size += 1 + ProtoSink.computeUInt32SizeNoTag(promotion);
-      }
-      if ((bitField0_ & 0x00000008) != 0) {
         size += 1 + ProtoSink.computeUInt32SizeNoTag(tid);
       }
-      if ((bitField0_ & 0x00000010) != 0) {
-        size += 1 + ProtoSink.computeUInt32SizeNoTag(rank);
-      }
-      if ((bitField0_ & 0x00000020) != 0) {
+      if ((bitField0_ & 0x00000002) != 0) {
         size += 1 + ProtoSink.computeUInt32SizeNoTag(exp);
       }
-      if ((bitField0_ & 0x00000040) != 0) {
+      if ((bitField0_ & 0x00000004) != 0) {
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(rank);
+      }
+      if ((bitField0_ & 0x00000008) != 0) {
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(promotion);
+      }
+      if ((bitField0_ & 0x00000010) != 0) {
         size += 1 + ProtoSink.computeUInt32SizeNoTag(level);
+      }
+      if ((bitField0_ & 0x00000020) != 0) {
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(uniqueId);
+      }
+      if ((bitField0_ & 0x00000040) != 0) {
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(equipAvatarId);
       }
       if ((bitField0_ & 0x00000080) != 0) {
         size += 2;
@@ -536,8 +536,8 @@ public final class EquipmentOuterClass {
       while (true) {
         switch (tag) {
           case 8: {
-            // uniqueId
-            uniqueId = input.readUInt32();
+            // tid
+            tid = input.readUInt32();
             bitField0_ |= 0x00000001;
             tag = input.readTag();
             if (tag != 24) {
@@ -545,17 +545,17 @@ public final class EquipmentOuterClass {
             }
           }
           case 24: {
-            // equipAvatarId
-            equipAvatarId = input.readUInt32();
+            // exp
+            exp = input.readUInt32();
             bitField0_ |= 0x00000002;
             tag = input.readTag();
-            if (tag != 48) {
+            if (tag != 40) {
               break;
             }
           }
-          case 48: {
-            // promotion
-            promotion = input.readUInt32();
+          case 40: {
+            // rank
+            rank = input.readUInt32();
             bitField0_ |= 0x00000004;
             tag = input.readTag();
             if (tag != 56) {
@@ -563,42 +563,42 @@ public final class EquipmentOuterClass {
             }
           }
           case 56: {
-            // tid
-            tid = input.readUInt32();
+            // promotion
+            promotion = input.readUInt32();
             bitField0_ |= 0x00000008;
-            tag = input.readTag();
-            if (tag != 64) {
-              break;
-            }
-          }
-          case 64: {
-            // rank
-            rank = input.readUInt32();
-            bitField0_ |= 0x00000010;
-            tag = input.readTag();
-            if (tag != 72) {
-              break;
-            }
-          }
-          case 72: {
-            // exp
-            exp = input.readUInt32();
-            bitField0_ |= 0x00000020;
-            tag = input.readTag();
-            if (tag != 104) {
-              break;
-            }
-          }
-          case 104: {
-            // level
-            level = input.readUInt32();
-            bitField0_ |= 0x00000040;
             tag = input.readTag();
             if (tag != 80) {
               break;
             }
           }
           case 80: {
+            // level
+            level = input.readUInt32();
+            bitField0_ |= 0x00000010;
+            tag = input.readTag();
+            if (tag != 96) {
+              break;
+            }
+          }
+          case 96: {
+            // uniqueId
+            uniqueId = input.readUInt32();
+            bitField0_ |= 0x00000020;
+            tag = input.readTag();
+            if (tag != 112) {
+              break;
+            }
+          }
+          case 112: {
+            // equipAvatarId
+            equipAvatarId = input.readUInt32();
+            bitField0_ |= 0x00000040;
+            tag = input.readTag();
+            if (tag != 104) {
+              break;
+            }
+          }
+          case 104: {
             // isProtected
             isProtected = input.readBool();
             bitField0_ |= 0x00000080;
@@ -625,25 +625,25 @@ public final class EquipmentOuterClass {
     public void writeTo(final JsonSink output) throws IOException {
       output.beginObject();
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeUInt32(FieldNames.uniqueId, uniqueId);
-      }
-      if ((bitField0_ & 0x00000002) != 0) {
-        output.writeUInt32(FieldNames.equipAvatarId, equipAvatarId);
-      }
-      if ((bitField0_ & 0x00000004) != 0) {
-        output.writeUInt32(FieldNames.promotion, promotion);
-      }
-      if ((bitField0_ & 0x00000008) != 0) {
         output.writeUInt32(FieldNames.tid, tid);
       }
-      if ((bitField0_ & 0x00000010) != 0) {
-        output.writeUInt32(FieldNames.rank, rank);
-      }
-      if ((bitField0_ & 0x00000020) != 0) {
+      if ((bitField0_ & 0x00000002) != 0) {
         output.writeUInt32(FieldNames.exp, exp);
       }
-      if ((bitField0_ & 0x00000040) != 0) {
+      if ((bitField0_ & 0x00000004) != 0) {
+        output.writeUInt32(FieldNames.rank, rank);
+      }
+      if ((bitField0_ & 0x00000008) != 0) {
+        output.writeUInt32(FieldNames.promotion, promotion);
+      }
+      if ((bitField0_ & 0x00000010) != 0) {
         output.writeUInt32(FieldNames.level, level);
+      }
+      if ((bitField0_ & 0x00000020) != 0) {
+        output.writeUInt32(FieldNames.uniqueId, uniqueId);
+      }
+      if ((bitField0_ & 0x00000040) != 0) {
+        output.writeUInt32(FieldNames.equipAvatarId, equipAvatarId);
       }
       if ((bitField0_ & 0x00000080) != 0) {
         output.writeBool(FieldNames.isProtected, isProtected);
@@ -658,12 +658,67 @@ public final class EquipmentOuterClass {
       }
       while (!input.isAtEnd()) {
         switch (input.readFieldHash()) {
+          case 114831: {
+            if (input.isAtField(FieldNames.tid)) {
+              if (!input.trySkipNullValue()) {
+                tid = input.readUInt32();
+                bitField0_ |= 0x00000001;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case 100893: {
+            if (input.isAtField(FieldNames.exp)) {
+              if (!input.trySkipNullValue()) {
+                exp = input.readUInt32();
+                bitField0_ |= 0x00000002;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case 3492908: {
+            if (input.isAtField(FieldNames.rank)) {
+              if (!input.trySkipNullValue()) {
+                rank = input.readUInt32();
+                bitField0_ |= 0x00000004;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case -799212381: {
+            if (input.isAtField(FieldNames.promotion)) {
+              if (!input.trySkipNullValue()) {
+                promotion = input.readUInt32();
+                bitField0_ |= 0x00000008;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case 102865796: {
+            if (input.isAtField(FieldNames.level)) {
+              if (!input.trySkipNullValue()) {
+                level = input.readUInt32();
+                bitField0_ |= 0x00000010;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
           case -294460212:
           case -538310583: {
             if (input.isAtField(FieldNames.uniqueId)) {
               if (!input.trySkipNullValue()) {
                 uniqueId = input.readUInt32();
-                bitField0_ |= 0x00000001;
+                bitField0_ |= 0x00000020;
               }
             } else {
               input.skipUnknownField();
@@ -675,61 +730,6 @@ public final class EquipmentOuterClass {
             if (input.isAtField(FieldNames.equipAvatarId)) {
               if (!input.trySkipNullValue()) {
                 equipAvatarId = input.readUInt32();
-                bitField0_ |= 0x00000002;
-              }
-            } else {
-              input.skipUnknownField();
-            }
-            break;
-          }
-          case -799212381: {
-            if (input.isAtField(FieldNames.promotion)) {
-              if (!input.trySkipNullValue()) {
-                promotion = input.readUInt32();
-                bitField0_ |= 0x00000004;
-              }
-            } else {
-              input.skipUnknownField();
-            }
-            break;
-          }
-          case 114831: {
-            if (input.isAtField(FieldNames.tid)) {
-              if (!input.trySkipNullValue()) {
-                tid = input.readUInt32();
-                bitField0_ |= 0x00000008;
-              }
-            } else {
-              input.skipUnknownField();
-            }
-            break;
-          }
-          case 3492908: {
-            if (input.isAtField(FieldNames.rank)) {
-              if (!input.trySkipNullValue()) {
-                rank = input.readUInt32();
-                bitField0_ |= 0x00000010;
-              }
-            } else {
-              input.skipUnknownField();
-            }
-            break;
-          }
-          case 100893: {
-            if (input.isAtField(FieldNames.exp)) {
-              if (!input.trySkipNullValue()) {
-                exp = input.readUInt32();
-                bitField0_ |= 0x00000020;
-              }
-            } else {
-              input.skipUnknownField();
-            }
-            break;
-          }
-          case 102865796: {
-            if (input.isAtField(FieldNames.level)) {
-              if (!input.trySkipNullValue()) {
-                level = input.readUInt32();
                 bitField0_ |= 0x00000040;
               }
             } else {
@@ -801,19 +801,19 @@ public final class EquipmentOuterClass {
      * Contains name constants used for serializing JSON
      */
     static class FieldNames {
-      static final FieldName uniqueId = FieldName.forField("uniqueId", "unique_id");
-
-      static final FieldName equipAvatarId = FieldName.forField("equipAvatarId", "equip_avatar_id");
-
-      static final FieldName promotion = FieldName.forField("promotion");
-
       static final FieldName tid = FieldName.forField("tid");
-
-      static final FieldName rank = FieldName.forField("rank");
 
       static final FieldName exp = FieldName.forField("exp");
 
+      static final FieldName rank = FieldName.forField("rank");
+
+      static final FieldName promotion = FieldName.forField("promotion");
+
       static final FieldName level = FieldName.forField("level");
+
+      static final FieldName uniqueId = FieldName.forField("uniqueId", "unique_id");
+
+      static final FieldName equipAvatarId = FieldName.forField("equipAvatarId", "equip_avatar_id");
 
       static final FieldName isProtected = FieldName.forField("isProtected", "is_protected");
     }

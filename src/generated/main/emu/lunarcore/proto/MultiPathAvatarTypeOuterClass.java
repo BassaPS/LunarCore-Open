@@ -72,7 +72,17 @@ public final class MultiPathAvatarTypeOuterClass {
     /**
      * <code>GirlElationType = 8010;</code>
      */
-    GirlElationType("GirlElationType", 8010);
+    GirlElationType("GirlElationType", 8010),
+
+    /**
+     * <code>BoyFinalityType = 8011;</code>
+     */
+    BoyFinalityType("BoyFinalityType", 8011),
+
+    /**
+     * <code>GirlFinalityType = 8012;</code>
+     */
+    GirlFinalityType("GirlFinalityType", 8012);
 
     /**
      * <code>MultiPathAvatarTypeNone = 0;</code>
@@ -138,6 +148,16 @@ public final class MultiPathAvatarTypeOuterClass {
      * <code>GirlElationType = 8010;</code>
      */
     public static final int GirlElationType_VALUE = 8010;
+
+    /**
+     * <code>BoyFinalityType = 8011;</code>
+     */
+    public static final int BoyFinalityType_VALUE = 8011;
+
+    /**
+     * <code>GirlFinalityType = 8012;</code>
+     */
+    public static final int GirlFinalityType_VALUE = 8012;
 
     private final String name;
 
@@ -208,6 +228,8 @@ public final class MultiPathAvatarTypeOuterClass {
           case 8008: return GirlMemoryType;
           case 8009: return BoyElationType;
           case 8010: return GirlElationType;
+          case 8011: return BoyFinalityType;
+          case 8012: return GirlFinalityType;
           default: return null;
         }
       }
@@ -252,11 +274,17 @@ public final class MultiPathAvatarTypeOuterClass {
             if (ProtoUtil.isEqual("GirlElationType", value)) {
               return GirlElationType;
             }
+            if (ProtoUtil.isEqual("BoyFinalityType", value)) {
+              return BoyFinalityType;
+            }
             break;
           }
           case 16: {
             if (ProtoUtil.isEqual("Mar_7thRogueType", value)) {
               return Mar_7thRogueType;
+            }
+            if (ProtoUtil.isEqual("GirlFinalityType", value)) {
+              return GirlFinalityType;
             }
             break;
           }
