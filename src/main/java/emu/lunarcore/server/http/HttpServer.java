@@ -228,6 +228,7 @@ public class HttpServer {
         // Gateway info
         getApp().get("/query_gateway", new QueryGatewayHandler());
         emu.lunarcore.server.http.srtools.SrToolsApi.register(getApp());
+        emu.lunarcore.server.http.srtools.SrToolsBridgeApi.register(getApp());
 
         // Official hotfix CDN passthrough for launcher proxies that redirect *.starrails.com / *.bhsr.com
         HotfixCdnProxyHandler hotfixCdnProxy = new HotfixCdnProxyHandler();
